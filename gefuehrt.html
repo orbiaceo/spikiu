@@ -7,6 +7,12 @@
 <meta name="description" content="Geführtes Gespräch — Wörter entdecken, erkennen, hören, sprechen.">
 <link rel="stylesheet" href="/fonts/spikiu-fonts.css">
 <style>
+/* Name-Karte (Leo, 13.12.2026: Spikiu fragt den Namen nebenbei im ersten Rollenspiel) */
+.oh-karte .nk-zeile{align-self:stretch;box-sizing:border-box;max-width:100%}
+.nk-zeile{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .4rem;background:#fff;border:1.5px solid #dcebe1;border-radius:16px;padding:.35rem .5rem .35rem .95rem;box-shadow:0 6px 18px rgba(21,22,58,.07)}
+.nk-zeile span{font-weight:800;color:#15163a;white-space:nowrap}
+.nk-zeile input{flex:1 1 0;width:0;min-width:0;border:0;outline:none;font:700 1.05rem 'Nunito',system-ui,sans-serif;color:#15163a;padding:.7rem .3rem;background:transparent}
+.nk-zeile:focus-within{border-color:#1f93b0}
 /* ═══ Geführtes Gespräch im „Feines Ohr"-Design (Leo, 19.10.2026: „Lasst uns geführt und freies
    Gespräch nach diesem Prototyp reformieren"). Vorlage: prototyp-gespraech-ohr.html.
    Karten-Bausteine: ohr-karten.js. Nur die Lektion rendert weiter karten-engine.js. ═══ */
@@ -621,10 +627,51 @@ main.stage{touch-action:pan-y}
     wisch(function () { if (!geloest) { HS.stapel.shift(); HS.n++; sitzSpeichern(); } hoeren(); }, zurueckBlick);
   }
 
+  /* ═══ 3a · NAME (Leo, 13.12.2026: „Ja! Machst!“ — der Eingang fragt keinen Namen mehr; Spikiu fragt ihn
+     einmal nebenbei vor dem ersten Rollenspiel, meist im Café der Lektion 1). Frage + Antwort in der
+     Zielsprache, Übersetzung in der Muttersprache; „Lieber nicht“ fragt nie wieder. ═══ */
+  var NF_FRAGE = { es: 'Por cierto, yo soy Spikiu. ¿Y tú, cómo te llamas?', de: 'Übrigens, ich bin Spikiu. Und du, wie heißt du?', en: 'By the way, I’m Spikiu. And you, what’s your name?', el: 'Παρεμπιπτόντως, είμαι ο Spikiu. Κι εσύ, πώς σε λένε;' };
+  var NF_VOR = { es: 'Me llamo', de: 'Ich heiße', en: 'My name is', el: 'Με λένε' };
+  var NF_ANTW = { es: function (n) { return '¡Encantado, ' + n + '!'; }, de: function (n) { return 'Freut mich, ' + n + '!'; }, en: function (n) { return 'Nice to meet you, ' + n + '!'; }, el: function (n) { return 'Χάρηκα, ' + n + '!'; } };
+  var NF_NEIN = { de: 'Lieber nicht', es: 'Mejor no', en: 'Rather not', el: 'Καλύτερα όχι' };
+  var NF_OK = { de: 'Das bin ich ›', es: 'Ese soy yo ›', en: 'That’s me ›', el: 'Αυτός είμαι ›' };
+  function nameFehlt() {
+    try { if (localStorage.getItem('spikiu_name_gefragt')) return false; var u = JSON.parse(localStorage.getItem('spikiu_user') || '{}'); return !(u && u.name); } catch (e) { return false; }
+  }
+  function nameSauber(v) {
+    v = String(v || '').replace(/^\s*(me llamo|mi nombre es|soy|ich heiße|ich heisse|ich bin|my name is|i am|i'm|με λένε|είμαι)\s+/i, '').replace(/[<>"{}\[\]]/g, '').trim().slice(0, 30);
+    return v ? v.charAt(0).toLocaleUpperCase() + v.slice(1) : '';
+  }
+  function nameKarte() {
+    kopf(U.sprTitel, 3);
+    var k = O.karte(stage);
+    O.blase(k, { capy: CAPY, z: NF_FRAGE[ZIEL] || NF_FRAGE.es, lang: ZIEL, tr: ZIEL !== MUT ? NF_FRAGE[MUT] : '', trLabel: U.ueb });
+    var z = O.el('div', 'nk-zeile'); z.innerHTML = '<span lang="' + ZIEL + '">' + esc(NF_VOR[ZIEL] || NF_VOR.es) + '</span><input id="nk-name" type="text" placeholder="…" aria-label="' + esc(NF_VOR[ZIEL] || NF_VOR.es) + '" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" maxlength="40">';
+    k.appendChild(z);
+    var inp = z.querySelector('input');
+    var fertig = function (n) {
+      try { localStorage.setItem('spikiu_name_gefragt', '1'); } catch (e) {}
+      if (!n) { sprechen(0); return; }
+      try { var u = JSON.parse(localStorage.getItem('spikiu_user') || '{}'); u.name = n; localStorage.setItem('spikiu_user', JSON.stringify(u)); } catch (e) {}
+      var antw = (NF_ANTW[ZIEL] || NF_ANTW.es)(n), k2 = O.karte(stage);
+      O.blase(k2, { capy: CAPY, z: antw, lang: ZIEL });
+      fussEl.innerHTML = '';
+      sprich(antw); vonSelbst(antw, function () { sprechen(0); });
+    };
+    var ok = function () { var n = nameSauber(inp.value); if (n) fertig(n); };
+    O.fuss(fussEl, { t: NF_NEIN[MUT] || NF_NEIN.de, go: function () { fertig(''); } }, { t: NF_OK[MUT] || NF_OK.de, pri: true, aus: true, go: ok });
+    inp.addEventListener('input', function () { document.getElementById('oh-rechts').disabled = !nameSauber(inp.value); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+    sprich(NF_FRAGE[ZIEL] || NF_FRAGE.es);
+    LIVE = nameKarte;
+    wisch(null, zurueckBlick);
+  }
+
   /* ═══ 3 · SPRECHEN (Rollenspiel) ═══ */
   function sprechen(i) {
     if (!RP || !RP.schritte || !RP.schritte.length || !RP.ausPfad) { lektion(); return; }
     if (i >= RP.schritte.length) { lektion(); return; }
+    if (i === 0 && nameFehlt()) { nameKarte(); return; }
     sitzSetze('sprechen', i);
     kopf(U.sprTitel, 3);
     var s = RP.schritte[i], k = O.karte(stage);
