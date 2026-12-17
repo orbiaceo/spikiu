@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (14) · GRAMMATIK-KARTEN: GETEILTE KARTE = EIGENER TON (**Leo, 23:28, 2 Screenshots 1.1 „Fünf Tasten“: „Diese zwei Karten haben das gleiche Audio … klingt wie … höre ich Casa, Mama, Ana …“**)
+- Ursache: `teileUeberlauf()` klont eine zu volle Karte (Tabelle → Folgekarte „· Fortsetzung“) samt ▶-Knopf → beide Teile spielten die ganze Liste.
+- `buch/tools/reel-template.html` + `buch/Gramatica-Karten.html` NEU `eigenerTon(teile)`: jeder Teil spielt nur die spanischen Wörter, die er selbst zeigt (`.kmitte .es`); zeigt er keine, die Spaltenköpfe, wenn sie kurz sind (1.1: „a. e. i. o. u.“, Aufnahmen vorhanden); sonst kein Knopf.
+- Geprüft headless 412×680 (Teilung erzwungen): Teil 1 → a e i o u, Teil 2 → casa … música; 0 JS-Fehler; node --check grün.
+
 Stand: 17.12.2026 (13) · ANTWORT-KACHELN: LÖSUNG WANDERT (**Leo, 23:17, 4 Screenshots Hören: „La solución siempre está en primera línea … barajear las respuestas … en cada actividad que sea en una posición diferente.“**)
 - Befund: `O.runde` mischte schon (seit 22.11.); headless 10 Karten → richtige Stelle 3,3,2,2,0,2,0,0,2,0, Rückblick behält die Reihenfolge. Leos „immer oben“ ließ sich nicht nachstellen — Zufall kann aber Häufungen bringen.
 - `ohr-karten.js` NEU `stellung()`: erst mischen, dann die richtige Kachel auf eine Stelle aus einem gemischten Beutel [0..3] setzen → jede Stelle gleich oft, **nie zweimal hintereinander dieselbe**. Gilt für alle Runden (Hören, Wörter erkennen …). Simulation 4000 Runden: 988/997/1002/1013, 0 Wiederholungen; bei 3 Kacheln gleich verteilt.

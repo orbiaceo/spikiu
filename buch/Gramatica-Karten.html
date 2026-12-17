@@ -331,10 +331,28 @@ function deck(s){
   var f=document.createElement('div'); f.className='kfuss'; fuss.forEach(function(k){ f.appendChild(k); }); card.appendChild(f);
   card.classList.add('deck'); return s;
 }
+/* Geteilte Karte = eigener Ton je Teil (Leo, 17.12.: „Diese zwei Karten haben das gleiche Audio … klingt wie … höre ich casa, mamá …“):
+   jeder Teil spielt nur die spanischen Wörter, die er selbst zeigt. Zeigt ein Teil keine, spielt er die Spaltenköpfe
+   (z. B. die Vokale a e i o u), sonst verschwindet der Knopf. */
+function nrm(x){ return String(x).toLowerCase().replace(/[.!¡?¿,;:]+/g,' ').replace(/\s+/g,' ').trim(); }
+function eigenerTon(teile){
+  teile.forEach(function(t){
+    var b=t.querySelector('.kfuss .play'); if(!b) return;
+    var alle=SAYS[+b.dataset.say]||[];
+    var sicht=' '+nrm(Array.prototype.map.call(t.querySelectorAll('.kmitte .es'),function(e){return e.textContent;}).join(' '))+' ';
+    var l=alle.filter(function(x){ var w=nrm(x.t); return w && sicht.indexOf(' '+w+' ')>=0; });
+    if(!l.length){
+      var heads=Array.prototype.map.call(t.querySelectorAll('.kmitte th'),function(e){return e.textContent.trim();}).filter(Boolean);
+      if(heads.length && heads.every(function(h){return h.length<=3;})) l=heads.map(function(h){return {t:h+'.',p:900};});
+    }
+    if(!l.length){ b.remove(); return; }
+    b.dataset.say=addSay(l);
+  });
+}
 function zuVoll(s){ var m=s.querySelector('.kmitte'); return m && m.scrollHeight>m.clientHeight+2; }
 function teileUeberlauf(){
   Array.prototype.slice.call(reel.querySelectorAll('.slide[data-part="t"]')).forEach(function(s){
-    var schutz=0;
+    var schutz=0, teile=[s];
     while(zuVoll(s) && schutz++<6){
       var tb=s.querySelector('.kmitte table'), ex=s.querySelector('.kmitte .examples'), liste, kopfzeilen=0;
       if(tb){ liste=Array.prototype.slice.call(tb.querySelectorAll('tr')); kopfzeilen=liste.length&&liste[0].querySelector('th')?1:0; }
@@ -348,8 +366,9 @@ function teileUeberlauf(){
       for(var j=0;j<rest.length-weg;j++){ nliste[j].remove(); }
       for(var k=rest.length-weg;k<rest.length;k++){ rest[k].remove(); }
       var kk=neu.querySelector('.kk'); if(kk && !/ · Fortsetzung$/.test(kk.textContent)) kk.insertAdjacentHTML('beforeend',' · Fortsetzung');
-      s=neu; schutz=0;
+      s=neu; schutz=0; teile.push(neu);
     }
+    if(teile.length>1) eigenerTon(teile);
   });
   baueDots();
 }
