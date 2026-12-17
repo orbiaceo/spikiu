@@ -206,7 +206,7 @@ if (gibt('index.html')) {
   const m = datei('index.html').match(/const SZENE=(\{[\s\S]*?\n\});/);
   if (m) {
     const sz = vm.runInNewContext('(' + m[1] + ')');
-    for (const [l, s] of Object.entries(sz)) { (s.steps || []).forEach((x) => nimm(l, x.sp)); nimm(l, s.end); }
+    for (const [l, s] of Object.entries(sz)) { (s.steps || []).forEach((x) => { nimm(l, x.sp); if (x.re) nimm(l, x.re); }); nimm(l, s.end); }   // re = Spikius Antwort auf die falsche Wahl (17.12.)
   } else console.error('index.html: SZENE nicht gefunden');
 }
 
