@@ -50,7 +50,7 @@ const indexe = new Map();   // 'es/F3' → Promise<Set>
 function index(sprache, stimme) {
   const id = sprache + '/' + stimme;
   if (!indexe.has(id)) {
-    const p = fetch('/audio/' + id + '/index.json', { cache: 'force-cache' })
+    const p = fetch('/audio/' + id + '/index.json', { cache: 'no-cache' })   // nachfragen statt alte Liste aus dem Browser-Cache: sonst bleiben neue Aufnahmen stumm (Leo, 17.12.); 304 kostet fast nichts
       .then((r) => (r.ok ? r.json() : []))
       .then((liste) => new Set(liste), () => new Set());
     indexe.set(id, p);
