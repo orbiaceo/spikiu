@@ -2677,6 +2677,13 @@ function getModus(){ try{ return new URLSearchParams(location.search).get('modus
 // gebaut — bis dahin schützt allein das Ausgabenlimit in der Konsole.
 // Zum Wiedereinschalten hier auf die alte Prüfung zurückstellen.
 function devOffen(){ return true; }
+// Kleine Notiz, wo kein Zugang ist (Leo, 17.12.: „A1 gratis, aber ohne alles, was Tokens kostet. Eine kleine Notiz, wo kein Zugang ist: im Abo hast du das und das …")
+var SPERRE = {
+  de:{ t:'Im Coach-Abo', s:'Hier redest du frei mit Spikiu. Dazu bekommst du Rückmeldung zu deinen Texten und Heft-Seiten aus deinen eigenen Sätzen.', b:'Preise ansehen', z:'Zurück' },
+  es:{ t:'En el plan Coach', s:'Aquí hablas libremente con Spikiu. Además recibes comentarios sobre tus textos y páginas del cuaderno hechas con tus propias frases.', b:'Ver precios', z:'Volver' },
+  en:{ t:'In the Coach plan', s:'Here you talk freely with Spikiu. You also get feedback on your writing and notebook pages made from your own sentences.', b:'See prices', z:'Back' },
+  el:{ t:'Στο πρόγραμμα Coach', s:'Εδώ μιλάς ελεύθερα με τον Spikiu. Παίρνεις επίσης σχόλια για τα κείμενά σου και σελίδες του τετραδίου από τις δικές σου φράσεις.', b:'Δες τις τιμές', z:'Πίσω' }
+};
 function showPremiumSperre(){
   if (document.getElementById('gabelung')) return;
   removeOpenerGreeting();
@@ -2684,10 +2691,10 @@ function showPremiumSperre(){
   wrap.className = 'gabelung premgate'; wrap.id = 'gabelung';
   wrap.innerHTML =
     '<div class="pg-emoji">✨</div>'
-    + '<div class="pg-title">Freies Gespräch ist Premium</div>'
-    + '<div class="pg-sub">Frei mit Spikiu reden kommt bald. Bis dahin übe geführt aus einem Thema.</div>'
-    + '<a class="pg-btn" href="spikiu-products.html#premium">Premium ansehen</a>'
-    + '<button class="pg-back" type="button" id="pgBack">Zurück</button>';
+    + '<div class="pg-title">' + SPERRE[uiLang()].t + '</div>'
+    + '<div class="pg-sub">' + SPERRE[uiLang()].s + '</div>'
+    + '<a class="pg-btn" href="index.html#plans">' + SPERRE[uiLang()].b + '</a>'
+    + '<button class="pg-back" type="button" id="pgBack">' + SPERRE[uiLang()].z + '</button>';
   chat.appendChild(wrap);
   var pb = document.getElementById('pgBack'); if (pb) pb.onclick = function(){ location.href = 'haus.html'; };
 }
