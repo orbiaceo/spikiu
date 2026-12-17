@@ -142,11 +142,18 @@ const CAPY='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx=
 /* Die Mini-Szene: Lektion 1 · Im Café. Zielsprache folgt der Muttersprache. */
 const SZENE={
  es:{voice:'es-ES',steps:[
-  {sp:'¡Hola! ¿Qué le pongo?',ok:'Un café, por favor.',no:'Una ventana, por favor.'},
-  {sp:'¿Con leche?',ok:'Sí, con leche.',no:'Sí, con zapatos.'}],end:'Aquí tiene. ¡Gracias!'},
+  {sp:'¡Hola! ¿Qué le pongo?',ok:'Un café, por favor.',no:'Una ventana, por favor.',re:'¿Una ventana? Aquí solo hay café.'},
+  {sp:'¿Con leche?',ok:'Sí, con leche.',no:'Sí, con zapatos.',re:'¿Con zapatos? Mejor con leche, ¿no?'}],end:'Aquí tiene. ¡Gracias!'},
  de:{voice:'de-DE',steps:[
-  {sp:'Hallo! Was darf’s sein?',ok:'Einen Kaffee, bitte.',no:'Ein Fenster, bitte.'},
-  {sp:'Mit Milch?',ok:'Ja, mit Milch.',no:'Ja, mit Schuhen.'}],end:'Bitte schön. Danke!'}
+  {sp:'Hallo! Was darf’s sein?',ok:'Einen Kaffee, bitte.',no:'Ein Fenster, bitte.',re:'Ein Fenster? Hier gibt’s nur Kaffee.'},
+  {sp:'Mit Milch?',ok:'Ja, mit Milch.',no:'Ja, mit Schuhen.',re:'Mit Schuhen? Lieber mit Milch, oder?'}],end:'Bitte schön. Danke!'}
+};
+/* Spikius Antwort auf die witzig falsche Wahl — in der Rolle, statt Regieanweisung (Leo, 17.12.) */
+const GLOSS_RE={
+ de:['Ein Fenster? Hier gibt’s nur Kaffee.','Mit Schuhen? Lieber mit Milch, oder?'],
+ en:['A window? We only have coffee here.','With shoes? Better with milk, right?'],
+ el:['Ένα παράθυρο; Εδώ έχουμε μόνο καφέ.','Με παπούτσια; Καλύτερα με γάλα, έτσι;'],
+ es:['¿Una ventana? Aquí solo hay café.','¿Con zapatos? Mejor con leche, ¿no?']
 };
 const GLOSS={
  de:['Was darf’s sein?','Mit Milch?','Bitte sehr. Danke!'],
@@ -158,7 +165,7 @@ const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7
 
 const T={
 de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'In einer Welt voller Lärm:',h1:'ein ruhiger Ort<br>zum <em>Sprechen</em>.',lead:'Nicht lesen. Probier’s. Spikiu bedient dich gleich.',
- tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'',hIntro:'Ich bin Spikiu. Wenn du nicht weiterkommst, tipp mich an.',hFrage:'Tipp eine der zwei Antworten an. Mit 🔊 hörst du meinen Satz noch einmal.',hFalsch:'Fast! Lies unter meiner Frage, was sie heißt. Welche Antwort passt?',hEnde:'So geht jede Lektion. Ich bin immer dabei.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
+ tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'',hIntro:'Ich bin Spikiu. Wenn du nicht weiterkommst, tipp mich an.',hFrage:'Tipp eine der zwei Antworten an. Mit 🔊 hörst du meinen Satz noch einmal.',hFalsch:'Fast! Lies unter meiner Frage, was sie heißt. Welche Antwort passt?',hEnde:'So geht jede Lektion. Ich bin immer dabei.',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
  peekH:'So sieht jede Lektion aus',
  kap:['Wörter','Hören','Sprechen','Heft'],peekX:'Lernräume',kap2:['Lesen','Schreiben','Grammatik','Spiele'],
@@ -171,7 +178,7 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
  note:'Jederzeit kündbar · „Frei“ ganz ohne Zahlungsdaten',
  finH:'Einfach sprechen.<br>Jetzt.',finP:'Keine Anmeldung. Nichts zu bezahlen.',finB:'Kostenlos starten →'},
 es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'En un mundo lleno de ruido:',h1:'un lugar tranquilo<br>para <em>hablar</em>.',lead:'No leas. Pruébalo. Spikiu te atiende ahora mismo.',
- tag:'Lección 1 · En el café',lang:'alemán',tip:'',hIntro:'Soy Spikiu. Si te atascas, tócame.',hFrage:'Toca una de las dos respuestas. Con 🔊 vuelves a oír mi frase.',hFalsch:'¡Casi! Lee debajo de mi pregunta lo que significa. ¿Qué respuesta encaja?',hEnde:'Así es cada lección. Yo siempre estoy contigo.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
+ tag:'Lección 1 · En el café',lang:'alemán',tip:'',hIntro:'Soy Spikiu. Si te atascas, tócame.',hFrage:'Toca una de las dos respuestas. Con 🔊 vuelves a oír mi frase.',hFalsch:'¡Casi! Lee debajo de mi pregunta lo que significa. ¿Qué respuesta encaja?',hEnde:'Así es cada lección. Yo siempre estoy contigo.',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
  peekH:'Así es cada lección',
  kap:['Palabras','Escuchar','Hablar','Cuaderno'],peekX:'Espacios para aprender',kap2:['Leer','Escribir','Gramática','Juegos'],
@@ -184,7 +191,7 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
  note:'Cancela cuando quieras · «Libre» sin datos de pago',
  finH:'Simplemente habla.<br>Ya.',finP:'Sin registro. Sin pagar nada.',finB:'Empezar gratis →'},
 en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'In a world full of noise:',h1:'a calm place<br>to <em>speak</em>.',lead:'Don’t read. Try it. Spikiu is about to serve you.',
- tag:'Lesson 1 · At the café',lang:'Spanish',tip:'',hIntro:'I’m Spikiu. Whenever you get stuck, tap me.',hFrage:'Tap one of the two answers. 🔊 plays my sentence again.',hFalsch:'Almost! Read what my question means, right under it. Which answer fits?',hEnde:'That’s how every lesson works. I’m always with you.',nope:'Hm, Spikiu looks puzzled. Again?',
+ tag:'Lesson 1 · At the café',lang:'Spanish',tip:'',hIntro:'I’m Spikiu. Whenever you get stuck, tap me.',hFrage:'Tap one of the two answers. 🔊 plays my sentence again.',hFalsch:'Almost! Read what my question means, right under it. Which answer fits?',hEnde:'That’s how every lesson works. I’m always with you.',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
  peekH:'Every lesson looks like this',
  kap:['Words','Listen','Speak','Notebook'],peekX:'Learning rooms',kap2:['Read','Write','Grammar','Games'],
@@ -197,7 +204,7 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
  note:'Cancel anytime · “Free” needs no payment details',
  finH:'Just speak.<br>Now.',finP:'No sign-up. Nothing to pay.',finB:'Start free →'},
 el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Σε έναν κόσμο γεμάτο θόρυβο:',h1:'ένα ήσυχο μέρος<br>για να <em>μιλάς</em>.',lead:'Μη διαβάζεις. Δοκίμασε. Ο Spikiu σε εξυπηρετεί αμέσως.',
- tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'',hIntro:'Είμαι ο Spikiu. Όταν κολλήσεις, πάτα με.',hFrage:'Πάτησε μία από τις δύο απαντήσεις. Με το 🔊 ακούς ξανά τη φράση μου.',hFalsch:'Σχεδόν! Διάβασε κάτω από την ερώτησή μου τι σημαίνει. Ποια απάντηση ταιριάζει;',hEnde:'Έτσι είναι κάθε μάθημα. Είμαι πάντα μαζί σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
+ tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'',hIntro:'Είμαι ο Spikiu. Όταν κολλήσεις, πάτα με.',hFrage:'Πάτησε μία από τις δύο απαντήσεις. Με το 🔊 ακούς ξανά τη φράση μου.',hFalsch:'Σχεδόν! Διάβασε κάτω από την ερώτησή μου τι σημαίνει. Ποια απάντηση ταιριάζει;',hEnde:'Έτσι είναι κάθε μάθημα. Είμαι πάντα μαζί σου.',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
  peekH:'Έτσι είναι κάθε μάθημα',
  kap:['Λέξεις','Άκου','Μίλα','Τετράδιο'],peekX:'Χώροι μάθησης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],
@@ -226,11 +233,11 @@ let PROF={};try{const u=JSON.parse(localStorage.getItem('spikiu_user')||'{}');PR
 const hatProfil=!!(PROF.zielsprache||PROF.muttersprache);
 const ZIEL=()=>SZENE[PROF.zielsprache]&&PROF.zielsprache!==L?PROF.zielsprache:(L==='es'?'de':'es');
 const sz=()=>SZENE[ZIEL()];
-function bubble(txt,i){
-  const g=L==='es'?GLOSS.es:GLOSS[L];
+function bubble(txt,i,gl){
+  const g=L==='es'?GLOSS.es:GLOSS[L],gloss=gl!==undefined?gl:g[i];
   /* Spikiu nur einmal oben bei der Begrüßung, danach nur die Blase (Leo, 17.12.) — Platz bleibt, damit die Blasen fluchten */
   const cap=i===0?'<button class="capy" id="capyBtn" type="button" data-capy="1" aria-label="Spikiu">'+CAPY+'</button>':'<div class="capy" aria-hidden="true"></div>';
-  return '<div class="row">'+cap+'<div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+g[i]+'</small></div></div>';
+  return '<div class="row">'+cap+'<div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+gloss+'</small></div></div>';
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
@@ -264,7 +271,12 @@ function showStep(){
 function answer(btn){
   touched=true;regte=true;
   const s=sz().steps[step];
-  if(btn.dataset.a!=='1'){btn.classList.add('no');zustand='falsch';$('hint').className='hint';$('hint').textContent=T[L].nope;return}
+  if(btn.dataset.a!=='1'){
+    if(btn.classList.contains('no'))return;
+    btn.classList.add('no');btn.disabled=true;zustand='falsch';$('hint').className='hint';$('hint').textContent='';
+    const gr=L==='es'?GLOSS_RE.es:GLOSS_RE[L];
+    $('chat').insertAdjacentHTML('beforeend','<div class="me"><span>'+s.no+'</span></div>'+bubble(s.re,9,gr[step]));
+    speak(s.re);return}
   $('chat').insertAdjacentHTML('beforeend','<div class="me"><span>'+s.ok+'</span></div>');
   step++;
   if(step<sz().steps.length){showStep();return}
