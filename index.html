@@ -55,7 +55,7 @@ h1 em{font-style:normal;color:var(--cyan)}
 .peek h2,.plans h2{font-size:1.2rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
 .peek h2{margin-bottom:12px}
 .peek p{margin:0 0 12px;color:var(--muted);font-weight:600;font-size:.95rem}
-.peek p.x{margin:12px 0 0}
+.peek p.x{margin:18px 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.35}
 .kaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kap{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:var(--shadow)}
 .kap i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:12px;font-style:normal;font-size:1.25rem}
@@ -108,6 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
     <h2 id="peekH"></h2>
     <div class="kaps" id="kaps"></div>
     <p class="x" id="peekX"></p>
+    <div class="kaps" id="kaps2"></div>
   </section>
 
   <div class="myth" id="myth"></div>
@@ -145,14 +146,14 @@ const GLOSS={
  el:['Τι να σας φέρω;','Με γάλα;','Ορίστε. Ευχαριστώ!'],
  es:['¿Qué le pongo?','¿Con leche?','Aquí tiene. ¡Gracias!']
 };
-const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7e89a','#ffe7a3'];
+const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7e89a','#ffe7a3'],KAP2_EM=['📚','✍️','📘','🪅'],KAP2_BG=['#f7bcd8','#ffe08a','#cdbdf2','#ffb27a'];
 
 const T={
 de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'In einer Welt voller Lärm:',h1:'ein ruhiger Ort<br>zum <em>Sprechen</em>.',lead:'Nicht lesen. Probier’s. Spikiu bedient dich gleich.',
  tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'Tippe deine Antwort.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
  peekH:'So sieht jede Lektion aus',
- kap:['Wörter','Hören','Sprechen','Lektion'],peekX:'Dazu: Räume zum Lesen, Schreiben und für Grammatik. Und Spiele.',
+ kap:['Wörter','Hören','Sprechen','Lektion'],peekX:'Dazu',kap2:['Lesen','Schreiben','Grammatik','Spiele'],
  myth:'Die meisten lernen jahrelang und warten, bis sie sich „bereit“ fühlen. <b>Hier sprichst du ab dem ersten Satz.</b>',
  planH:'Was es kostet',more:'Was drin ist ›',per:'/ Monat',soon:'bald',
  plans:[
@@ -165,7 +166,7 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
  tag:'Lección 1 · En el café',lang:'alemán',tip:'Toca tu respuesta.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
  peekH:'Así es cada lección',
- kap:['Palabras','Escuchar','Hablar','Lección'],peekX:'Además: salas para leer, escribir y repasar gramática. Y juegos.',
+ kap:['Palabras','Escuchar','Hablar','Lección'],peekX:'Además',kap2:['Leer','Escribir','Gramática','Juegos'],
  myth:'Casi todos estudian idiomas durante años y esperan a sentirse «preparados». <b>Aquí hablas desde la primera frase.</b>',
  planH:'Lo que cuesta',more:'Qué incluye ›',per:'/ mes',soon:'pronto',
  plans:[
@@ -178,7 +179,7 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
  tag:'Lesson 1 · At the café',lang:'Spanish',tip:'Tap your answer.',nope:'Hm, Spikiu looks puzzled. Again?',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
  peekH:'Every lesson looks like this',
- kap:['Words','Listen','Speak','Lesson'],peekX:'Plus: rooms for reading, writing and grammar. And games.',
+ kap:['Words','Listen','Speak','Lesson'],peekX:'Plus',kap2:['Read','Write','Grammar','Games'],
  myth:'Most people study for years and wait until they feel “ready”. <b>Here you speak from the first sentence.</b>',
  planH:'What it costs',more:'What’s included ›',per:'/ month',soon:'soon',
  plans:[
@@ -191,7 +192,7 @@ el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'�
  tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'Πάτησε την απάντησή σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
  peekH:'Έτσι είναι κάθε μάθημα',
- kap:['Λέξεις','Άκου','Μίλα','Μάθημα'],peekX:'Επίσης: χώροι για ανάγνωση, γραφή και γραμματική. Και παιχνίδια.',
+ kap:['Λέξεις','Άκου','Μίλα','Μάθημα'],peekX:'Επίσης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],
  myth:'Οι περισσότεροι μαθαίνουν χρόνια και περιμένουν να νιώσουν «έτοιμοι». <b>Εδώ μιλάς από την πρώτη φράση.</b>',
  planH:'Πόσο κοστίζει',more:'Τι περιλαμβάνει ›',per:'/ μήνα',soon:'σύντομα',
  plans:[
@@ -229,6 +230,7 @@ function render(){
   $('lead').textContent=t.lead;
   if(hatProfil){for(const id of ['go','finB']){$(id).href='haus.html';$(id).textContent=t.back}}
   $('kaps').innerHTML=t.kap.map((k,i)=>'<div class="kap"><i style="background:'+KAP_BG[i]+'">'+KAP_EM[i]+'</i><span>'+k+'</span></div>').join('');
+  $('kaps2').innerHTML=t.kap2.map((k,i)=>'<div class="kap"><i style="background:'+KAP2_BG[i]+'">'+KAP2_EM[i]+'</i><span>'+k+'</span></div>').join('');
   $('planList').innerHTML=t.plans.map((p,i)=>'<details class="plan '+p.c+'"><summary><span class="nm">'+p.nm+(i===2?'<span class="soon">'+t.soon+'</span>':'')+'</span><span class="pr">'+p.pr+'</span><span class="ln">'+p.ln+'</span><span class="per">'+(p.per||t.per)+'</span><span class="more">'+t.more+'</span></summary><ul>'+p.li.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
   restart();
 }
