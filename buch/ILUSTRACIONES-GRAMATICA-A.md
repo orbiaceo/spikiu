@@ -201,7 +201,7 @@ Una madre, con un bolso grande, tiende la mano abierta en la puerta. Su hija son
 **Escenario:** la puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 09.03 — Pillado viendo la serie
+### 09.03 — Pillado viendo la serie ✅ hecha
 Una mujer con abrigo deja caer las bolsas de la compra y señala la tele con la boca abierta. Su pareja, en el sofá bajo una manta, se congela con el mando en alto y un cuenco de palomitas.
 **Escenario:** la tele y el sofá.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

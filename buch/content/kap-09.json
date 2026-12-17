@@ -644,7 +644,27 @@
             "text": "Te lo puedo explicar.<br>O puedo explicártelo."
           }
         ],
-        "prompt": "SCENE: Evening in a cosy Madrid living room. Left: LUCÍA has just come in through the door, still in her coat, shopping bags dropping from her hands, mouth open in shocked betrayal, pointing at the TV. Right: DANI sits on the sofa in pyjamas under a blanket with a huge bowl of popcorn on his lap and the remote control in his raised hand, frozen like a thief caught in the act, with a calm, guilty half-smile. The TV screen shows a dramatic dark scene of a series (no text, no logos). Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles."
+        "prompt": "SCENE: Evening in a cosy Madrid living room. Left: LUCÍA has just come in through the door, still in her coat, shopping bags dropping from her hands, mouth open in shocked betrayal, pointing at the TV. Right: DANI sits on the sofa in pyjamas under a blanket with a huge bowl of popcorn on his lap and the remote control in his raised hand, frozen like a thief caught in the act, with a calm, guilty half-smile. The TV screen shows a dramatic dark scene of a series (no text, no logos). Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "09-03.png",
+          "bubbles": [
+            {
+              "x": 3,
+              "y": 25,
+              "w": 44,
+              "tail": "bc",
+              "text": "¿La estás viendo<br>sin mí?"
+            },
+            {
+              "x": 44,
+              "y": 35,
+              "w": 53,
+              "tail": "bl",
+              "text": "Te lo puedo<br>explicar… o puedo<br>explicártelo."
+            }
+          ],
+          "gloss": "<es>la estás viendo</es> = <es>estás viéndola</es> · <es>te lo puedo explicar</es> = <es>puedo explicártelo</es> – vor dem Verb oder angehängt"
+        }
       },
       "gramatica": [
         [
