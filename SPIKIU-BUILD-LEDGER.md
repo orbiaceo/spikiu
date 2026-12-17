@@ -28,6 +28,15 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (12) · GEFÜHRTES GESPRÄCH: SCHRITTE FREI ANSPRINGEN (**Leo, 18:58: „dass er auf die Begriffe klickt … selber springt … überspringt die feste Reihenfolge, weil es kann sein, dass er das schon kann und sich langweilig fühlt“ · Vorschlag Claude · 18:59 „Ja“**)
+- `gefuehrt.html`: Leiste = 5 Knöpfe (`data-schritt`). Sobald ein Thema gewählt ist, führt jeder Schritt sofort dorthin, ohne Rückfrage, vor und zurück (Thema → zurück zur Themenwahl, Sitzung geräumt). Aktueller Schritt nicht antippbar, `aria-current="step"`.
+- Ehrliche Leiste: `GEMACHT` statt „alles links vom aktuellen“ — abgehakt wird nur, was im normalen Ablauf durchlaufen wurde; Sprünge haken nichts ab. Wird in der Sitzung mitgespeichert (`gem`).
+- Abschluss-Bilanz: übersprungene Schritte ohne ✓, blass, mit „übersprungen“ (saltado/skipped/παραλείφθηκε). Heft immer ✓. (Behebt „0 von 12 erkannt ✓“.)
+- Heft: Springen zum Heft und zurück legt keine zweite Seite ab (`HEFT_DA` pro Themenbesuch).
+- Spikius erster Hinweis (Wörter) + „Oben kannst du jederzeit zu einem Schritt springen.“ (4 Sprachen; nur beim ersten Mal, wie bisher).
+- Geprüft headless 390 px (Café, de→es): Sprünge 3→2→4→1→0, Leiste korrekt, nur 1 Heft-Seite, 0 JS-Fehler; node --check grün.
+- OFFEN: gleiche Leiste im Freien Gespräch (`szene.html`) — noch nicht.
+
 Stand: 17.12.2026 (11) · „SPRACHE“ STATT „SPRECHEN“ (**Leo, 18:49: „Hier reden wir von Sprechen. Jeder User denkt sofort, er nimmt das Mikrofon … Im Moment ist lesen, hören, schreiben und interagieren der Fall, aber SPRECHEN im normalen Sinne nicht“ · 18:54: „besser … tauch in die Sprache jetzt ein. Sumérgete ya en la lengua, no esperes … das Wort Sprache, anstatt Tätigkeiten wie Sprechen, die wir jetzt nicht einlösen können“**)
 - **REGEL (verbindlich, app-weit):** Solange es kein Mikrofon mit Verstehen gibt, verspricht kein Text „sprechen“ im Sinne von „Spikiu hört dich“. Statt der Tätigkeit den Gegenstand: **Sprache / lengua / language / γλώσσα** + **eintauchen / sumergirse / dive in / βουτάω**. „Laut nachsagen“ ist erlaubt (stimmt). Mit Mikrofon später zurückholen.
 - `index.html`: gelbe Karte „… **Hier tauchst du ab dem ersten Satz in die Sprache ein.**“ (es „Aquí te sumerges en la lengua desde la primera frase.“ · en · el) · Schluss „Tauch in die Sprache ein. / Jetzt.“ · es „Sumérgete ya en la lengua. / No esperes.“ · en „Dive into the language. / Now.“ · el „Βούτα στη γλώσσα. / Τώρα.“ · `<title>` „Spikiu — Tauch in die Sprache ein“ · Kachel Sprechen: „Spikiu fragt, du wählst deine Antwort und sagst sie laut nach.“ (4 Sprachen). Name des Schritts „Sprechen“ bleibt (wie in der Lektion).
