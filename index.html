@@ -33,8 +33,10 @@ h1 em{font-style:normal;color:var(--cyan)}
 .tag{position:absolute;left:12px;top:12px;background:#fff;border:1.5px solid var(--line);border-radius:999px;font:800 .7rem 'Nunito',system-ui,sans-serif;padding:4px 10px}
 .talk{padding:14px 14px 16px}
 .row{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}
-.capy{width:46px;height:46px;flex:none;border-radius:50%;background:var(--mustard);border:1.5px solid var(--line);display:grid;place-items:center}
-.capy svg{width:40px;height:40px}
+.capy{width:54px;height:54px;flex:none;display:grid;place-items:center}
+.capy svg{width:54px;height:54px;overflow:visible;animation:capyFloat 4s ease-in-out infinite}
+@keyframes capyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.capy svg{animation:none}}
 .bub{background:var(--sky);border-radius:18px 18px 18px 6px;padding:9px 13px;font-weight:800;font-size:1.08rem;position:relative}
 .bub small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
 .say{border:0;background:transparent;font-size:1rem;cursor:pointer;padding:0 0 0 6px;vertical-align:middle}
@@ -129,7 +131,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
 
 <script>
 {
-const CAPY='<svg viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="white"/><circle cx="48" cy="23" r="1.2" fill="white"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
+const CAPY='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><path d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
 
 /* Die Mini-Szene: Lektion 1 · Im Café. Zielsprache folgt der Muttersprache. */
 const SZENE={
