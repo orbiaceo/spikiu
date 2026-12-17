@@ -36,7 +36,27 @@
      }
     ],
     "gloss": "<es>tarta</es> Torte",
-    "prompt": "SCENE: A bright Madrid kitchen. On the left, LUCÍA holds an empty cake plate with only a few crumbs and a lonely candle on it. She leans forward, eyes narrowed, like a detective interrogating a suspect. On the right stands NICO, 4 years old, in a dinosaur T-shirt: his whole face, both hands and the T-shirt are smeared with chocolate cake, a big crumb sits on the tip of his nose. He holds his hands behind his back and smiles like a little angel. A trail of small chocolate footprints leads from the kitchen table straight to his feet; his plastic T-Rex on the floor is also covered in chocolate. Leave clear empty space above Lucía (top left) and above Nico (top right) for two speech bubbles."
+    "prompt": "SCENE: A bright Madrid kitchen. On the left, LUCÍA holds an empty cake plate with only a few crumbs and a lonely candle on it. She leans forward, eyes narrowed, like a detective interrogating a suspect. On the right stands NICO, 4 years old, in a dinosaur T-shirt: his whole face, both hands and the T-shirt are smeared with chocolate cake, a big crumb sits on the tip of his nose. He holds his hands behind his back and smiles like a little angel. A trail of small chocolate footprints leads from the kitchen table straight to his feet; his plastic T-Rex on the floor is also covered in chocolate. Leave clear empty space above Lucía (top left) and above Nico (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-01.png",
+     "bubbles": [
+      {
+       "x": 4,
+       "y": 18,
+       "w": 44,
+       "tail": "br",
+       "text": "Hijo, ¿has visto<br>mi tarta?"
+      },
+      {
+       "x": 54,
+       "y": 33,
+       "w": 43,
+       "tail": "bc",
+       "text": "¿Yo? ¡No he<br>comido nada!"
+      }
+     ],
+     "gloss": "<es>has visto</es> du hast gesehen · <es>he comido</es> ich habe gegessen – Perfekt: <es>haber</es> + Partizip"
+    }
    },
    "gramatica": [
     [

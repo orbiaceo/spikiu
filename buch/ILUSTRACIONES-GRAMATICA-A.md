@@ -216,7 +216,7 @@ Una pitonisa con pañuelo y pendientes enormes mira su bola de cristal con gesto
 **Escenario:** una mesita con la bola de cristal.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 11.01 — Las huellas de chocolate
+### 11.01 — Las huellas de chocolate ✅ hecha
 Una mujer, con un plato vacío y una velita, entrecierra los ojos. Un niño, con migas en la nariz, sonríe como un ángel. Unas huellas pequeñas de chocolate cruzan el suelo hasta sus pies.
 **Escenario:** el suelo con las huellas.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

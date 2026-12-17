@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (6) · BILD 11.1 EINGEBAUT (**Leo, 00:30, Bild „Las huellas de chocolate“**)
+- `buch/bilder/11-01.png` + `cartoon.bild` in `kap-11.json` (11.1): Mutter mit leerem Teller und Kerze: „Hijo, ¿has visto mi tarta?“ / Kind mit Krümeln, Schokospuren am Boden: „¿Yo? ¡No he comido nada!“ Glosse: Perfekt = haber + Partizip.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 11.2.
+
 Stand: 18.12.2026 (5) · BILD 10.2 EINGEBAUT – KAPITEL 10 KOMPLETT (**Leo, 00:22, Bild „La bola de cristal“**)
 - `buch/bilder/10-02.png` + `cartoon.bild` in `kap-10.json` (10.2): Wahrsagerin über der Kugel: „Conocerás a un hombre que siempre llegará tarde.“ / gelangweilte Kundin mit Blick auf die Uhr: „Ya lo conozco. Es mi marido.“ (im Hintergrund schlendert der Mann mit Eis). Glosse: Futur = Infinitiv + Endung.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Kapitel 1–10 komplett (41 Bilder). Nächstes: 11.1.
