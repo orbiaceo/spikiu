@@ -47,6 +47,12 @@ h1 em{font-style:normal;color:var(--cyan)}
 .opts button:active{transform:translate(1px,1px)}
 .opts button.no{opacity:.4}
 .hint{font-size:.85rem;color:var(--muted);font-weight:700;margin:8px 2px 0;min-height:1.2em}
+.hint.sp{margin-bottom:12px;background:#fff3cf;color:var(--ink);border-radius:14px 14px 14px 6px;padding:9px 12px;font-size:.92rem;line-height:1.35}
+button.capy{border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.capy:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:12px}
+.capy.hop svg{animation:capyHop .9s ease-in-out 1}
+@keyframes capyHop{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}55%{transform:translateY(0)}75%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.capy.hop svg{animation:none}}
 .done{display:none;text-align:center;padding:4px 4px 2px}
 .done b{display:block;font-size:1.15rem;font-weight:900;margin-bottom:2px}
 .done p{margin:0 0 12px;color:var(--muted);font-weight:600}
@@ -152,7 +158,7 @@ const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7
 
 const T={
 de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'In einer Welt voller Lärm:',h1:'ein ruhiger Ort<br>zum <em>Sprechen</em>.',lead:'Nicht lesen. Probier’s. Spikiu bedient dich gleich.',
- tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'Tippe deine Antwort.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
+ tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'',hIntro:'Ich bin Spikiu. Wenn du nicht weiterkommst, tipp mich an.',hFrage:'Tipp eine der zwei Antworten an. Mit 🔊 hörst du meinen Satz noch einmal.',hFalsch:'Fast! Lies unter meiner Frage, was sie heißt. Welche Antwort passt?',hEnde:'So geht jede Lektion. Ich bin immer dabei.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
  peekH:'So sieht jede Lektion aus',
  kap:['Wörter','Hören','Sprechen','Heft'],peekX:'Lernräume',kap2:['Lesen','Schreiben','Grammatik','Spiele'],
@@ -165,7 +171,7 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
  note:'Jederzeit kündbar · „Frei“ ganz ohne Zahlungsdaten',
  finH:'Einfach sprechen.<br>Jetzt.',finP:'Keine Anmeldung. Nichts zu bezahlen.',finB:'Kostenlos starten →'},
 es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'En un mundo lleno de ruido:',h1:'un lugar tranquilo<br>para <em>hablar</em>.',lead:'No leas. Pruébalo. Spikiu te atiende ahora mismo.',
- tag:'Lección 1 · En el café',lang:'alemán',tip:'Toca tu respuesta.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
+ tag:'Lección 1 · En el café',lang:'alemán',tip:'',hIntro:'Soy Spikiu. Si te atascas, tócame.',hFrage:'Toca una de las dos respuestas. Con 🔊 vuelves a oír mi frase.',hFalsch:'¡Casi! Lee debajo de mi pregunta lo que significa. ¿Qué respuesta encaja?',hEnde:'Así es cada lección. Yo siempre estoy contigo.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
  peekH:'Así es cada lección',
  kap:['Palabras','Escuchar','Hablar','Cuaderno'],peekX:'Espacios para aprender',kap2:['Leer','Escribir','Gramática','Juegos'],
@@ -178,7 +184,7 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
  note:'Cancela cuando quieras · «Libre» sin datos de pago',
  finH:'Simplemente habla.<br>Ya.',finP:'Sin registro. Sin pagar nada.',finB:'Empezar gratis →'},
 en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'In a world full of noise:',h1:'a calm place<br>to <em>speak</em>.',lead:'Don’t read. Try it. Spikiu is about to serve you.',
- tag:'Lesson 1 · At the café',lang:'Spanish',tip:'Tap your answer.',nope:'Hm, Spikiu looks puzzled. Again?',
+ tag:'Lesson 1 · At the café',lang:'Spanish',tip:'',hIntro:'I’m Spikiu. Whenever you get stuck, tap me.',hFrage:'Tap one of the two answers. 🔊 plays my sentence again.',hFalsch:'Almost! Read what my question means, right under it. Which answer fits?',hEnde:'That’s how every lesson works. I’m always with you.',nope:'Hm, Spikiu looks puzzled. Again?',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
  peekH:'Every lesson looks like this',
  kap:['Words','Listen','Speak','Notebook'],peekX:'Learning rooms',kap2:['Read','Write','Grammar','Games'],
@@ -191,7 +197,7 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
  note:'Cancel anytime · “Free” needs no payment details',
  finH:'Just speak.<br>Now.',finP:'No sign-up. Nothing to pay.',finB:'Start free →'},
 el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Σε έναν κόσμο γεμάτο θόρυβο:',h1:'ένα ήσυχο μέρος<br>για να <em>μιλάς</em>.',lead:'Μη διαβάζεις. Δοκίμασε. Ο Spikiu σε εξυπηρετεί αμέσως.',
- tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'Πάτησε την απάντησή σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
+ tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'',hIntro:'Είμαι ο Spikiu. Όταν κολλήσεις, πάτα με.',hFrage:'Πάτησε μία από τις δύο απαντήσεις. Με το 🔊 ακούς ξανά τη φράση μου.',hFalsch:'Σχεδόν! Διάβασε κάτω από την ερώτησή μου τι σημαίνει. Ποια απάντηση ταιριάζει;',hEnde:'Έτσι είναι κάθε μάθημα. Είμαι πάντα μαζί σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
  peekH:'Έτσι είναι κάθε μάθημα',
  kap:['Λέξεις','Άκου','Μίλα','Τετράδιο'],peekX:'Χώροι μάθησης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],
@@ -223,7 +229,8 @@ const sz=()=>SZENE[ZIEL()];
 function bubble(txt,i){
   const g=L==='es'?GLOSS.es:GLOSS[L];
   /* Spikiu nur einmal oben bei der Begrüßung, danach nur die Blase (Leo, 17.12.) — Platz bleibt, damit die Blasen fluchten */
-  return '<div class="row"><div class="capy" aria-hidden="true">'+(i===0?CAPY:'')+'</div><div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+g[i]+'</small></div></div>';
+  const cap=i===0?'<button class="capy" id="capyBtn" type="button" data-capy="1" aria-label="Spikiu">'+CAPY+'</button>':'<div class="capy" aria-hidden="true"></div>';
+  return '<div class="row">'+cap+'<div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+g[i]+'</small></div></div>';
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
@@ -237,23 +244,31 @@ function render(){
   $('planList').innerHTML=t.plans.map((p,i)=>'<details class="plan '+p.c+'"><summary><span class="nm">'+p.nm+(i===2?'<span class="soon">'+t.soon+'</span>':'')+'</span><span class="pr">'+p.pr+'</span><span class="ln">'+p.ln+'</span><span class="per">'+(p.per||t.per)+'</span><span class="more">'+t.more+'</span></summary><ul>'+p.li.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
   restart();
 }
-function restart(){step=0;$('chat').innerHTML='';$('done').style.display='none';$('opts').style.display='grid';showStep()}
+/* Spikiu hilft auf Tippen (Leo, 17.12.): erstes Tippen = Vorstellung + Hilfe, danach nur die Hilfe für den Moment. Nur Text (Startseite spielt nur Aufnahmen). Hüpft einmal, wenn 5 s nichts passiert. */
+let zustand='frage',hilfeGezeigt=false,regte=false,hopT=0;
+function hilfe(){
+  const t=T[L],h=zustand==='fertig'?t.hEnde:zustand==='falsch'?t.hFalsch:t.hFrage;
+  regte=true;
+  $('hint').className='hint sp';$('hint').textContent=(hilfeGezeigt?'':t.hIntro+' ')+h;hilfeGezeigt=true;
+}
+function hopPlanen(){clearTimeout(hopT);regte=false;hopT=setTimeout(()=>{const c=$('capyBtn');if(regte||!c)return;c.classList.add('hop');setTimeout(()=>c.classList.remove('hop'),1000)},5000)}
+function restart(){step=0;zustand='frage';$('chat').innerHTML='';$('done').style.display='none';$('opts').style.display='grid';showStep()}
 function showStep(){
   const s=sz().steps[step];
   $('chat').insertAdjacentHTML('beforeend',bubble(s.sp,step));
   const pair=Math.random()<.5?[s.ok,s.no]:[s.no,s.ok];
   $('opts').innerHTML=pair.map(x=>'<button data-a="'+(x===s.ok?1:0)+'">'+x+'</button>').join('');
-  $('hint').textContent=T[L].tip;
+  $('hint').className='hint';$('hint').textContent=T[L].tip;zustand='frage';hopPlanen();
   speak(s.sp);
 }
 function answer(btn){
-  touched=true;
+  touched=true;regte=true;
   const s=sz().steps[step];
-  if(btn.dataset.a!=='1'){btn.classList.add('no');$('hint').textContent=T[L].nope;return}
+  if(btn.dataset.a!=='1'){btn.classList.add('no');zustand='falsch';$('hint').className='hint';$('hint').textContent=T[L].nope;return}
   $('chat').insertAdjacentHTML('beforeend','<div class="me"><span>'+s.ok+'</span></div>');
   step++;
   if(step<sz().steps.length){showStep();return}
-  $('opts').style.display='none';$('hint').textContent='';
+  $('opts').style.display='none';zustand='fertig';clearTimeout(hopT);$('hint').className='hint';$('hint').textContent='';
   $('chat').insertAdjacentHTML('beforeend',bubble(sz().end,2));
   speak(sz().end);
   $('done').style.display='block';
@@ -261,7 +276,8 @@ function answer(btn){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('spikiu_lang',L)}catch(x){}render();return}
-  if(b.dataset.t){touched=true;speak(b.dataset.t);return}
+  if(b.dataset.capy){hilfe();return}
+  if(b.dataset.t){touched=true;regte=true;speak(b.dataset.t);return}
   if(b.dataset.a!==undefined)answer(b);
 });
 render();
