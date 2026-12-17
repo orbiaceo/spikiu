@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (13) · ANTWORT-KACHELN: LÖSUNG WANDERT (**Leo, 23:17, 4 Screenshots Hören: „La solución siempre está en primera línea … barajear las respuestas … en cada actividad que sea en una posición diferente.“**)
+- Befund: `O.runde` mischte schon (seit 22.11.); headless 10 Karten → richtige Stelle 3,3,2,2,0,2,0,0,2,0, Rückblick behält die Reihenfolge. Leos „immer oben“ ließ sich nicht nachstellen — Zufall kann aber Häufungen bringen.
+- `ohr-karten.js` NEU `stellung()`: erst mischen, dann die richtige Kachel auf eine Stelle aus einem gemischten Beutel [0..3] setzen → jede Stelle gleich oft, **nie zweimal hintereinander dieselbe**. Gilt für alle Runden (Hören, Wörter erkennen …). Simulation 4000 Runden: 988/997/1002/1013, 0 Wiederholungen; bei 3 Kacheln gleich verteilt.
+- node --check grün; headless gefuehrt Café 0 JS-Fehler.
+
 Stand: 17.12.2026 (12) · GEFÜHRTES GESPRÄCH: SCHRITTE FREI ANSPRINGEN (**Leo, 18:58: „dass er auf die Begriffe klickt … selber springt … überspringt die feste Reihenfolge, weil es kann sein, dass er das schon kann und sich langweilig fühlt“ · Vorschlag Claude · 18:59 „Ja“**)
 - `gefuehrt.html`: Leiste = 5 Knöpfe (`data-schritt`). Sobald ein Thema gewählt ist, führt jeder Schritt sofort dorthin, ohne Rückfrage, vor und zurück (Thema → zurück zur Themenwahl, Sitzung geräumt). Aktueller Schritt nicht antippbar, `aria-current="step"`.
 - Ehrliche Leiste: `GEMACHT` statt „alles links vom aktuellen“ — abgehakt wird nur, was im normalen Ablauf durchlaufen wurde; Sprünge haken nichts ab. Wird in der Sitzung mitgespeichert (`gem`).

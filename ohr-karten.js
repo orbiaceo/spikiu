@@ -224,9 +224,26 @@
   /* Eine Ohr-Runde: hören → eine von vier Kacheln.
      o.kacheln:[{ok, html, falsch}] · o.richtig (html) · o.auto (Text, wird vorgesprochen) ·
      o.dannSprich · o.liste · o.fertig(sauber) · o.sprich */
+  /* Lösung wandert (Leo, 17.12.: „La solución siempre está en primera línea … en cada actividad que sea en una posición diferente"):
+     erst mischen, dann die richtige Kachel auf eine Stelle aus einem gemischten Beutel [0..n-1] setzen —
+     so kommt jede Stelle gleich oft dran und nie zweimal hintereinander dieselbe. */
+  var BEUTEL = [], LETZTE = -1;
+  function stellung(kacheln) {
+    var a = mischen(kacheln), n = a.length, r = -1;
+    for (var i = 0; i < n; i++) if (a[i].ok) { r = i; break; }
+    if (r < 0 || n < 2) return a;
+    var ziel = -1;
+    for (var v = 0; v < 8 && (ziel < 0 || ziel >= n || ziel === LETZTE); v++) {
+      if (!BEUTEL.length) BEUTEL = mischen([0, 1, 2, 3]);
+      ziel = BEUTEL.pop();
+    }
+    if (ziel < 0 || ziel >= n || ziel === LETZTE) { ziel = (LETZTE + 1) % n; }
+    var t = a[ziel]; a[ziel] = a[r]; a[r] = t; LETZTE = ziel;
+    return a;
+  }
   function runde(k, o) {
     var g = raster(k, o.liste ? 'liste' : 'bilder'), f = fb(k, o.leise ? '<span class="oh-leise">' + o.leise + '</span>' : ''), fertig = false, fehler = 0;
-    mischen(o.kacheln).forEach(function (x, n) {
+    stellung(o.kacheln).forEach(function (x, n) {
       var b = el('button', 'oh-tile', x.html); b.type = 'button'; b.id = 'oh-t-' + n; if (x.ok) b.dataset.r = '1'; g.appendChild(b);
       var im = b.querySelector('img'); if (im) im.onerror = function () { im.remove(); };
       b.onclick = function () {
