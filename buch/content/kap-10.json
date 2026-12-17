@@ -254,7 +254,27 @@
             "text": "Ya lo conozco.<br>Se llama Dani."
           }
         ],
-        "prompt": "SCENE: A small, kitschy fortune teller's booth at a street fair in Madrid, purple curtains and fairy lights. Left: an elderly fortune teller with big earrings and a colourful headscarf leans dramatically over a glowing crystal ball, eyes half closed, hands hovering mysteriously. Right: LUCÍA sits across the little table, arms crossed, completely unimpressed, deadpan face, glancing at her wristwatch. Behind her, just visible through the gap in the curtain, DANI strolls along very slowly and relaxed with an ice cream, clearly late. Leave clear empty space above the fortune teller (top left) and above Lucía (top right) for two speech bubbles."
+        "prompt": "SCENE: A small, kitschy fortune teller's booth at a street fair in Madrid, purple curtains and fairy lights. Left: an elderly fortune teller with big earrings and a colourful headscarf leans dramatically over a glowing crystal ball, eyes half closed, hands hovering mysteriously. Right: LUCÍA sits across the little table, arms crossed, completely unimpressed, deadpan face, glancing at her wristwatch. Behind her, just visible through the gap in the curtain, DANI strolls along very slowly and relaxed with an ice cream, clearly late. Leave clear empty space above the fortune teller (top left) and above Lucía (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "10-02.png",
+          "bubbles": [
+            {
+              "x": 2,
+              "y": 14,
+              "w": 64,
+              "tail": "bc",
+              "text": "Conocerás a un hombre<br>que siempre llegará tarde."
+            },
+            {
+              "x": 54,
+              "y": 25,
+              "w": 44,
+              "tail": "br",
+              "text": "Ya lo conozco.<br>Es mi marido."
+            }
+          ],
+          "gloss": "<es>conocerás</es> du wirst kennenlernen · <es>llegará</es> er wird ankommen – Futur: Infinitiv + Endung"
+        }
       },
       "gramatica": [
         [

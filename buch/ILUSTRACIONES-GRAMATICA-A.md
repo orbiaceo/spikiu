@@ -211,7 +211,7 @@ Una mujer, tumbada en el sofá con una porción de pizza, levanta la otra mano c
 **Escenario:** el sofá y la caja de zapatillas.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 10.02 — La bola de cristal
+### 10.02 — La bola de cristal ✅ hecha
 Una pitonisa con pañuelo y pendientes enormes mira su bola de cristal con gesto dramático. Frente a ella, una mujer aburrida mira su reloj. Al fondo pasa un hombre con un helado, sin ninguna prisa.
 **Escenario:** una mesita con la bola de cristal.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
