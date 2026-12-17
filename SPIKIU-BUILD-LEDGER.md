@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (9) · CAFÉ-SZENE: JEDER SATZ EINE ZEILE (**Leo, 17:58, Screenshot: „bringst sie auf eine Zeile, nicht auf 2 Zeilen" — Spikius Antwort + „Du hast gerade auf Spanisch bestellt."**)
+- Spikius Antworten gekürzt (passen bei 360 px in eine Zeile): es „¿Una ventana? ¡Solo café!" · „¿Zapatos? ¡Mejor con leche!" · de „Ein Fenster? Nur Kaffee!" · „Schuhe? Lieber mit Milch!"; `GLOSS_RE` de/en/el/es entsprechend. Spikiu 42 px (mehr Platz für die Blase).
+- Abschluss-Titel einzeilig (`white-space:nowrap`, `font-size:min(1.15rem,4.15vw)`).
+- Geprüft headless 360 + 411 px, de/es/en/el: kein Zielsatz zweizeilig, Titel ohne Überlauf, 0 JS-Fehler. Neue Aufnahme Branch `audio/startseite-antworten-2`.
+
 Stand: 17.12.2026 (8) · STARTSEITE: EIN SPRACHKNOPF STATT VIER + KOPF ZENTRIERT (**Leo, 17:52: „oben die Sprachen … wenn sie mehr werden, dann ist es unendlich … nur DE erscheinen … draufklickt … Sprachauswahldialog“ + Kopftext zentrieren · Vorschlag Claude · 17:55 „Ja“**)
 - `index.html`: oben rechts nur „🌐 DE ▾“; Tippen öffnet eine Liste unter dem Knopf mit den Sprachnamen in eigener Schrift (Deutsch · Español · English · Ελληνικά), aktuelle mit ✓; schließt bei Wahl, Tippen daneben oder Esc; wächst mit (scrollt ab 60vh). `LANGS` jetzt [code, Kürzel, Eigenname]. Browser-Spracherkennung + gemerkte Wahl (`spikiu_lang`) unverändert.
 - Kopf („In einer Welt voller Lärm:“ · h1 · „Nicht lesen. Probier’s. …“) zentriert; spätere Überschriften bleiben links.
