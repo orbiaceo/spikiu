@@ -54,6 +54,7 @@ h1 em{font-style:normal;color:var(--cyan)}
 .peek{margin:26px 0 0}
 .peek h2,.plans h2{font-size:1.2rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
 .peek p{margin:0 0 12px;color:var(--muted);font-weight:600;font-size:.95rem}
+.peek p.x{margin:12px 0 0}
 .kaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kap{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:var(--shadow)}
 .kap i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:12px;font-style:normal;font-size:1.25rem}
@@ -106,6 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
     <h2 id="peekH"></h2>
     <p id="peekP"></p>
     <div class="kaps" id="kaps"></div>
+    <p class="x" id="peekX"></p>
   </section>
 
   <div class="myth" id="myth"></div>
@@ -143,18 +145,18 @@ const GLOSS={
  el:['Τι να σας φέρω;','Με γάλα;','Ορίστε. Ευχαριστώ!'],
  es:['¿Qué le pongo?','¿Con leche?','Aquí tiene. ¡Gracias!']
 };
-const KAP_EM=['🃏','🎧','🎭','🗣️','🥁','📘','📖','🪅'],KAP_BG=['#ffd0b0','#d3eef6','#ffe7a3','#c7e89a','#ffe08a','#cdbdf2','#f7bcd8','#ffb27a'];
+const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7e89a','#ffe7a3'];
 
 const T={
 de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'In einer Welt voller Lärm:',h1:'ein ruhiger Ort<br>zum <em>Sprechen</em>.',lead:'Nicht lesen. Probier’s. Spikiu bedient dich gleich.',
  tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'Tippe deine Antwort.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
- peekH:'So sieht jede Lektion aus',peekP:'Acht Kapitel, immer am selben Platz. Kein Suchen, kein Labyrinth.',
- kap:['Wörter','Hören','Geführtes Gespräch','Selbst sprechen','Aussprache','Grammatik','Lesen','Spiel'],
+ peekH:'So sieht jede Lektion aus',peekP:'Vier Schritte. Immer gleich.',
+ kap:['Wörter','Hören','Sprechen','Lektion'],peekX:'Dazu: Räume zum Lesen, Schreiben und für Grammatik. Und Spiele.',
  myth:'Die meisten lernen jahrelang und warten, bis sie sich „bereit“ fühlen. <b>Hier sprichst du ab dem ersten Satz.</b>',
  planH:'Was es kostet',more:'Was drin ist ›',per:'/ Monat',soon:'bald',
  plans:[
-  {c:'p0',nm:'Frei',pr:'0 €',per:'für immer',ln:'Dein Einstieg: drei Lektionen auf deiner Stufe. Ohne Uhr.',li:['<b>Dein Einstieg:</b> nach der Einstufung drei ganze Lektionen auf deiner Stufe, mit allen acht Kapiteln','Das PDF deiner ersten Lektion, einmal geschenkt','<b>Immer offen:</b> die Grammatik zum Lesen, das Spiel des Tages, die Wendung des Tages','Die Grammatik als PDF oder Buch gibt es beim Paredes Verlag']},
+  {c:'p0',nm:'Frei',pr:'0 €',per:'für immer',ln:'Dein Einstieg: drei Lektionen auf deiner Stufe. Ohne Uhr.',li:['<b>Dein Einstieg:</b> nach der Einstufung drei ganze Lektionen auf deiner Stufe','Das PDF deiner ersten Lektion, einmal geschenkt','<b>Immer offen:</b> die Grammatik zum Lesen, das Spiel des Tages, die Wendung des Tages','Die Grammatik als PDF oder Buch gibt es beim Paredes Verlag']},
   {c:'p1',nm:'Kurs',pr:'2,90 €',ln:'Der ganze Weg von A1 bis B2. Oder 24 € im Jahr.',li:['Alle Lektionen von A1 bis B2','Nach jeder Lektion dein PDF zum Mitnehmen','Alle Räume','Alle Lernromane und alle Spiele']},
   {c:'p2',nm:'Coach',pr:'8,90 €',ln:'Spikiu als dein privater Sprachcoach.',li:['Alles aus „Kurs“','Freie Konversation, die sich dir anpasst','Schreibwerkstatt mit Rückmeldung','Lektionen aus deinen eigenen Sätzen']}],
  note:'Jederzeit kündbar · keine Kreditkarte für „Frei“',
@@ -162,12 +164,12 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
 es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'En un mundo lleno de ruido:',h1:'un lugar tranquilo<br>para <em>hablar</em>.',lead:'No leas. Pruébalo. Spikiu te atiende ahora mismo.',
  tag:'Lección 1 · En el café',lang:'alemán',tip:'Toca tu respuesta.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
- peekH:'Así es cada lección',peekP:'Ocho capítulos, siempre en el mismo sitio. Sin buscar, sin laberinto.',
- kap:['Palabras','Escuchar','Conversación guiada','Habla tú','Pronunciación','Gramática','Leer','Juego'],
+ peekH:'Así es cada lección',peekP:'Cuatro pasos. Siempre iguales.',
+ kap:['Palabras','Escuchar','Hablar','Lección'],peekX:'Además: salas para leer, escribir y repasar gramática. Y juegos.',
  myth:'Casi todos estudian idiomas durante años y esperan a sentirse «preparados». <b>Aquí hablas desde la primera frase.</b>',
  planH:'Lo que cuesta',more:'Qué incluye ›',per:'/ mes',soon:'pronto',
  plans:[
-  {c:'p0',nm:'Libre',pr:'0 €',per:'para siempre',ln:'Tu comienzo: tres lecciones de tu nivel. Sin reloj.',li:['<b>Tu comienzo:</b> después de la prueba de nivel, tres lecciones completas de tu nivel, con sus ocho capítulos','El PDF de tu primera lección, de regalo','<b>Siempre abierto:</b> la gramática para leer, el juego del día, el giro del día','La gramática en PDF o en libro, en Paredes Verlag']},
+  {c:'p0',nm:'Libre',pr:'0 €',per:'para siempre',ln:'Tu comienzo: tres lecciones de tu nivel. Sin reloj.',li:['<b>Tu comienzo:</b> después de la prueba de nivel, tres lecciones completas de tu nivel','El PDF de tu primera lección, de regalo','<b>Siempre abierto:</b> la gramática para leer, el juego del día, el giro del día','La gramática en PDF o en libro, en Paredes Verlag']},
   {c:'p1',nm:'Curso',pr:'2,90 €',ln:'Todo el camino de A1 a B2. O 24 € al año.',li:['Todas las lecciones de A1 a B2','Después de cada lección, tu PDF para llevar','Todos los espacios','Todas las novelas y todos los juegos']},
   {c:'p2',nm:'Coach',pr:'8,90 €',ln:'Spikiu como tu profesor particular.',li:['Todo lo de «Curso»','Conversación libre que se adapta a ti','Taller de escritura con comentarios','Lecciones hechas con tus propias frases']}],
  note:'Cancela cuando quieras · sin tarjeta para «Libre»',
@@ -175,12 +177,12 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
 en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'In a world full of noise:',h1:'a calm place<br>to <em>speak</em>.',lead:'Don’t read. Try it. Spikiu is about to serve you.',
  tag:'Lesson 1 · At the café',lang:'Spanish',tip:'Tap your answer.',nope:'Hm, Spikiu looks puzzled. Again?',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
- peekH:'Every lesson looks like this',peekP:'Eight chapters, always in the same place. No searching, no maze.',
- kap:['Words','Listen','Guided conversation','Speak yourself','Pronunciation','Grammar','Read','Game'],
+ peekH:'Every lesson looks like this',peekP:'Four steps. Always the same.',
+ kap:['Words','Listen','Speak','Lesson'],peekX:'Plus: rooms for reading, writing and grammar. And games.',
  myth:'Most people study for years and wait until they feel “ready”. <b>Here you speak from the first sentence.</b>',
  planH:'What it costs',more:'What’s included ›',per:'/ month',soon:'soon',
  plans:[
-  {c:'p0',nm:'Free',pr:'€0',per:'forever',ln:'Your start: three lessons at your level. No clock.',li:['<b>Your start:</b> after the placement, three complete lessons at your level, with all eight chapters','The PDF of your first lesson, as a gift','<b>Always open:</b> the grammar to read, the game of the day, the expression of the day','The grammar as PDF or book from Paredes Verlag']},
+  {c:'p0',nm:'Free',pr:'€0',per:'forever',ln:'Your start: three lessons at your level. No clock.',li:['<b>Your start:</b> after the placement, three complete lessons at your level','The PDF of your first lesson, as a gift','<b>Always open:</b> the grammar to read, the game of the day, the expression of the day','The grammar as PDF or book from Paredes Verlag']},
   {c:'p1',nm:'Course',pr:'€2.90',ln:'The whole way from A1 to B2. Or €24 a year.',li:['All lessons from A1 to B2','After every lesson, your PDF to take away','All rooms','All learning novels and all games']},
   {c:'p2',nm:'Coach',pr:'€8.90',ln:'Spikiu as your private language coach.',li:['Everything in “Course”','Free conversation that adapts to you','Writing workshop with feedback','Lessons made from your own sentences']}],
  note:'Cancel anytime · no card for “Free”',
@@ -188,12 +190,12 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
 el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Σε έναν κόσμο γεμάτο θόρυβο:',h1:'ένα ήσυχο μέρος<br>για να <em>μιλάς</em>.',lead:'Μη διαβάζεις. Δοκίμασε. Ο Spikiu σε εξυπηρετεί αμέσως.',
  tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'Πάτησε την απάντησή σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
- peekH:'Έτσι είναι κάθε μάθημα',peekP:'Οκτώ κεφάλαια, πάντα στην ίδια θέση. Χωρίς ψάξιμο, χωρίς λαβύρινθο.',
- kap:['Λέξεις','Άκου','Καθοδηγούμενη συζήτηση','Μίλα εσύ','Προφορά','Γραμματική','Διάβασε','Παιχνίδι'],
+ peekH:'Έτσι είναι κάθε μάθημα',peekP:'Τέσσερα βήματα. Πάντα ίδια.',
+ kap:['Λέξεις','Άκου','Μίλα','Μάθημα'],peekX:'Επίσης: χώροι για ανάγνωση, γραφή και γραμματική. Και παιχνίδια.',
  myth:'Οι περισσότεροι μαθαίνουν χρόνια και περιμένουν να νιώσουν «έτοιμοι». <b>Εδώ μιλάς από την πρώτη φράση.</b>',
  planH:'Πόσο κοστίζει',more:'Τι περιλαμβάνει ›',per:'/ μήνα',soon:'σύντομα',
  plans:[
-  {c:'p0',nm:'Δωρεάν',pr:'0 €',per:'για πάντα',ln:'Η αρχή σου: τρία μαθήματα στο επίπεδό σου. Χωρίς ρολόι.',li:['<b>Η αρχή σου:</b> μετά την κατάταξη, τρία ολόκληρα μαθήματα στο στάδιό σου, με όλα τα οκτώ κεφάλαια','Το PDF του πρώτου σου μαθήματος, δώρο','<b>Πάντα ανοιχτά:</b> η γραμματική για διάβασμα, το παιχνίδι της ημέρας, η έκφραση της ημέρας','Η γραμματική σε PDF ή βιβλίο από τον Paredes Verlag']},
+  {c:'p0',nm:'Δωρεάν',pr:'0 €',per:'για πάντα',ln:'Η αρχή σου: τρία μαθήματα στο επίπεδό σου. Χωρίς ρολόι.',li:['<b>Η αρχή σου:</b> μετά την κατάταξη, τρία ολόκληρα μαθήματα στο στάδιό σου','Το PDF του πρώτου σου μαθήματος, δώρο','<b>Πάντα ανοιχτά:</b> η γραμματική για διάβασμα, το παιχνίδι της ημέρας, η έκφραση της ημέρας','Η γραμματική σε PDF ή βιβλίο από τον Paredes Verlag']},
   {c:'p1',nm:'Μάθημα',pr:'2,90 €',ln:'Όλος ο δρόμος από A1 έως B2. Ή 24 € τον χρόνο.',li:['Όλα τα μαθήματα από A1 έως B2','Μετά από κάθε μάθημα, το PDF σου','Όλοι οι χώροι','Όλα τα μυθιστορήματα και όλα τα παιχνίδια']},
   {c:'p2',nm:'Coach',pr:'8,90 €',ln:'Ο Spikiu ως ιδιωτικός σου προπονητής γλώσσας.',li:['Όλα από το «Μάθημα»','Ελεύθερη συζήτηση που προσαρμόζεται σε σένα','Εργαστήρι γραφής με σχόλια','Μαθήματα από τις δικές σου φράσεις']}],
  note:'Ακύρωση οποτεδήποτε · χωρίς κάρτα για το «Δωρεάν»',
@@ -222,7 +224,7 @@ function bubble(txt,i){
 function render(){
   const t=T[L];document.documentElement.lang=L;
   $('langs').innerHTML=LANGS.map(([k,v])=>'<button data-l="'+k+'" class="'+(k===L?'on':'')+'">'+v+'</button>').join('');
-  for(const k of ['pre','h1','tag','go','skip','peekH','peekP','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
+  for(const k of ['pre','h1','tag','go','skip','peekH','peekP','peekX','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
   $('doneT').textContent=t.doneZ[ZIEL()];
   $('lead').textContent=t.lead;
   if(hatProfil){for(const id of ['go','finB']){$(id).href='haus.html';$(id).textContent=t.back}}
