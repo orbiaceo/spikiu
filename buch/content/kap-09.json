@@ -36,7 +36,27 @@
             "text": "Yo no lo tengo.<br>Lo tiene el T-Rex."
           }
         ],
-        "prompt": "SCENE: A messy living room in a Madrid apartment. Left half: LUCÍA is on her knees in front of the sofa, half buried under the cushions she has thrown on the floor, looking up with a frantic, suspicious expression, one hand still searching under the sofa. Right half: NICO, 4 years old, in a dinosaur T-shirt, stands very straight with an exaggerated innocent face, eyes looking at the ceiling. In both hands he holds a big green plastic T-Rex toy, and the T-Rex has a smartphone clamped in its open jaws, screen still glowing. Toy dinosaurs are scattered on the carpet. Leave clear empty space above Lucía (top left) and above Nico (top right) for two speech bubbles."
+        "prompt": "SCENE: A messy living room in a Madrid apartment. Left half: LUCÍA is on her knees in front of the sofa, half buried under the cushions she has thrown on the floor, looking up with a frantic, suspicious expression, one hand still searching under the sofa. Right half: NICO, 4 years old, in a dinosaur T-shirt, stands very straight with an exaggerated innocent face, eyes looking at the ceiling. In both hands he holds a big green plastic T-Rex toy, and the T-Rex has a smartphone clamped in its open jaws, screen still glowing. Toy dinosaurs are scattered on the carpet. Leave clear empty space above Lucía (top left) and above Nico (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "09-01.png",
+          "bubbles": [
+            {
+              "x": 3,
+              "y": 27,
+              "w": 46,
+              "tail": "br",
+              "text": "¿Mi móvil?<br>¿Quién lo tiene?"
+            },
+            {
+              "x": 50,
+              "y": 35,
+              "w": 47,
+              "tail": "bc",
+              "text": "Yo no lo tengo.<br>Lo tiene el<br>tiranosaurio."
+            }
+          ],
+          "gloss": "<es>lo</es> = ihn / es – steht für <es>el móvil</es>: <es>¿Quién lo tiene?</es> Wer hat es?"
+        }
       },
       "gramatica": [
         [

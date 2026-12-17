@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (1) · BILD 9.1 EINGEBAUT – KAPITEL 9 BEGONNEN (**Leo, 00:04, Bild „El móvil del dinosaurio“**; dazu 23:56: „Du musst mir für ChatGPT ein ganzes Dokument schicken … Sie braucht ein nächstes Dokument.“)
+- `buch/bilder/09-01.png` (Graustufen) + `cartoon.bild` in `buch/content/kap-09.json` (9.1): „¿Mi móvil? ¿Quién lo tiene?“ (Mutter unter dem Sofa, oben links) / „Yo no lo tengo. Lo tiene el tiranosaurio.“ (Kind, rechts). Glosse: lo = ihn/es für el móvil. Keine festen Namen.
+- Für ChatGPT (Zeichen-Agent) Folgedokument „Ilustraciones Comic A1-02.md“ erzeugt: Stilregeln + Fichas 09.01–13.03 (16 Szenen), aus `buch/ILUSTRACIONES-GRAMATICA-A.md`; 09.01 dort als hecha markiert.
+- Build voll, Überlauf 0; Karte 9.1 per Screenshot geprüft. OFFEN: falls die Sprechblasen-Sätze eigene Supertonic-Aufnahmen brauchen, fehlen sie für 9.1 noch.
+
 Stand: 17.12.2026 (15) · ALPHABET: „GE“ RICHTIG + BUCHSTABEN EINZELN ANTIPPEN + ERSTER TIPP NICHT MEHR STUMM (**Leo, 23:33, Screenshot 1.1 Alphabet: „Hier hört man das G wie eine Art K … nicht wie bei gente … wie que … phonetische Anweisung“ + „beim Klicken auf jede Buchstabe nur die entsprechende Buchstabe … damit der User üben kann“**)
 - `sprechtext.js` NEU `lautschrift()` (nur es): allein stehendes „ge“ wird als „je“ [xe] gelesen (Supertonic sprach [ke]); angezeigt bleibt „ge“. Supertonic nimmt kein IPA → gleichklingende Schreibung ist der Weg. Betrifft nur den Satz „ge.“ → neue Aufnahme „je.“ (Branch `audio/alphabet-ge`). Weitere falsch gelesene Buchstaben: in `LAUT_ES` ergänzen.
 - `buch/tools/reel-template.html` + `buch/Gramatica-Karten.html`: jede Tabellenzelle mit Spanisch ist antippbar und spielt NUR sich selbst (`spieleZelle`; „casa, mamá, Ana“ → drei Wörter nacheinander; Satzpunkt angehängt, damit die vorhandene Aufnahme greift); kurz gelb markiert.

@@ -191,7 +191,7 @@ En una comida familiar, una madre mira a su hija con ojos de detective. La hija 
 **Escenario:** la mesa.
 **Espacio vacío:** arriba, a lo largo de toda la imagen.
 
-### 09.01 — El móvil del dinosaurio
+### 09.01 — El móvil del dinosaurio ✅ hecha
 Una mujer busca de rodillas debajo del sofá. Un niño mira al techo, muy inocente, con un dinosaurio de juguete en las manos que tiene un móvil en la boca.
 **Escenario:** el sofá.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
