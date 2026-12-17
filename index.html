@@ -32,16 +32,18 @@ h1 em{font-style:normal;color:var(--cyan)}
 .pic img{position:absolute;inset:-12% 0 auto;width:100%;height:auto}
 .tag{position:absolute;left:12px;top:12px;background:#fff;border:1.5px solid var(--line);border-radius:999px;font:800 .7rem 'Nunito',system-ui,sans-serif;padding:4px 10px}
 .talk{padding:14px 14px 16px}
-.row{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}
-.capy{width:54px;height:54px;flex:none;display:grid;place-items:center}
-.capy svg{width:54px;height:54px;overflow:visible;animation:capyFloat 4s ease-in-out infinite}
+.row{display:flex;gap:8px;align-items:flex-end;margin-bottom:6px}
+.capy{width:46px;height:46px;flex:none;display:grid;place-items:center}
+.capy svg{width:46px;height:46px;overflow:visible;animation:capyFloat 4s ease-in-out infinite}
 @keyframes capyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.capy svg{animation:none}}
-.bub{background:var(--sky);border-radius:18px 18px 18px 6px;padding:9px 13px;font-weight:800;font-size:1.08rem;position:relative}
-.bub small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
-.say{border:0;background:transparent;font-size:1rem;cursor:pointer;padding:0 0 0 6px;vertical-align:middle}
-.me{display:flex;justify-content:flex-end;margin:0 0 10px}
-.me span{background:var(--ok);border-radius:18px 18px 6px 18px;padding:9px 13px;font-weight:800}
+.bub{background:var(--sky);border-radius:16px 16px 16px 6px;padding:6px 11px;font-weight:800;font-size:.98rem;line-height:1.3;position:relative}
+.bub .gl{display:inline-block}
+.bub small{font-weight:600;font-size:.78rem;color:var(--muted)}
+.capy:empty{height:0}
+.say{border:0;background:transparent;font-size:.9rem;cursor:pointer;padding:0 0 0 4px;vertical-align:baseline;line-height:1}
+.me{display:flex;justify-content:flex-end;margin:0 0 6px}
+.me span{background:var(--ok);border-radius:16px 16px 6px 16px;padding:6px 11px;font-weight:800;font-size:.98rem;line-height:1.3}
 .opts{display:grid;gap:8px}
 .opts button{font:800 1rem 'Nunito',system-ui,sans-serif;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;min-height:48px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
 .opts button:active{transform:translate(1px,1px)}
@@ -237,7 +239,7 @@ function bubble(txt,i,gl){
   const g=L==='es'?GLOSS.es:GLOSS[L],gloss=gl!==undefined?gl:g[i];
   /* Spikiu nur einmal oben bei der Begrüßung, danach nur die Blase (Leo, 17.12.) — Platz bleibt, damit die Blasen fluchten */
   const cap=i===0?'<button class="capy" id="capyBtn" type="button" data-capy="1" aria-label="Spikiu">'+CAPY+'</button>':'<div class="capy" aria-hidden="true"></div>';
-  return '<div class="row">'+cap+'<div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+gloss+'</small></div></div>';
+  return '<div class="row">'+cap+'<div class="bub">'+txt+' <span class="gl"><small>'+gloss+'</small><button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button></span></div></div>';
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
