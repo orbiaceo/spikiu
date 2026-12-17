@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (10) · STARTSEITE: NEUER KOPF = DAS MANIFEST (**Leo, 18:15: „6 super Alternativtexte … was am besten das Wesen von Spikiu zusammenfasst und … sofort den User bindet“ · Claude: 6 Fassungen, Empfehlung Nr. 1 · 18:41 „Ja, 1!“**)
+- `index.html` pre/h1/lead: de „Sprache lernt man nicht.“ / „Man *betritt* sie.“ / „Die Tür ist offen.⏎Spikiu wartet schon im Café.“ · es „Un idioma no se aprende.“ / „Se *entra* en él.“ / „La puerta está abierta.⏎Spikiu ya te espera en el café.“ · en „You don’t learn a language.“ / „You *step into* it.“ / „The door is open.⏎Spikiu is already waiting in the café.“ · el „Μια γλώσσα δεν τη μαθαίνεις.“ / „*Μπαίνεις* μέσα της.“ / „Η πόρτα είναι ανοιχτή.⏎Ο Spikiu σε περιμένει ήδη στο καφέ.“ (*…* = cyan). Lead jetzt innerHTML (Zeilenumbruch nach dem ersten Satz). Die anderen 5 Fassungen (Wartenden, Ruhe, Einladung, Mut, Begleiter) nur im Chat, nicht gebaut.
+- Geprüft headless 360 px, 4 Sprachen, 0 JS-Fehler; node --check grün.
+
 Stand: 17.12.2026 (9) · CAFÉ-SZENE: JEDER SATZ EINE ZEILE (**Leo, 17:58, Screenshot: „bringst sie auf eine Zeile, nicht auf 2 Zeilen" — Spikius Antwort + „Du hast gerade auf Spanisch bestellt."**)
 - Spikius Antworten gekürzt (passen bei 360 px in eine Zeile): es „¿Una ventana? ¡Solo café!" · „¿Zapatos? ¡Mejor con leche!" · de „Ein Fenster? Nur Kaffee!" · „Schuhe? Lieber mit Milch!"; `GLOSS_RE` de/en/el/es entsprechend. Spikiu 42 px (mehr Platz für die Blase).
 - Abschluss-Titel einzeilig (`white-space:nowrap`, `font-size:min(1.15rem,4.15vw)`).
