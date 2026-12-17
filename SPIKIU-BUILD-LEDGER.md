@@ -30,7 +30,7 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 Stand: 17.12.2026 (6) · CAFÉ-SZENE: SPIKIU ANTWORTET IN DER ROLLE STATT REGIEANWEISUNG (**Leo, 17:14, Screenshot „Hm, Spikiu schaut verwirrt. Noch mal?": „Das wirkt wie eine Regieanweisung … wenn die Person eine falsche Antwort gibt, Spikiu antwortet direkt"**)
 - `index.html`: falsche Wahl → erscheint als Lerner-Blase, Spikiu antwortet in der Zielsprache mit Glosse (wie jede Blase, ohne Capy), z. B. „¿Una ventana? Aquí solo hay café." / „¿Con zapatos? Mejor con leche, ¿no?" · de-Ziel „Ein Fenster? Hier gibt’s nur Kaffee." / „Mit Schuhen? Lieber mit Milch, oder?". Daten `SZENE[..].steps[].re` + `GLOSS_RE` (de/en/el/es). Falsche Option danach abgeblendet + gesperrt, gleiche Frage bleibt. `nope`-Zeilen (4 Sprachen) gelöscht.
-- Ton: die 4 neuen Sätze stehen in `SZENE` → `extract.js` 8b nimmt sie mit; Aufnahme über Branch `audio/startseite-antworten`.
+- Ton: `scripts/audio/extract.js` 8b nimmt jetzt auch `steps[].re` mit (erster Lauf 50098496041 fand sie nicht). Aufnahme Branch `audio/startseite-antworten`, Lauf 50099979422 grün, 4 Sätze × F3/M2 = 8 neue MP3, dev vorgespult (04b2e00f). Startseite spielt sie in M2.
 - Geprüft headless de/es/en/el: falsch → Blase + Antwort + Glosse, richtig geht weiter, Hilfe `hFalsch` passt, 0 JS-Fehler; node --check grün.
 
 Stand: 17.12.2026 (5) · STARTSEITE: SPIKIU HILFT AUF TIPPEN (**Leo, 17:07: „99 % der User werden auf ihn klicken. Er muss reagieren … ich bin Spikiu … kann dir immer helfen … gibt eine Anweisung, wie man die Aufgabe löst … Was schlägst du vor?" · Vorschlag Claude · 17:09 „Ja, perfekt."**)
