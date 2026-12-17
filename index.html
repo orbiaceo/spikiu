@@ -67,7 +67,11 @@ button.capy:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;borde
 .peek p{margin:0 0 12px;color:var(--muted);font-weight:600;font-size:.95rem}
 .peek p.x{margin:18px 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.35}
 .kaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kap{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:var(--shadow)}
+.kap{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:var(--shadow);font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kap.on{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan) inset}
+.kap:active{transform:translate(1px,1px)}
+.peek p.kinfo{color:var(--ink);margin:8px 2px 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:700;font-size:.9rem;line-height:1.35}
+.peek p.kinfo:empty{display:none}
 .kap i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:12px;font-style:normal;font-size:1.25rem}
 .kap span{font-size:.72rem;font-weight:800;line-height:1.15;display:block}
 .myth{margin:24px 0 0;background:var(--mustard);border-radius:22px;padding:16px 18px;font-weight:700}
@@ -117,17 +121,19 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
   <section class="peek">
     <h2 id="peekH"></h2>
     <div class="kaps" id="kaps"></div>
+    <p class="kinfo" id="kinfo1" aria-live="polite"></p>
     <p class="x" id="peekX"></p>
     <div class="kaps" id="kaps2"></div>
+    <p class="kinfo" id="kinfo2" aria-live="polite"></p>
   </section>
-
-  <div class="myth" id="myth"></div>
 
   <section class="plans" id="plans">
     <h2 id="planH"></h2>
     <div id="planList"></div>
     <p class="note" id="note"></p>
   </section>
+
+  <div class="myth" id="myth"></div>
 
   <section class="final">
     <h2 id="finH"></h2>
@@ -170,7 +176,7 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
  tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'',hIntro:'Ich bin Spikiu. Wenn du nicht weiterkommst, tipp mich an.',hFrage:'Tipp eine der zwei Antworten an. Mit 🔊 hörst du meinen Satz noch einmal.',hFalsch:'Fast! Lies unter meiner Frage, was sie heißt. Welche Antwort passt?',hEnde:'So geht jede Lektion. Ich bin immer dabei.',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
  peekH:'So sieht jede Lektion aus',
- kap:['Wörter','Hören','Sprechen','Heft'],peekX:'Lernräume',kap2:['Lesen','Schreiben','Grammatik','Spiele'],
+ kap:['Wörter','Hören','Sprechen','Heft'],kapD:['Hier lernst du die Wörter der Lektion: hören, sehen, verstehen.','Hier trainierst du dein Hörverstehen: Sätze hören und wiedererkennen.','Hier sprichst du selbst: Spikiu fragt, du antwortest laut.','Am Ende bekommst du eine Seite für dein Heft: Wortschatz und kleine Tests zum Mitnehmen.'],peekX:'Lernräume',kap2:['Lesen','Schreiben','Grammatik','Spiele'],kap2D:['Kurze Geschichten und ein Lernroman: jedes Wort zum Antippen.','Hier schreibst du eigene Sätze. Spikius Rückmeldung gibt es im Coach-Abo.','Die Grammatik in kleinen Karten: lesen und gleich üben.','Kurze Spiele mit deinen Wörtern, zum Auflockern.'],
  myth:'Die meisten lernen jahrelang und warten, bis sie sich „bereit“ fühlen. <b>Hier sprichst du ab dem ersten Satz.</b>',
  planH:'Was es kostet',more:'Was drin ist ›',per:'/ Monat',soon:'bald',
  plans:[
@@ -183,7 +189,7 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
  tag:'Lección 1 · En el café',lang:'alemán',tip:'',hIntro:'Soy Spikiu. Si te atascas, tócame.',hFrage:'Toca una de las dos respuestas. Con 🔊 vuelves a oír mi frase.',hFalsch:'¡Casi! Lee debajo de mi pregunta lo que significa. ¿Qué respuesta encaja?',hEnde:'Así es cada lección. Yo siempre estoy contigo.',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
  peekH:'Así es cada lección',
- kap:['Palabras','Escuchar','Hablar','Cuaderno'],peekX:'Espacios para aprender',kap2:['Leer','Escribir','Gramática','Juegos'],
+ kap:['Palabras','Escuchar','Hablar','Cuaderno'],kapD:['Aquí aprendes las palabras de la lección: oír, ver, entender.','Aquí entrenas la comprensión auditiva: oír frases y reconocerlas.','Aquí hablas tú: Spikiu pregunta y tú respondes en voz alta.','Al final recibes una página para tu cuaderno: vocabulario y pequeños tests para llevar.'],peekX:'Espacios para aprender',kap2:['Leer','Escribir','Gramática','Juegos'],kap2D:['Historias cortas y una novela para aprender: puedes tocar cada palabra.','Aquí escribes tus propias frases. Los comentarios de Spikiu están en el plan Coach.','La gramática en tarjetas pequeñas: leer y practicar enseguida.','Juegos cortos con tus palabras, para relajarte.'],
  myth:'Casi todos estudian idiomas durante años y esperan a sentirse «preparados». <b>Aquí hablas desde la primera frase.</b>',
  planH:'Lo que cuesta',more:'Qué incluye ›',per:'/ mes',soon:'pronto',
  plans:[
@@ -196,7 +202,7 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
  tag:'Lesson 1 · At the café',lang:'Spanish',tip:'',hIntro:'I’m Spikiu. Whenever you get stuck, tap me.',hFrage:'Tap one of the two answers. 🔊 plays my sentence again.',hFalsch:'Almost! Read what my question means, right under it. Which answer fits?',hEnde:'That’s how every lesson works. I’m always with you.',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
  peekH:'Every lesson looks like this',
- kap:['Words','Listen','Speak','Notebook'],peekX:'Learning rooms',kap2:['Read','Write','Grammar','Games'],
+ kap:['Words','Listen','Speak','Notebook'],kapD:['Here you learn the lesson’s words: hear them, see them, understand them.','Here you train your listening: hear sentences and recognise them.','Here you speak yourself: Spikiu asks, you answer out loud.','At the end you get a page for your notebook: vocabulary and small tests to take away.'],peekX:'Learning rooms',kap2:['Read','Write','Grammar','Games'],kap2D:['Short stories and a learning novel: tap any word.','Here you write your own sentences. Spikiu’s feedback comes with the Coach plan.','Grammar in small cards: read it and practise right away.','Short games with your words, to loosen up.'],
  myth:'Most people study for years and wait until they feel “ready”. <b>Here you speak from the first sentence.</b>',
  planH:'What it costs',more:'What’s included ›',per:'/ month',soon:'soon',
  plans:[
@@ -209,7 +215,7 @@ el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'�
  tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'',hIntro:'Είμαι ο Spikiu. Όταν κολλήσεις, πάτα με.',hFrage:'Πάτησε μία από τις δύο απαντήσεις. Με το 🔊 ακούς ξανά τη φράση μου.',hFalsch:'Σχεδόν! Διάβασε κάτω από την ερώτησή μου τι σημαίνει. Ποια απάντηση ταιριάζει;',hEnde:'Έτσι είναι κάθε μάθημα. Είμαι πάντα μαζί σου.',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
  peekH:'Έτσι είναι κάθε μάθημα',
- kap:['Λέξεις','Άκου','Μίλα','Τετράδιο'],peekX:'Χώροι μάθησης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],
+ kap:['Λέξεις','Άκου','Μίλα','Τετράδιο'],kapD:['Εδώ μαθαίνεις τις λέξεις του μαθήματος: τις ακούς, τις βλέπεις, τις καταλαβαίνεις.','Εδώ εξασκείς την κατανόηση προφορικού λόγου: ακούς φράσεις και τις αναγνωρίζεις.','Εδώ μιλάς εσύ: ο Spikiu ρωτάει κι εσύ απαντάς δυνατά.','Στο τέλος παίρνεις μια σελίδα για το τετράδιό σου: λεξιλόγιο και μικρά τεστ για να τα πάρεις μαζί σου.'],peekX:'Χώροι μάθησης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],kap2D:['Σύντομες ιστορίες και ένα μυθιστόρημα: πατάς όποια λέξη θέλεις.','Εδώ γράφεις δικές σου φράσεις. Τα σχόλια του Spikiu είναι στο πρόγραμμα Coach.','Η γραμματική σε μικρές κάρτες: τη διαβάζεις και την εξασκείς αμέσως.','Σύντομα παιχνίδια με τις λέξεις σου, για να χαλαρώσεις.'],
  myth:'Οι περισσότεροι μαθαίνουν χρόνια και περιμένουν να νιώσουν «έτοιμοι». <b>Εδώ μιλάς από την πρώτη φράση.</b>',
  planH:'Πόσο κοστίζει',more:'Τι περιλαμβάνει ›',per:'/ μήνα',soon:'σύντομα',
  plans:[
@@ -248,8 +254,9 @@ function render(){
   $('doneT').textContent=t.doneZ[ZIEL()];
   $('lead').textContent=t.lead;
   if(hatProfil){for(const id of ['go','finB']){$(id).href='haus.html';$(id).textContent=t.back}}
-  $('kaps').innerHTML=t.kap.map((k,i)=>'<div class="kap"><i style="background:'+KAP_BG[i]+'">'+KAP_EM[i]+'</i><span>'+k+'</span></div>').join('');
-  $('kaps2').innerHTML=t.kap2.map((k,i)=>'<div class="kap"><i style="background:'+KAP2_BG[i]+'">'+KAP2_EM[i]+'</i><span>'+k+'</span></div>').join('');
+  $('kaps').innerHTML=t.kap.map((k,i)=>'<button type="button" class="kap" data-kap="1:'+i+'"><i style="background:'+KAP_BG[i]+'">'+KAP_EM[i]+'</i><span>'+k+'</span></button>').join('');
+  $('kaps2').innerHTML=t.kap2.map((k,i)=>'<button type="button" class="kap" data-kap="2:'+i+'"><i style="background:'+KAP2_BG[i]+'">'+KAP2_EM[i]+'</i><span>'+k+'</span></button>').join('');
+  $('kinfo1').textContent='';$('kinfo2').textContent='';
   $('planList').innerHTML=t.plans.map((p,i)=>'<details class="plan '+p.c+'"><summary><span class="nm">'+p.nm+(i===2?'<span class="soon">'+t.soon+'</span>':'')+'</span><span class="pr">'+p.pr+'</span><span class="ln">'+p.ln+'</span><span class="per">'+(p.per||t.per)+'</span><span class="more">'+t.more+'</span></summary><ul>'+p.li.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
   restart();
 }
@@ -290,6 +297,11 @@ function answer(btn){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('spikiu_lang',L)}catch(x){}render();return}
+  if(b.dataset.kap){   // Kachel antippen → ein Satz, was dort drin ist (Leo, 17.12.); nochmal tippen schließt
+    const [r,i]=b.dataset.kap.split(':'),t=T[L],war=b.classList.contains('on');
+    document.querySelectorAll('.kap.on').forEach(x=>x.classList.remove('on'));$('kinfo1').textContent='';$('kinfo2').textContent='';
+    if(!war){b.classList.add('on');$('kinfo'+r).textContent=(r==='1'?t.kapD:t.kap2D)[+i]}
+    return}
   if(b.dataset.capy){hilfe();return}
   if(b.dataset.t){touched=true;regte=true;speak(b.dataset.t);return}
   if(b.dataset.a!==undefined)answer(b);
