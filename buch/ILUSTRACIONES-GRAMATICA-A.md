@@ -231,7 +231,7 @@ Una mujer vuelve de vacaciones quemadísima por el sol, rígida como un robot, c
 **Escenario:** una puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 11.04 — El álbum de fotos
+### 11.04 — El álbum de fotos ✅ hecha
 Una abuela, en un sofá antiguo, enseña orgullosa a un joven una foto de un álbum: una niña pequeña sentada en un parterre con la cara llena de barro. El joven se ríe. La niña de la foto, ahora adulta, entra con una bandeja de cafés y se queda congelada.
 **Escenario:** el sofá y el álbum.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

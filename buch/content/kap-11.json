@@ -812,7 +812,27 @@
      }
     ],
     "gloss": "<es>tierra</es> Erde",
-    "prompt": "SCENE: A living room with an old-fashioned sofa. In the left half, PILAR sits next to DANI with a huge, thick family photo album open on their laps. Pilar points proudly at one photo with great delight; the photo (small, no text) shows a toddler sitting happily in a flower bed with mud all over her face. DANI looks at it with a calm, amused, very interested smile. In the right half, LUCÍA has just come in from the kitchen carrying a tray with three coffee cups; she freezes, completely mortified, the cups wobbling. Leave clear empty space above Pilar (top left) and above Lucía (top right) for two speech bubbles."
+    "prompt": "SCENE: A living room with an old-fashioned sofa. In the left half, PILAR sits next to DANI with a huge, thick family photo album open on their laps. Pilar points proudly at one photo with great delight; the photo (small, no text) shows a toddler sitting happily in a flower bed with mud all over her face. DANI looks at it with a calm, amused, very interested smile. In the right half, LUCÍA has just come in from the kitchen carrying a tray with three coffee cups; she freezes, completely mortified, the cups wobbling. Leave clear empty space above Pilar (top left) and above Lucía (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-04.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 17,
+       "w": 55,
+       "tail": "bl",
+       "text": "De pequeña, tu novia<br>comía tierra.<br>¡Todos los días!"
+      },
+      {
+       "x": 58,
+       "y": 29,
+       "w": 40,
+       "tail": "bc",
+       "text": "¡Mamá! ¡Tenía<br>dos años!"
+      }
+     ],
+     "gloss": "<es>comía</es> sie aß (immer wieder) · <es>tenía</es> ich war (zwei Jahre alt) – Imperfecto: Gewohnheit und Zustand"
+    }
    },
    "gramatica": [
     [
