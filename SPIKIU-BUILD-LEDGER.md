@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (4) · BILD 10.1 EINGEBAUT (**Leo, 00:17, Bild „La promesa del sofá“**)
+- `buch/bilder/10-01.png` + `cartoon.bild` in `kap-10.json` (10.1): sie auf dem Sofa mit Pizza, Hand zum Schwur: „El lunes voy a empezar a correr. ¡Lo juro!“ / er in der Tür, Arme verschränkt: „¿Qué lunes?“ Glosse: ir a + Infinitiv für Pläne.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 10.2.
+
 Stand: 18.12.2026 (3) · BILD 9.3 EINGEBAUT – KAPITEL 9 KOMPLETT (**Leo, 00:14, Bild „Pillado viendo la serie“**)
 - `buch/bilder/09-03.png` + `cartoon.bild` in `kap-09.json` (9.3): Frau mit Einkaufstüten zeigt auf ihn: „¿La estás viendo sin mí?“ / er auf dem Sofa mit Fernbedienung und Popcorn: „Te lo puedo explicar… o puedo explicártelo.“ Glosse: Pronomen vor dem Verb oder angehängt.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Kapitel 1–9 haben alle Bilder (39). Nächstes: 10.1.

@@ -206,7 +206,7 @@ Una mujer con abrigo deja caer las bolsas de la compra y señala la tele con la 
 **Escenario:** la tele y el sofá.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 10.01 — La promesa del sofá
+### 10.01 — La promesa del sofá ✅ hecha
 Una mujer, tumbada en el sofá con una porción de pizza, levanta la otra mano como si jurara. Delante, unas zapatillas de deporte nuevas todavía en su caja. Su compañero, en la puerta, levanta una ceja.
 **Escenario:** el sofá y la caja de zapatillas.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

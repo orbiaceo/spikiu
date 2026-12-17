@@ -32,7 +32,27 @@
             "text": "¿Qué lunes?"
           }
         ],
-        "prompt": "SCENE: Sunday evening in LUCÍA's living room. Left: LUCÍA lies stretched out on the sofa in comfy pyjamas, a pizza box open on her belly, a slice in one hand, raising the other hand like taking a solemn oath, very serious face. On the coffee table in front of her: a pair of brand-new running shoes still in the box with the price tag on, and a gym membership card covered in dust. Right: DANI leans in the doorway with arms crossed, one eyebrow raised, calm and sceptical. On the wall a calendar where several Mondays are already crossed out. Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles."
+        "prompt": "SCENE: Sunday evening in LUCÍA's living room. Left: LUCÍA lies stretched out on the sofa in comfy pyjamas, a pizza box open on her belly, a slice in one hand, raising the other hand like taking a solemn oath, very serious face. On the coffee table in front of her: a pair of brand-new running shoes still in the box with the price tag on, and a gym membership card covered in dust. Right: DANI leans in the doorway with arms crossed, one eyebrow raised, calm and sceptical. On the wall a calendar where several Mondays are already crossed out. Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "10-01.png",
+          "bubbles": [
+            {
+              "x": 3,
+              "y": 19,
+              "w": 46,
+              "tail": "bc",
+              "text": "El lunes voy a<br>empezar a correr.<br>¡Lo juro!"
+            },
+            {
+              "x": 57,
+              "y": 23,
+              "w": 37,
+              "tail": "br",
+              "text": "¿Qué lunes?"
+            }
+          ],
+          "gloss": "<es>voy a empezar</es> = ich werde anfangen – <es>ir a</es> + Infinitiv für Pläne"
+        }
       },
       "gramatica": [
         [
