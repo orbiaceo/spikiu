@@ -53,6 +53,7 @@ h1 em{font-style:normal;color:var(--cyan)}
 /* Blick in eine Lektion */
 .peek{margin:26px 0 0}
 .peek h2,.plans h2{font-size:1.2rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
+.peek h2{margin-bottom:12px}
 .peek p{margin:0 0 12px;color:var(--muted);font-weight:600;font-size:.95rem}
 .peek p.x{margin:12px 0 0}
 .kaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -105,7 +106,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
 
   <section class="peek">
     <h2 id="peekH"></h2>
-    <p id="peekP"></p>
     <div class="kaps" id="kaps"></div>
     <p class="x" id="peekX"></p>
   </section>
@@ -151,7 +151,7 @@ const T={
 de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'In einer Welt voller Lärm:',h1:'ein ruhiger Ort<br>zum <em>Sprechen</em>.',lead:'Nicht lesen. Probier’s. Spikiu bedient dich gleich.',
  tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'Tippe deine Antwort.',nope:'Hm, Spikiu schaut verwirrt. Noch mal?',
  doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
- peekH:'So sieht jede Lektion aus',peekP:'Vier Schritte. Immer gleich.',
+ peekH:'So sieht jede Lektion aus',
  kap:['Wörter','Hören','Sprechen','Lektion'],peekX:'Dazu: Räume zum Lesen, Schreiben und für Grammatik. Und Spiele.',
  myth:'Die meisten lernen jahrelang und warten, bis sie sich „bereit“ fühlen. <b>Hier sprichst du ab dem ersten Satz.</b>',
  planH:'Was es kostet',more:'Was drin ist ›',per:'/ Monat',soon:'bald',
@@ -164,7 +164,7 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
 es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'En un mundo lleno de ruido:',h1:'un lugar tranquilo<br>para <em>hablar</em>.',lead:'No leas. Pruébalo. Spikiu te atiende ahora mismo.',
  tag:'Lección 1 · En el café',lang:'alemán',tip:'Toca tu respuesta.',nope:'Hm, Spikiu pone cara rara. ¿Otra vez?',
  doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
- peekH:'Así es cada lección',peekP:'Cuatro pasos. Siempre iguales.',
+ peekH:'Así es cada lección',
  kap:['Palabras','Escuchar','Hablar','Lección'],peekX:'Además: salas para leer, escribir y repasar gramática. Y juegos.',
  myth:'Casi todos estudian idiomas durante años y esperan a sentirse «preparados». <b>Aquí hablas desde la primera frase.</b>',
  planH:'Lo que cuesta',more:'Qué incluye ›',per:'/ mes',soon:'pronto',
@@ -177,7 +177,7 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
 en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'In a world full of noise:',h1:'a calm place<br>to <em>speak</em>.',lead:'Don’t read. Try it. Spikiu is about to serve you.',
  tag:'Lesson 1 · At the café',lang:'Spanish',tip:'Tap your answer.',nope:'Hm, Spikiu looks puzzled. Again?',
  doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
- peekH:'Every lesson looks like this',peekP:'Four steps. Always the same.',
+ peekH:'Every lesson looks like this',
  kap:['Words','Listen','Speak','Lesson'],peekX:'Plus: rooms for reading, writing and grammar. And games.',
  myth:'Most people study for years and wait until they feel “ready”. <b>Here you speak from the first sentence.</b>',
  planH:'What it costs',more:'What’s included ›',per:'/ month',soon:'soon',
@@ -190,7 +190,7 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
 el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Σε έναν κόσμο γεμάτο θόρυβο:',h1:'ένα ήσυχο μέρος<br>για να <em>μιλάς</em>.',lead:'Μη διαβάζεις. Δοκίμασε. Ο Spikiu σε εξυπηρετεί αμέσως.',
  tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'Πάτησε την απάντησή σου.',nope:'Χμ, ο Spikiu απορεί. Ξανά;',
  doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
- peekH:'Έτσι είναι κάθε μάθημα',peekP:'Τέσσερα βήματα. Πάντα ίδια.',
+ peekH:'Έτσι είναι κάθε μάθημα',
  kap:['Λέξεις','Άκου','Μίλα','Μάθημα'],peekX:'Επίσης: χώροι για ανάγνωση, γραφή και γραμματική. Και παιχνίδια.',
  myth:'Οι περισσότεροι μαθαίνουν χρόνια και περιμένουν να νιώσουν «έτοιμοι». <b>Εδώ μιλάς από την πρώτη φράση.</b>',
  planH:'Πόσο κοστίζει',more:'Τι περιλαμβάνει ›',per:'/ μήνα',soon:'σύντομα',
@@ -224,7 +224,7 @@ function bubble(txt,i){
 function render(){
   const t=T[L];document.documentElement.lang=L;
   $('langs').innerHTML=LANGS.map(([k,v])=>'<button data-l="'+k+'" class="'+(k===L?'on':'')+'">'+v+'</button>').join('');
-  for(const k of ['pre','h1','tag','go','skip','peekH','peekP','peekX','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
+  for(const k of ['pre','h1','tag','go','skip','peekH','peekX','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
   $('doneT').textContent=t.doneZ[ZIEL()];
   $('lead').textContent=t.lead;
   if(hatProfil){for(const id of ['go','finB']){$(id).href='haus.html';$(id).textContent=t.back}}
