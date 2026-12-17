@@ -813,16 +813,16 @@ var korrekturen = [];   // gesammelte Paare der laufenden Szene (für die Lektio
 var P3_UI = {
   de:{ kkEyebrow:'Für nächstes Mal', said:'Du hast gesagt', better:'Besser',
        mismo:'🔁 Gleiches Thema — weiter üben', otro:'🔀 Anderes Thema', terminar:'✓ Beenden → Lektion',
-       mismoSeed:'Lass uns dasselbe Thema weiterüben.', toLesson:'→ Zur Lektion', lessonNote:'Deine Lektion wartet im Dashboard.' },
+       mismoSeed:'Lass uns dasselbe Thema weiterüben.', toLesson:'→ Zum Heft', lessonNote:'Deine Seite wartet in „Mein Heft“.' },
   es:{ kkEyebrow:'Para la próxima', said:'Dijiste', better:'Mejor',
        mismo:'🔁 Mismo tema — seguir', otro:'🔀 Otro tema', terminar:'✓ Terminar → Lección',
-       mismoSeed:'Sigamos practicando el mismo tema.', toLesson:'→ A la lección', lessonNote:'Tu lección te espera en el panel.' },
+       mismoSeed:'Sigamos practicando el mismo tema.', toLesson:'→ Al cuaderno', lessonNote:'Tu página te espera en «Mi cuaderno».' },
   en:{ kkEyebrow:'For next time', said:'You said', better:'Better',
        mismo:'🔁 Same topic — keep going', otro:'🔀 Another topic', terminar:'✓ Finish → Lesson',
-       mismoSeed:'Let’s keep practicing the same topic.', toLesson:'→ To the lesson', lessonNote:'Your lesson is waiting in the dashboard.' },
+       mismoSeed:'Let’s keep practicing the same topic.', toLesson:'→ To the notebook', lessonNote:'Your page is waiting in “My notebook”.' },
   el:{ kkEyebrow:'Για την επόμενη φορά', said:'Είπες', better:'Καλύτερα',
        mismo:'🔁 Ίδιο θέμα — συνεχίζουμε', otro:'🔀 Άλλο θέμα', terminar:'✓ Τέλος → Μάθημα',
-       mismoSeed:'Ας συνεχίσουμε την εξάσκηση στο ίδιο θέμα.', toLesson:'→ Στο μάθημα', lessonNote:'Το μάθημά σου σε περιμένει στην αρχική σελίδα.' }
+       mismoSeed:'Ας συνεχίσουμε την εξάσκηση στο ίδιο θέμα.', toLesson:'→ Στο τετράδιο', lessonNote:'Η σελίδα σου σε περιμένει στο «Το τετράδιό μου».' }
 };
 function p3(){ return P3_UI[uiLang()] || P3_UI.de; }
 
@@ -1132,33 +1132,33 @@ function terminar(){
 
 // ── Lektion-Angebot am Gesprächsende (Teil 32 #2 + #3) ────────────
 var END_UI = {
-  de:{ endConvo:'Gespräch beenden', offer:'Möchtest du eine Lektion aus diesem Gespräch?',
+  de:{ endConvo:'Gespräch beenden', offer:'Soll aus diesem Gespräch eine Seite für dein Heft werden?',
        yes:'Ja, gern', no:'Nein, danke', byeNo:'Alles klar. Bis bald! 🐾',
-       making:'Spikiu bastelt deine Lektion …',
-       byeMade:'Du findest sie im Dashboard unter Meine Lektionen. Bis bald! 🐾',
+       making:'Spikiu schreibt deine Seite …',
+       byeMade:'Du findest sie in „Mein Heft“. Bis bald! 🐾',
        err:'Das hat gerade nicht geklappt — versuch es gleich nochmal.',
-       bgSafe:'Spikiu baut deine Lektion im Hintergrund fertig — sie geht nicht verloren. Du findest sie gleich in deinen Lektionen.',
+       bgSafe:'Spikiu schreibt deine Seite im Hintergrund fertig — sie geht nicht verloren. Du findest sie gleich in „Mein Heft“.',
        retry:'Nochmal versuchen' },
-  es:{ endConvo:'Terminar conversación', offer:'¿Quieres una lección de esta conversación?',
+  es:{ endConvo:'Terminar conversación', offer:'¿Hacemos de esta conversación una página para tu cuaderno?',
        yes:'Sí, claro', no:'No, gracias', byeNo:'De acuerdo. ¡Hasta pronto! 🐾',
-       making:'Spikiu está preparando tu lección …',
-       byeMade:'La encontrarás en el panel, en Mis lecciones. ¡Hasta pronto! 🐾',
+       making:'Spikiu está escribiendo tu página …',
+       byeMade:'La encontrarás en «Mi cuaderno». ¡Hasta pronto! 🐾',
        err:'No ha funcionado — inténtalo de nuevo en un momento.',
-       bgSafe:'Spikiu terminará tu lección en segundo plano — no se perderá. La encontrarás enseguida en tus lecciones.',
+       bgSafe:'Spikiu terminará tu página en segundo plano — no se perderá. La encontrarás enseguida en «Mi cuaderno».',
        retry:'Intentar de nuevo' },
-  en:{ endConvo:'End conversation', offer:'Would you like a lesson from this conversation?',
+  en:{ endConvo:'End conversation', offer:'Shall this conversation become a page in your notebook?',
        yes:'Yes, please', no:'No, thanks', byeNo:'All right. See you soon! 🐾',
-       making:'Spikiu is making your lesson …',
-       byeMade:'You’ll find it in the dashboard under My Lessons. See you soon! 🐾',
+       making:'Spikiu is writing your page …',
+       byeMade:'You’ll find it in “My notebook”. See you soon! 🐾',
        err:'That didn’t work just now — try again in a moment.',
-       bgSafe:'Spikiu will finish your lesson in the background — it won’t be lost. You’ll find it in your lessons shortly.',
+       bgSafe:'Spikiu will finish your page in the background — it won’t be lost. You’ll find it in “My notebook” shortly.',
        retry:'Try again' },
-  el:{ endConvo:'Τέλος συζήτησης', offer:'Θέλεις ένα μάθημα από αυτή τη συζήτηση;',
+  el:{ endConvo:'Τέλος συζήτησης', offer:'Να γίνει αυτή η συζήτηση μια σελίδα στο τετράδιό σου;',
        yes:'Ναι, ευχαρίστως', no:'Όχι, ευχαριστώ', byeNo:'Εντάξει. Τα λέμε σύντομα! 🐾',
-       making:'Ο Spikiu ετοιμάζει το μάθημά σου …',
-       byeMade:'Θα το βρεις στην αρχική σελίδα, στα Μαθήματά σου. Τα λέμε σύντομα! 🐾',
+       making:'Ο Spikiu γράφει τη σελίδα σου …',
+       byeMade:'Θα τη βρεις στο «Το τετράδιό μου». Τα λέμε σύντομα! 🐾',
        err:'Κάτι δεν πήγε καλά μόλις τώρα — δοκίμασε ξανά σε λίγο.',
-       bgSafe:'Ο Spikiu θα ολοκληρώσει το μάθημά σου στο παρασκήνιο — δεν θα χαθεί. Θα το βρεις σε λίγο στα μαθήματά σου.',
+       bgSafe:'Ο Spikiu θα ολοκληρώσει τη σελίδα σου στο παρασκήνιο — δεν θα χαθεί. Θα τη βρεις σε λίγο στο «Το τετράδιό μου».',
        retry:'Δοκίμασε ξανά' }
 };
 function endUI(){ return END_UI[uiLang()] || END_UI.de; }
@@ -3130,19 +3130,19 @@ var LESSON_UI = {
   de:{ subtitle:'Deine geführte Szene', goalLabel:'Ziel',
        goal:function(t){ return 'Du hast das Thema „' + t + '" geübt: Wörter, Aussprache und ein kurzes Rollenspiel.'; },
        vocabLabel:'Wortschatz', dialogueLabel:'Rollenspiel', quizLabel:'Quiz', you:'Du',
-       quizQ:function(w){ return 'Was bedeutet „' + w + '"?'; }, view:'Lektion ansehen' },
+       quizQ:function(w){ return 'Was bedeutet „' + w + '"?'; }, view:'Seite ansehen' },
   es:{ subtitle:'Tu escena guiada', goalLabel:'Objetivo',
        goal:function(t){ return 'Practicaste el tema «' + t + '»: vocabulario, pronunciación y un breve juego de roles.'; },
        vocabLabel:'Vocabulario', dialogueLabel:'Juego de roles', quizLabel:'Quiz', you:'Tú',
-       quizQ:function(w){ return '¿Qué significa «' + w + '»?'; }, view:'Ver la lección' },
+       quizQ:function(w){ return '¿Qué significa «' + w + '»?'; }, view:'Ver la página' },
   en:{ subtitle:'Your guided scene', goalLabel:'Goal',
        goal:function(t){ return 'You practiced the topic "' + t + '": vocabulary, pronunciation and a short roleplay.'; },
        vocabLabel:'Vocabulary', dialogueLabel:'Roleplay', quizLabel:'Quiz', you:'You',
-       quizQ:function(w){ return 'What does "' + w + '" mean?'; }, view:'View lesson' },
+       quizQ:function(w){ return 'What does "' + w + '" mean?'; }, view:'View page' },
   el:{ subtitle:'Η καθοδηγούμενη σκηνή σου', goalLabel:'Στόχος',
        goal:function(t){ return 'Εξασκήθηκες στο θέμα «' + t + '»: λεξιλόγιο, προφορά και ένα σύντομο παιχνίδι ρόλων.'; },
        vocabLabel:'Λεξιλόγιο', dialogueLabel:'Παιχνίδι ρόλων', quizLabel:'Κουίζ', you:'Εσύ',
-       quizQ:function(w){ return 'Τι σημαίνει «' + w + '»;'; }, view:'Δες το μάθημα' }
+       quizQ:function(w){ return 'Τι σημαίνει «' + w + '»;'; }, view:'Δες τη σελίδα' }
 };
 function buildStaticLesson(){
   var ui = uiLang(), L = LESSON_UI[ui] || LESSON_UI.de;
