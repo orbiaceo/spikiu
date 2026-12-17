@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 17.12.2026 (8) · STARTSEITE: EIN SPRACHKNOPF STATT VIER + KOPF ZENTRIERT (**Leo, 17:52: „oben die Sprachen … wenn sie mehr werden, dann ist es unendlich … nur DE erscheinen … draufklickt … Sprachauswahldialog“ + Kopftext zentrieren · Vorschlag Claude · 17:55 „Ja“**)
+- `index.html`: oben rechts nur „🌐 DE ▾“; Tippen öffnet eine Liste unter dem Knopf mit den Sprachnamen in eigener Schrift (Deutsch · Español · English · Ελληνικά), aktuelle mit ✓; schließt bei Wahl, Tippen daneben oder Esc; wächst mit (scrollt ab 60vh). `LANGS` jetzt [code, Kürzel, Eigenname]. Browser-Spracherkennung + gemerkte Wahl (`spikiu_lang`) unverändert.
+- Kopf („In einer Welt voller Lärm:“ · h1 · „Nicht lesen. Probier’s. …“) zentriert; spätere Überschriften bleiben links.
+- Geprüft headless 360 px: el-Browser → „ΕΛ“, Wahl Deutsch → Seite de + gemerkt nach Neuladen, Schließen außerhalb, 0 JS-Fehler; node --check grün.
+
 Stand: 17.12.2026 (7) · STARTSEITE: KACHELN ERKLÄREN SICH AUF TIPPEN (**Leo, 17:46: „jeder User wird auf diese Icons klicken … wenn die Person auf den Icon klickt, dann erscheint … eine kurze Beschreibung … Wörter: hier lernst du Wortschatz. Hören: hier trainierst du dein Hörverstehen …“ + gelbe Karte „Die meisten lernen jahrelang …“ nach unten**)
 - `index.html`: alle 8 Kacheln sind Knöpfe (`data-kap="1:i"` / `"2:i"`); Tippen → ein Satz direkt unter der Reihe (`#kinfo1` / `#kinfo2`, `kapD` / `kap2D`, de/es/en/el), Kachel bekommt cyanen Rand; nochmal tippen schließt, immer nur eine offen. Schreiben nennt ehrlich: „Spikius Rückmeldung gibt es im Coach-Abo.“ Gelbe Karte (`#myth`) steht jetzt nach den Preisen, vor „Einfach sprechen. Jetzt.“
 - Geprüft headless 360 px de/el, 0 JS-Fehler; node --check grün.

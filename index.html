@@ -18,14 +18,17 @@ body{background:var(--minz);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sa
 .wrap{max-width:460px;margin:0 auto;padding:0 18px 40px}
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
 .logo{font-weight:900;font-size:1.15rem;letter-spacing:-.01em}.logo em{color:var(--cyan)}
-.langs{display:flex;gap:5px}
-.langs button{font:800 .72rem 'Nunito',system-ui,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 9px;min-height:32px;cursor:pointer}
-.langs button.on{background:var(--sky)}
+.langs{position:relative}
+.lbtn{font:800 .8rem 'Nunito',system-ui,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.lmenu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;min-width:180px;max-height:60vh;overflow:auto}
+.lmenu.open{display:block}
+.lmenu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--ink);padding:10px 12px;border-radius:10px;font:700 .95rem 'Nunito',system-ui,sans-serif;text-align:left;cursor:pointer}
+.lmenu button.on{background:var(--sky)}
 /* Der Lärm leise, die Ruhe groß (Leo, 25.11.: „más estético“) */
-.pre{margin:26px 0 2px;font-weight:600;font-size:1.05rem;color:var(--muted);letter-spacing:.005em}
-h1{font-size:clamp(1.85rem,8.4vw,2.35rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.pre{text-align:center;margin:26px 0 2px;font-weight:600;font-size:1.05rem;color:var(--muted);letter-spacing:.005em}
+h1{text-align:center;font-size:clamp(1.85rem,8.4vw,2.35rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--cyan)}
-.lead{color:var(--muted);font-weight:600;margin:0 0 20px;font-size:.98rem;text-wrap:balance;max-width:30ch}
+.lead{text-align:center;color:var(--muted);font-weight:600;margin:0 auto 20px;font-size:.98rem;text-wrap:balance;max-width:30ch}
 /* Szene */
 .scene{background:#fff;border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
 .pic{position:relative;background:#fbf6ee;aspect-ratio:16/9;overflow:hidden}
@@ -225,7 +228,7 @@ el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'�
  note:'Ακύρωση οποτεδήποτε · το «Δωρεάν» χωρίς στοιχεία πληρωμής',
  finH:'Απλώς μίλα.<br>Τώρα.',finP:'Χωρίς εγγραφή. Χωρίς πληρωμή.',finB:'Ξεκίνα δωρεάν →'}
 };
-const LANGS=[['de','DE'],['es','ES'],['en','EN'],['el','ΕΛ']];
+const LANGS=[['de','DE','Deutsch'],['es','ES','Español'],['en','EN','English'],['el','ΕΛ','Ελληνικά']];   // Kürzel für den Knopf, Name in der eigenen Sprache für die Liste (Leo, 17.12.)
 const $=id=>document.getElementById(id);
 let L;try{L=localStorage.getItem('spikiu_lang')}catch(e){}
 if(!T[L]){const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'de'}
@@ -249,7 +252,9 @@ function bubble(txt,i,gl){
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
-  $('langs').innerHTML=LANGS.map(([k,v])=>'<button data-l="'+k+'" class="'+(k===L?'on':'')+'">'+v+'</button>').join('');
+  const akt=LANGS.find(x=>x[0]===L)||LANGS[0];
+  $('langs').innerHTML='<button class="lbtn" type="button" data-lopen="1" aria-haspopup="listbox" aria-expanded="false" aria-label="'+akt[2]+'">🌐 '+akt[1]+' ▾</button>'
+    +'<div class="lmenu" id="lmenu" role="listbox">'+LANGS.map(([k,,n])=>'<button type="button" role="option" aria-selected="'+(k===L)+'" data-l="'+k+'" lang="'+k+'" class="'+(k===L?'on':'')+'"><span>'+n+'</span>'+(k===L?'<span aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>';
   for(const k of ['pre','h1','tag','go','skip','peekH','peekX','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
   $('doneT').textContent=t.doneZ[ZIEL()];
   $('lead').textContent=t.lead;
@@ -294,8 +299,12 @@ function answer(btn){
   speak(sz().end);
   $('done').style.display='block';
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const lm=$('lmenu');if(lm&&lm.classList.contains('open')){lm.classList.remove('open');const lb=document.querySelector('.lbtn');lb.setAttribute('aria-expanded','false');lb.focus()}}});
 document.addEventListener('click',e=>{
+  const lm=$('lmenu');
+  if(lm&&lm.classList.contains('open')&&!e.target.closest('.langs')){lm.classList.remove('open');document.querySelector('.lbtn').setAttribute('aria-expanded','false')}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lopen){const o=lm.classList.toggle('open');b.setAttribute('aria-expanded',String(o));return}
   if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('spikiu_lang',L)}catch(x){}render();return}
   if(b.dataset.kap){   // Kachel antippen → ein Satz, was dort drin ist (Leo, 17.12.); nochmal tippen schließt
     const [r,i]=b.dataset.kap.split(':'),t=T[L],war=b.classList.contains('on');
