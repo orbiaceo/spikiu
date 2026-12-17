@@ -222,7 +222,8 @@ const ZIEL=()=>SZENE[PROF.zielsprache]&&PROF.zielsprache!==L?PROF.zielsprache:(L
 const sz=()=>SZENE[ZIEL()];
 function bubble(txt,i){
   const g=L==='es'?GLOSS.es:GLOSS[L];
-  return '<div class="row"><div class="capy">'+CAPY+'</div><div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+g[i]+'</small></div></div>';
+  /* Spikiu nur einmal oben bei der Begrüßung, danach nur die Blase (Leo, 17.12.) — Platz bleibt, damit die Blasen fluchten */
+  return '<div class="row"><div class="capy" aria-hidden="true">'+(i===0?CAPY:'')+'</div><div class="bub">'+txt+'<button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button><small>'+g[i]+'</small></div></div>';
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
