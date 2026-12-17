@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (8) · BILD 11.3 EINGEBAUT (**Leo, 00:45, Bild „Vuelta de la playa“**)
+- `buch/bilder/11-03.png` (Graustufen; Leos Original hatte rötlichen Sonnenbrand-Ton) + `cartoon.bild` in `kap-11.json` (11.3): Mutter in der Tür, Arme offen: „¡Hija! ¿Qué tal las vacaciones?“ / Tochter steif und verbrannt: „Fui a la playa. Fue un error.“ Glosse: fui/fue – ser und ir im Indefinido gleich.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 11.4.
+
 Stand: 18.12.2026 (7) · BILD 11.2 EINGEBAUT (**Leo, 00:38, Bild „El héroe de la cartera“**)
 - `buch/bilder/11-02.png` + `cartoon.bild` in `kap-11.json` (11.2): er reckt heldenhaft die Brieftasche: „¡Hoy pago yo!“ / sie, zufrieden, Beleg schon neben dem Teller: „Tarde, cariño. Ya pagué yo.“ Glosse: pago / pagué – Indefinido = abgeschlossen.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 11.3.

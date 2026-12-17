@@ -226,7 +226,7 @@ Al final de una cena, un hombre levanta su cartera como si fuera una espada, muy
 **Escenario:** la mesa.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 11.03 — Vuelta de la playa
+### 11.03 — Vuelta de la playa ✅ hecha
 Una mujer vuelve de vacaciones quemadísima por el sol, rígida como un robot, con dos círculos claros alrededor de los ojos, una maleta y un flotador desinflado. Su madre abre los brazos para abrazarla y se queda congelada a medio gesto.
 **Escenario:** una puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

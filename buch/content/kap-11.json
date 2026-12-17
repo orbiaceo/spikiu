@@ -573,7 +573,27 @@
       "text": "Fui a la playa.<br>Fue un error."
      }
     ],
-    "prompt": "SCENE: The front door of PILAR's flat. On the left, LUCÍA has just come back from holiday: she is sunburnt bright red like a boiled lobster, except for two white circles around her eyes where her sunglasses were. She stands stiffly like a robot because every movement hurts, holding a small suitcase and a deflated inflatable flamingo under one arm. On the right, PILAR opens the door with her arms wide open for a hug, then freezes mid-gesture, her smile turning into horror. Leave clear empty space above Lucía (top left) and above Pilar (top right) for two speech bubbles."
+    "prompt": "SCENE: The front door of PILAR's flat. On the left, LUCÍA has just come back from holiday: she is sunburnt bright red like a boiled lobster, except for two white circles around her eyes where her sunglasses were. She stands stiffly like a robot because every movement hurts, holding a small suitcase and a deflated inflatable flamingo under one arm. On the right, PILAR opens the door with her arms wide open for a hug, then freezes mid-gesture, her smile turning into horror. Leave clear empty space above Lucía (top left) and above Pilar (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-03.png",
+     "bubbles": [
+      {
+       "x": 50,
+       "y": 17,
+       "w": 47,
+       "tail": "br",
+       "text": "¡Hija! ¿Qué tal<br>las vacaciones?"
+      },
+      {
+       "x": 3,
+       "y": 25,
+       "w": 44,
+       "tail": "bc",
+       "text": "Fui a la playa.<br>Fue un error."
+      }
+     ],
+     "gloss": "<es>fui</es> ich war / ich ging · <es>fue</es> es war – <es>ser</es> und <es>ir</es>: im Indefinido gleich"
+    }
    },
    "gramatica": [
     [
