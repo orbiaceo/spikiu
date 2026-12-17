@@ -221,7 +221,7 @@ Una mujer, con un plato vacío y una velita, entrecierra los ojos. Un niño, con
 **Escenario:** el suelo con las huellas.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 11.02 — El héroe de la cartera
+### 11.02 — El héroe de la cartera ✅ hecha
 Al final de una cena, un hombre levanta su cartera como si fuera una espada, muy heroico. Su pareja, recostada y satisfecha, ya tiene el tique doblado junto a su plato.
 **Escenario:** la mesa.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

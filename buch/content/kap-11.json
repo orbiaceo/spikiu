@@ -288,7 +288,27 @@
      }
     ],
     "gloss": "<es>pagar</es> bezahlen · <es>tarde</es> zu spät",
-    "prompt": "SCENE: A cosy Spanish restaurant at the end of a dinner, empty plates and two wine glasses on the table. On the left, DANI, calm and relaxed, has just pulled his wallet out of his jacket in slow motion and raises it heroically with one hand, like a knight drawing his sword. On the right, LUCÍA leans back in her chair, arms crossed, one eyebrow raised, with a satisfied little smile; next to her plate lies a folded receipt, and a waiter is already walking away in the background with the card machine, waving goodbye. Leave clear empty space above Dani (top left) and above Lucía (top right) for two speech bubbles."
+    "prompt": "SCENE: A cosy Spanish restaurant at the end of a dinner, empty plates and two wine glasses on the table. On the left, DANI, calm and relaxed, has just pulled his wallet out of his jacket in slow motion and raises it heroically with one hand, like a knight drawing his sword. On the right, LUCÍA leans back in her chair, arms crossed, one eyebrow raised, with a satisfied little smile; next to her plate lies a folded receipt, and a waiter is already walking away in the background with the card machine, waving goodbye. Leave clear empty space above Dani (top left) and above Lucía (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-02.png",
+     "bubbles": [
+      {
+       "x": 59,
+       "y": 37,
+       "w": 37,
+       "tail": "bc",
+       "text": "¡Hoy pago yo!"
+      },
+      {
+       "x": 3,
+       "y": 43,
+       "w": 42,
+       "tail": "bc",
+       "text": "Tarde, cariño.<br>Ya pagué yo."
+      }
+     ],
+     "gloss": "<es>pago</es> ich zahle · <es>pagué</es> ich habe gezahlt – Indefinido: abgeschlossen, vorbei"
+    }
    },
    "gramatica": [
     [
