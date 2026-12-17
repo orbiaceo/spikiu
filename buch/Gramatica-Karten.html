@@ -55,6 +55,8 @@ button{font:inherit;color:inherit}
 /* Kurze Raster (z. B. Alphabet): Zellen fließen nebeneinander und brechen nur zwischen den Zellen um */
 .cardx table.tb.raster,.cardx table.tb.raster tbody{display:block}
 .cardx table.tb.raster tr{display:contents}
+.cardx td:has(.es){cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px;transition:background .15s}
+.cardx td.tipp{background:var(--sun-l)}
 .cardx table.tb.raster td{display:inline-block;white-space:nowrap;border:none;padding:5px 14px 5px 0;min-width:4.4em}
 /* Beispiele auf dem Handy untereinander: Spanisch, darunter Deutsch (vorher zwei Spalten → schmale Wortsäule) */
 .cardx .examples{display:flex;flex-direction:column;gap:0}
@@ -487,7 +489,13 @@ function hear(card,e){
 
 /* ── Hören: Spikiu-Stimme (audio.js), Baustein für Baustein ── */
 var lauf=0, aktiv=null;
-function stopAudio(){ lauf++; try{ window.spikiuStopp && window.spikiuStopp(); }catch(e){} if(aktiv){aktiv.classList.remove('on');aktiv=null;} }
+async function spieleZelle(td){
+  stopAudio(); var meins=++lauf; aktiv=td; td.classList.add('tipp');
+  var teile=Array.prototype.map.call(td.querySelectorAll('.es'),function(e){return e.textContent;}).join(', ').split(/\s*,\s*/).filter(Boolean);
+  for(var i=0;i<teile.length;i++){ if(meins!==lauf) return; var t=teile[i].trim(); if(!/[.!?…]$/.test(t)) t+='.'; try{ await window.spikiuSprich(t,'es'); }catch(e){} if(meins!==lauf) return; if(i<teile.length-1) await warte(500); }
+  if(meins===lauf) stopAudio();
+}
+function stopAudio(){ lauf++; try{ window.spikiuStopp && window.spikiuStopp(); }catch(e){} if(aktiv){aktiv.classList.remove('on');aktiv.classList.remove('tipp');aktiv=null;} }
 function warte(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function spiele(b){
   stopAudio(); aktiv=b; b.classList.add('on'); var meins=++lauf, list=SAYS[+b.dataset.say]||[];
@@ -499,6 +507,8 @@ async function spiele(b){
 /* ── Klicks ── */
 document.addEventListener('click',function(ev){
   var p=ev.target.closest('.play'); if(p){ if(aktiv===p) stopAudio(); else spiele(p); return; }
+  /* Einzelne Zelle antippen = nur dieses Wort / dieser Buchstabe (Leo, 17.12.: „beim Klicken auf jede Buchstabe nur die entsprechende Buchstabe … damit der User üben kann“) */
+  var zelle=ev.target.closest('.kmitte td'); if(zelle && zelle.querySelector('.es')){ spieleZelle(zelle); return; }
   var a=ev.target.closest('[data-act]'); if(!a) return;
   var i=secIdx(cur.id);
   if(a.dataset.act==='ueben'){ uebungen(cur); baueDots(); var u=reel.querySelector('[data-part="u"]'); if(u) u.scrollIntoView({behavior:'smooth'}); }

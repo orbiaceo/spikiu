@@ -50,8 +50,17 @@
   function ohneHerkunft(t) { return t.replace(KLAMMER_ENDE, '$1').replace(FORMHINWEIS_ENDE, '$1'); }
 
   /** Was die Stimme liest: Herkunfts-Klammer weg, Buchstabieren, Silben-Bindestriche zum Wort, Leerraum glätten. */
+  // ── Lautschrift für die Stimme (Leo, 17.12.2026, 23:33: „Hier hört man das G wie eine Art K … nicht wie bei gente … wie que“):
+  //    Supertonic liest den Buchstabennamen „ge“ allein als [ke]. Gelesen wird gleichklingend „je“ [xe];
+  //    angezeigt bleibt „ge“. Nur ganz allein stehend (kein Wort im Spanischen heißt so), nur es.
+  var LAUT_ES = [[/(^|[^\p{L}])([Gg])e(?![\p{L}])/gu, function (m, vor, g) { return vor + (g === 'G' ? 'J' : 'j') + 'e'; }]];
+  function lautschrift(t, zielsprache) {
+    if (zielsprache !== 'es') return t;
+    LAUT_ES.forEach(function (r) { t = t.replace(r[0], r[1]); });
+    return t;
+  }
   function sprechText(text, zielsprache) {
-    return buchstabieren(ohneHerkunft(String(text == null ? '' : text)), zielsprache)
+    return lautschrift(buchstabieren(ohneHerkunft(String(text == null ? '' : text)), zielsprache), zielsprache)
       .replace(/(\p{L})[-‐‑](?=\p{L})/gu, '$1')
       .replace(/\s+/g, ' ')
       .trim();

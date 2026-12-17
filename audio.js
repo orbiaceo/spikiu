@@ -70,13 +70,17 @@ let freigeschaltet = false;
 function freischalten() {
   if (freigeschaltet) return;
   freigeschaltet = true;
-  const a = holeSpieler();
+  let a = holeSpieler();
+  if (a && a.src && !a.paused && !/\/audio\/stille\.mp3$/.test(a.currentSrc || a.src)) a = null;   // läuft schon ein echter Satz: nicht überschreiben
   if (a) {
     try {
       a.muted = true;
       a.src = '/audio/stille.mp3';
       const p = a.play();
-      if (p && p.then) p.then(() => { a.pause(); a.muted = false; }, () => { a.muted = false; });
+      // Nur die Stille anhalten: kam der erste echte Satz schon dazwischen (gleicher Spieler), lief er sonst nie an —
+      // der allererste Tipp blieb stumm (gefunden 17.12.2026 beim Buchstaben-Antippen).
+      const istStille = () => /\/audio\/stille\.mp3$/.test(a.currentSrc || a.src || '');
+      if (p && p.then) p.then(() => { if (istStille()) a.pause(); a.muted = false; }, () => { a.muted = false; });
       else a.muted = false;
     } catch (_) { a.muted = false; }
   }
@@ -86,8 +90,9 @@ function freischalten() {
   } catch (_) {}
 }
 if (typeof window !== 'undefined') {
-  window.addEventListener('touchend', freischalten, { once: true, passive: true });
-  window.addEventListener('click', freischalten, { once: true });
+  // capture: vor jedem Klick-Handler der Seite, damit die Stille nie einen gerade gestarteten Satz verdrängt
+  window.addEventListener('touchend', freischalten, { once: true, passive: true, capture: true });
+  window.addEventListener('click', freischalten, { once: true, capture: true });
 }
 
 let laufend = null;   // { abbrechen }
