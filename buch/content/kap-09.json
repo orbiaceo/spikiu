@@ -398,7 +398,27 @@
             "text": "Claro, mamá.<br>Te la doy… mañana."
           }
         ],
-        "prompt": "SCENE: The front door of LUCÍA's small Madrid apartment. Left side, in the hallway: PILAR, 63, elegant, with a big handbag on her arm and a potted plant as a 'present', holds out her open palm with a sweet but determined smile. Right side, in the doorway: LUCÍA forces a wide, nervous smile, one hand on the door frame, the other hand hidden behind her back, where the viewer can clearly see her clutching a key ring with a single key. A tiny drop of sweat on her forehead. Leave clear empty space above Pilar (top left) and above Lucía (top right) for two speech bubbles."
+        "prompt": "SCENE: The front door of LUCÍA's small Madrid apartment. Left side, in the hallway: PILAR, 63, elegant, with a big handbag on her arm and a potted plant as a 'present', holds out her open palm with a sweet but determined smile. Right side, in the doorway: LUCÍA forces a wide, nervous smile, one hand on the door frame, the other hand hidden behind her back, where the viewer can clearly see her clutching a key ring with a single key. A tiny drop of sweat on her forehead. Leave clear empty space above Pilar (top left) and above Lucía (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "09-02.png",
+          "bubbles": [
+            {
+              "x": 3,
+              "y": 21,
+              "w": 44,
+              "tail": "br",
+              "text": "¿Y la llave<br>de tu piso?<br>¿Me la das?"
+            },
+            {
+              "x": 52,
+              "y": 35,
+              "w": 45,
+              "tail": "bc",
+              "text": "Claro, mamá.<br>Te la doy…<br>mañana."
+            }
+          ],
+          "gloss": "<es>me la das</es> = du gibst sie mir · <es>te la doy</es> = ich gebe sie dir – erst wem, dann was"
+        }
       },
       "gramatica": [
         [

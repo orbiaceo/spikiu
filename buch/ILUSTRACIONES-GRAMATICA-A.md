@@ -196,7 +196,7 @@ Una mujer busca de rodillas debajo del sofá. Un niño mira al techo, muy inocen
 **Escenario:** el sofá.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 09.02 — La llave escondida
+### 09.02 — La llave escondida ✅ hecha
 Una madre, con un bolso grande, tiende la mano abierta en la puerta. Su hija sonríe nerviosa con una gotita de sudor y esconde una llave a la espalda; el lector la ve, la madre no.
 **Escenario:** la puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
