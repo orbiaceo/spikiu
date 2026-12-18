@@ -256,7 +256,7 @@ Una madre usa una barra de pan como puntero de profesora, en pleno sermón. Su h
 **Escenario:** la nevera.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 13.01 — La batalla de dinosaurios
+### 13.01 — La batalla de dinosaurios ✅ hecha
 Un niño, de rodillas en la alfombra, levanta orgulloso dos dinosaurios de juguete; en el suelo hay dos filas de dinosaurios. Su abuela, sentada muy recta en el sofá con las gafas en la punta de la nariz, levanta un dedo. El niño empieza a fruncir el ceño.
 **Escenario:** el sofá y los dinosaurios.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

@@ -36,7 +36,27 @@
      }
     ],
     "gloss": "<es>e</es> = <es>y</es> vor i- und hi-",
-    "prompt": "SCENE: A living room floor covered with plastic dinosaurs lined up in two armies. On the left, NICO, 4, in a dinosaur T-shirt, kneels on the carpet and holds up a long-necked dinosaur in one hand and a smaller dinosaur in the other, beaming with pride, as if presenting a scientific discovery. On the right, PILAR sits upright on the sofa, reading glasses on the tip of her nose, one finger raised like a strict schoolteacher, with a sweet but know-it-all smile. Nico's eyes show he is just starting to get annoyed. Leave clear empty space above Nico (top left) and above Pilar (top right) for two speech bubbles."
+    "prompt": "SCENE: A living room floor covered with plastic dinosaurs lined up in two armies. On the left, NICO, 4, in a dinosaur T-shirt, kneels on the carpet and holds up a long-necked dinosaur in one hand and a smaller dinosaur in the other, beaming with pride, as if presenting a scientific discovery. On the right, PILAR sits upright on the sofa, reading glasses on the tip of her nose, one finger raised like a strict schoolteacher, with a sweet but know-it-all smile. Nico's eyes show he is just starting to get annoyed. Leave clear empty space above Nico (top left) and above Pilar (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "13-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 13,
+       "w": 46,
+       "tail": "bc",
+       "text": "¡Mira, abuela!<br>¡Es grande<br>y increíble!"
+      },
+      {
+       "x": 58,
+       "y": 18,
+       "w": 40,
+       "tail": "bc",
+       "text": "Grande <b>e</b><br>increíble,<br>cariño."
+      }
+     ],
+     "gloss": "vor <es>i-</es> / <es>hi-</es> wird <es>y</es> zu <es>e</es>: <es>grande e increíble</es>"
+    }
    },
    "gramatica": [
     [

@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (14) · BILD 13.1 EINGEBAUT (**Leo, 02:14, Bild „La batalla de dinosaurios“**)
+- `buch/bilder/13-01.png` + `cartoon.bild` in `kap-13.json` (13.1): Kind mit T-Rex und Triceratops: „¡Mira, abuela! ¡Es grande y increíble!“ / Oma mit erhobenem Finger: „Grande **e** increíble, cariño.“ Glosse: vor i-/hi- wird y zu e. (Alter Text „Diplodocus e iguanodontes“ ersetzt – passt nicht zu den gezeichneten Dinos.)
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 13.2.
+
 Stand: 18.12.2026 (13) · BILD 12.2 EINGEBAUT – KAPITEL 12 KOMPLETT (**Leo, 01:31, Bild „La barra de pan“**)
 - `buch/bilder/12-02.png` + `cartoon.bild` in `kap-12.json` (12.2): Mutter mit Baguette als Zeigestock: „No comas tanto pan. No vuelvas tan tarde. No…“ / Tochter am Kühlschrank, Augen verdreht: „Mamá, por favor… ¡no empieces!“ Glosse: verneinter Imperativ = andere Endung.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Kapitel 1–12 komplett (49 Bilder). Nächstes: 13.1.
