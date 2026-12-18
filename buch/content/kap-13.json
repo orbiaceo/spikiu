@@ -484,7 +484,27 @@
      }
     ],
     "gloss": "<es>pues</es> tja, also",
-    "prompt": "SCENE: The kitchen of PILAR's flat. On the left, PILAR leans across the kitchen table towards LUCÍA and whispers behind her hand, with a disapproving, conspiratorial face. LUCÍA, sitting opposite, covers her eyes with one hand. On the right, in the open kitchen doorway, stands DANI, who has obviously heard everything: he holds a big bouquet of flowers for Pilar and smiles completely calm and friendly, totally unbothered. Leave clear empty space above Pilar (top left) and above Dani (top right) for two speech bubbles."
+    "prompt": "SCENE: The kitchen of PILAR's flat. On the left, PILAR leans across the kitchen table towards LUCÍA and whispers behind her hand, with a disapproving, conspiratorial face. LUCÍA, sitting opposite, covers her eyes with one hand. On the right, in the open kitchen doorway, stands DANI, who has obviously heard everything: he holds a big bouquet of flowers for Pilar and smiles completely calm and friendly, totally unbothered. Leave clear empty space above Pilar (top left) and above Dani (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "13-03.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 22,
+       "w": 44,
+       "tail": "bl",
+       "text": "No me gusta<br>nada tu novio."
+      },
+      {
+       "x": 53,
+       "y": 26,
+       "w": 45,
+       "tail": "br",
+       "text": "¡A mí tampoco!<br>Pero las flores<br>son para usted."
+      }
+     ],
+     "gloss": "<es>no me gusta</es> – <es>a mí tampoco</es> mir auch nicht · <es>me gusta</es> – <es>a mí también</es> mir auch"
+    }
    },
    "gramatica": [
     [

@@ -266,7 +266,7 @@ En una fiesta, una mujer le susurra algo al oído a su amiga y señala discretam
 **Escenario:** nada; solo los personajes con copas.
 **Espacio vacío:** arriba a la izquierda y arriba en el centro.
 
-### 13.03 — El novio con flores
+### 13.03 — El novio con flores ✅ hecha
 Una madre cuchichea a su hija, tapándose la boca con la mano y con cara de desaprobación. La hija se tapa los ojos. En la puerta, el novio lo ha oído todo y sonríe tranquilo con un gran ramo de flores para la madre.
 **Escenario:** una mesa y la puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (16) · BILD 13.3 EINGEBAUT – ALLE 52 BILDER DER GRAMÁTICA A FERTIG (**Leo, 02:33, Bild „El novio con flores“**)
+- `buch/bilder/13-03.png` + `cartoon.bild` in `kap-13.json` (13.3): Mutter tuschelt zur Tochter (die sich die Augen zuhält): „No me gusta nada tu novio.“ / Freund in der Tür mit Riesenstrauß, lächelnd: „¡A mí tampoco! Pero las flores son para usted.“ Glosse: no me gusta – a mí tampoco · me gusta – a mí también.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Damit haben alle 13 Kapitel / 52 Abschnitte ihre Bildkarte bzw. linke Bildseite im Buch.
+- OFFEN: (1) Leo prüft am Gerät, ob die Sprechblasen-Sätze vorgelesen werden (ggf. fehlen Supertonic-Aufnahmen für die neuen Blasen 9.1–13.3). (2) Bilder je ~600 KB – später fürs Web verkleinern. (3) Überschriften (headline_es) nennen teils noch Nico/Dani/Lucía/Tofu – nur die Blasen wurden entnamt; FRAGE AN DESIGN: sollen die Headlines auch ohne feste Namen sein?
+
 Stand: 18.12.2026 (15) · BILD 13.2 EINGEBAUT (**Leo, 02:22, Bild „La madre se adelanta“**)
 - `buch/bilder/13-02.png` + `cartoon.bild` in `kap-13.json` (13.2): Freundin flüstert und zeigt: „¿Ves al chico que lleva gafas? Me encanta.“ / Freundin entsetzt (ihre Mutter zeigt dem Jungen schon Handyfotos): „¿El chico que está con mi madre?“ Glosse: que als Relativwort, ohne Komma.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 13.3 (letztes Bild).
