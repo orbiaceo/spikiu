@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (10) · BILD 11.5 EINGEBAUT (**Leo, 01:10, Bild „Recién salida de la ducha“**)
+- `buch/bilder/11-05.png` + `cartoon.bild` in `kap-11.json` (11.5): Mutter im Kreis mit Kaffee (Blase links daneben, Zipfel nach rechts): „¡Hola, hija! ¿Qué hacías?“ / tropfende Tochter mit Schaum im Haar (Blase rechts, Zipfel nach links): „Me duchaba… hasta que llamaste tú.“ Glosse: Imperfecto = Hintergrund, Indefinido = Ereignis.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 11.6.
+
 Stand: 18.12.2026 (9) · BILD 11.4 EINGEBAUT (**Leo, 00:57, Bild „El álbum de fotos“**)
 - `buch/bilder/11-04.png` + `cartoon.bild` in `kap-11.json` (11.4): Oma zeigt dem lachenden Freund das Kinderfoto: „De pequeña, tu novia comía tierra. ¡Todos los días!“ / Tochter mit Kaffeetablett in der Tür: „¡Mamá! ¡Tenía dos años!“ Glosse: Imperfecto = Gewohnheit und Zustand. Alter Name „Lucía“ entfernt.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 11.5.

@@ -1067,7 +1067,27 @@
      }
     ],
     "gloss": "<es>cariño</es> Schatz",
-    "prompt": "SCENE: Left two thirds of the image: LUCÍA stands in a narrow apartment hallway right outside the open bathroom door. She is dripping wet, wrapped in a slightly too small orange towel, her hair is piled up with shampoo foam like a soft-serve ice cream, water drips from her elbow, one bare foot stands in a growing puddle. She holds a smartphone to her ear with a completely deadpan, unimpressed face. Behind her the shower is still running and steam drifts out of the bathroom. Right third: a round inset, like a picture-in-picture video call, showing PILAR relaxed in a cosy armchair with a cup of coffee, smiling sweetly, phone at her ear. Leave clear empty space above Lucía (top left) and above the inset (top right) for two speech bubbles."
+    "prompt": "SCENE: Left two thirds of the image: LUCÍA stands in a narrow apartment hallway right outside the open bathroom door. She is dripping wet, wrapped in a slightly too small orange towel, her hair is piled up with shampoo foam like a soft-serve ice cream, water drips from her elbow, one bare foot stands in a growing puddle. She holds a smartphone to her ear with a completely deadpan, unimpressed face. Behind her the shower is still running and steam drifts out of the bathroom. Right third: a round inset, like a picture-in-picture video call, showing PILAR relaxed in a cosy armchair with a cup of coffee, smiling sweetly, phone at her ear. Leave clear empty space above Lucía (top left) and above the inset (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-05.png",
+     "bubbles": [
+      {
+       "x": 4,
+       "y": 9,
+       "w": 42,
+       "tail": "r",
+       "text": "¡Hola, hija!<br>¿Qué hacías?"
+      },
+      {
+       "x": 56,
+       "y": 40,
+       "w": 41,
+       "tail": "l",
+       "text": "Me duchaba…<br>hasta que<br>llamaste tú."
+      }
+     ],
+     "gloss": "<es>me duchaba</es> ich duschte gerade (Hintergrund, Imperfecto) · <es>llamaste</es> du riefst an (das Ereignis, Indefinido)"
+    }
    },
    "gramatica": [
     [

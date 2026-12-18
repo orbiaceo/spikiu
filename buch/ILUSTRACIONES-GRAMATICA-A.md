@@ -236,7 +236,7 @@ Una abuela, en un sofá antiguo, enseña orgullosa a un joven una foto de un ál
 **Escenario:** el sofá y el álbum.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 11.05 — Recién salida de la ducha
+### 11.05 — Recién salida de la ducha ✅ hecha
 Una mujer, envuelta en una toalla demasiado pequeña y con la cabeza llena de espuma, gotea en el pasillo con el móvil en la oreja; a sus pies, un charco. Dentro de un círculo, arriba, su madre sonríe en un sillón con un café.
 **Escenario:** la puerta del baño con vapor.
 **Espacio vacío:** arriba a la izquierda y bajo el círculo.
