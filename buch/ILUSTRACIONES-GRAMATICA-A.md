@@ -251,7 +251,7 @@ En la consulta de una pediatra, la doctora ofrece una silla con amabilidad. Una 
 **Escenario:** la silla y el esqueleto.
 **Espacio vacío:** arriba a la izquierda y arriba en el centro.
 
-### 12.02 — La barra de pan
+### 12.02 — La barra de pan ✅ hecha
 Una madre usa una barra de pan como puntero de profesora, en pleno sermón. Su hija adulta, apoyada en la nevera con los brazos cruzados, pone los ojos en blanco.
 **Escenario:** la nevera.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

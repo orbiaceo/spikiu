@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (13) · BILD 12.2 EINGEBAUT – KAPITEL 12 KOMPLETT (**Leo, 01:31, Bild „La barra de pan“**)
+- `buch/bilder/12-02.png` + `cartoon.bild` in `kap-12.json` (12.2): Mutter mit Baguette als Zeigestock: „No comas tanto pan. No vuelvas tan tarde. No…“ / Tochter am Kühlschrank, Augen verdreht: „Mamá, por favor… ¡no empieces!“ Glosse: verneinter Imperativ = andere Endung.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Kapitel 1–12 komplett (49 Bilder). Nächstes: 13.1.
+
 Stand: 18.12.2026 (12) · BILD 12.1 EINGEBAUT (**Leo, 01:24, Bild „El esqueleto de la consulta“**)
 - `buch/bilder/12-01.png` + `cartoon.bild` in `kap-12.json` (12.1): Ärztin am Stuhl: „Pase y siéntese, por favor.“ / Mutter in Panik: „¡Hijo, siéntate! ¡Y deja el esqueleto!“ Glosse: siéntese (usted) / siéntate (tú). Alter Name „Nico“ entfernt.
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 12.2.

@@ -291,7 +291,27 @@
           }
         ],
         "prompt": "SCENE: LUCÍA's small kitchen in Madrid. Left: PILAR stands with one hand on her hip and the index finger of the other hand raised like a teacher, mid-lecture, very sure of herself; she has just taken a baguette away from Lucía and holds it like a pointer. Right: LUCÍA, 32, leans against the fridge with her arms crossed, eyes rolled up to the ceiling, an exaggerated sarcastic expression of fake surprise, mouth slightly open. Fridge magnets and a cluttered counter add everyday chaos. Leave clear empty space above Pilar (top left) and above Lucía (top right) for two speech bubbles.",
-        "gloss": "<es>¡No me digas!</es> Was du nicht sagst! (wörtl.: Sag mir nicht!)"
+        "gloss": "<es>¡No me digas!</es> Was du nicht sagst! (wörtl.: Sag mir nicht!)",
+        "bild": {
+          "datei": "12-02.png",
+          "bubbles": [
+            {
+              "x": 2,
+              "y": 15,
+              "w": 62,
+              "tail": "bc",
+              "text": "No comas tanto pan.<br>No vuelvas tan tarde.<br>No…"
+            },
+            {
+              "x": 50,
+              "y": 30,
+              "w": 48,
+              "tail": "bc",
+              "text": "Mamá, por favor…<br>¡no empieces!"
+            }
+          ],
+          "gloss": "<es>no comas</es> iss nicht · <es>no vuelvas</es> komm nicht zurück · <es>no empieces</es> fang nicht an – verneint: andere Endung"
+        }
       },
       "gramatica": [
         [
