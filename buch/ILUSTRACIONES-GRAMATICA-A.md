@@ -261,7 +261,7 @@ Un niño, de rodillas en la alfombra, levanta orgulloso dos dinosaurios de jugue
 **Escenario:** el sofá y los dinosaurios.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 13.02 — La madre se adelanta
+### 13.02 — La madre se adelanta ✅ hecha
 En una fiesta, una mujer le susurra algo al oído a su amiga y señala discretamente a un chico tímido con gafas redondas. La amiga mira alarmada: su propia madre ya está al lado del chico enseñándole fotos en el móvil.
 **Escenario:** nada; solo los personajes con copas.
 **Espacio vacío:** arriba a la izquierda y arriba en el centro.

@@ -281,7 +281,27 @@
       "text": "¿El chico que está<br>hablando con mi madre?"
      }
     ],
-    "prompt": "SCENE: A house party in a Madrid flat, warm light, people with drinks in the background. On the left, MARTA (Lucía's colleague, 30, curly hair) whispers excitedly into LUCÍA's ear and points discreetly with a carrot stick to the right side of the room. In the centre, LUCÍA follows the direction with a slowly growing look of alarm. On the right, a handsome, shy man with round glasses holds a glass of wine and smiles politely and helplessly, because PILAR is already standing right next to him, holding up her phone very close to his face and showing him photo after photo. Leave clear empty space above Marta (top left) and above Lucía (top centre) for two speech bubbles."
+    "prompt": "SCENE: A house party in a Madrid flat, warm light, people with drinks in the background. On the left, MARTA (Lucía's colleague, 30, curly hair) whispers excitedly into LUCÍA's ear and points discreetly with a carrot stick to the right side of the room. In the centre, LUCÍA follows the direction with a slowly growing look of alarm. On the right, a handsome, shy man with round glasses holds a glass of wine and smiles politely and helplessly, because PILAR is already standing right next to him, holding up her phone very close to his face and showing him photo after photo. Leave clear empty space above Marta (top left) and above Lucía (top centre) for two speech bubbles.",
+    "bild": {
+     "datei": "13-02.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 24,
+       "w": 46,
+       "tail": "bc",
+       "text": "¿Ves al chico<br>que lleva gafas?<br>Me encanta."
+      },
+      {
+       "x": 4,
+       "y": 43,
+       "w": 47,
+       "tail": "br",
+       "text": "¿El chico que está<br>con mi madre?"
+      }
+     ],
+     "gloss": "<es>el chico que lleva gafas</es> der Junge, der eine Brille trägt – <es>que</es> verbindet, ohne Komma"
+    }
    },
    "gramatica": [
     [
