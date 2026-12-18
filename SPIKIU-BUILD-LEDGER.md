@@ -28,6 +28,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 18.12.2026 (12) · BILD 12.1 EINGEBAUT (**Leo, 01:24, Bild „El esqueleto de la consulta“**)
+- `buch/bilder/12-01.png` + `cartoon.bild` in `kap-12.json` (12.1): Ärztin am Stuhl: „Pase y siéntese, por favor.“ / Mutter in Panik: „¡Hijo, siéntate! ¡Y deja el esqueleto!“ Glosse: siéntese (usted) / siéntate (tú). Alter Name „Nico“ entfernt.
+- Build voll, Überlauf 0; Karte per Screenshot geprüft. Nächstes: 12.2.
+
 Stand: 18.12.2026 (11) · BILD 11.6 EINGEBAUT – KAPITEL 11 KOMPLETT (**Leo, 01:17, Bild „La bolsa de deporte nueva“**)
 - `buch/bilder/11-06.png` + `cartoon.bild` in `kap-11.json` (11.6): sie verschwitzt, stolz: „¡Hoy he corrido diez kilómetros!“ / er auf dem Sofa mit Popcorn, Blick auf die neue Tasche mit Etikett: „¿Y la bolsa? La compraste en enero.“ Glosse: hoy → Perfekt, en enero → Indefinido. (Alter Text „gimnasio/cuota“ ersetzt, passt zur Szene.)
 - Build voll, Überlauf 0; Karte per Screenshot geprüft. Kapitel 1–11 komplett (47 Bilder). Nächstes: 12.1.

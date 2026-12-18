@@ -33,7 +33,27 @@
             "text": "¡Nico, siéntate!<br>¡Y deja el esqueleto!"
           }
         ],
-        "prompt": "SCENE: A bright paediatrician's consulting room. Left: a friendly female doctor in a white coat with a stethoscope sits at her desk and politely gestures with an open hand towards an empty chair. Centre: LUCÍA, half sitting down on that chair, has twisted around in panic and points sharply at the right side of the room. Right: NICO, 4 years old, dinosaur T-shirt, has climbed onto a stool and is happily hugging a life-size plastic teaching skeleton, which is tilting dangerously; he holds one of its arm bones in his hand like a trophy. Leave clear empty space above the doctor (top left) and above Lucía and Nico (top right) for two speech bubbles."
+        "prompt": "SCENE: A bright paediatrician's consulting room. Left: a friendly female doctor in a white coat with a stethoscope sits at her desk and politely gestures with an open hand towards an empty chair. Centre: LUCÍA, half sitting down on that chair, has twisted around in panic and points sharply at the right side of the room. Right: NICO, 4 years old, dinosaur T-shirt, has climbed onto a stool and is happily hugging a life-size plastic teaching skeleton, which is tilting dangerously; he holds one of its arm bones in his hand like a trophy. Leave clear empty space above the doctor (top left) and above Lucía and Nico (top right) for two speech bubbles.",
+        "bild": {
+          "datei": "12-01.png",
+          "bubbles": [
+            {
+              "x": 2,
+              "y": 21,
+              "w": 42,
+              "tail": "bl",
+              "text": "Pase y siéntese,<br>por favor."
+            },
+            {
+              "x": 42,
+              "y": 29,
+              "w": 55,
+              "tail": "bl",
+              "text": "¡Hijo, siéntate!<br>¡Y deja el esqueleto!"
+            }
+          ],
+          "gloss": "<es>siéntese</es> setzen Sie sich (<es>usted</es>) · <es>siéntate</es> setz dich (<es>tú</es>) – Pronomen hängt hinten dran"
+        }
       },
       "gramatica": [
         [

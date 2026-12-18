@@ -246,7 +246,7 @@ Una mujer llega sudada de hacer deporte, con una toalla al cuello y las manos en
 **Escenario:** el sofá y la bolsa.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
 
-### 12.01 — El esqueleto de la consulta
+### 12.01 — El esqueleto de la consulta ✅ hecha
 En la consulta de una pediatra, la doctora ofrece una silla con amabilidad. Una madre se gira en pánico. Su hijo abraza un esqueleto de consulta que está a punto de caerse, con un hueso suelto en la mano.
 **Escenario:** la silla y el esqueleto.
 **Espacio vacío:** arriba a la izquierda y arriba en el centro.
