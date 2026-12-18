@@ -241,7 +241,7 @@ Una mujer, envuelta en una toalla demasiado pequeña y con la cabeza llena de es
 **Escenario:** la puerta del baño con vapor.
 **Espacio vacío:** arriba a la izquierda y bajo el círculo.
 
-### 11.06 — La bolsa de deporte nueva
+### 11.06 — La bolsa de deporte nueva ✅ hecha
 Una mujer llega sudada de hacer deporte, con una toalla al cuello y las manos en las caderas. Su pareja, en el sofá con palomitas, sonríe. En un rincón, una bolsa de deporte nueva con la etiqueta colgando.
 **Escenario:** el sofá y la bolsa.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.

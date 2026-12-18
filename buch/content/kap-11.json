@@ -1363,7 +1363,27 @@
      }
     ],
     "gloss": "<es>la cuota</es> der Mitgliedsbeitrag",
-    "prompt": "SCENE: A small Madrid living room on a Friday evening. On the right, DANI lies stretched out on the sofa in a hoodie, completely relaxed, a giant bowl of popcorn on his belly and the TV remote in his hand. In the corner next to the sofa stands a brand-new gym bag with the price tag still hanging from it and a pair of spotless running shoes on top, untouched. On the left, LUCÍA stands in the doorway in sports clothes, sweaty, a towel around her neck, looking at him with her hands on her hips and a sceptical look. Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles."
+    "prompt": "SCENE: A small Madrid living room on a Friday evening. On the right, DANI lies stretched out on the sofa in a hoodie, completely relaxed, a giant bowl of popcorn on his belly and the TV remote in his hand. In the corner next to the sofa stands a brand-new gym bag with the price tag still hanging from it and a pair of spotless running shoes on top, untouched. On the left, LUCÍA stands in the doorway in sports clothes, sweaty, a towel around her neck, looking at him with her hands on her hips and a sceptical look. Leave clear empty space above Lucía (top left) and above Dani (top right) for two speech bubbles.",
+    "bild": {
+     "datei": "11-06.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 16,
+       "w": 50,
+       "tail": "bc",
+       "text": "¡Hoy he corrido<br>diez kilómetros!"
+      },
+      {
+       "x": 58,
+       "y": 27,
+       "w": 40,
+       "tail": "bc",
+       "text": "¿Y la bolsa?<br>La compraste<br>en enero."
+      }
+     ],
+     "gloss": "<es>hoy he corrido</es> (Zeitraum läuft noch: Perfekt) · <es>en enero la compraste</es> (abgeschlossen: Indefinido)"
+    }
    },
    "gramatica": [
     [
