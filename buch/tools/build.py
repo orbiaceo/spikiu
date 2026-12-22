@@ -517,6 +517,15 @@ def bild_html(sec, ctx, cls=''):
     return (f'<figure class="bild {cls}"><div class="bild-box"><div class="bild-in" style="--r:{w / h:.4f}">'
             f'<img src="bilder/{b["datei"]}" alt="">{bubs}</div></div>{gloss}</figure>')
 
+def verb_bild(ctx):
+    """Bild für den Verb-Anhang aus content/verbos.json["bild"] (gleiches Schema wie cartoon.bild)."""
+    try:
+        with open(os.path.join(ROOT, 'content', 'verbos.json'), encoding='utf-8') as f:
+            b = json.load(f).get('bild')
+    except Exception:
+        b = None
+    return bild_html({'cartoon': {'bild': b}}, ctx) if b else ''
+
 def G_pages(ch, sec, ctx):
     out = []
     pages = sec['gramatica']
@@ -749,6 +758,9 @@ def build_book(book, chapters, tests, edition, ctx):
                     tests_sol.setdefault(last_sec, []).append(test_solution(t, idx))
     if book == 'G':
         vf = verb_flow(ctx)
+        vb = verb_bild(ctx)
+        if vf and vb:   # Auftaktbild des Anhangs (Leo, 22.12.2026): linke Bildseite vor den Verbtabellen
+            parts.append(page('<div class="secnr"><b>Anhang</b>Verbtabellen</div>' + vb, 'Gramática A · Verbtabellen', '', 'Gramática A', cls='bildseite'))
         if vf:
             parts.append(flow(vf, 'Gramática A · Verbtabellen', '', 'Gramática A', bodycls='cols2', anchor='verbtabellen'))
         parts.append(flow(register_flow(chapters), 'Gramática A · Register', '', 'Gramática A', bodycls='cols2', anchor='register'))

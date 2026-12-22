@@ -197,7 +197,8 @@ def build_online(book, chapters, tests, ctx):
         vf = verb_flow(ctx)
         if vf:
             nav += '<div class="ch"><span>+</span>Anhang</div><a href="#verbtabellen">Verbtabellen</a>'
-            body += '<section class="sec" id="verbtabellen">' + ''.join(b[0] if isinstance(b, tuple) else b for b in vf) + '</section>'
+            from build import verb_bild
+            body += '<section class="sec" id="verbtabellen">' + verb_bild(ctx) + ''.join(b[0] if isinstance(b, tuple) else b for b in vf) + '</section>'
     return (f'<!doctype html><html lang="de" class="ed-online book-{book.lower()}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} · Spikiu</title>'
             f'<link rel="stylesheet" href="assets/book.css"><link rel="stylesheet" href="/fonts/spikiu-fonts.css"><style>{CSS}</style></head><body class="book-{book.lower()}">'

@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 23.12.2026 (1) · AUFTAKTBILD VERB-ANHANG EINGEBAUT (**Leo, 00:05, Bild „El camarero equilibrista“**)
+- `buch/bilder/14-01.png` + neues Feld `bild` in `buch/content/verbos.json` (Schema wie cartoon.bild): Gast „¿Verbos irregulares?“ / schwitzender Kellner mit Tellerturm „¡Todos los días!“; Glosse: unregelmäßige Verben trägt man jeden Tag.
+- `buch/tools/build.py`: neue Funktion `verb_bild(ctx)`; im Druck eigene `.bildseite` („Anhang · Verbtabellen“) direkt vor den Verbtabellen – landet links (S. 124), Tabellen rechts. `buch/tools/online.py`: Bild oben im Abschnitt #verbtabellen.
+- Build voll, Überlauf 0; PDF-Doppelseite 123–125 geprüft. Gramática A hat jetzt 53 Bilder (52 Abschnitte + Anhang).
+
 Stand: 22.12.2026 (1) · ÜBERSCHRIFTEN OHNE FESTE NAMEN + BILDPLAN ANHANG (**Leo, 23:45, „Was empfiehlst du?“ → 23:47 „Ja“** zu: Namen aus den Überschriften + ein Auftaktbild für die Verbtabellen)
 - 11 Überschriften (headline_es + headline_de, 22 Stellen) entnamt, Grammatikpunkt jeweils erhalten: 2.3 el perro de papá · 3.2 Mi vecino · 3.3 La de mi suegra · 4.1 Soy la nueva · 7.3 Mi novio llega · 8.3 Quiero a mi novio · 9.1 Lo tiene mi hijo · 9.3 Mi marido · 12.1 ¡Hijo, ven aquí! · 12.2 No toques eso, hijo · 13.1 porque el perro. Namen in Beispielen/Übungen/Texten (Lucía-Geschichte, Sprechskript) bleiben bewusst.
 - `buch/ILUSTRACIONES-GRAMATICA-A.md`: neue Ficha 14.01 „El camarero equilibrista“ (Auftaktbild Verbtabellen); für ChatGPT als „Ilustraciones Comic A1-03.md“ an Leo geschickt. Einbau (Bildseite vor `verbtabellen` im Buch, Bubble „¿Verbos irregulares? ¡Todos los días!“) folgt, sobald das Bild da ist.

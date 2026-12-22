@@ -1388,5 +1388,25 @@
    "imp": "busca / busque",
    "note": "<es>-car</es> → <es>-qué</es>: <es>tocar, sacar, explicar</es>"
   }
- ]
+ ],
+ "bild": {
+  "datei": "14-01.png",
+  "bubbles": [
+   {
+    "x": 3,
+    "y": 31,
+    "w": 46,
+    "tail": "bc",
+    "text": "¿Verbos<br>irregulares?"
+   },
+   {
+    "x": 73,
+    "y": 35,
+    "w": 26,
+    "tail": "bc",
+    "text": "¡Todos<br>los días!"
+   }
+  ],
+  "gloss": "Unregelmäßige Verben trägt man jeden Tag. Die Tabellen zeigen, wo sie vom Muster abweichen."
+ }
 }
