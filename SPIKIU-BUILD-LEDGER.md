@@ -28,6 +28,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 23.12.2026 (2) · WEB-BILDER + TONAUFNAHMEN GESTARTET; DRUCK ALS OFFENE AUFGABE (**Leo, 00:30: „Tonaufnahmen und Webbilder. Yes. Machen wir das. Für den Druck muss ich mir noch Gedanken machen. Das lassen wir da als offene Aufgabe. Notier es dir bitte.“**)
+- NEU `buch/bilder/web/NN-NN.webp` (53 Stück, 1000 px breit, Graustufen, WebP q80): zusammen 8,3 MB statt 32 MB PNG. `build.py` `web_bilder()` tauscht im Online-Buch (`buch/Gramatica-A.html`) und in den Karten (`buch/Gramatica-Karten.html`, auch im JSON-DATA) `bilder/NN-NN.png` gegen die WebP und erzeugt fehlende/veraltete WebP beim Build selbst. Druck-PDF nimmt weiter die Original-PNGs. Karte 10.2 per Screenshot geprüft (Schraffur sauber).
+- Tonaufnahmen: Branch `audio/gramatica-bilder` aus dev gepusht → Workflow „Audio-Aufnahme“ nimmt die neuen Sprechblasen (9.1–13.3, 14.01) und die 11 entnamten Überschriften auf; danach dev vorspulen.
+- OFFENE AUFGABE DRUCK (Leo entscheidet noch): gedruckte Gramática A – ISBN, Druckerei/Verfahren, Umschlag, Druck-PDF-Vorgaben (Beschnitt, Farbprofil). Nichts gebaut, bis Leo sich meldet.
+
 Stand: 23.12.2026 (1) · AUFTAKTBILD VERB-ANHANG EINGEBAUT (**Leo, 00:05, Bild „El camarero equilibrista“**)
 - `buch/bilder/14-01.png` + neues Feld `bild` in `buch/content/verbos.json` (Schema wie cartoon.bild): Gast „¿Verbos irregulares?“ / schwitzender Kellner mit Tellerturm „¡Todos los días!“; Glosse: unregelmäßige Verben trägt man jeden Tag.
 - `buch/tools/build.py`: neue Funktion `verb_bild(ctx)`; im Druck eigene `.bildseite` („Anhang · Verbtabellen“) direkt vor den Verbtabellen – landet links (S. 124), Tabellen rechts. `buch/tools/online.py`: Bild oben im Abschnitt #verbtabellen.

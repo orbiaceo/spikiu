@@ -163,5 +163,6 @@ def build_reel(chapters):
     tpl = open(os.path.join(ROOT, 'tools', 'reel-template.html'), encoding='utf-8').read()
     data = json.dumps({'secs': secs, 'nav': nav}, ensure_ascii=False)
     out = os.path.join(ROOT, 'Gramatica-Karten.html')
-    open(out, 'w', encoding='utf-8').write(tpl.replace('/*DATA*/', 'var DATA=' + data + ';'))
+    from build import web_bilder
+    open(out, 'w', encoding='utf-8').write(web_bilder(tpl.replace('/*DATA*/', 'var DATA=' + data + ';')))
     return out, sum(len(s['cards']) for s in secs), sum(len(s['ex']) for s in secs)

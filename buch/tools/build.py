@@ -517,6 +517,32 @@ def bild_html(sec, ctx, cls=''):
     return (f'<figure class="bild {cls}"><div class="bild-box"><div class="bild-in" style="--r:{w / h:.4f}">'
             f'<img src="bilder/{b["datei"]}" alt="">{bubs}</div></div>{gloss}</figure>')
 
+def web_bilder(html_text):
+    """Leichte Bilder fürs Web (Leo, 23.12.2026): Online-Buch und Karten laden bilder/web/NN-NN.webp
+    (1000 px breit, Graustufen, ~150 KB) statt der Druck-PNGs (~600 KB). Fehlende/veraltete WebP werden
+    hier erzeugt; der Druck nimmt weiter die Original-PNGs."""
+    bd = os.path.join(ROOT, 'bilder')
+    wd = os.path.join(bd, 'web')
+    os.makedirs(wd, exist_ok=True)
+    def neu(m):
+        q, n = m.group(1), m.group(2)
+        png, webp = os.path.join(bd, n + '.png'), os.path.join(wd, n + '.webp')
+        if not os.path.exists(png):
+            return m.group(0)
+        if not os.path.exists(webp) or os.path.getmtime(webp) < os.path.getmtime(png):
+            try:
+                from PIL import Image
+                with Image.open(png) as im:
+                    im = im.convert('L')
+                    w, h = im.size
+                    if w > 1000:
+                        im = im.resize((1000, round(h * 1000 / w)), Image.LANCZOS)
+                    im.save(webp, 'WEBP', quality=80, method=6)
+            except Exception:
+                return m.group(0)
+        return f'src={q}"bilder/web/{n}.webp'
+    return re.sub(r'src=(\\?)"bilder/(\d\d-\d\d)\.png', neu, html_text)
+
 def verb_bild(ctx):
     """Bild für den Verb-Anhang aus content/verbos.json["bild"] (gleiches Schema wie cartoon.bild)."""
     try:
@@ -848,7 +874,7 @@ def main():
             if ed == 'online':
                 from online import build_online
                 htmlp = os.path.join(ROOT, name + '.html')   # online liegt direkt in buch/ (wird mit ausgeliefert)
-                open(htmlp, 'w', encoding='utf-8').write(build_online(book, chapters, tests, ctx))
+                open(htmlp, 'w', encoding='utf-8').write(web_bilder(build_online(book, chapters, tests, ctx)))
                 print('online:', htmlp)
                 if book == 'G':
                     from reel import build_reel
