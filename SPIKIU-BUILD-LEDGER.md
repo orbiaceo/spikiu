@@ -28,6 +28,9 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 23.12.2026 (4) · TONAUFNAHMEN FÜR DIE NEUEN BILDTEXTE DA
+- Lauf „Audio-Aufnahme“ 51198566434 auf `audio/gramatica-bilder` grün; Commit fb72cc1e (Supertonic 3, F3/M2, neue MP3 für Sprechblasen 9.1–13.3, 14.01 und die entnamten Überschriften) in dev gemergt.
+
 Stand: 23.12.2026 (3) · PROBEDRUCK GRAMÁTICA A: FORMAT + UMSCHLAG (**Leo, 00:34: „kannst du als erste Probe eine Druckfassung der Grammatik machen und als Verlag einfach Spikiu angeben … nur als Probe … Überlegst dir, welches Format am besten zu wählen ist. Welche Größe und so weiter.“**)
 - Format-Empfehlung: bleibt 17 × 24 cm (Lehrbuch-Standard, bei Print-on-Demand überall verfügbar, Tabellen zweispaltig lesbar, Bildseiten 2:3 passen), Softcover/Klebebindung, Innenteil farbig, 90 g/m² weiß, 140 Seiten.
 - `buch/tools/front.py` Impressum: „Verlag: Spikiu · spikiu.com · ISBN [folgt]“, „Gestaltung und Illustrationen: Spikiu“, „Probedruck · nicht für den Verkauf“ (statt myBoD-Platzhalter / „1. Auflage 2027“).
