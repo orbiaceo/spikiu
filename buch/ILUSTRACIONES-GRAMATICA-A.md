@@ -270,3 +270,12 @@ En una fiesta, una mujer le susurra algo al oído a su amiga y señala discretam
 Una madre cuchichea a su hija, tapándose la boca con la mano y con cara de desaprobación. La hija se tapa los ojos. En la puerta, el novio lo ha oído todo y sonríe tranquilo con un gran ramo de flores para la madre.
 **Escenario:** una mesa y la puerta.
 **Espacio vacío:** arriba a la izquierda y arriba a la derecha.
+
+---
+
+## Anexo — Tablas de verbos
+
+### 14.01 — El camarero equilibrista
+Un camarero en un bar lleva en una mano una torre altísima de platos, tazas y vasos que se tambalea peligrosamente. Él la mira de reojo, sudando, con una sonrisa forzada. Tres clientes en una mesa lo miran conteniendo la respiración; uno se tapa los ojos con las manos, otro ya levanta la servilleta como para atrapar algo.
+**Escenario:** la barra del bar al fondo y una mesa pequeña.
+**Espacio vacío:** arriba a la izquierda y arriba a la derecha.
