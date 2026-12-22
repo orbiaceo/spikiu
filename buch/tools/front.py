@@ -23,9 +23,9 @@ def imprint_page(book, ctx):
     body = f'''<div class="imprint">
 <p><b>{_name(book)}</b> · Spanisch A1–A2<br>Zum Buch gehört <b>{other}</b>. Beide Bände haben dieselbe Nummerierung: Abschnitt 11.5 in der Gramática ist Abschnitt 11.5 im Cuaderno.</p>
 <p>Hördateien: kostenloser Download auf spikiu.com/buch</p>
-<p>Konzept, Text und Redaktion: Leonardo Paredes Pernia · Gestaltung: Spikiu<br>Illustrationen: [folgt] · Icons: OpenMoji – the open-source emoji and icon project, Lizenz CC BY-SA 4.0 (openmoji.org)</p>
-<p>© 2027 Leonardo Paredes Pernia · Alle Rechte vorbehalten.<br>Herstellung und Verlag: [Angaben von myBoD folgen] · ISBN [folgt]</p>
-<p>1. Auflage 2027</p>
+<p>Konzept, Text und Redaktion: Leonardo Paredes Pernia · Gestaltung und Illustrationen: Spikiu<br>Icons: OpenMoji – the open-source emoji and icon project, Lizenz CC BY-SA 4.0 (openmoji.org)</p>
+<p>© 2027 Leonardo Paredes Pernia · Alle Rechte vorbehalten.<br>Verlag: Spikiu · spikiu.com · ISBN [folgt]</p>
+<p>Probedruck · nicht für den Verkauf</p>
 </div>'''
     return f'<section class="page nofolio" data-fixed="1"><div class="runhead"><span></span><span></span></div><div class="pbody">{body}</div><div class="folio"><span class="pn"></span><span></span></div></section>'
 
