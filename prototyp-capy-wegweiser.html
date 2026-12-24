@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spikiu hilft: Pronomen</title>
-<meta name="claude:search" content="Klickbarer Prototyp für die Sprachlern-App Spikiu. Ein Capybara sitzt in einer spanischen Lückenübung, fragt beim Antippen nach und führt mit festen Antworten zu einem von sechs Pronomen-Themen, zum Lesen oder Üben. Helles Minzgrün, Handyformat, Fragebaum ohne KI.">
+<title>Spikiu hilft</title>
+<meta name="claude:search" content="Klickbarer Prototyp für die Sprachlern-App Spikiu. Ein Capybara hilft beim Antippen auf zwei Arten: Auf der Startseite fragt es nach Zeit und Lust und gibt einen Tipp, in einer spanischen Lückenübung führt es zum passenden Pronomen-Thema. Helles Minzgrün, Handyformat, Fragebaum ohne KI.">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* PROTOTYP · Capy-Wegweiser, nur Pronomen (Leo, 24.12.2026). Fester Fragebaum, kein Netz, keine Tokens. */
+/* PROTOTYP · Capy-Wegweiser: Pronomen-Hilfe + Beratung (Leo, 24.12.2026). Fester Fragebaum, kein Netz, keine Tokens. */
 :root{color-scheme:light;--minz:#eef7f1;--ink:#15163a;--mut:#56626b;--line:#cfe3d7;--btn:#c9ecd9;--sun:#ffd24a;--ok:#1f6b4b;--bad:#a5402b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -30,6 +30,9 @@ header button{background:none;border:0;padding:10px 0;min-height:44px;font-weigh
 .haupt{background:var(--btn);border:0;border-radius:16px;min-height:54px;padding:10px 18px;font-weight:800;width:100%}
 .neben{background:none;border:1.5px solid var(--line);border-radius:16px;min-height:50px;padding:8px 18px;font-weight:700;width:100%}
 h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
+.tueren{display:grid;gap:10px}.tueren button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-radius:18px;min-height:64px;padding:10px 18px;font-weight:800}
+.tueren small,.raumkarte small{font-size:14px;font-weight:600}.gruss{font-size:32px;font-weight:800;line-height:1.15}
+.raumkarte{border-radius:24px;padding:30px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.raumkarte b{font-size:32px;line-height:1.1;font-weight:800}
 .bsp{display:grid;gap:12px;border-top:1.5px solid var(--line);padding-top:16px}.bsp b{display:block;font-weight:600;font-size:19px}
 </style>
 <main id="raum" aria-live="polite"></main>
@@ -65,6 +68,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 #opt button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:54px;padding:8px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;animation:rein .28s both}
 @keyframes rein{from{opacity:0;transform:translateY(8px)}}
 #opt button.hier{background:var(--sun);border-color:var(--sun)}#opt button.leise{background:none;border-color:transparent;justify-content:center;min-height:46px}
+#opt small{font-size:14.5px;text-align:right}
 #opt span[lang=es]{font-size:16px;font-weight:500;text-align:right}
 @media(max-height:760px){#los{width:calc(100% - 100px)}}
 @media(max-height:660px){#opt button{min-height:46px;padding-block:5px}#blase{font-size:17px;padding-block:10px}}
@@ -242,6 +246,28 @@ const T={
  ub:[['_ mañana.',['Lo quiero comprar','Quiero lo comprar'],0,'Vorne oder hinten, nie dazwischen.'],['No _ decir. Es un secreto.',['te puedo lo','te lo puedo'],1,'Beide zusammen vor das erste Verb.'],['¿Las llaves? _.',['Las estoy buscando','Las estoy buscándolas'],0,'Einmal reicht: vorne oder hinten.']]}
 };
 
+/* ── Räume: Namen, Zeilen, Farben, Minuten wie in haus.html tuerWege() / spiele.html. pr = Premium ── */
+const Z={roman:['Lernroman','Eine Geschichte, die mit dir mitwächst.','#d3eef6',12],oido:['Feines Ohr','Hör ein Wort, tipp das Bild.','#ffd0b0',4],korb:['Der Korb','Hör ein Wort, leg es in den richtigen Korb.','#c7e89a',4],
+ regio:['Regionalismen','Wie man es in verschiedenen Gegenden sagt.','#ffe08a',5],gef:['Geführtes Gespräch','Spikiu gibt dir Sätze zur Auswahl.','#ffd24a',10],frei:['Freies Gespräch','Du sagst, was du willst. Spikiu antwortet.','#c7e89a',10,1],
+ schreib:['Schreibwerkstatt','Eine kurze Nachricht, Spikiu schaut drauf.','#cdbdf2',8,1],karten:['Karten','Deine Wörter wiedersehen, Karte für Karte.','#ffd0b0',5],gram:['Gramática','Grammatik ohne Schnickschnack, Karte für Karte.','#d3eef6',6],
+ lese:['Leseverstehen','Ein kurzer Text aus dem Alltag, drei Fragen.','#f7bcd8',6,1],golpe:['Der Schlag','Wo liegt der Schlag? Tipp die starke Silbe.','#ffe08a',4],pinata:['Piñata','Schlag zu und fang den Eindringling.','#ffd0b0',0],globos:['Luftballons','Lass die Wörter in der richtigen Reihenfolge platzen.','#d3eef6',0]};
+/* ── Beratung: Zeit × Lust → Tipps [Satz, Räume …]. Erster Tipp immer ohne Premium ── */
+const LUST={reden:'Reden',lesen:'Lesen',spielen:'Spielen',still:'Still üben'},ZEIT={5:'5 Minuten',15:'Eine Viertelstunde',30:'Eine halbe Stunde'};
+const TIPP={
+ reden:{5:[['Für ein ganzes Gespräch ist das knapp. Nimm die Karten und sprich jedes Wort laut nach.','karten'],['Dann erst mal hören. Feines Ohr, und alles nachsprechen.','oido']],
+  15:[['Mach ein Geführtes Gespräch. Ich gebe dir die Sätze.','gef'],['Trau dich ins Freie Gespräch. Du redest, ich antworte.','frei']],
+  30:[['Erst ein Geführtes Gespräch, dann die Karten dazu.','gef','karten'],['Zum Warmwerden das Geführte Gespräch, danach das Freie.','gef','frei']]},
+ lesen:{5:[['Schau bei den Regionalismen rein. Kurz, und du hast was zu erzählen.','regio'],['Ein Abschnitt Gramática. Eine Minute länger, dafür mit Comic.','gram']],
+  15:[['Der Lernroman. Ein Stück weiter in der Geschichte.','roman'],['Ein kurzer Alltagstext, danach die Regionalismen.','lese','regio']],
+  30:[['Lies im Lernroman weiter. Danach ein Abschnitt Gramática.','roman','gram'],['Erst der Lernroman, dann ein kurzer Alltagstext.','roman','lese']]},
+ spielen:{5:[['Feines Ohr. Du hörst ein Wort und tippst das Bild.','oido'],['Der Korb. Hören, einsortieren, fertig.','korb'],['Der Schlag. Da klopfst du auf Silben.','golpe']],
+  15:[['Erst die Piñata, dann der Korb. Bei der Piñata bitte nicht mich treffen.','pinata','korb'],['Luftballons, und danach Feines Ohr.','globos','oido']],
+  30:[['Drei Spiele: Feines Ohr, der Korb und zum Schluss die Piñata.','oido','korb','pinata'],['Der Schlag, dann Luftballons, dann Feines Ohr.','golpe','globos','oido']]},
+ still:{5:[['Die Karten. Deine Wörter wiedersehen, ganz in Ruhe.','karten'],['Ein Abschnitt Gramática. Eine Minute länger, aber nur einer.','gram']],
+  15:[['Ein Abschnitt Gramática, dann die Karten.','gram','karten'],['Schreib was Kleines in der Schreibwerkstatt. Ich schau drauf.','schreib']],
+  30:[['Gramática, dann die Karten, und zur Belohnung der Lernroman.','gram','karten','roman'],['Erst die Schreibwerkstatt, dann ein Abschnitt Gramática.','schreib','gram']]}
+};
+
 /* ── Spikius Stimme: fester Vorrat, gemischt ohne Wiederholung ── */
 const S={
  auf:['Na, wo klemmt’s?','Da bin ich. Was ist los?',`${NAME}! Zeig mal.`,'Hm. Lass mich mal schauen.','Pronomen. Die kleinen Biester.','Gut, dass du fragst.'],
@@ -252,6 +278,11 @@ const S={
  unklar:['Macht nichts. Dafür sitz ich ja hier.','Kein Problem. Dann anders.','Ehrlich ist gut.'],
  zurueck:['Und, klarer jetzt?','Wieder da. Hat’s geholfen?','Na, besser?'],
  witz:['Ich bin ein Wasserschwein. Ich habe Zeit.','Ich wollte mal Lehrer werden. Dann kam die Badewanne.','Mein Tipp gegen Stress: im Wasser sitzen und gucken.'],
+ haus:[`Hola, ${NAME}. Was machen wir?`,`Da bist du ja, ${NAME}.`,'Setz dich. Womit kann ich helfen?','Keine Idee, was du machen sollst? Kein Problem.'],
+ zeit:['Wie viel Zeit hast du?','Wie lange hast du?','Kurz oder in Ruhe?'],
+ lust:['Und worauf hast du Lust?','Gut. Wonach ist dir?','Reicht völlig. Was darf’s sein?'],
+ anders:['Dann vielleicht das.','Auch gut. Wie wär’s hiermit?','Ich hab noch was.'],
+ egal:['Dann entscheide ich.','Gern. Ich such was aus.','Überlass das mir.'],
  wach:['Lass dir Zeit.','Ich warte. Kann ich gut.','Kein Stress.'],
  kraul:['Mmh. Weiter links.','Hihi.','Das tut gut.','Du sollst lernen, nicht kraulen.'],
  richtig:['Genau.','Sitzt.','Na bitte.','Siehst du.'],falsch:['Fast.','Knapp daneben.','Noch nicht ganz.'],
@@ -271,16 +302,30 @@ function frage(html,opts,m){sprich(html,m);leer();$('opt').innerHTML=opts.map((o
  [...$('opt').children].forEach((b,i)=>b.onclick=opts[i].f);document.querySelector('.rolle').scrollTop=0}
 
 /* ── Der Baum ── */
-let weg=[],besuche=0,gewesen={},vonZiel=false,daneben=null,geloest=false;
+let weg=[],ort='haus',zuletzt=null,letzterRaum=null,wahlNr={},egalNr=0,besuche=0,gewesen={},vonZiel=false,daneben=null,geloest=false;
 const geh=f=>{weg.push(f);f()};
 const HIER='9.1',NAH={la:`${es('las gafas')} ist im Spanischen Mehrzahl.`,les:`${es('les')} heißt „ihnen“. Du suchst aber eine Sache.`};
-function start(){let g,zurueck=vonZiel;besuche++;
+function startHaus(){besuche++;const g=letzterRaum?`Na, wie war’s? Und was jetzt?`:besuche%4===0?sag('witz'):sag('haus');letzterRaum=null;vonZiel=false;
+ frage(g,[{t:'Gib mir einen Tipp',c:'hier',f:()=>geh(zeit)},
+  {t:'Da weitermachen',e:zuletzt?'':'lo, la, le',f:()=>{schliess();zuletzt?raum([zuletzt]):uebung()}},
+  {t:'Ich verstehe etwas nicht',f:()=>geh(alle)}],'gruebelt');
+ if(zuletzt)$('opt').children[1].insertAdjacentHTML('beforeend',`<small>${Z[zuletzt][0]}</small>`)}
+function zeit(){frage(sag('zeit'),Object.keys(ZEIT).map(z=>({t:ZEIT[z],f:()=>geh(()=>lust(z))})),'nickt')}
+function lust(z){frage(sag('lust'),[...Object.keys(LUST).map(l=>({t:LUST[l],f:()=>geh(()=>tipp(z,l))})),
+  {t:'Egal, sag du',c:'leise',f:()=>{const l=Object.keys(LUST)[[3,1,2,0][egalNr++%4]];geh(()=>tipp(z,l,sag('egal')))}}],'nickt')}
+/* Reihum statt Zufall: jeder Besuch bekommt den nächsten Tipp der Zelle */
+function tipp(z,l,vor){const k=l+z,L=TIPP[l][z],n=wahlNr[k]=wahlNr[k]||0,[satz,...rr]=L[n%L.length];wahlNr[k]++;
+ const min=rr.reduce((a,x)=>a+Z[x][3],0),pr=rr.some(x=>Z[x][4]);
+ frage(`${vor||(n?sag('anders'):`${ZEIT[z]} und ${LUST[l].toLowerCase()}?`)} ${satz}`,[
+  {t:'Los!',c:'hier',f:()=>{schliess();raum(rr)}},{t:'Lieber was anderes',f:()=>tipp(z,l)},{t:'Nochmal von vorn',c:'leise',f:()=>{weg=[];geh(start);}}],'nickt');
+ $('opt').firstChild.insertAdjacentHTML('beforeend',`<small>${Z[rr[0]][0]}${rr.length>1?` + ${rr.length-1}`:''}${rr.every(x=>Z[x][3])?` · ${min} Min.`:''}${pr?' · Premium':''}</small>`)}
+function start(){if(ort==='haus')return startHaus();let g,zurueck=vonZiel;besuche++;
  if(vonZiel)g=sag('zurueck');else if(daneben)g=`${es(daneben)}? Fast. ${NAH[daneben]}`;
  else if(besuche%4===0)g=sag('witz');else{const h=new Date().getHours();g=besuche===1&&h<7?sag('frueh'):besuche===1&&h>=22?sag('spaet'):sag('auf')}
  vonZiel=false;
  frage(`${g} ${geloest?sag('welche'):zurueck?`Oder nochmal ${es('lo, la, le')}?`:`Hier geht es um ${es('lo, la, le')}.`}`,[
   ...(geloest?[]:[{t:'Ja, genau die',e:'lo, la, le',c:'hier',f:()=>geh(()=>thema(HIER))}]),
-  {t:'Andere Pronomen',f:()=>geh(alle)},{t:'Ich weiß es nicht',f:()=>geh(unklar)}],'gruebelt')}
+  {t:'Andere Pronomen',f:()=>geh(alle)},{t:'Ich weiß es nicht',f:()=>geh(unklar)},{t:'Lieber was anderes machen',c:'leise',f:()=>geh(zeit)}],'gruebelt')}
 function alle(){frage(sag('welche'),Object.keys(T).map(k=>({t:T[k].n,e:T[k].k,f:()=>geh(()=>thema(k))})),'nickt')}
 function unklar(){frage(`${sag('unklar')} Was soll das Wort tun?`,[
   {t:'Sagen, wer etwas macht',f:()=>geh(()=>thema('4.1'))},{t:'Sagen, wem etwas gehört',f:()=>geh(()=>thema('4.2'))},
@@ -301,18 +346,24 @@ const R=$('raum'),kopf=(l,r)=>`<header>${l}<span>${r}</span></header>`,luecke=(s
 const winke=()=>{const r=$('rufer');r.classList.remove('winkt');void r.offsetWidth;r.classList.add('winkt')};
 function aufgabe(el,satz,opt,ok,gut,schlecht){el.querySelector('.wahl').onclick=e=>{const b=e.target.closest('button');if(!b||el.dataset.ok)return;const i=[...b.parentNode.children].indexOf(b),s=el.querySelector('.sagt');
   if(i===ok){el.dataset.ok=1;b.className='ja';const l=el.querySelector('.satz i');l.textContent=opt[i];l.className='ja';s.innerHTML=gut()}else{b.className='nein';b.disabled=true;s.innerHTML=schlecht(opt[i]);winke()}}}
-function uebung(){scrollTo(0,0);$('rufer').hidden=false;
+function haus(){ort='haus';scrollTo(0,0);$('rufer').hidden=false;
+ R.innerHTML=kopf('<span>Zuhause</span>','Prototyp')+`<p class="gruss">Hallo, ${NAME}!</p><div class="tueren"><button style="background:#fff;border:1.5px solid var(--line)" data-u><span>Deine Übung</span>${es('lo, la, le')}</button>${['gef','roman','pinata','karten'].map(k=>`<button style="background:${Z[k][2]}" data-r="${k}"><span>${Z[k][0]}</span></button>`).join('')}</div>`}
+/* Platzhalter: in der App öffnet sich hier der echte Raum */
+function raum(rr){const [k,...rest]=rr,q=Z[k];ort='haus';zuletzt=letzterRaum=k;scrollTo(0,0);$('rufer').hidden=false;
+ R.innerHTML=kopf('<button data-h>‹ Zuhause</button>',q[4]?'Premium':'')+`<div class="raumkarte" style="background:${q[2]}"><b>${q[0]}</b><span>${q[1]}</span></div><p class="de">In der App öffnet sich hier der echte Raum.</p><button class="haupt" id="los">${rest.length?`Danach: ${Z[rest[0]][0]}`:'Fertig'}</button>`;
+ $('los').onclick=()=>rest.length?raum(rest):haus()}
+function uebung(){ort='uebung';scrollTo(0,0);$('rufer').hidden=false;
  const o=['la','las','les'];
- R.innerHTML=kopf('<span>Deine Übung</span>','Prototyp')+`<div class="karte"><p class="satz" lang="es">${luecke('¿Las gafas? No _ encuentro.',geloest&&'las')}</p><p class="de">Die Brille? Ich finde sie nicht.</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt">${geloest?'Den hast du schon.':'Was passt?'}</p></div>`;
+ R.innerHTML=kopf('<button data-haus>‹ Zuhause</button>','Deine Übung')+`<div class="karte"><p class="satz" lang="es">${luecke('¿Las gafas? No _ encuentro.',geloest&&'las')}</p><p class="de">Die Brille? Ich finde sie nicht.</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt">${geloest?'Den hast du schon.':'Was passt?'}</p></div>`;
  const k=R.querySelector('.karte');if(geloest){k.dataset.ok=1;k.querySelectorAll('button')[1].className='ja';k.querySelector('.satz i').className='ja'}
  aufgabe(k,'',o,1,()=>{geloest=true;daneben=null;return sag('richtig')+' '+es('las gafas')+', also '+es('las')+'.'},x=>{daneben=x;return 'Noch nicht. Frag Spikiu.'})}
-function heim(){uebung()}
+function heim(){ort==='haus'?haus():uebung()}
 function ziel(k,ueb){schliess();gewesen[k]=1;vonZiel=true;scrollTo(0,0);ueb?ueben(k,0):lesen(k)}
-const ZUR='<button data-h>‹ Deine Übung</button>';
-R.addEventListener('click',e=>{if(e.target.closest('[data-h]'))heim()});
-function lesen(k){const t=T[k];R.innerHTML=kopf(ZUR,`Gramática ${k}`)+`<div class="karte"><h1 lang="es">${t.titel}</h1><p class="de">${t.tde}</p><p>${t.kurz}</p><div class="bsp">${t.bsp.map(b=>`<div><b lang="es">${b[0]}</b><span class="de">${b[1]}</span></div>`).join('')}</div></div><button class="haupt" id="los">Jetzt üben</button>`;$('los').onclick=()=>ueben(k,0)}
+const ZUR=()=>`<button data-h>‹ ${ort==='haus'?'Zuhause':'Deine Übung'}</button>`;
+R.addEventListener('click',e=>{const t=e.target,x=t.closest('[data-r]');if(t.closest('[data-h]'))heim();else if(t.closest('[data-haus]'))haus();else if(t.closest('[data-u]'))uebung();else if(x)raum([x.dataset.r])});
+function lesen(k){const t=T[k];R.innerHTML=kopf(ZUR(),`Gramática ${k}`)+`<div class="karte"><h1 lang="es">${t.titel}</h1><p class="de">${t.tde}</p><p>${t.kurz}</p><div class="bsp">${t.bsp.map(b=>`<div><b lang="es">${b[0]}</b><span class="de">${b[1]}</span></div>`).join('')}</div></div><button class="haupt" id="los">Jetzt üben</button>`;$('los').onclick=()=>ueben(k,0)}
 function ueben(k,n){const t=T[k],[s,o,ok,w,ort]=t.ub[n];scrollTo(0,0);
- R.innerHTML=kopf(ZUR,`${t.k} · ${n+1} von 3`)+`<div class="karte">${ort?`<p class="de">${ort}</p>`:''}<p class="satz" lang="es">${luecke(s)}</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt"></p></div><button class="haupt" id="los" hidden>${n<2?'Weiter':'Zurück zu deiner Übung'}</button>`;
+ R.innerHTML=kopf(ZUR(),`${t.k} · ${n+1} von 3`)+`<div class="karte">${ort?`<p class="de">${ort}</p>`:''}<p class="satz" lang="es">${luecke(s)}</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt"></p></div><button class="haupt" id="los" hidden>${n<2?'Weiter':ort==='haus'?'Fertig':'Zurück zu deiner Übung'}</button>`;
  aufgabe(R.querySelector('.karte'),s,o,ok,()=>{const l=$('los');l.hidden=false;l.onclick=()=>n<2?ueben(k,n+1):heim();return n<2?`${sag('richtig')} ${w}`:`${w} ${sag('fertig')}`},()=>`${sag('falsch')} ${w}`)}
-uebung();
+haus();
 }</script></body></html>

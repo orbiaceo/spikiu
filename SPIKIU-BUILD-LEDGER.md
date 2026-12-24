@@ -28,6 +28,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 24.12.2026 (2) · CAPY-WEGWEISER: ZWEITE TÜR „BERATUNG“ (**Leo, Sprachgespräch 24.12.: „Está muy bien. Todo el comportamiento está muy bien.“ (Pronomen-Capy am Handy durchgemacht) · „noch eine Tür … als Beratung … du könntest jetzt den Roman lesen, du könntest jetzt mit Spielen üben“ · „Ja, mach das.“**)
+- `prototyp-capy-wegweiser.html`: Start jetzt auf einer kleinen Zuhause-Seite. Capy dort: „Gib mir einen Tipp“ · „Da weitermachen“ (letzter Raum) · „Ich verstehe etwas nicht“ (Pronomen-Baum wie bisher). In der Übung zusätzlich „Lieber was anderes machen“ → Beratung.
+- Beratung = zwei Fragen: Zeit (5 Min. / Viertelstunde / halbe Stunde) × Lust (Reden / Lesen / Spielen / Still üben / „Egal, sag du“) → Tipp aus fester Tabelle `TIPP` (12 Felder, je 2–3 Tipps, reihum). „Lieber was anderes“ gibt den nächsten. Längere Zeit = kleiner Ablauf aus 2–3 Räumen („Danach: Karten“).
+- Räume und Minuten aus `haus.html` `tuerWege()`; Piñata/Luftballons haben dort keine Minutenangabe, darum keine genannt. Premium steht dabei und ist nie der erste Tipp eines Felds.
+- Räume sind im Prototyp Platzhalter. OFFEN: Leo testet Beratung am Handy; danach Bau als Modul (Name, letzter Raum, Stufe, Sprachpaar aus dem Konto; Gramática nur de → es).
+
 Stand: 24.12.2026 · PROTOTYP CAPY-WEGWEISER, NUR PRONOMEN (**Leo, Sprachgespräch 24.12.: der Capy soll „eine Art Suchmaschine werden, innerhalb der App … deterministisch programmiert, also ohne KI“ · „so dynamisch und lebendig wie möglich“ · „Machen wir das mit den Pronomen. Ein Prototyp.“**)
 - NEU `prototyp-capy-wegweiser.html` (eigenständig, auch als Artifact; keine Tokens, kein Netz außer Schriften): Lücken-Übung → Capy antippen → höchstens drei Fragen → Ziel (Lesen oder Üben) → zurück zur eigenen Übung.
 - Fester Baum: der Raum gibt das Thema vor („Ja, genau die“), „Andere Pronomen“ (4.1, 4.2, 4.3, 9.1, 9.2, 9.3), „Ich weiß es nicht“ (vier Fragen nach der Funktion). Eine falsche Antwort in der Übung bestimmt Spikius ersten Satz.
