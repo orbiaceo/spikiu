@@ -34,6 +34,13 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (14) · PROTOTYP „DEIN PLAN“ (**Leo, 24.12., 17:11, mit Bildern der App „Mr. Anatoly“ als Inspiration: „Das einzige, was uns fehlt, ist die Anpassung dessen was schon vorhanden ist massgeschneidert anzubieten.“ · zu Portionen statt Wochentagen: „passt!“**) · nur Prototyp, `assessment.html` und `haus.html` unverändert
+- `prototyp-plan-spikiu.html`: Versprechen → Einstufung (`einstufung.js`) → Wofür? → Zeit (5/15/30 Min.) → Termin (Wochen/Monate/keiner) → Plan mit Begründung → „Heute“ in Mein Kurs.
+- Regeln fest programmiert, keine KI, keine Tokens. Der Kurs bleibt derselbe; es ändern sich Reihenfolge der Lektionen, Schwerpunkt der Kapitel und Größe der Portion. PORTIONEN STATT WOCHENTAGE: Pause heißt weitermachen, nie Rückstand.
+- Krone und Blüte: Reihenfolge bleibt fest (fortlaufende Geschichte). Ganz neu: Im Café immer zuerst. Naher Termin: Kapitel außerhalb des Schwerpunkts „können warten“, sie werden nicht gelöscht.
+- Geprüft: 1.350 Kombinationen gerechnet, Weg headless bei 360×640. Offen: Handy-Test Leo; Minuten je Kapitel sind Richtwerte.
+- Befund: „Wofür?“ (`profile.motivation`) wird im Eingang gefragt; in der App keine Stelle gefunden, die es auswertet. Der Plan wäre die erste.
+
 Stand: 24.12.2026 (13) · EINSTUFUNG MIT SPIKIU IM ECHTEN EINGANG (**Leo, 24.12., 17:03 zum Prototyp: „Super!“ · 17:04 zu Einbau und Satzliste: „Ok“**) · auf dev, NICHT auf main
 - NEU `einstufung.js` (Rechenweg, 28 Sätze, Ansicht), eingebaut in `assessment.html` Schritt 2. Nur de → es; alle anderen Paare behalten die fünf Kacheln (`spikiuEinstufung.kann(mutter, ziel)`). Neues Paar = neuer Block in `PAARE`.
 - Daten-Vertrag unverändert: ganz neu A0 · Samen A1 · Stamm A2 · Krone B1 · Blüte B2 → `finish()` setzt `koennen` und `spikiu_pfad.stufe` wie bisher. Zurück-Knopf nimmt Satz für Satz zurück; wer aus „Wofür?“ zurückkommt, sieht seinen Vorschlag.

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dein Plan von Spikiu</title>
+<meta name="claude:search" content="Klickbarer Prototyp für die Sprachlern-App Spikiu: Nach einer kurzen Einstufung und drei Fragen zu Zweck, Zeit und Termin stellt ein Capybara einen persönlichen Spanisch-Plan aus kleinen Portionen zusammen. Helles Minzgrün, Handyformat, ohne KI.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYP · Eingang mit Plan (Leo, 24.12.2026). Einstufung = einstufung.js aus der App. Keine KI, keine Tokens. */
+:root{color-scheme:light;--minz:#eef7f1;--ink:#15163a;--mut:#56626b;--line:#cfe3d7;--btn:#c9ecd9;--sun:#ffd24a;--cyan:#1f93b0;--ok:#1f6b4b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{background:var(--minz);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+[lang=es]{font-family:Lora,Georgia,serif}p,h1,h2{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{max-width:460px;min-height:100%;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:9px 16px;background:#fff;border-bottom:1.5px solid var(--line);min-height:62px}
+.back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.15rem}
+.dots{flex:1;display:flex;gap:6px}.dots i{height:6px;flex:1;border-radius:9px;background:var(--line);transition:background .3s}.dots i.on{background:var(--cyan)}
+.logo{font-weight:900}.logo em{font-style:normal;color:var(--cyan)}
+main{flex:1;display:flex;flex-direction:column;padding:12px 18px 20px;gap:12px}
+.er{width:128px;height:128px;margin:4px auto 0;padding:0;border:0;background:none;flex:none}.er.k{width:88px;height:88px}.er svg{width:100%;height:100%;display:block;overflow:visible}
+h1{text-align:center;font-size:1.32rem;font-weight:900;line-height:1.22;text-wrap:balance}.weil{text-align:center;color:var(--mut);font-size:1rem;text-wrap:balance}
+.gitter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.gitter button{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:10px 2px 9px;font-size:.84rem;font-weight:800;line-height:1.15}
+.gitter i,.reihe i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:14px;font-style:normal;font-size:1.5rem}
+.sel{background:var(--sun)!important;border-color:#e9c14a!important}
+.reihe{display:grid;gap:10px}.reihe button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:19px;padding:12px 16px;min-height:72px;font-size:1.1rem;font-weight:800}.reihe i{margin:0}.reihe small{display:block;color:var(--mut);font-size:.92rem;font-weight:700}
+.haupt{background:var(--sun);border:0;border-radius:18px;min-height:56px;padding:10px 18px;font-weight:900;font-size:1.08rem;width:100%}.haupt:disabled{opacity:.5}
+.still{background:none;border:0;min-height:46px;color:var(--mut);font-weight:800;width:100%}.unten{margin-top:auto;display:grid;gap:2px}
+</style>
+<style>
+.fuer{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.fuer span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.93rem;font-weight:800}
+.portion{background:var(--btn);border-radius:24px;padding:16px 16px 14px;display:grid;gap:9px}.portion h2,.block h2{font-size:1.12rem;font-weight:900;display:flex;justify-content:space-between;gap:10px}.portion h2 span{font-weight:800;color:var(--ok)}
+.schritt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:10px 14px;min-height:58px;font-weight:800}.schritt small{display:block;color:var(--mut);font-weight:700;font-size:.9rem}.schritt>span{flex:1}.schritt>b{color:var(--mut);font-size:.93rem;white-space:nowrap}
+.schritt i{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:.9rem;font-weight:900;color:#fff}.schritt.da i{background:var(--ok);border-color:var(--ok)}.schritt.da{opacity:.75}
+.block{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:16px 18px;display:grid;gap:10px}
+.block ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-weight:700}.block li{display:grid;grid-template-columns:28px 1fr;gap:8px}
+.lek{counter-reset:l}.lek li{counter-increment:l;grid-template-columns:30px 1fr;align-items:baseline}.lek li::before{content:counter(l);color:var(--cyan);font-weight:900}.lek small{font-family:Lora,serif;font-style:italic;color:var(--mut);font-size:.96rem;font-weight:500}.lek .nach{opacity:.5}.lek .grenze{display:block;font-size:.92rem;color:var(--mut);border-top:1.5px dashed var(--line);padding-top:9px;counter-increment:none}.lek .grenze::before{content:none}
+.proto{border:1.5px dashed var(--line);border-radius:18px;padding:12px 16px;color:var(--mut);font-size:.93rem;display:grid;gap:8px}.proto button{min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}
+.schwebt{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.ein-capy *{transform-box:view-box}.kopf{transform-origin:40px 42px;transition:transform .35s}.pfote{transform-origin:58px 66px;transition:transform .3s}.arm,.arm2,.gaehn,.lider{opacity:0;transition:opacity .2s}
+.er .nickt .kopf{animation:nick .36s ease-in-out 2}.er .gruesst .arm2,.er .gruebelt .arm{opacity:1}.er .gruesst .pfote{animation:gruesst .5s ease-in-out 4 forwards}.er .gruebelt .pfote{animation:kratz .26s linear 6 forwards}
+@keyframes nick{50%{transform:translateY(4px)}}@keyframes gruesst{0%,100%{transform:translate(12px,-36px)}50%{transform:translate(18px,-33px)}}@keyframes kratz{0%,100%{transform:translate(-1px,-46px)}50%{transform:translate(2px,-41px)}}
+</style>
+<div class="app"><header><button class="back" id="zur" aria-label="Ein Schritt zurück">‹</button><div class="dots" id="dots" aria-hidden="true"></div><span class="logo">Spi<em>k</em>iu</span></header><main id="m" aria-live="polite"></main></div>
+<script>/* ── SPIKIU · CAPY VIVO (wiederverwendbarer Helfer) ──────────────────
+   Macht ein bereits gerendertes Capy-<svg> lebendig — ohne Abhängigkeiten,
+   eigener CSS-Namensraum (spk-capy-*), stört nichts.
+
+     window.spkCapyAlive(svgEl, { tapTarget, clamp, eyeY });
+
+   Das SVG braucht eine Augen-Gruppe <g class="spk-capy-eyes">…</g>
+   (zwei dunkle Augen + zwei Glanzpunkte). Der Helfer:
+     • blinzelt automatisch (Augen-Gruppe kurz zu Schlitzen),
+     • lässt den Blick dem Zeiger folgen (geklemmt, sanft),
+     • macht beim Antippen einen kurzen Freuden-Hüpfer (ohne den Klick
+       zu schlucken — Panel/Handler feuern weiter).
+   Atmen bleibt der Seite (CSS) überlassen. Mehrfach-Aufruf je SVG = no-op.
+   prefers-reduced-motion → ruhig (kein Tracking/Hüpfer/Blinzeln).        */
+(function () {
+  if (window.spkCapyAlive) return;
+
+  var STYLE_ID = 'spk-capy-vivo-style';
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = ''
+      + '.spk-capy-eyes{transform-box:fill-box;transform-origin:center;transition:transform .14s ease-out}'
+      + '@keyframes spk-capy-hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}55%{transform:translateY(0)}74%{transform:translateY(-4px)}}'
+      + '.spk-capy-hop{animation:spk-capy-hop .5s cubic-bezier(.3,1.4,.5,1) !important}'
+      // — Sprech-Zustand: Mund auf/zu + zwei weiche Aura-Ringe (wie prototyp-voz.html) —
+      + '.spk-capy-mouth{transform-box:fill-box;transform-origin:center}'
+      + '@keyframes spk-capy-talk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.1) scaleX(1.1)}}'
+      + '.spk-capy-speaking .spk-capy-mouth{animation:spk-capy-talk .4s ease-in-out infinite}'
+      + '.spk-capy-aura{transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}'
+      + '@keyframes spk-capy-ring{0%{transform:scale(.55);opacity:.45}100%{transform:scale(1.25);opacity:0}}'
+      + '.spk-capy-speaking .spk-capy-aura{animation:spk-capy-ring 1.6s ease-out infinite}'
+      + '.spk-capy-speaking .spk-capy-aura2{animation-delay:.8s}';
+    var st = document.createElement('style');
+    st.id = STYLE_ID; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Aura-Ringe einmalig in den SVG hängen (hinter den Capy). Idempotent.
+  function ensureAura(svg) {
+    if (svg.__spkAura) return;
+    svg.__spkAura = true;
+    svg.style.overflow = 'visible';                // Ringe dürfen über die viewBox hinaus
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 2; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'spk-capy-aura' + (i ? ' spk-capy-aura2' : ''));
+      c.setAttribute('cx', '40'); c.setAttribute('cy', '42'); c.setAttribute('r', '28');
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#2d6a4f'); c.setAttribute('stroke-width', '2');
+      svg.insertBefore(c, svg.firstChild);         // hinter den Capy einsortieren
+    }
+  }
+
+  // Sprech-Zustand schalten (wiederverwendbar): Mund auf/zu + Aura-Ringe.
+  // Braucht im SVG den Mund-Pfad <… class="spk-capy-mouth">. reduced-motion → ruhig
+  // (kein hektischer Mund, keine Ringe). Defensiv/idempotent.
+  window.spkCapySpeak = function (svg, on) {
+    if (!svg) return;
+    injectStyle();
+    if (reducedMotion()) return;                   // ruhig: kein Mund/keine Ringe
+    if (on) ensureAura(svg);
+    svg.classList.toggle('spk-capy-speaking', !!on);
+  };
+
+  window.spkCapyAlive = function (svg, opts) {
+    // Handle mit .speak(on) — auch dann nutzbar, wenn unten früh zurückgekehrt wird.
+    var handle = { speak: function (on) { window.spkCapySpeak(svg, on); } };
+    if (!svg) return handle;
+    if (svg.__spkAlive) return handle;             // idempotent je SVG
+    var eyes = svg.querySelector('.spk-capy-eyes');
+    if (!eyes) return handle;                      // ohne Augen-Gruppe: blinzeln no-op, Sprech-Handle bleibt
+    svg.__spkAlive = true;
+    opts = opts || {};
+    injectStyle();
+
+    if (reducedMotion()) return handle;            // ruhig: nur Atmen (CSS der Seite)
+
+    var CLAMP = (typeof opts.clamp === 'number') ? opts.clamp : 2.4;  // viewBox-Einheiten
+    var EYEY  = (typeof opts.eyeY  === 'number') ? opts.eyeY  : 0.34; // Augenhöhe im SVG
+    var tx = 0, ty = 0, blinking = false;
+
+    function apply() {
+      eyes.style.transform = 'translate(' + tx + 'px,' + ty + 'px)' + (blinking ? ' scaleY(.1)' : '');
+    }
+
+    // — Blinzeln (zufälliges Intervall) —
+    function scheduleBlink() {
+      setTimeout(function () {
+        blinking = true; apply();
+        setTimeout(function () { blinking = false; apply(); }, 130);
+        scheduleBlink();
+      }, 2500 + Math.random() * 3500);
+    }
+    setTimeout(scheduleBlink, 1400 + Math.random() * 1200);
+
+    // — Blick folgt dem Zeiger (geklemmt, Bezug = SVG-Mitte) —
+    function track(px, py) {
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      var cx = r.left + r.width / 2, cy = r.top + r.height * EYEY;
+      var dx = (px - cx) / 40, dy = (py - cy) / 40;
+      tx = Math.max(-CLAMP, Math.min(CLAMP, dx));
+      ty = Math.max(-CLAMP, Math.min(CLAMP, dy));
+      apply();
+    }
+    function recenter() { tx = 0; ty = 0; apply(); }
+    document.addEventListener('mousemove', function (e) { track(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('touchmove', function (e) { var p = e.touches && e.touches[0]; if (p) track(p.clientX, p.clientY); }, { passive: true });
+    document.addEventListener('mouseleave', recenter);
+    window.addEventListener('blur', recenter);
+
+    // — Tipp = Freuden-Hüpfer (schluckt den Klick NICHT) —
+    var tapTarget = opts.tapTarget || svg;
+    tapTarget.addEventListener('pointerdown', function () {
+      svg.classList.remove('spk-capy-hop');
+      void svg.getBoundingClientRect().width;      // Reflow → Animation neu starten
+      svg.classList.add('spk-capy-hop');
+    });
+    svg.addEventListener('animationend', function (e) {
+      if (e.animationName === 'spk-capy-hop') svg.classList.remove('spk-capy-hop');
+    });
+
+    return handle;
+  };
+})();
+</script>
+<script>/* ══════════════════════════════════════════════════════════════════
+   SPIKIU · EINSTUFUNG  (Leo, 24.12.2026 · Vorlage: prototyp-einstufung-spikiu.html)
+   Vier bis sieben kurze Sätze statt Selbsteinschätzung. Fester Rechenweg, keine KI, keine Tokens.
+   Eingebaut in assessment.html, Schritt „Wie viel kannst du schon?“.
+
+     spikiuEinstufung.kann('de','es')                    gibt es Sätze für dieses Paar?
+     var t = spikiuEinstufung.starte(element, fertig)    fertig(level): 'A0' | 'A1' | 'A2' | 'B1' | 'B2'
+     t.zurueck()   → true, wenn der Schritt zurück hier drin erledigt wurde     t.ende()  → aufräumen
+
+   Neues Sprachpaar: einen Block in PAARE ergänzen (Sätze + Texte). Der Rechenweg bleibt gleich.
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+/* ── KERN: Wo steht der Lernende? Fester Rechenweg, keine KI ──
+   z = wie viele Stufen jemand schon sicher kann (0 = keine … 4 = alle vier). Nach jeder Antwort wird jede Möglichkeit
+   neu gewichtet (Bayes). Der nächste Satz kommt immer von der Stufe, die gerade am meisten verrät. */
+const STUFEN=['a1','a2','b1','b2'];
+/* Wie wahrscheinlich ist „richtig“ / „weiß ich nicht“, wenn jemand z Stufen kann und der Satz von Stufe l (1–4) ist? */
+const pRichtig=(z,l)=>z>=l?.92:z===l-1?.42:.2,pWeissNicht=(z,l)=>z>=l?.03:z===l-1?.25:.5;
+const MIND=4,MAX=7,SICHER=.82;
+const START={bisschen:[.38,.32,.18,.08,.04],gut:[.08,.2,.32,.24,.16]};
+/* Der erste Satz soll gelingen: bewusst leichter als das, was am meisten verraten würde */
+const ERSTER={bisschen:1,gut:2};
+const summe=a=>a.reduce((x,y)=>x+y,0),norm1=a=>{const s=summe(a);return a.map(x=>x/s)};
+const lernt=(p,l,wie)=>norm1(p.map((w,z)=>w*(wie==='ja'?pRichtig(z,l):wie==='weissnicht'?pWeissNicht(z,l):1-pRichtig(z,l)-pWeissNicht(z,l))));
+const unruhe=p=>-summe(p.map(x=>x>0?x*Math.log2(x):0));
+function naechsteStufe(p,frei){let best=0,b=-1;for(const l of[1,2,3,4]){if(!frei(l))continue;let e=0;for(const w of['ja','nein','weissnicht']){const g=summe(p.map((x,z)=>x*(w==='ja'?pRichtig(z,l):w==='weissnicht'?pWeissNicht(z,l):1-pRichtig(z,l)-pWeissNicht(z,l))));if(g>0)e+=g*unruhe(lernt(p,l,w))}const n=unruhe(p)-e;if(n>b){b=n;best=l}}return best}
+/* 3 und 4 beginnen beide in der letzten Stufe: dort muss nichts mehr unterschieden werden */
+const gruppen=p=>[p[0],p[1],p[2],p[3]+p[4]];
+const fertig=(p,n)=>n>=MAX||n>=MIND&&Math.max(...gruppen(p))>=SICHER;
+const ergebnis=p=>{const g=gruppen(p);return g.indexOf(Math.max(...g))};
+
+/* ── DIE SÄTZE (de → es, Spanien). l = Stufe, art: V = verstehen, A = antworten, L = Lücke. Die erste Antwort ist die richtige. ── */
+const BANK=[
+[1,'A','Jemand fragt dich','¿Cómo te llamas?',['Me llamo Ana.','Tengo treinta años.','Soy de Berlín.']],
+[1,'V','Im Café','¿Qué quieres tomar?',['Was möchtest du trinken?','Was hat das gekostet?','Wo möchtest du sitzen?']],
+[1,'L','Du stellst dich vor','Yo _ de Alemania.',['soy','estoy','tengo']],
+[1,'V','Im Laden','¿Cuánto cuesta?',['Was kostet das?','Wie spät ist es?','Gibt es das in Groß?']],
+[1,'L','In der Stadt','En Madrid _ muchos bares.',['hay','está','son']],
+[1,'A','Am Bahnhof','¿A qué hora sale el tren?',['A las ocho.','Dos billetes, por favor.','En la estación.']],
+[1,'L','Über die Familie','Mi hermana _ dos hijos.',['tiene','tengo','es']],
+[2,'L','Vom Wochenende','Ayer _ al cine con Marta.',['fui','voy','iré']],
+[2,'V','Im Hotel','El ascensor no funciona, hay que subir a pie.',['Der Aufzug ist kaputt, man muss zu Fuß hoch.','Der Aufzug ist nur für Gäste mit Gepäck.','Der Aufzug fährt erst wieder ab acht.']],
+[2,'A','Beim Arzt','¿Qué te pasa?',['Me duele la cabeza.','Soy médico.','Paso por tu casa.']],
+[2,'L','Von früher','Cuando era pequeño, _ en un pueblo.',['vivía','vivo','viviré']],
+[2,'L','Zu Hause','¿Las llaves? _ tengo yo.',['Las','Los','Les']],
+[2,'A','Unterwegs','¿Has estado alguna vez en Sevilla?',['No, todavía no.','Sí, está lejos.','No, es Sevilla.']],
+[2,'L','Über die Familie','A mis padres les _ los gatos.',['gustan','gusta','gustamos']],
+[3,'L','Eine Einladung','Quiero que _ a mi fiesta.',['vengas','vienes','venir']],
+[3,'V','Am Telefon','Me quedé sin batería justo cuando ibas a llamarme.',['Mein Akku war leer, gerade als du anrufen wolltest.','Ich habe meine Batterie bei dir liegen lassen.','Ich bin zu Hause geblieben, weil du anrufen wolltest.']],
+[3,'A','Im Zug','¿Te importa si abro la ventana?',['No, para nada.','Sí, es importante.','La ventana es grande.']],
+[3,'L','Ein Wunsch','Si tuviera tiempo, _ más.',['leería','leo','leeré']],
+[3,'L','Im Gespräch','Llevo tres años _ español.',['estudiando','estudiar','estudiado']],
+[3,'V','Vor der Tür','Se me ha olvidado el paraguas.',['Ich habe den Regenschirm vergessen.','Man hat mir den Regenschirm gestohlen.','Mein Regenschirm ist kaputtgegangen.']],
+[3,'L','Unter Freunden','No creo que _ tarde.',['lleguen','llegan','llegar']],
+[4,'A','Eine Freundin erzählt','Al final me dejaron plantada.',['¡Qué faena! ¿Y no te avisaron?','¡Qué bien, me encantan las plantas!','Enhorabuena, ¿qué has plantado?']],
+[4,'L','Zu spät','Si me lo hubieras dicho, te _ ayudado.',['habría','había','he']],
+[4,'V','Über den Chef','No me extraña que esté harto.',['Kein Wunder, dass er die Nase voll hat.','Komisch, dass er schon satt ist.','Er fehlt mir, seit er weg ist.']],
+[4,'L','Unter Kollegen','Por mucho que _, no lo vas a convencer.',['insistas','insistes','insistir']],
+[4,'V','Auf dem Heimweg','Apenas había salido de casa cuando empezó a llover.',['Kaum aus dem Haus, fing es an zu regnen.','Wegen des Regens blieb ich lieber zu Hause.','Der Regen hörte auf, als ich losging.']],
+[4,'L','Im Büro','Me pidió que lo _ cuanto antes.',['hiciera','hacía','haré']],
+[4,'L','Über den Nachbarn','Habla como si lo _ todo.',['supiera','sabe','sabría']]
+].map(([l,art,wo,es,o],i)=>({i,l,art,wo,es,o}));
+/* ── Was dich in jeder Stufe erwartet ── */
+const ZIEL=[{e:'🌱',n:'Samen',t:'Bestellen, fragen, dich vorstellen.',lek:'Im Café'},{e:'🌿',n:'Stamm',t:'Erzählen, was war und was kommt.',lek:'Im Café'},{e:'🌳',n:'Krone',t:'Mit Lotte durch Lateinamerika.',lek:'Im Café'},{e:'🌸',n:'Blüte',t:'Zwischen den Zeilen lesen.',lek:'Im Café'}];
+const JA=['Genau.','Sitzt.','Na bitte.','Sehr schön.','Ja!'],NEIN=['Kommt noch.','Macht nichts.','Das kriegen wir.','Merk ich mir.'],WN=['Ehrlich ist gut.','Kein Problem.','Dafür bin ich da.'];
+const PAARE={'de-es':BANK};
+/* Stufe → Feld „level“ des Eingangs (Vertrag unverändert): Samen A1, Stamm A2, Krone B1, Blüte B2; ganz neu = A0 */
+const LEVEL=['A1','A2','B1','B2'];
+const CAPY=`<svg class="ein-capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><g class="kopf"><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/></g><path class="lider" d="M29.5 24 Q33 27 36.5 24 M43.5 24 Q47 27 50.5 24" stroke="#3d2b1f" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/><ellipse class="gaehn" cx="40" cy="39.5" rx="4" ry="4.6" fill="#6b4226"/></g><path class="arm2" d="M60 54 Q74 50 73 34" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><path class="arm" d="M61 52 Q70 38 60 22" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse class="pfote" cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><text class="zz" display="none" x="62" y="14" font-size="11" font-weight="800" fill="#56626b">z</text></svg>`;
+const STIL=`.ein #wer{width:112px;height:112px;margin:0 auto;padding:0;border:0;background:none;flex:none}
+.ein #wer.gross{width:168px;height:168px;margin-top:26px}
+.ein #wer svg{width:100%;height:100%;display:block;overflow:visible}
+.ein .sagt{text-align:center;font-size:1.22rem;font-weight:800;line-height:1.25;min-height:1.6em;text-wrap:balance}
+.ein .klein{text-align:center;color:var(--mut);font-size:.98rem;font-weight:700;text-wrap:balance}
+.ein .satz{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px 16px;text-align:center;display:grid;gap:6px}
+.ein .satz small{font-size:.9rem;color:var(--mut);font-weight:700}
+.ein .satz p{font-size:1.45rem;line-height:1.28;font-weight:600;text-wrap:balance}
+.ein .satz i{font-style:normal;display:inline-block;min-width:2.4em;border-bottom:3px solid var(--ink);line-height:1.1}
+.ein .satz i.da{color:var(--ok);border-color:var(--ok)}
+.ein .wahl{display:grid;gap:9px}
+.ein .wahl button{min-height:54px;padding:9px 18px;border-radius:17px;border:1.5px solid var(--line);background:#fff;font-weight:800;line-height:1.25;transition:background .15s,border-color .15s;animation:rein .25s both}
+.ein .wahl button[lang=es]{font-weight:600;font-size:1.12rem}
+.ein .wahl .ja{background:var(--btn);border-color:var(--ok)}
+.ein .wahl .nein{background:#f3efe9;color:var(--mut)}
+.ein .wahl .leise{background:none;border-color:transparent;min-height:46px;color:var(--mut)}
+.ein .wahl .haupt{background:var(--sun);border-color:var(--sun)}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+.ein .start{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:4px;text-align:center}
+.ein .start b{font-size:1.75rem;font-weight:900;line-height:1.15}
+.ein .zwei{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ein .schwebt{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.ein .ein-capy *{transform-box:view-box}
+.ein .kopf{transform-origin:40px 42px;transition:transform .35s}
+.ein .pfote{transform-origin:58px 66px;transition:transform .3s}
+.ein .zz{display:none}
+.ein .arm,.ein .arm2,.ein .gaehn,.ein .lider{opacity:0;transition:opacity .2s}
+.ein .nickt .kopf{animation:nick .36s ease-in-out 2}@keyframes nick{50%{transform:translateY(4px)}}
+.ein .gruebelt .kopf{transform:rotate(-7deg)}
+.ein .gruebelt .arm{opacity:1}
+.ein .gruebelt .pfote{animation:kratz .26s linear 5 forwards}@keyframes kratz{0%,100%{transform:translate(-1px,-46px)}50%{transform:translate(2px,-41px)}}
+.ein .gruesst .arm2{opacity:1}
+.ein .gruesst .kopf{transform:rotate(-5deg)}
+.ein .gruesst .pfote{animation:gruesst .5s ease-in-out 4 forwards}@keyframes gruesst{0%,100%{transform:translate(12px,-36px)}50%{transform:translate(18px,-33px)}}
+.ein .gaehnt .gaehn,.ein .gaehnt .lider{opacity:1}
+.ein .gaehnt .spk-capy-mouth,.ein .gaehnt .spk-capy-eyes{opacity:0}
+.ein .freut{animation:freut .5s cubic-bezier(.3,1.4,.5,1)}@keyframes freut{35%{transform:translateY(-14px)}}
+.ein{--mut:#56626b;--line:#cfe3d7;--btn:#c9ecd9;--sun:#ffd24a;--cyan:#1f93b0;--ok:#1f6b4b;--ink:#15163a;display:flex;flex-direction:column;gap:11px;flex:1}.ein button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.ein p{margin:0}.ein [lang=es]{font-family:Lora,Georgia,serif}
+@media(max-height:680px){.ein #wer{width:80px;height:80px}.ein #wer.gross{width:128px;height:128px;margin-top:6px}.ein{gap:8px}.ein .satz p{font-size:1.28rem}.ein .wahl button{min-height:49px}}
+@media (prefers-reduced-motion:reduce){.ein *{animation:none!important;transition:none!important}}`;
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,zieh=a=>a[Math.floor(Math.random()*a.length)],misch=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+function starte(el,melde,schon){
+if(!document.getElementById('ein-stil')){const s=document.createElement('style');s.id='ein-stil';s.textContent=STIL;document.head.append(s)}
+el.innerHTML='<div class="ein"><button type="button" id="wer" class="gross" aria-label="Spikiu"><div class="schwebt" style="height:100%">'+CAPY+'</div></button><div id="ein-b" style="display:contents" aria-live="polite"></div></div>';
+const W=el.firstChild,$=i=>W.querySelector('#'+i),B=$('ein-b'),er=$('wer').querySelector('svg');
+if(window.spkCapyAlive)spkCapyAlive(er,{tapTarget:$('wer')});
+let mT;function mimik(m,ms=1300){er.classList.remove('nickt','gruebelt','gruesst','gaehnt');$('wer').classList.remove('freut');clearTimeout(mT);void er.getBoundingClientRect();if(m==='freut')$('wer').classList.add('freut');else if(m)er.classList.add(m);mT=setTimeout(()=>er.classList.remove(m),ms)}
+$('wer').onclick=()=>mimik(zieh(['nickt','gruesst','gruebelt']),1800);
+let p,verlauf=[],benutzt=new Set(),start,letzteArt='',sperre=false,stelle=0,wo='anfang';
+const zeige=(html,gross)=>{$('wer').className=gross?'gross':'';B.innerHTML=html;el.scrollTop=0},an=(sel,f)=>B.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>f(b,i));
+/* 1 · Eine Frage zum Einstieg. Wer noch nie Spanisch gelernt hat, wird nicht geprüft. */
+function anfang(){sperre=false;wo='anfang';verlauf=[];mimik('gruesst',2100);
+ zeige(`<p class="sagt">¡Hola! Kannst du schon Spanisch?</p><div class="wahl"><button type="button">Noch gar nicht</button><button type="button">Ein bisschen</button><button type="button">Ja, schon ganz gut</button></div>`,1);
+ an('.wahl button',(b,i)=>{if(i===0)return ende(0,'neu');start=i===1?'bisschen':'gut';p=START[start].slice();benutzt=new Set();letzteArt='';verlauf=[];naechster()})}
+
+/* 2 · Vier bis sieben Sätze */
+function naechster(){sperre=false;wo='satz';const l=verlauf.length?naechsteStufe(p,l=>BANK.some(s=>s.l===l&&!benutzt.has(s.i))):ERSTER[start],frei=BANK.filter(s=>s.l===l&&!benutzt.has(s.i)),anders=frei.filter(s=>s.art!==letzteArt),s=zieh(anders.length?anders:frei);benutzt.add(s.i);letzteArt=s.art;
+ const n=verlauf.length,o=misch(s.o),es=s.art!=='V';
+ zeige(`<p class="sagt">${n===0?'Ich zeig dir ein paar Sätze.':s.art==='V'?'Was heißt das?':s.art==='A'?'Was sagst du?':'Was passt hier?'}</p><div class="satz"><small>${s.wo}</small><p lang="es">${s.es.replace('_','<i>&nbsp;</i>')}</p></div><div class="wahl">${o.map((x,i)=>`<button type="button"${es?' lang="es"':''} style="animation-delay:${i*40}ms">${x}</button>`).join('')}<button type="button" class="leise">Weiß ich nicht</button></div>`);
+ if(n===0)B.querySelector('.sagt').insertAdjacentHTML('beforeend',`<br><span class="klein">${s.art==='V'?'Was heißt das?':s.art==='A'?'Was sagst du?':'Was passt hier?'}</span>`);
+ an('.wahl button',(b,i)=>{if(sperre)return;sperre=true;const wie=i===3?'weissnicht':o[i]===s.o[0]?'ja':'nein',vor=p;p=lernt(p,s.l,wie);verlauf.push({s,wie,vor,gab:o[i]||''});
+  const alle=[...B.querySelectorAll('.wahl button')];if(wie==='nein')b.classList.add('nein');alle[o.indexOf(s.o[0])].classList.add('ja');
+  const lu=B.querySelector('.satz i');if(lu){lu.textContent=s.o[0];lu.className='da'}
+  B.querySelector('.sagt').textContent=zieh(wie==='ja'?JA:wie==='nein'?NEIN:WN);mimik(wie==='ja'?zieh(['nickt','freut']):wie==='nein'?'gruebelt':'nickt',900);
+  const nr=++stelle;setTimeout(()=>{if(nr!==stelle)return;fertig(p,verlauf.length)?denkt():naechster()},wie==='ja'?850:1700)})}
+function denkt(){const nr=++stelle;zeige('<p class="sagt">Moment …</p>',1);mimik('gruebelt',1500);setTimeout(()=>nr===stelle&&ende(ergebnis(p)),ruhig?300:1400)}
+
+/* 3 · Vorschlag, nicht Urteil: eine Stufe leichter oder schwerer geht immer */
+function ende(z,neu,selbst){++stelle;wo='ende';mimik('gruesst',2100);const r=ZIEL[z],ge=verlauf.filter(v=>v.wie==='ja').length;
+ zeige(`<p class="sagt">${neu?'Schön. Dann fangen wir ganz vorne an.':selbst?'Gern. Dann starten wir hier.':ge===0?'Dann fangen wir in Ruhe an.':'Hier fühlst du dich wohl:'}</p><div class="start"><b>${r.e} ${r.n}</b><span>${r.t}</span></div>
+ <div class="wahl"><button type="button" class="haupt" id="los">Passt, los geht’s</button></div>${neu?'':`<div class="wahl zwei"><button type="button" class="leise" id="leicht"${z===0?' disabled style="visibility:hidden"':''}>Lieber leichter</button><button type="button" class="leise" id="schwer"${z===3?' disabled style="visibility:hidden"':''}>Lieber schwerer</button></div>`}`,1);
+ if($('leicht'))$('leicht').onclick=()=>ende(z-1,0,1);if($('schwer'))$('schwer').onclick=()=>ende(z+1,0,1);
+ $('los').onclick=()=>melde(neu?'A0':LEVEL[z])}
+/* Zurück: nimmt die letzte Antwort zurück; am Anfang übernimmt der Eingang */
+function zurueck(){++stelle;if(wo==='anfang')return false;const v=verlauf.pop();if(!v){anfang();return true}p=v.vor;benutzt.delete(v.s.i);letzteArt='';naechster();return true}
+/* Kleine Lebenszeichen, wenn jemand überlegt */
+const puls=ruhig?0:setInterval(()=>{if(!W.isConnected)return clearInterval(puls);if(!document.hidden&&!sperre&&!er.classList.contains('gruebelt'))mimik(zieh(['nickt','gruebelt','gaehnt']),1500)},11000);
+/* Wer aus „Wofür?“ zurückkommt, sieht seinen Vorschlag wieder */
+if(schon)ende(Math.max(0,LEVEL.indexOf(schon)),schon==='A0'?'neu':'');else anfang();
+return{zurueck,ende(){++stelle;clearInterval(puls)}}}
+window.spikiuEinstufung={kann:(m,z)=>!!PAARE[m+'-'+z],starte};
+})();
+</script>
+<script>{
+const CAPY=`<svg class="ein-capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><g class="kopf"><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/></g><path class="lider" d="M29.5 24 Q33 27 36.5 24 M43.5 24 Q47 27 50.5 24" stroke="#3d2b1f" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/><ellipse class="gaehn" cx="40" cy="39.5" rx="4" ry="4.6" fill="#6b4226"/></g><path class="arm2" d="M60 54 Q74 50 73 34" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><path class="arm" d="M61 52 Q70 38 60 22" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse class="pfote" cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><text class="zz" display="none" x="62" y="14" font-size="11" font-weight="800" fill="#56626b">z</text></svg>`;
+/* ── DER PLAN: feste Regeln, keine KI. Der Kurs bleibt derselbe; Reihenfolge, Portion und Schwerpunkt ändern sich. ── */
+const LEK={cafe:['Im Café','En la cafetería'],restaurant:['Im Restaurant','En el restaurante'],einkaufen:['Einkaufen','De compras'],wegbeschreibung:['Nach dem Weg fragen','Preguntar el camino'],taxi:['Im Taxi','En el taxi'],familie:['Über die Familie','La familia'],hotel:['Im Hotel','En el hotel'],bahnhof:['Am Bahnhof','En la estación'],arzt:['Beim Arzt','En el médico'],wetter:['Über das Wetter','El tiempo']};
+const NORMAL=Object.keys(LEK);
+/* Kapitel einer Lektion mit Minuten (Richtwerte wie in tuerWege()) */
+const KAP={w:['Wörter',5],h:['Hören',4],g:['Geführtes Gespräch',10],s:['Selbst sprechen',10],a:['Aussprache',4],r:['Grammatik',6],l:['Lesen',12],p:['Spiel',4]};
+const ZWECK={
+ travel:{n:'Reisen',em:'✈️',bg:'#d3eef6',lek:['cafe','restaurant','taxi','hotel','bahnhof','wegbeschreibung','einkaufen','arzt','wetter','familie'],kap:'whgs',grund:'Für deine Reise kommen Café, Taxi und Hotel zuerst. Und viel Hören und Sprechen.'},
+ work:{n:'Arbeit',em:'💼',bg:'#ffd0b0',lek:['cafe','wetter','bahnhof','hotel','restaurant','taxi','wegbeschreibung','familie','einkaufen','arzt'],kap:'whgsr',grund:'Für die Arbeit kommen Smalltalk und Unterwegssein zuerst.'},
+ exam:{n:'Prüfung',em:'📝',bg:'#ffe08a',lek:NORMAL,kap:'wrhlgsa',grund:'Für die Prüfung gehören Grammatik und Lesen in jede Lektion.'},
+ family:{n:'Familie',em:'👪',bg:'#f7bcd8',lek:['familie','cafe','restaurant','wetter','einkaufen','arzt','wegbeschreibung','taxi','bahnhof','hotel'],kap:'whgsa',grund:'Für die Familie kommen Gespräche über Menschen und Essen ganz früh.'},
+ study:{n:'Studium',em:'🎓',bg:'#cdbdf2',lek:['cafe','wegbeschreibung','einkaufen','bahnhof','arzt','restaurant','wetter','familie','taxi','hotel'],kap:'wrhlgs',grund:'Fürs Studium kommt mehr Grammatik und Lesen dazu.'},
+ interest:{n:'Neugier',em:'✨',bg:'#c7e89a',lek:NORMAL,kap:'whlgp',grund:'Aus Neugier: viel Geschichte, viel Spiel.'},
+ daily:{n:'Alltag',em:'☕',bg:'#ffb27a',lek:['einkaufen','cafe','arzt','wegbeschreibung','restaurant','wetter','familie','taxi','bahnhof','hotel'],kap:'whgsp',grund:'Für den Alltag kommen Einkaufen, Café und Arzt zuerst.'}};
+const TERMIN={bald:['In ein paar Wochen','🗓️','#ffd0b0',20],monate:['In ein paar Monaten','🌤️','#ffe08a',60],kein:['Kein Termin','🌿','#c7e89a',0]};
+const STUFE=[['🌱','Samen'],['🌿','Stamm'],['🌳','Krone'],['🌸','Blüte']];
+function reihenfolge(a){ /* mehrere Zwecke: was überall weit vorne steht, kommt zuerst */
+ if(a.stufe>=2)return NORMAL.slice();   // Krone und Blüte erzählen eine fortlaufende Geschichte
+ const Z=a.zweck.length?a.zweck.map(z=>ZWECK[z].lek):[NORMAL],r=t=>Z.reduce((s,l)=>s+l.indexOf(t),0);
+ const L=NORMAL.slice().sort((x,y)=>r(x)-r(y)||NORMAL.indexOf(x)-NORMAL.indexOf(y));
+ return a.neu?['cafe',...L.filter(t=>t!=='cafe')]:L}   // wer bei null anfängt, begrüßt und bestellt zuerst
+function kapitel(a){ /* Schwerpunkt zuerst; mit nahem Termin fällt der Rest weg, sonst kommt er danach */
+ const kern=[];(a.zweck.length?a.zweck:['']).forEach(z=>[...(z?ZWECK[z].kap:'whgsarlp')].forEach(k=>kern.includes(k)||kern.push(k)));
+ const nat='whgsarlp',voll=[...nat].filter(k=>!kern.includes(k));
+ const ord=k=>kern.sort((x,y)=>nat.indexOf(x)-nat.indexOf(y));
+ const vorne=a.zweck.some(z=>z==='exam'||z==='study')?kern.sort((x,y)=>'wrhglsap'.indexOf(x)-'wrhglsap'.indexOf(y)):ord();
+ return{kern:vorne,rest:a.termin==='bald'?[]:voll,weg:a.termin==='bald'?voll:[]}}
+/* Portionen: so voll wie die Zeit reicht. Was länger dauert, wird in Teile geschnitten (die Räume merken sich die Stelle). */
+function portionen(a){const K=kapitel(a),P=[];let p=null;
+ for(const t of reihenfolge(a))for(const k of[...K.kern,...K.rest]){const m=KAP[k][1],teile=Math.max(1,Math.round(m/a.zeit+.2)),je=Math.round(m/teile);
+  for(let i=0;i<teile;i++){const x={t,k,min:je,teil:teile>1?[i+1,teile]:0};if(!p||p.min+je>a.zeit*1.2){p={min:0,x:[]};P.push(p)}p.x.push(x);p.min+=je}}
+ return P}
+function plan(a){const P=portionen(a),K=kapitel(a),L=reihenfolge(a),max=TERMIN[a.termin][3],fertig=t=>P.reduce((e,p,i)=>p.x.some(x=>x.t===t)?i+1:e,0);
+ const drin=max?L.filter(t=>fertig(t)<=max):L;return{P,K,L,drin,erste:fertig(L[0]),max}}
+
+const $=i=>document.getElementById(i),M=$('m'),es=t=>`<span lang="es">${t}</span>`;
+let a={stufe:0,neu:false,level:null,zweck:[],zeit:0,termin:''},schritt=0,test=null,nr=0,erledigt=new Set();
+const spk=(m,k)=>{const h=`<button class="er${k?' k':''}" id="er" aria-label="Spikiu"><div class="schwebt" style="height:100%">${CAPY}</div></button>`;setTimeout(()=>{const s=$('er')&&$('er').querySelector('svg');if(!s)return;spkCapyAlive(s,{tapTarget:$('er')});const g=(x,t)=>{s.classList.remove('nickt','gruesst','gruebelt');void s.getBoundingClientRect();s.classList.add(x);setTimeout(()=>s.classList.remove(x),t)};if(m)g(m,2000);$('er').onclick=()=>g('gruesst',2000)});return h};
+const und=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' und '+l.at(-1);
+const auf=(sel,f)=>M.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b.dataset.v,b));
+function zeig(n){schritt=n;if(test){test.ende();test=null}scrollTo(0,0);$('zur').style.visibility=n?'visible':'hidden';$('dots').innerHTML=[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('');SEITE[n]()}
+const SEITE=[
+/* 0 · Versprechen */
+()=>{M.innerHTML=spk('gruesst')+`<h1>Gib mir zwei Minuten, dann mach ich dir deinen Plan.</h1><p class="weil">Spanisch, so wie es in dein Leben passt.</p><div class="unten"><button class="haupt" id="los">Los geht’s</button><button class="still" id="ab">Ohne Einstufung testen</button></div>`;
+ $('los').onclick=()=>zeig(1);$('ab').onclick=()=>{a.level=a.level||'A1';stufeAus(a.level);zeig(2)}},
+/* 1 · Einstufung aus der App */
+()=>{M.innerHTML='<div id="t" style="display:flex;flex:1"></div>';test=spikiuEinstufung.starte($('t'),l=>{a.level=l;stufeAus(l);zeig(2)},a.level)},
+/* 2 · Wofür */
+()=>{M.innerHTML=spk('nickt',1)+`<h1>Wofür lernst du?</h1><p class="weil">Damit das Wichtige zuerst kommt. Gern mehrere.</p><div class="gitter">${Object.entries(ZWECK).map(([k,z])=>`<button data-v="${k}" class="${a.zweck.includes(k)?'sel':''}" aria-pressed="${a.zweck.includes(k)}"><i style="background:${z.bg}">${z.em}</i>${z.n}</button>`).join('')}</div><div class="unten"><button class="haupt" id="los">Weiter</button></div>`;
+ auf('.gitter button',(v,b)=>{const i=a.zweck.indexOf(v);i<0?a.zweck.push(v):a.zweck.splice(i,1);b.classList.toggle('sel',i<0);b.setAttribute('aria-pressed',i<0)});$('los').onclick=()=>zeig(3)},
+/* 3 · Zeit */
+()=>{M.innerHTML=spk('nickt',1)+`<h1>Wie viel Zeit hast du an einem guten Tag?</h1><p class="weil">Daraus schneide ich deine Portionen.</p><div class="reihe">${[[5,'☕','#ffe08a','5 Minuten','Ein Kaffee lang'],[15,'🚌','#d3eef6','15 Minuten','Eine Busfahrt'],[30,'🛋️','#cdbdf2','30 Minuten','In Ruhe auf dem Sofa']].map(z=>`<button data-v="${z[0]}" class="${a.zeit===z[0]?'sel':''}"><i style="background:${z[2]}">${z[1]}</i><span>${z[3]}<small>${z[4]}</small></span></button>`).join('')}</div>`;
+ auf('.reihe button',v=>{a.zeit=+v;zeig(4)})},
+/* 4 · Termin */
+()=>{M.innerHTML=spk('nickt',1)+`<h1>Gibt es einen Termin?</h1><p class="weil">Dann weiß ich, was warten kann.</p><div class="reihe">${Object.entries(TERMIN).map(([k,t])=>`<button data-v="${k}" class="${a.termin===k?'sel':''}"><i style="background:${t[2]}">${t[1]}</i><span>${t[0]}<small>${{bald:'Eine Reise, eine Prüfung …',monate:'Genug Zeit für alles',kein:'Ich lerne in meinem Tempo'}[k]}</small></span></button>`).join('')}</div>`;
+ auf('.reihe button',v=>{a.termin=v;erledigt=new Set();nr=0;zeig(5)})},
+/* 5 · Der Plan */
+()=>{const r=plan(a),[e,n]=STUFE[a.stufe],zw=a.zweck.map(z=>ZWECK[z].n),erst=r.L.slice(0,3).map(t=>LEK[t][0]),G=[];
+ if(a.stufe>=2)G.push(['📖',`In der Stufe ${n} erzählt dein Kurs eine Geschichte. Darum bleibt die Reihenfolge.`]);
+ else if(a.zweck.length)G.push([ZWECK[a.zweck[0]].em,a.zweck.length===1?ZWECK[a.zweck[0]].grund:`Du hast mehrere Ziele. Was für alle wichtig ist, kommt zuerst: ${und(erst.map(x=>`„${x}“`))}.`]);
+ else G.push(['🧭','Ohne festes Ziel gehst du Lektion für Lektion.']);
+ G.push(['🎯',r.K.weg.length?`Im Mittelpunkt: ${und(r.K.kern.map(k=>KAP[k][0]))}. Warten kann: ${und(r.K.weg.map(k=>KAP[k][0]))}.`:r.K.rest.length?`Jede Lektion beginnt mit dem, was du brauchst. Danach kommt der Rest.`:'Du machst jede Lektion ganz.']);
+ G.push(['🌿','Du verpasst nichts. Machst du Pause, geht es bei der nächsten Portion weiter.']);
+ M.innerHTML=spk('gruesst',1)+`<h1>Fertig. Das ist dein Plan.</h1><div class="fuer"><span>${e} ${n}</span>${zw.map(x=>`<span>${x}</span>`).join('')}<span>${a.zeit} Minuten</span><span>${TERMIN[a.termin][0]}</span></div>
+ ${portion(r.P[0],'Deine erste Portion',0)}<button class="haupt" id="los">Damit anfangen</button>
+ <div class="block"><h2>Warum so?</h2><ul>${G.map(g=>`<li><span>${g[0]}</span><span>${g[1]}</span></li>`).join('')}</ul></div>
+ <div class="block"><h2>Deine Lektionen</h2><ul class="lek">${r.L.map((t,i)=>`${r.max&&i===r.drin.length&&i<10?`<li class="grenze">Bis hierhin kommst du ungefähr bis zu deinem Termin, wenn du fünfmal die Woche eine Portion machst. Der Rest läuft dir nicht weg.</li>`:''}<li class="${r.max&&i>=r.drin.length?'nach':''}"><span>${LEK[t][0]}<br><small lang="es">${LEK[t][1]}</small></span></li>`).join('')}${r.max&&r.drin.length===10?'<li class="grenze">Das schaffst du ungefähr bis zu deinem Termin, wenn du fünfmal die Woche eine Portion machst.</li>':''}</ul></div>
+ <button class="still" id="ander">Etwas ändern</button>`;$('los').onclick=()=>zeig(6);$('ander').onclick=()=>zeig(2)},
+/* 6 · So sieht „Mein Kurs“ danach aus */
+()=>{heute()}];
+function portion(p,titel,tippbar){return `<div class="portion"><h2>${titel}<span>${p.min} Min.</span></h2>${p.x.map((x,i)=>`<${tippbar?'button':'div'} class="schritt${tippbar&&erledigt.has(i)?' da':''}" data-v="${i}">${tippbar?'<i>✓</i>':''}<span>${KAP[x.k][0]}${x.teil?`, Teil ${x.teil[0]} von ${x.teil[1]}`:''}<small>${LEK[x.t][0]}</small></span><b>${x.min} Min.</b></${tippbar?'button':'div'}>`).join('')}</div>`}
+function heute(gruss){$('dots').innerHTML='';const r=plan(a),p=r.P[Math.min(nr,r.P.length-1)],zu=erledigt.size===p.x.length;
+ M.innerHTML=spk(zu?'gruesst':gruss?'gruesst':'',1)+`<h1>${gruss||(zu?'Schön. Das war’s für heute.':'Mein Kurs')}</h1>${portion(p,'Heute',1)}
+ ${zu?`<button class="haupt" id="noch">Noch eine Portion</button><p class="weil">Oder bis zum nächsten Mal.</p>`:''}
+ <div class="block"><h2>Danach</h2><ul>${r.P.slice(nr+1,nr+4).map(q=>`<li><span>·</span><span>${q.x.map(x=>KAP[x.k][0]+(x.teil?` ${x.teil[0]}/${x.teil[1]}`:'')).join(', ')} <small style="color:var(--mut);white-space:nowrap">${q.min} Min.</small></span></li>`).join('')}</ul></div>
+ <div class="proto"><span>Nur im Prototyp: Tipp die Schritte an, als hättest du sie gemacht. In der App öffnet sich dort der echte Raum.</span><button id="pause">Drei Tage Pause machen</button><button id="neu">Neuen Plan machen</button></div>`;
+ auf('.schritt',v=>{const y=scrollY;erledigt.has(+v)?erledigt.delete(+v):erledigt.add(+v);heute();scrollTo(0,y)});
+ if($('noch'))$('noch').onclick=()=>{nr++;erledigt=new Set();heute();scrollTo(0,0)};
+ $('pause').onclick=()=>{if(zu){nr++;erledigt=new Set()}heute('Schön, dass du da bist. Hier geht’s weiter.');scrollTo(0,0)};
+ $('neu').onclick=()=>{a={stufe:0,neu:false,level:null,zweck:[],zeit:0,termin:''};zeig(0)}}
+function stufeAus(l){a.neu=l==='A0';a.stufe=Math.max(0,['A1','A2','B1','B2'].indexOf(l))}
+$('zur').onclick=()=>{if(test&&test.zurueck())return;zeig(Math.max(0,schritt-1))};
+zeig(0);
+}</script></body></html>
