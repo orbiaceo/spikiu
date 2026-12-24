@@ -60,7 +60,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 .oben{display:flex;align-items:flex-end;justify-content:space-between;margin-top:-62px;flex:none}
 #gross{width:128px;height:128px;margin-inline:auto;border:0;background:none;padding:0}
 .oben .r{width:48px;height:48px;border-radius:50%;border:0;background:none;font-size:24px;margin-bottom:14px}
-.rolle{overflow-y:auto;padding:4px 2px 2px;display:grid;gap:12px}
+.rolle{grid-auto-rows:max-content;overflow-y:auto;padding:4px 2px 2px;display:grid;gap:12px}
 #blase{background:#fff;border-radius:20px;padding:14px 18px;font-size:19px;line-height:1.38;font-weight:700;text-align:center;min-height:56px;text-wrap:balance}
 #blase [lang=es]{font-size:1.04em}
 #neben{text-align:center;color:var(--mut);font-size:15px;min-height:1.4em}
@@ -82,7 +82,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 #rolle button{font:800 16px Nunito,sans-serif}
 .bei{display:flex;flex-wrap:wrap;gap:8px}.bei button{border:0;background:var(--btn);border-radius:14px;min-height:44px;padding:6px 14px;font-weight:700}
 #blatt.sucht{align-self:flex-start;height:100%;max-height:none;border-radius:0}.sucht .oben{margin-top:8px}.sucht #gross{width:84px;height:84px}.sucht #blase,.sucht #neben,.sucht #opt{display:none}.sucht .rolle{align-content:start;padding-top:12px}
-#blatt:not(.fragt) #frag{display:none}
+#blatt:not(.fragt):not(.sucht) #frag{display:none}
 .zf{border-top:1.5px solid var(--line);padding-top:12px}.zf div{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:18px;font-weight:600}.zf .da{background:var(--sun);border-radius:6px;padding-inline:6px;margin-inline:-6px;justify-self:start}
 @media(max-height:760px){#los{width:calc(100% - 100px)}}
 @media(max-height:660px){#opt button{min-height:46px;padding-block:5px}#blase{font-size:17px;padding-block:10px}}
@@ -91,7 +91,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 <div id="huelle" hidden><section id="blatt" role="dialog" aria-modal="true" aria-label="Spikiu hilft">
  <div class="oben"><button class="r" id="zurueck" aria-label="Eine Frage zurück">‹</button><button id="gross" aria-label="Spikiu kraulen"></button><button class="r" id="zu" aria-label="Schließen">×</button></div>
  <div class="rolle"><p id="blase" aria-live="polite"></p><p id="neben"></p><div id="opt"></div>
- <form id="frag" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Frag mich: ser oder estar?" aria-label="Frag Spikiu"><button aria-label="Suchen"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form><div id="treffer" aria-live="polite"></div></div>
+ <form id="frag" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ein Wort oder ein Thema" aria-label="Frag Spikiu"><button aria-label="Suchen"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form><div id="treffer" aria-live="polite"></div></div>
 </section></div>
 <script>/* ── SPIKIU · CAPY VIVO (wiederverwendbarer Helfer) ──────────────────
    Macht ein bereits gerendertes Capy-<svg> lebendig — ohne Abhängigkeiten,
@@ -429,7 +429,7 @@ function leer(){clearTimeout(i1);clearTimeout(i2);$('neben').textContent='';
 function sprich(html,m){clearInterval(tT);mimik(m);const b=$('blase');b.innerHTML=html;if(ruhig)return;
  const w=[];(function f(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const p=document.createDocumentFragment();c.data.split(/(\s+)/).forEach(s=>{if(s.trim()){const e=document.createElement('span');e.textContent=s;e.style.opacity=0;w.push(e);p.append(e)}else p.append(s)});c.replaceWith(p)}else f(c)})})(b);
  let i=0;spkCapySpeak(gross,true);tT=setInterval(()=>{if(i<w.length)w[i++].style.opacity=1;else{clearInterval(tT);spkCapySpeak(gross,false)}},75)}
-function frage(html,opts,m){$('blatt').classList.remove('sucht','fragt');$('treffer').innerHTML='';sprich(html,m);leer();$('opt').innerHTML=opts.map((o,i)=>`<button class="${o.c||''}" style="animation-delay:${i*45}ms"><span>${o.t}</span>${o.e?es(o.e):''}</button>`).join('');
+function frage(html,opts,m){$('blatt').classList.remove('sucht','fragt');$('q').placeholder='Ein Wort oder ein Thema';$('treffer').innerHTML='';sprich(html,m);leer();$('opt').innerHTML=opts.map((o,i)=>`<button class="${o.c||''}" style="animation-delay:${i*45}ms"><span>${o.t}</span>${o.e?es(o.e):''}</button>`).join('');
  [...$('opt').children].forEach((b,i)=>b.onclick=opts[i].f);document.querySelector('.rolle').scrollTop=0}
 
 /* ── Der Baum ── */
@@ -439,7 +439,7 @@ const HIER='9.1',NAH={la:`${es('las gafas')} ist im Spanischen Mehrzahl.`,les:`$
 function startHaus(){besuche++;const g=letzterRaum?`Na, wie war’s? Und was jetzt?`:besuche%4===0?sag('witz'):sag('haus');letzterRaum=null;vonZiel=false;$('q').value='';
  frage(g,[{t:'Gib mir einen Tipp',c:'hier',f:()=>geh(zeit)},
   {t:'Da weitermachen',e:zuletzt?'':'lo, la, le',f:()=>{schliess();zuletzt?raum([zuletzt]):uebung()}},
-  {t:'Ich verstehe etwas nicht',f:()=>geh(alle)}],'gruebelt');
+  {t:'Ich verstehe etwas nicht',f:()=>geh(()=>baum())}],'gruebelt');
  $('blatt').classList.add('fragt');if(zuletzt)$('opt').children[1].insertAdjacentHTML('beforeend',`<small>${Z[zuletzt][0]}</small>`)}
 function zeit(){frage(sag('zeit'),Object.keys(ZEIT).map(z=>({t:ZEIT[z],f:()=>geh(()=>lust(z))})),'nickt')}
 function lust(z){frage(sag('lust'),[...Object.keys(LUST).map(l=>({t:LUST[l],f:()=>geh(()=>tipp(z,l))})),
@@ -561,7 +561,7 @@ function muster(id,sagt,alle){gewesen[id]=1;const n=alle.find(e=>e.id!==id&&e.p>
  $('neben').textContent='Ich schaue nur auf diese Stelle, nicht auf den ganzen Satz.'}
 
 /* ── Antworten ── */
-function nochmal(){$('q').value='';$('q').focus();zeige()}
+function nochmal(){$('q').value='';zeige();$('q').focus()}
 function form(k){const {f,l}=FORM[k],g={};l.forEach(([v,z,i])=>{const s=z+i;(g[s]=g[s]||{z,i,v:[]}).v.push(v)});
  const vs=[...new Set(l.map(x=>x[0]))],id=verbAbschnitt(vs[0],l[0][1]);
  frage(`${es(f)} ist ${Object.values(g).map(x=>`${es(WER[x.i])} im ${ZF[x.z]} von ${x.v.map(v=>`${es(v.inf)} (${v.de})`).join(' und ')}`).join(', oder ')}.${vs.length>1?' Ja, wirklich dasselbe Wort.':''}`,
@@ -591,7 +591,7 @@ HILFE.forEach((h,i)=>ZIEL['hilfe-'+i]={n:h[0],s:'Hilfe zur App',auf:regAuf('hilf
 
 /* Nur Stichwörter: ohne Füllwörter, Zahlen, Mailadressen und (im spanischen Satz) Namen */
 function stichwort(text){let t=text.replace(/\S+@\S+/g,' ');if(!/[äöüß]/i.test(t)&&!norm(t).split(' ').some(w=>DEUTSCH.has(w)))t=t.replace(/(?<=\p{L},? )\p{Lu}\p{L}+/gu,' ');
- const w=norm(t).replace(/\d+/g,'').split(' ').filter(Boolean),k=w.filter(x=>!STOPP.has(x));return[...new Set(k.length?k:w)].slice(0,7).join(' ')}
+ const w=norm(t).replace(/\d+/g,'').split(' ').filter(Boolean),k=deutsch(text)?inhalt(text):w.filter(x=>!STOPP.has(x));return[...new Set(k.length?k:w)].slice(0,7).join(' ')}
 /* Dieselbe Frage, auch mit Tippfehler oder anderer Endung */
 function kenne(k){if(!k)return null;if(G.l[k])return k;const a=k.split(' ');return Object.keys(G.l).find(x=>{const b=x.split(' ');return a.length===b.length&&a.every(p=>b.some(q=>p===q||p.length>3&&nah(p,q)>=4))&&b.every(q=>a.some(p=>p===q||q.length>3&&nah(p,q)>=4))})||null}
 const stand=z=>z.nein>=RAUS&&z.nein>z.ja?'raus':z.ja>=FEST&&z.ja>=3*z.nein?'fest':'neu',wert=z=>(z.ja+1)/(z.ja+z.nein+2);
@@ -599,7 +599,7 @@ const beste=k=>k&&G.l[k]?G.l[k].filter(z=>stand(z)!=='raus').sort((a,b)=>wert(b)
 
 /* Leo, 24.12.: keine KI für Gratis-User. Gelerntes hilft allen, gezählt wird nur Premium */
 let premium=true;
-function weissNicht(){sucheZu();geh(()=>frage('Das weiß ich noch nicht. Aber ich kenn mich hier aus.',[{t:'Themen zeigen',c:'hier',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'))}
+function weissNicht(){sucheZu();geh(()=>frage('Das weiß ich noch nicht. Aber ich kenn mich hier aus.',[{t:'Themen zeigen',c:'hier',f:()=>geh(regel)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'))}
 let offen=null,denkt=0,stopp=null,KI=null;
 const holeKI=()=>KI=KI||(window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null));holeKI();
 function auftrag(text,nicht){return `Du bist der Wegweiser einer Lern-App für Deutsche, die Spanisch lernen (A1 bis A2). Du beantwortest nichts. Du ordnest die Eingabe nur EINEM Inhalt aus der Liste zu, der dem Lernenden am besten weiterhilft.
@@ -617,7 +617,7 @@ Eingabe: ${JSON.stringify(text.slice(0,200))}`}
 const DENK=['Moment. Da muss ich nachdenken.','Hm. Das ist neu. Ich überlege kurz.','Gute Frage. Gib mir einen Augenblick.'];
 async function nachdenken(text,nicht=[]){if(!premium)return weissNicht();const nr=++denkt,k=kenne(stichwort(text))||stichwort(text);sucheZu();stopp=new AbortController();
  frage(DENK[nr%3],[{t:'Abbrechen',c:'leise',f:()=>{denkt++;stopp.abort();weg=[];geh(start)}}]);clearTimeout(i1);clearTimeout(i2);mimik('gruebelt',0);
- const aus=t=>frage(t,[{t:'Nochmal versuchen',c:'hier',f:()=>nachdenken(text,nicht)},{t:'Themen zeigen',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)}],'schuettelt');
+ const aus=t=>frage(t,[{t:'Nochmal versuchen',c:'hier',f:()=>nachdenken(text,nicht)},{t:'Themen zeigen',f:()=>geh(regel)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)}],'schuettelt');
  const ki=await Promise.race([holeKI(),new Promise(r=>setTimeout(()=>r(null),15000))]);if(nr!==denkt)return;
  if(!ki){KI=null;return aus('Nachdenken geht gerade nicht. Was ich schon weiß, kann ich trotzdem.')}
  let z;try{const r=await ki.json(auftrag(text,nicht),{modelTier:'default',signal:stopp.signal,cache:false});z=r&&typeof r==='object'?r.ziel:undefined}
@@ -628,7 +628,7 @@ async function nachdenken(text,nicht=[]){if(!premium)return weissNicht();const n
 
 /* Antwort aus dem Gedächtnis oder frisch nachgedacht */
 function gelernt(k,e,text,neu){if(!neu){G.frei++;sichern()}
- if(e.z===null)return geh(()=>frage(neu?'Dazu steht bei uns nichts. Das merk ich mir.':'Das wurde ich schon mal gefragt. Dazu steht bei uns nichts.',[{t:'Themen zeigen',c:'hier',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'));
+ if(e.z===null)return geh(()=>frage(neu?'Dazu steht bei uns nichts. Das merk ich mir.':'Das wurde ich schon mal gefragt. Dazu steht bei uns nichts.',[{t:'Themen zeigen',c:'hier',f:()=>geh(regel)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'));
  offen=premium?{k,e,text}:null;
  geh(()=>{ZIEL[e.z].auf(/^\d/.test(e.z)?`${neu?'Ich glaube, das ist es:':'Das hat mich schon mal jemand gefragt:'} ${ZIEL[e.z].n}.`:undefined);if(premium){const b=document.createElement('button');b.className='leise';b.innerHTML='<span>Das war’s nicht</span>';b.onclick=()=>falscheTuer(k,e,text);$('opt').append(b)}})}
 /* HINSCHAUEN statt fragen (Leo, 24.12.: „Ja, beobachten.“). Was danach passiert, zählt, je User einmal:
@@ -651,10 +651,54 @@ function gedaechtnis(){ort='haus';scrollTo(0,0);const K=Object.keys(G.l),n=G.ki+
  +(K.length?`<p class="de">Spikiu schaut, ob es geholfen hat. Deine Spur zählt einmal. Mit den Knöpfen spielst du andere User.</p><div class="merk">${K.flatMap(k=>G.l[k].map((z,i)=>`<div class="${stand(z)}"><b>${k}</b><span>${z.z===null?'steht nicht bei uns':ZIEL[z.z].n}</span><small>${z.z===null?'keine KI mehr nötig':{neu:'noch unsicher',fest:'sitzt',raus:'rausgeflogen'}[stand(z)]}</small>${z.z===null?'':`<p><button data-g="${k}|${i}|ja">Half ${z.ja}</button><button data-g="${k}|${i}|nein">Half nicht ${z.nein}</button></p>${z.spur?`<small class="spur">Deine Spur: ${z.spur}</small>`:''}`}</div>`)).join('')}</div><button class="neben" data-leer>Alles vergessen</button>`
  :`<div class="karte"><p>Noch leer. Frag Spikiu etwas, das er nicht kennt, zum Beispiel ${es('Creo que no')}.</p></div>`)}
 
+/* ── LANGE FRAGEN (Leo, 24.12.: „komplexe Fragen … dann wird die Suchmaschine das Wort verstehen suchen. Das geht nicht.“) ──
+   Lange deutsche Fragen beantwortet Spikiu NIE direkt: Er fischt Themenwörter heraus und fragt nach. Ohne Thema kommt der Baum. */
+const EGAL=new Set(norm('verstehe verstehen verstanden versteht versteh kapiere kapier klar unklar hier dort einfach helfen hilf hilfe helft problem probleme schwierigkeiten kompliziert komplizierte schwer schwierig schlimm lehrer lehrerin wissen weiß weißt komme kommt kommen anders muss müssen musst will wollen wollte würde habe haben hat hatte hast machen mache macht gemacht beiden beide kleinen kleine kleiner großen dass so sehr immer wieder manchmal oft nie finde finden findet lernen lerne gelernt übung übungen aufgabe aufgaben satz sätze wort wörter wörtern sprechen spreche spricht sprachen spanische spanischer frage fragen antwort antworten werden wird aber wenn weil als dann doch schon nur noch mal ganz gar nehmen nehme nimmt nutzen verwenden verwendet setzen setze kommt steht stehen sagt gesagt sagen meint meinen gemeint falsch richtig fehler regel regeln thema themen sache sachen ding dinge etwas nichts alles viel viele mehr ohne über unter vor nach aus bei bis für wegen durch gegen seit dieser diese dieses diesen jener welche welcher welches welchen wer wen wem wessen ihr ihm ihn ihnen uns euch unser wir er sie man mir mich dir dich sich selbst kein keine keinen keinem nein ja hallo danke zeit gut besser genau eigentlich gerne gern brauche brauchen heute vergessen erkläre erklärst erklärt aufgeben tun tue tut gibt geben gehen geht würdest könntest könnte sollte darf dürfen denke denken glaube ob damit dabei davon dazu darum deshalb deswegen worum wofür wozu womit mein meine meinem meinen dein deine sein seine benutzen gebrauchen unterschiede form formen app sprache deutsche deutschen englisch').split(' '));
+const deutsch=t=>/[äöüß]/i.test(t)||norm(t).split(' ').some(w=>DEUTSCH.has(w));
+const UEBERSETZ=/^(was|wie) (heißt|heisst|bedeutet|sagt man|sage ich|sag ich)( (der|die|das|ein|eine|den|zu))?( [\p{L}-]+){1,2}( auf (spanisch|deutsch))?\s*\??$/iu;
+function istLang(t){const n=norm(t).split(' ').length;return deutsch(t)&&!UEBERSETZ.test(t.trim())&&(n>=5||n>=3&&/versteh|kapier|helf|hilf|problem|wei(ß|ss) nicht|klar|schwer/i.test(t))}
+const inhalt=t=>[...new Set(norm(t).split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOPP.has(w)&&!EGAL.has(w)&&!ARTIKEL.has(w)))];
+/* Umschreibungen, die kein einzelnes Wort verrät */
+const UMSCHREIBT=[[/klein\S* w[öo]rt\S*.*verb/i,['9.1','9.2','9.3']],[/(beiden|zwei|verschiedenen) vergangenheit/i,['11.5','11.6']],[/verb\S*.*(endung|form)|endung\S*.*verb/i,['5.1','5.2','5.3']],[/(mir|mich) (ist )?(kalt|warm|hei(ß|ss))|(kalt|warm|hei(ß|ss)) ist|hunger|durst|jahre alt|wie alt/i,['5.3']],[/w[öo]rter.*reihenfolge|reihenfolge.*w[öo]rter|satzbau|wortstellung/i,['9.3','3.2']]];
+function themen(t){const P={},sig={},dazu=(e,p,w)=>{const k=e.typ+e.titel;(P[k]=P[k]||{e,p:0}).p+=p;sig[k]=sig[k]||w},W=inhalt(t),gr=id=>REG.find(e=>e.typ==='gram'&&e.neben==='Gramática '+id),roh=w=>(t.match(/[\p{L}]+/gu)||[]).find(x=>norm(x)===w)||w;
+ for(const [re,ids] of UMSCHREIBT)if(re.test(t))ids.forEach(id=>gr(id)&&dazu(gr(id),22,''));
+ const uebersetzen=/wie (sag|heiß|heiss|nenn)|wort für|übersetz/i.test(t);
+ for(const w of W){const H=[];for(const e of REG){if(!/gram|lage|hilfe/.test(e.typ)&&!(uebersetzen&&e.typ==='wort'))continue;let b=0;
+   for(const x of e.terme)for(const y of x){const n=w===y?10:w.length>3&&y.startsWith(w)||y.length>6&&w.startsWith(y)||y.length>3&&w.startsWith(y)&&w.length-y.length<3?7:w.length>6&&y.length>6&&abstand(w,y)<2?5:0;if(n&&!(e.typ==='wort'&&n<7))b=Math.max(b,n+(x.length===1?1:0))}
+   if(b)H.push([e,b])}
+  H.forEach(([e,b])=>dazu(e,b/Math.sqrt(Math.max(1,H.length/3)),roh(w)));
+  if(FORM[w]&&!KURZ.has(w)&&w.length>2){const [v,z]=FORM[w].l[0],e=gr(verbAbschnitt(v,z));if(e)dazu(e,9,roh(w))}}
+ const L=Object.values(P).sort((a,b)=>b.p-a.p);return L.filter(x=>x.p>=L[0].p*.6&&x.p>=4).slice(0,6).map(x=>({...x.e,sig:sig[x.e.typ+x.e.titel]}))}
+
+function lange(t){const L=themen(t),nein={t:'Nein, etwas anderes',c:'leise',f:()=>geh(()=>baum(t))};sucheZu();
+ const k=kenne(stichwort(t)),e=beste(k);if(e&&e.z!==null)return gelernt(k,e,t);
+ if(/(diese|die|der|dieser) (übung|uebung|aufgabe)|(übung|uebung|aufgabe) (hier|nicht)/i.test(t)&&!L.length)return geh(()=>dieUebung(t));
+ if(!L.length){const mut=/aufgeben|schaff\S*.*nicht|zu schwer|verzweifel|so schwer|keine lust/i.test(t);return geh(()=>baum(t,mut?'Das kenn ich. Machen wir es klein.':'Das war mir zu lang.'))}
+ const s=L[0].sig,gleich=s&&L.every(x=>x.sig===s);
+ geh(()=>L.length===1?frage(`Geht es um „${L[0].titel}“?`,[{t:'Ja, genau',c:'hier',f:()=>geh(L[0].auf)},nein],'gruebelt')
+  :frage(gleich?`Ich lese „${esc(s)}“. Was davon?`:'Geht es um eins davon?',[...L.map(x=>({t:x.titel,f:()=>geh(x.auf)})),nein],'gruebelt'))}
+function dieUebung(t){ort==='uebung'?frage(`Meinst du die Übung hier? Da geht es um ${es('lo, la, le')}.`,[{t:'Ja, genau die',c:'hier',f:()=>geh(()=>thema(HIER))},{t:'Nein, etwas anderes',c:'leise',f:()=>geh(()=>baum(t))}],'gruebelt')
+ :frage('Geh in die Übung und tipp mich dort an. Dann seh ich, worum es geht.',[{t:'Deine Übung',e:'lo, la, le',c:'hier',f:()=>{schliess();uebung()}},{t:'Etwas anderes',c:'leise',f:()=>geh(()=>baum(t))}],'nickt')}
+
+/* ── DER BAUM: funktioniert immer, auch gratis, ohne KI ── */
+const kap=(...n)=>Object.keys(T).filter(id=>n.includes(id.split('.')[0])).sort((a,b)=>{const [c,d]=a.split('.'),[e,f]=b.split('.');return c-e||d-f});
+const REGELN=[['Verben',[['Gegenwart',kap('5')],['ser, estar, hay',kap('6')],['Vergangenheit',kap('11')],['Zukunft und Befehle',kap('10','12')]]],
+ ['Kleine Wörter',[['ich, mein, dieser',kap('4')],['ihn, sie, ihm',kap('9')],['in, nach, für',kap('8')],['weil, dass, auch',kap('13')]]],
+ ['Nomen und Adjektive',[['el, la und Mehrzahl',kap('2')],['Adjektive',kap('3')]]],['Fragen, Nein, Zahlen',kap('7')],['Aussprache',kap('1')]];
+const liste=(L,g)=>frage(g,L.map(id=>({t:GRAM.find(x=>x.id===id).n,f:()=>geh(()=>thema(id))})),'nickt');
+const knoten=(K,g)=>frage(g,K.map(([n,x])=>({t:n,f:()=>geh(()=>typeof x[0]==='string'?liste(x,'Was davon?'):knoten(x,'Und genauer?'))})),'nickt');
+function regel(){knoten(REGELN,'Worum dreht es sich?')}
+function eingabe(sagt,platz){$('q').value='';$('q').placeholder=platz;zeige();$('q').focus();$('treffer').innerHTML=`<p>${sagt}</p>`}
+function baum(t,vor){frage(`${vor?vor+' ':''}Wobei hängst du?`,[{t:'Ein Wort',f:()=>eingabe('Nur das eine Wort, deutsch oder spanisch.','Ein Wort')},{t:'Eine Regel',f:()=>geh(regel)},
+  {t:'Ein Satz von mir',f:()=>eingabe('Schreib ihn auf Spanisch. Ich schau auf typische Stellen.','Dein Satz auf Spanisch')},{t:ort==='uebung'?'Die Übung hier':'Eine Übung',f:()=>geh(()=>dieUebung(t))},
+  {t:'Die App',f:()=>geh(()=>frage('Was klemmt?',HILFE.map(h=>({t:h[0],f:()=>geh(ZIEL['hilfe-'+HILFE.indexOf(h)].auf)})),'nickt'))},
+  ...(t&&premium&&inhalt(t).length?[{t:'Denk mal nach',c:'leise',f:()=>nachdenken(t)}]:[])],'gruebelt')}
+
 /* ── Suchfeld: beim Tippen rückt alles nach oben, damit die Tastatur nichts verdeckt ── */
-const BEISPIEL=['ser oder estar','fui','Brille','Bus in Mexiko','Soy en Madrid','Creo que no','kein Ton'];
+const BEISPIEL=['Vergangenheit','ser oder estar','Brille','fui','Bus in Mexiko','Soy en Madrid','Creo que no','kein Ton'];
 let treffer=[];
 function zeige(){const t=$('q').value.trim();$('blatt').classList.add('sucht');clearInterval(tT);clearTimeout(i1);clearTimeout(i2);spkCapySpeak(gross,false);mimik('');
+ if(t&&istLang(t)){treffer=themen(t);$('treffer').innerHTML='<p>Ein Wort oder ein Thema reicht mir.</p>'+treffer.map((e,i)=>`<button type="button" data-i="${i}"><span>${e.titel}</span><small>${e.neben}</small></button>`).join('')+'<button type="button" class="leise" data-baum>Hilf mir suchen</button>';return}
  treffer=t?suche(t):[];
  /* Gelerntes steht vor dem Register */
  const k=t&&kenne(stichwort(t)),e=beste(k);if(e){if(e.z===null){if(!treffer.length)treffer=[{typ:'gelernt',titel:'Dazu steht bei uns nichts',neben:'',p:50,k,e}]}else treffer=[{typ:'gelernt',titel:ZIEL[e.z].n,neben:'schon mal gefragt',p:50,k,e},...treffer.filter(x=>x.titel!==ZIEL[e.z].n)].slice(0,6)}
@@ -664,8 +708,8 @@ function zeige(){const t=$('q').value.trim();$('blatt').classList.add('sucht');c
 function oeffneTreffer(e){const t=$('q').value.trim();sucheZu();if(e.typ==='gelernt')gelernt(e.k,e.e,t);else geh(e.auf)}
 function sucheZu(){$('blatt').classList.remove('sucht');$('treffer').innerHTML='';$('q').blur()}
 $('q').onfocus=zeige;$('q').oninput=zeige;
-$('frag').onsubmit=e=>{e.preventDefault();zeige();const [a,b]=treffer;if(!a){if(norm($('q').value).length>2)nachdenken($('q').value.trim())}else if(!b||a.p-b.p>=2&&(a.typ!=='wort'||!treffer.some(e=>e.typ==='lage'&&e.p>=10)))oeffneTreffer(a);else{$('q').blur();mimik('gruebelt')}};
-$('treffer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i)oeffneTreffer(treffer[b.dataset.i]);else if('denk' in b.dataset)nachdenken($('q').value.trim(),treffer.filter(e=>e.typ==='gram').map(e=>(e.neben.match(/[\d.]+$/)||[])[0]).filter(Boolean));else if('b' in b.dataset){$('q').value=b.textContent;$('frag').requestSubmit()}else{sucheZu();geh(zeit)}};
+$('frag').onsubmit=e=>{e.preventDefault();if(istLang($('q').value))return lange($('q').value.trim());zeige();const [a,b]=treffer;if(!a){if(norm($('q').value).length>2)nachdenken($('q').value.trim())}else if(!b||a.p-b.p>=2&&(a.typ!=='wort'||!treffer.some(e=>e.typ==='lage'&&e.p>=10)))oeffneTreffer(a);else{$('q').blur();mimik('gruebelt')}};
+$('treffer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i)oeffneTreffer(treffer[b.dataset.i]);else if('baum' in b.dataset){const t=$('q').value.trim();sucheZu();geh(()=>baum(t))}else if('denk' in b.dataset)nachdenken($('q').value.trim(),treffer.filter(e=>e.typ==='gram').map(e=>(e.neben.match(/[\d.]+$/)||[])[0]).filter(Boolean));else if('b' in b.dataset){$('q').value=b.textContent;$('frag').requestSubmit()}else{sucheZu();geh(zeit)}};
 
 /* ── Räume: die Übung, in der man hängt, und die Ziele ── */
 const R=$('raum'),kopf=(l,r)=>`<header>${l}<span>${r}</span></header>`,luecke=(s,x)=>s.replace('_',`<i>${x||'&nbsp;'}</i>`);

@@ -34,6 +34,15 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (7) · CAPY-WEGWEISER: LANGE FRAGEN → RÜCKFRAGE ODER BAUM (**Leo, 24.12., 14:29: „die User könnten auf die Idee kommen, komplexe Fragen zu stellen … dann wird die Suchmaschine das Wort verstehen suchen … Das geht nicht.“ · zum Vorschlag 14:30: „ja, versucht das so zu implementieren in dem Prototyp.“**)
+- Befund davor: von 14 langen Schülerfragen trafen 3; „… nicht klar“ ergab „despejado“, „Probleme mit der Vergangenheit“ ergab nichts.
+- **Feld:** „Ein Wort oder ein Thema“, Beispiele beginnen mit „Vergangenheit“.
+- **Lange deutsche Fragen (ab 5 Wörtern, oder ab 3 mit „verstehe/Hilfe/Problem …“) werden nie direkt beantwortet.** Spikiu ignoriert Alltagswörter (Liste `EGAL`), fischt Themenwörter und fragt nach: „Geht es um ‚ser oder estar‘?“ / „Ich lese ‚Vergangenheit‘. Was davon?“ „Wie sagt man X auf Spanisch“ und spanische Sätze laufen wie bisher.
+- **Kein Thema → der Baum:** „Wobei hängst du?“ Ein Wort · Eine Regel · Ein Satz von mir · Die Übung hier · Die App. Unter „Eine Regel“ sind alle 52 Abschnitte erreichbar. Ohne KI, auch für Gratis. Bei Premium steht „Denk mal nach“ erst als letzter Knopf, und nur wenn ein Inhaltswort da ist.
+- „Ich verstehe etwas nicht“ (Zuhause) öffnet jetzt denselben Baum statt nur der Pronomen.
+- Behoben: Nach „Etwas anderes fragen“ war das Suchfeld unsichtbar; bei vielen Treffern wurde es zusammengedrückt.
+- Geprüft headless mit 26 Eingaben. OFFEN: echte Schülerfragen sammeln; Liste `EGAL` und Umschreibungen (`UMSCHREIBT`) wachsen daran. Vor dem Live-Bau: Freitext kann auch ernste Krisen enthalten, dafür braucht es eine feste, geprüfte Antwort.
+
 Stand: 24.12.2026 (6) · CAPY-WEGWEISER: KEINE KI FÜR GRATIS, BEOBACHTEN STATT FRAGEN (**Leo, 24.12., 12:42: „Für Gratis-User benutzen wir keine KI.“ · Risiko: Konkurrenten könnten „einfach Quatsch als Ja beantworten. Dann haben wir eine Menge Müll“ · 12:43: „Ja, beobachten. Das ist eine sehr gute Lösung.“**)
 - **Gratis:** nie KI. Register und bereits Gelerntes gehen, sonst „Das weiß ich noch nicht“ mit Themen oder Tipp. Gezählt werden nur Spuren von Premium-Usern. Im Prototyp umschaltbar (Spikius Gedächtnis → Premium/Gratis).
 - **„Hat’s geholfen?“ entfällt (ersetzt (5)).** Spikiu schaut hin, je User und Verbindung zählt eine Spur: *geholfen* = am Ziel geübt, mindestens 2 von 3 auf Anhieb; ohne Übung dort 20 s geblieben. *Half nicht* = in unter 5 s wieder weg, oder der leise Knopf „Das war’s nicht“ (damit man neu suchen kann). Alles andere neutral.
