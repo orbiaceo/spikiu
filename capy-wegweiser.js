@@ -368,14 +368,19 @@ return{los(){nr=zahl();weg=[];geh(start)},schliess}}
 /* ══ ANDOCKEN: Es gibt immer nur EINEN Spikiu auf dem Bildschirm ══ */
 let docke=()=>{};
 const ANDOCKEN={
- /* Haus: Der Spikiu neben der Sprechblase ist schon da. Er wird antippbar und bekommt „Frag mich“.
-    Der schwebende kommt nur, wenn die Sprechblase nicht zu sehen ist. */
+ /* Haus: Der Spikiu der Seite rückt groß in die Mitte und fragt darunter (Leo, 24.12., 16:00: „in der Mitte und
+    darunter unter ihm: Womit kann ich dir helfen? Brauchst du einen Tipp?“). Zeilen ohne .st-mitte behalten ihre Sprechblase.
+    Der schwebende kommt nur, wenn dieser Spikiu nicht zu sehen ist. */
  haus(){const buehne=document.getElementById('stage');if(!buehne)return;let zeile=null;
   const seher=new IntersectionObserver(x=>{sichtbar=x[x.length-1].isIntersecting;docke()},{threshold:.35});let sichtbar=false;
   docke=()=>{$('rufer').hidden=!!(zeile&&zeile.isConnected&&sichtbar)};
-  const s=document.createElement('style');s.textContent='.spk-cw-av{cursor:pointer;-webkit-tap-highlight-color:transparent}.spk-cw-frag{display:block;margin:.55rem 0 0;padding:.42rem .95rem;min-height:38px;border:0;border-radius:999px;background:#ffd24a;color:#15163a;font:800 .92rem/1.2 Nunito,sans-serif;cursor:pointer}';document.head.append(s);
+  const s=document.createElement('style');s.textContent='.spk-cw-av{cursor:pointer;-webkit-tap-highlight-color:transparent}.spk-cw-frag{display:block;margin:.55rem 0 0;padding:.42rem .95rem;min-height:38px;border:0;border-radius:999px;background:#ffd24a;color:#15163a;font:800 .92rem/1.2 Nunito,sans-serif;cursor:pointer}'
+   +'.spk-cw-mitte{flex-direction:column;align-items:center;gap:.35rem;margin:0 0 1.1rem;text-align:center}.spk-cw-mitte .av{flex:none!important;width:104px!important;height:104px!important;margin:0;animation:spk-cw-schwebt 4s ease-in-out infinite}.spk-cw-mitte .av svg{width:100%;height:100%;display:block}'
+   +'.spk-cw-mitte .says{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;flex:none;max-width:21rem;font:800 1.2rem/1.3 Nunito,sans-serif;color:#15163a}.spk-cw-mitte .says::before,.spk-cw-mitte .says::after{display:none!important}.spk-cw-mitte .spk-cw-frag{margin:.6rem auto 0;min-height:46px;padding:.6rem 1.3rem;font-size:1rem}'
+   +'@keyframes spk-cw-schwebt{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.spk-cw-mitte .av{animation:none}}';document.head.append(s);
   const schau=()=>{const r=buehne.querySelector('.st-row');if(r===zeile)return;if(zeile)seher.unobserve(zeile);zeile=r;sichtbar=false;
-   if(r){const av=r.querySelector('.av'),sa=r.querySelector('.says');if(av&&sa&&!sa.querySelector('.spk-cw-frag')){av.classList.add('spk-cw-av');av.onclick=oeffne;const b=document.createElement('button');b.type='button';b.className='spk-cw-frag';b.textContent='Frag mich';b.onclick=oeffne;sa.append(b)}seher.observe(r);sichtbar=true}docke()};
+   if(r){const av=r.querySelector('.av'),sa=r.querySelector('.says');if(av&&sa&&!sa.querySelector('.spk-cw-frag')){av.classList.add('spk-cw-av');av.onclick=oeffne;const m=r.classList.contains('st-mitte');if(m){r.classList.add('spk-cw-mitte');if(!r.classList.contains('st-text'))sa.textContent=r.classList.contains('st-da')?'Wenn du Hilfe brauchst, bin ich da.':'Womit kann ich dir helfen?';if(window.capyBig){av.innerHTML=window.capyBig();spkCapyAlive(av.firstChild,{tapTarget:av})}}
+    const b=document.createElement('button');b.type='button';b.className='spk-cw-frag';b.textContent=m&&!r.classList.contains('st-da')&&!r.classList.contains('st-text')?'Brauchst du einen Tipp?':'Frag mich';b.onclick=oeffne;sa.append(b)}seher.observe(r);sichtbar=true}docke()};
   new MutationObserver(schau).observe(buehne,{childList:true});schau()},
  /* Grammatikbuch: klein oben rechts auf der Karte. Bei einer falschen Antwort winkt er. */
  gramatica(){const reel=document.getElementById('reel');if(!reel)return;new MutationObserver(l=>{if(l.some(m=>[...m.addedNodes].some(n=>n.classList&&n.classList.contains('no')&&n.classList.contains('fb'))))winke()}).observe(reel,{childList:true,subtree:true})}

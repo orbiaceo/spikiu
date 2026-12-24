@@ -34,6 +34,10 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (9) · SPIKIU IN DER MITTE (**Leo, Handy-Test 24.12., 16:00: „Es läuft gut. Manche Positionen … nicht so optimal … zentrieren in der Mitte und darunter unter ihm: Womit kann ich dir helfen? Brauchst du einen Tipp?“ · 16:01 zu Mein Kurs: „auch zentriert … mit einem kurzen Satz: Wenn du Hilfe brauchst, bin ich für dich da“**) · auf dev
+- Haus: Statt kleinem Spikiu links mit Sprechblase jetzt Spikiu groß in der Mitte (blinzelt, schwebt leicht), darunter ein Satz und ein gelber Knopf. Räume, Kategorien, Regal: „Womit kann ich dir helfen?“ + „Brauchst du einen Tipp?“ · Mein Kurs und Lektionen: „Wenn du Hilfe brauchst, bin ich da.“ + „Frag mich“. Fertige Lektionen behalten ihren eigenen Satz.
+- Technik: `stSagt(text, mitte)` in haus.html (1 = fragt, 2 = Text bleibt, 3 = „bin ich da“); gestaltet wird in `capy-wegweiser.js`. Andere Sprachpaare sehen weiter die alte Sprechblase. Die alten Erklärsätze entfallen für de → es.
+
 Stand: 24.12.2026 (8) · CAPY-WEGWEISER IN DER APP, SCHRITT 1: HAUS + GRAMÁTICA (**Leo, 24.12., 15:16: „Okay, genehmigt.“ · 15:19 zu Schritt 1 und danach Einstufung mit Capy: „Ja, perfekt. Machen wir das so.“**) · **auf dev, wartet auf Leos Test am Handy, NICHT auf main**
 - NEU `capy-wegweiser.js` = der eine Baustein für alle Seiten: `<script src="/capy-wegweiser.js" data-ort="haus|gramatica" defer></script>`. Eigener Schatten-Baum, Stil der Seite und des Capys berühren sich nicht. Ab jetzt wird DIESE Datei gepflegt, `prototyp-capy-wegweiser.html` bleibt nur Vorlage.
 - NEU `capy-register.js`, erzeugt von `werkzeuge/capy-register-daten.py` (nach Änderungen an buch/content, Karten, Wortfeldern oder Regionalismen neu laufen lassen). Lädt erst im Leerlauf oder beim Antippen.

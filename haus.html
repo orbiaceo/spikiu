@@ -1205,7 +1205,8 @@ function tuerWege(k){var t=TT(),n=t.n,s=t.s,WS='&von=wortschatz&zurueck=haus';
   return w;}
  return [];}
 function stEl(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
-function stSagt(text){var r=stEl('div','st-row','<div class="av">'+capy()+'</div><div class="says"></div>');r.querySelector('.says').textContent=text;S.appendChild(r);}
+/* mitte (24.12.2026): 1 = Capy-Wegweiser stellt Spikiu in die Mitte und fragt; 2 = Mitte, dieser Text bleibt stehen; 3 = Mitte, „bin ich da“ (Kurs) */
+function stSagt(text,mitte){var r=stEl('div','st-row'+(mitte?' st-mitte':'')+(mitte===2?' st-text':mitte===3?' st-da':''),'<div class="av">'+capy()+'</div><div class="says"></div>');r.querySelector('.says').textContent=text;S.appendChild(r);}
 function stKachel(it){var b=stEl('button','st-k');if(it.bg)b.style.background=it.bg;
  b.innerHTML='<span class="em">'+it.em+'</span><span class="tx"><span class="tt"></span><span class="ss"></span></span>'+(it.min?'<span class="mn"></span>':'')+'<span class="chev">›</span>';
  b.querySelector('.tt').textContent=it.tt;if(it.pr){var p=stEl('span','pill');p.textContent='Premium';b.querySelector('.tt').appendChild(p);}
@@ -1320,7 +1321,7 @@ function krGitter(liste){var g=stEl('div','pk-gitter');liste.forEach(function(k,
 /* ── MEIN KURS ── */
 function ihInhalt(){var t=IT(),k=KT(),p=ihPfad();
  kopf('Spikiu · '+(k.ziel[bkZiel()]||bkZiel()),k.kurs);
- stSagt(k.kursSagt);
+ stSagt(k.kursSagt,3);
  if(!p||!p.length){var r=stEl('button','kr-los');r.textContent=k.raeume+' ›';r.onclick=function(){loadRoom('raeume');};S.appendChild(r);return;}
  var st=p[0].stufe,sn=(STUFE_NAME[HL]||STUFE_NAME.de)[st]||st,nx=ihNaechste(p);
  var b=stEl('div','kr-blatt','<h2></h2><div class="kr-eb"></div>');b.querySelector('h2').textContent=k.kurs;b.querySelector('.kr-eb').textContent=t.stufe(sn);
@@ -1339,7 +1340,7 @@ function roomLektion(id){krLeer();
  if(i<0){loadRoom('start');return;}
  var x=p[i],n=i+1,key=x.stufe+'.'+x.id,besucht=ihKapLade()[key]||{},fertig=x.status==='gesetzt';
  kopf(k.lekEb(n),x.titel,function(){loadRoom('start');},LEK_GLYPH[x.id]||null);
- stSagt(fertig?t.lekFertig:t.lekSagt);
+ stSagt(fertig?t.lekFertig:t.lekSagt,fertig?2:3);
  var naechstes=-1;for(var z=0;z<8;z++){if(!besucht[z]&&ihKapZiel(x,z)){naechstes=z;break;}}
  var b=stEl('div','kr-blatt','<h2></h2>');b.querySelector('h2').textContent=x.titel;
  if(bkZiel()==='es'&&IH_ES[x.id]){var e=stEl('div','kr-es');e.textContent=IH_ES[x.id];e.lang='es';b.appendChild(e);}
@@ -1365,16 +1366,16 @@ function krRaeume(i){var t=IT(),k=KT(),u=t.sub,WS='&von=wortschatz&zurueck=haus'
   [['lesen',u.roman[0],u.roman[1],'learnroman.html']].concat(ihGramOk()?[['grammatik',u.gram[0],u.gram[1],'buch/Gramatica-Karten.html']]:[]).concat([['lesen',u.lese[0],u.lese[1],'taller.html']]),
   [['blase',k.konv[0],k.konv[1],'szene.html'],['stift',u.schreib[0],u.schreib[1],'schreibwerkstatt.html']],
   [sp('pinata','spiel'),sp('globos','spiel'),sp('encadenado','spiel'),sp('memoria','spiel'),sp('huerto','garten'),sp('acrostico','akro')]][i];}
-function roomRaeume(){krLeer();var k=KT();kopf(k.raeumeEb,k.raeume);stSagt(k.raeumeSagt);
+function roomRaeume(){krLeer();var k=KT();kopf(k.raeumeEb,k.raeume);stSagt(k.raeumeSagt,1);
  krGitter(k.kat.map(function(K,i){return krKachel(KR_KAT_IC[i],K[0],K[1],KR_BG[i],function(){loadRoom('kat-'+i);});}));}
 function roomKat(i){var k=KT(),K=k.kat[i],R=krRaeume(i);if(!K||!R){loadRoom('raeume');return;}
- krLeer();kopf(k.raeume,K[0],function(){loadRoom('raeume');});stSagt(k.katSagt(K[1]));
+ krLeer();kopf(k.raeume,K[0],function(){loadRoom('raeume');});stSagt(k.katSagt(K[1]),1);
  krGitter(R.map(function(r){return krKachel(r[0],r[1],r[2],KR_BG[i],function(){location.href=r[3];});}));}
 
 /* ── REGAL ── */
 function roomRegal(){krLeer();var k=KT();
  var T=window.spikiuMosaikText?window.spikiuMosaikText(HL):{gespr:'Gespräche',lesen:'Lesen'};
- kopf(k.regalEb,k.regal);stSagt(k.regalSagt);
+ kopf(k.regalEb,k.regal);stSagt(k.regalSagt,1);
  /* 22.11.2026 (Leo): „Mein Wortschatz“ steht an erster Stelle */
  krGitter([
   krKachel('woerter',H().buch,k.rs.buch,'#d6efc0',renderBook),
