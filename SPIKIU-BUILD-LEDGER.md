@@ -28,6 +28,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›“ (**Leo, 24.12. 11:04: „bei Hören und Sprechen sind die Texte länger. Und die Karte geht zu schnell voran … das unterbricht die kognitive Arbeit … die Karte nur, wenn der User draufklickt, weitergeht.“**)
+- `gefuehrt.html` · **Hören:** nach der richtigen Antwort springt die Karte nicht mehr von selbst weiter (kein `vonSelbst`); der Knopf „weiter ›“ steht unten rechts, ist bis zur Lösung gesperrt und führt dann zur nächsten Karte. Daumen nach links geht weiter wie bisher; Zurückspulen unverändert.
+- **Sprechen:** wartete schon auf den Knopf (seit 22.11.) — geprüft, bleibt so.
+- **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
+- Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
+
 Stand: 24.12.2026 (3) · CAPY-WEGWEISER: SUCHFELD „FRAG MICH“ (**Leo, Sprachgespräch 24.12.: der Capy soll „ein Multi-Expert“ sein: „jede Frage kann beantwortet werden, solange das sich auf den Inhalt unseres Programms bezieht“ · zum Suchfeld mit Stichwortverzeichnis: „Das ist eine gute Idee. Kannst du den Prototyp nochmal ergänzen damit?“**)
 - `prototyp-capy-wegweiser.html`: Suchfeld unter den Knöpfen (Zuhause + Übung). Beim Antippen rückt es nach oben (Tastatur verdeckt nichts), Treffer erscheinen beim Tippen; Eingabetaste öffnet einen klaren Treffer direkt, bei mehreren bleibt die Liste.
 - Register aus den App-Quellen, erzeugt von NEU `werkzeuge/capy-register-daten.py`: 52 Grammatik-Abschnitte samt Buch-Register, 28 Verben mit allen Formen (`buch/content/verbos.json`), Wortfelder, 32 Regionalismen, 10 Gesprächsthemen, Räume, 5 Hilfe-Fragen (gekürzt aus `faq.html`). Dazu eine Handliste, wie Lernende fragen („Akkusativ“, „Vergangenheit“, „kein Ton“).

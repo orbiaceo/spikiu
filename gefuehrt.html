@@ -646,10 +646,13 @@ main.stage{touch-action:pan-y}
       richtig: '<span><em>' + esc(h.z) + '</em>' + (h.tr ? '<br>= ' + esc(h.tr) : '') + '</span>',
       fertig: function (sauber) {
         HS.stapel.shift(); HS.n++; if (sauber) ERG.hoeren++; else HS.stapel.push(i); sitzSpeichern();
-        geloest = true; merke(k, U.hoerTitel, 2, h.z); vonSelbst(h.z + (h.tr || ''), hoeren);
+        geloest = true; merke(k, U.hoerTitel, 2, h.z);
+        /* Leo, 24.12.2026: Hören-Sätze sind länger — die Karte wartet, bis der Lerner „weiter ›“ tippt
+           (kein Weiterspringen mitten im Lesen). Die Wörter-Karten laufen weiter von selbst. */
+        var w = document.getElementById('oh-rechts'); if (w) w.disabled = false;
       } });
     var geloest = false;
-    O.fuss(fussEl, { t: U.genug, go: genug }, null);
+    O.fuss(fussEl, { t: U.genug, go: genug }, { t: U.weiter, pri: true, aus: true, go: hoeren });
     LIVE = hoeren;
     wisch(function () { if (!geloest) { HS.stapel.shift(); HS.n++; sitzSpeichern(); } hoeren(); }, zurueckBlick);
   }
