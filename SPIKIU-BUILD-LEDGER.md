@@ -34,6 +34,14 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (18) · PROTOTYP „SERIE“, FOLGE 1 (**Leo, 24.12., 22:23: „Ja, mein Lieber, fang mit der Serie an.“**) · nur Prototyp auf dev, App unverändert
+- **ANLASS (Leo, 24.12.):** Eine 55-jährige Anfängerin testete die neueste Fassung (17): mit den Karten kam sie zurecht, mit Startseite, Einstufung und Capy nicht. Schon eine frühere Testerin war verloren. Maßstab ab jetzt: **jeder, der ein Handy bedienen kann, kommt ohne Hilfe zurecht.** Nicht flicken, sondern eine neue Form; die Inhalte bleiben.
+- NEU `prototyp-serie.html` (auch als Artifact, eine Datei, Ton eingebettet, keine Tokens): Man wohnt mit María in Madrid und begleitet sie nachts ins Krankenhaus. Haus → Marías Nachricht → Taxi → Notaufnahme → Wartezimmer → Arzt → Doña Pilar im Treppenhaus → Fortsetzung folgt. Figuren aus dem Lernroman Lukas (María, Paco, Doña Pilar), Wortschatz an `a1.arzt` angelehnt.
+- Form: Bühne oben (hier passiert es), Pult unten (hier tust du es), „Zurück“ oben links, sonst kein Menü. Weiter geht es nur auf Tippen. Falsche Antworten bekommen eine lustige Reaktion statt Rot. Spikiu ist Souffleur mit der Aufschrift „Hilf mir“. Titelseite: ein Satz, ein Knopf, klein darunter „Ich kann schon etwas Spanisch“ (Deutsch erst auf Tippen). Keine Einstufung, kein Preis, kein Manifest.
+- Ton: 58 Aufnahmen Supertonic 3 über `tts-proben.yml`, Branch `tts/serie-folge1` (Liste `scripts/tts-proben/serie.json`, NICHT nach dev mergen): María F3, Paco M1, Krankenschwester F1, Arzt M3, Durchsage F4, Doña Pilar F5, Spikiu/Du M2.
+- Geprüft headless: ganze Folge bei 360×640 und 412×860, kein Scrollen, 0 JS-Fehler. **OFFEN:** Leos Handy-Test, vor allem die Stimmen (von Claude nicht gehört); Test mit der Testerin ohne Erklärung.
+- **WARTELISTE DER PROTOTYPEN (Leo, 24.12., Namen verbindlich):** Buchschnitt · Kassette · Kanäle (Fernseher) · Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch. Als Ideen notiert: Heft · Register · Zeitung (Titelseite) · Atem (Aufnehmen, Pause, selbst sagen). Verworfen: Chat als Ordnung für alles, Spirale, Adventskalender.
+
 Stand: 24.12.2026 (17) · EINGANG KOMPLETT: ABGESCHLOSSEN (**Leo, 24.12., 21:20: „Alles gut. Aufgabe beendet.“**) · auf dev, NICHT auf main (Freigabe für live steht aus)
 - Abgeschlossen: Startseite mit Sprachwahl (16), Einstufung mit Spikiu (13), „Dein Plan“ (15).
 - Vor live noch offen: griechische und englische Texte gegenlesen (Startseite, Plan); Wortlaut der ernsten Antwort im Wegweiser. Bei Zahlung: „Selbst sprechen“ ohne Abo aus dem Plan nehmen (15).
