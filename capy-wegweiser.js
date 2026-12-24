@@ -381,7 +381,7 @@ const ANDOCKEN={
   const s=document.createElement('style');s.textContent='.spk-cw-av{cursor:pointer;-webkit-tap-highlight-color:transparent}'
    +'.spk-cw-mitte{flex-direction:column;align-items:center;gap:.2rem;margin:0 0 .9rem;text-align:center}.spk-cw-mitte .av{flex:none!important;width:112px!important;height:112px!important;margin:0;border-radius:40px}.spk-cw-mitte .av>div{width:100%;height:100%}'
    +'.spk-cw-mitte .says{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;flex:none;max-width:21rem;font:800 1.1rem/1.3 Nunito,sans-serif;color:#15163a}.spk-cw-mitte .says::before,.spk-cw-mitte .says::after{display:none!important}.spk-cw-mitte .says:empty{display:none}'
-   +'.spk-cw-offen .spk-cw-mitte .av{visibility:hidden}.spk-cw-tipp{display:inline-block;background:#fff;border:1.5px solid #cfe3d7;border-radius:999px;padding:.3rem .95rem;font-size:.95rem}';document.head.append(s);
+   +'.spk-cw-av{transition:opacity .18s}.spk-cw-offen .spk-cw-av{opacity:0!important}.spk-cw-tipp{display:inline-block;background:#fff;border:1.5px solid #cfe3d7;border-radius:999px;padding:.3rem .95rem;font-size:.95rem}';document.head.append(s);
   /* der eine Spikiu */
   const leib=document.createElement('div'),L=leib.attachShadow({mode:'open'});L.innerHTML=`<style>${STIL}svg{width:100%;height:100%;display:block;overflow:visible}</style><div class="schwebt" style="height:100%">${CAPY}</div>`;
   const v=document.getElementById('spk-capy-vivo-style');if(v)L.append(v.cloneNode(true));
