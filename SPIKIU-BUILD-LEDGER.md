@@ -34,6 +34,17 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 25.12.2026 (20) · PROTOTYP „KASSETTE“ + ENTSCHEIDUNG ZUM BUCHSCHNITT (**Leo, 24.12., 23:55: „Der Buchschnitt gefällt mir nicht für die ganze App, aber für das Grammatikbuch und für den Lernroman … als Bedienungsmaschine für alle Inhalte, die als Buch dargestellt werden können. Alles, was wir auch in Zukunft erzeugen werden als Buchmaterial … Momentan gewinnt der erste Prototyp … die Serie. Gehen wir jetzt zum nächsten Prototyp.“**) · nur Prototyp auf dev, App unverändert
+- **BUCHSCHNITT = Format für alles Buchmaterial** (Gramática, Lernroman, künftige Bücher), als Idee festgehalten. NICHT die Form der ganzen App. Noch nicht einbauen.
+- **ZWISCHENSTAND: Die Serie führt** als Form der App; die übrigen Prototypen werden trotzdem der Reihe nach gebaut.
+- NEU `prototyp-kassette.html` + Ordner `prototyp-kassette/` (11 MP3, zusammen rund 10 MB; auch als Artifact). Drei Tasten: Zurück · Play/Pause · Vor (tippen = ein Satz, halten = spulen). Elf Kassetten: 10 Lektionen `a1.*` (je rund 3 Min.) und Lukas Station 1 als Hörbuch (5½ Min.).
+- Aufbau: Seite A = Einatmen (Gespräch hören, sechs Wörter, Satz für Satz), Pause, Kassette dreht sich, Seite B = Ausatmen (nachsprechen, dann mitspielen; der Ring zeigt die Pause für die eigene Stimme). Der Text sagt ausdrücklich „Niemand hört dich, nur du“ (Regel 17.12.: kein falsches Versprechen).
+- Jede Kassette ist EINE fertige MP3 mit Zeitmarken für die Karten; jede merkt sich, wo sie steht. Media-Session für Sperrbildschirm und Kopfhörer eingebaut, am Gerät ungeprüft.
+- Ton: 204 neue Aufnahmen Supertonic 3, Branch `tts/kassette` (NICHT nach dev mergen), dazu vorhandene. Erkennungston: vier leere Saiten des Cuatro (la re fa♯ si), künstlich gezupft.
+- Grenzen: Die Grammatik passt nicht auf eine Kassette (Nachschlagen geht nicht). Die Kassette läuft von selbst weiter, gegen Leos Regel vom 24.12. („nur wenn der User draufklickt“); Ausgleich: Pause, Zurück, lange Sprechpausen.
+- Geprüft headless: 360×640 und 412×860, alle Karten, Tasten, Spulen, Ende → nächste Kassette, 0 JS-Fehler. **OFFEN:** Leos Handy-Test (Länge der Sprechpausen, Klang, Bildschirm aus).
+- **WARTELISTE:** Kanäle · Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 24.12.2026 (19) · PROTOTYP „BUCHSCHNITT“ (**Leo, 24.12., 23:20 zur Serie: „Die Stimmen sind perfekt.“ · „Lass uns dann die anderen Prototypen ausprobieren … das erste auf der Reihe.“**) · nur Prototyp auf dev, App unverändert
 - **Serie:** gefällt Leo sehr, Stimmen abgenommen. Offen bleibt der Test mit der Testerin ohne Erklärung.
 - NEU `prototyp-buchschnitt.html` (auch als Artifact, eine Datei, Ton und Bilder eingebettet, keine Tokens): die ganze App als ein Buch mit 86 Seiten hinter dem Umschlag.
