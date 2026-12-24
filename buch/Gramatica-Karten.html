@@ -68,6 +68,7 @@ button{font:inherit;color:inherit}
 .eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cardx.dark .eyebrow{color:#aab6af}
 .eyebrow b{color:var(--sun);font-weight:700;letter-spacing:0;font-size:13px}
+.cardx .eyebrow{padding-right:46px;flex-wrap:nowrap;flex-shrink:0}.cardx .eyebrow b{flex:none}   /* Platz für den Capy-Wegweiser oben rechts */
 .ctitle{margin:0;font-weight:700;font-size:20px;line-height:1.25;text-wrap:balance}
 .hook-es{font-family:var(--f-es);font-weight:600;font-size:29px;line-height:1.14;text-wrap:balance;margin:0}
 .hook-es br{display:none}
@@ -549,11 +550,15 @@ document.getElementById('closeSheet').onclick=function(){ sheet.hidden=true; };
 sheet.addEventListener('click',function(e){ if(e.target===sheet){ sheet.hidden=true; return; } var g=e.target.closest('[data-go]'); if(!g) return; sheet.hidden=true; ladeAbschnitt(secIdx(g.dataset.go), g.dataset.m==='u'); });
 document.getElementById('zurBib').addEventListener('click',function(){ try{sessionStorage.setItem('spk_haus_tuer','bibliothek');}catch(e){} });
 
+/* ── Capy-Wegweiser (24.12.2026): springt hierher (#s-9-1 = lesen, #s-9-1-u = gleich üben) und fragt, was gerade offen ist ── */
+window.spikiuGramGeh=function(id,ueben){ var i=secIdx(id); if(i<0) return; sheet.hidden=true; ladeAbschnitt(i,!!ueben); };
+window.spikiuCapyHier=function(){ if(!cur) return null; var u=reel.querySelector('[data-part="u"]'); return {id:cur.id, ueben:!!(imUeben && u && reel.scrollTop>=u.offsetTop-reel.clientHeight/2)}; };
+window.addEventListener('hashchange',function(){ var m=(location.hash||'').match(/^#s-(\d+)-(\d+)(-u)?$/); if(m) window.spikiuGramGeh(m[1]+'.'+m[2],!!m[3]); });
 /* ── Start: #s-11-5 oder Wiederkommen ── */
 (function(){
-  var h=(location.hash||'').match(/^#s-(\d+)-(\d+)$/), start=0;
+  var h=(location.hash||'').match(/^#s-(\d+)-(\d+)(-u)?$/), start=0;
   if(h) start=secIdx(h[1]+'.'+h[2]);
-  ladeAbschnitt(start,false);
+  ladeAbschnitt(start,!!(h&&h[3]));
   var S=window.spikiuSitzung; if(!S||h) return;
   var alt=S.lade(RAUM);
   if(alt && alt.sec && (alt.sec!==DATA.secs[0].id || alt.idx>1)){
@@ -564,5 +569,6 @@ document.getElementById('zurBib').addEventListener('click',function(){ try{sessi
 })();
 </script>
 <script src="/feedback-spikiu.js" defer></script>
+<script src="/capy-wegweiser.js" data-ort="gramatica" defer></script>
 </body>
 </html>

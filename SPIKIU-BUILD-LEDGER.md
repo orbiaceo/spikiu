@@ -34,6 +34,17 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (8) · CAPY-WEGWEISER IN DER APP, SCHRITT 1: HAUS + GRAMÁTICA (**Leo, 24.12., 15:16: „Okay, genehmigt.“ · 15:19 zu Schritt 1 und danach Einstufung mit Capy: „Ja, perfekt. Machen wir das so.“**) · **auf dev, wartet auf Leos Test am Handy, NICHT auf main**
+- NEU `capy-wegweiser.js` = der eine Baustein für alle Seiten: `<script src="/capy-wegweiser.js" data-ort="haus|gramatica" defer></script>`. Eigener Schatten-Baum, Stil der Seite und des Capys berühren sich nicht. Ab jetzt wird DIESE Datei gepflegt, `prototyp-capy-wegweiser.html` bleibt nur Vorlage.
+- NEU `capy-register.js`, erzeugt von `werkzeuge/capy-register-daten.py` (nach Änderungen an buch/content, Karten, Wortfeldern oder Regionalismen neu laufen lassen). Lädt erst im Leerlauf oder beim Antippen.
+- Nur für Muttersprache de + Ziel es; alle anderen sehen nichts Neues.
+- **Haus:** Kein zweiter Spikiu: Der neben der Sprechblase ist antippbar und bekommt „Frag mich“. Ein schwebender erscheint nur, wenn die Sprechblase weggescrollt ist. „Da weitermachen“ liest den letzten Raum aus `spikiu_sitzung:*`; Tipps mit mehreren Räumen merken sich den Rest („Weiter im Plan“, 3 Stunden).
+- **Gramática (Karten):** Spikiu klein oben rechts auf der Karte, kennt den offenen Abschnitt, winkt bei falscher Antwort. NEU: `#s-9-1-u` springt direkt in die Übungen; `window.spikiuGramGeh(id,ueben)` und `window.spikiuCapyHier()`. „Üben“ öffnet die echten Übungen aller 52 Abschnitte.
+- **Keine KI:** „Denk mal nach“ und das Lernen kommen erst mit Supabase (Phase 2). Unbekanntes führt in den Baum.
+- **ERNSTE ANTWORT (Entwurf, Leo muss den Text freigeben):** Bei Sätzen wie „Ich will nicht mehr leben“ keine Suche, kein Scherz, sondern feste Worte + Nummern (D 116 123 · A 142 · CH 143 · Notruf 112, am 24.12.2026 geprüft). Nichts wird gespeichert oder gesendet. Greift nur im Suchfeld des Wegweisers; Freies Gespräch und Schreibwerkstatt sind davon nicht abgedeckt.
+- Geprüft headless: alle 13 Raum-Adressen, 104 Sprünge (52 × lesen/üben), Suche, 10 ernste Sätze erkannt, 14 harmlose nicht, andere Sprachen unverändert, 360 und 1200 px.
+- **WIE WEITER:** Schritt 2 Räume ohne KI (Geführtes, Wortschatz, Spiele, Lernroman, Regionalismen) · Schritt 3 Premium-Räume · Phase 2 Lernen. **Danach Einstufung mit dem Capy** (Leos Idee, 24.12.): kleine Proben statt Selbsteinschätzung, wird schwerer oder leichter, nach 5–6 Sätzen Samen/Stamm/Krone, ohne Tokens; setzt auf diesen Baustein auf.
+
 Stand: 24.12.2026 (7) · CAPY-WEGWEISER: LANGE FRAGEN → RÜCKFRAGE ODER BAUM (**Leo, 24.12., 14:29: „die User könnten auf die Idee kommen, komplexe Fragen zu stellen … dann wird die Suchmaschine das Wort verstehen suchen … Das geht nicht.“ · zum Vorschlag 14:30: „ja, versucht das so zu implementieren in dem Prototyp.“**)
 - Befund davor: von 14 langen Schülerfragen trafen 3; „… nicht klar“ ergab „despejado“, „Probleme mit der Vergangenheit“ ergab nichts.
 - **Feld:** „Ein Wort oder ein Thema“, Beispiele beginnen mit „Vergangenheit“.

@@ -1,4 +1,4 @@
-# Capy-Wegweiser: erzeugt daten.js (Register de -> es) aus buch/content, wortfelder.js, regional-daten.js
+# Capy-Wegweiser: erzeugt capy-register.js (Register de -> es) aus buch/content, wortfelder.js, regional-daten.js
 import json,glob,re,subprocess
 import os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
@@ -45,7 +45,10 @@ W,Rg=json.loads(subprocess.run(['node','-e',f"""
 global.window=global;global.document={{}};require('{R}wortfelder.js');require('{R}regional-daten.js');
 const w=[];for(const t in spikiuWortfelder.roh)for(const z of spikiuWortfelder.roh[t]){{const c=z.split('|');w.push([c[1],c[2],t])}}
 const r=spikiuRegional.es;console.log(JSON.stringify([w,r.woerter.map(x=>({{d:x.konzept.de,v:r.regionen.map(g=>[g.name.de,x.varianten[g.id]]),w:x.witz.de}}))]))"""],capture_output=True,text=True,check=True).stdout)
-d=json.dumps
-open('daten.js','w').write('/* Aus den App-Quellen erzeugt: buch/content (Abschnitte, Verben), wortfelder.js, regional-daten.js */\nconst GRAM=%s;\nconst VERB=%s;\nconst WORT=%s;\nconst REGIO=%s;\n'%(d(G,ensure_ascii=False).replace('}, {','},\n{'),d(V,ensure_ascii=False).replace('}, {','},\n{'),d(W,ensure_ascii=False),d(Rg,ensure_ascii=False).replace('}, {','},\n{')))
-print(len(G),len(V),len(W),len(Rg),sorted({w[2] for w in W}),'ohne:',leer)
-print([v['inf'] for v in V]); print([g['kurz'][:90] for g in G if g['id'] in('6.1','8.2','2.1')])
+karten=open(R+'buch/Gramatica-Karten.html').read()
+D=json.JSONDecoder().raw_decode(karten[karten.index('var DATA=')+9:])[0]
+ueb={s['id']:len(s['ex']) for s in D['secs']}          # Zahl der Übungen im Kartenbuch
+g=[dict(id=x['id'],n=x['n'],kurz=x['kurz'],x=x['x'],u=ueb[x['id']]) for x in G]
+d=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')
+open(R+'capy-register.js','w').write('/* SPIKIU · Register des Capy-Wegweisers (de -> es). ERZEUGT von werkzeuge/capy-register-daten.py aus buch/content, Gramatica-Karten,\n   wortfelder.js und regional-daten.js. Nicht von Hand ändern. */\nwindow.SPK_CAPY_REGISTER={\ng:%s,\nv:%s,\nw:%s,\nr:%s};\n'%(d(g),d(V),d(W),d(Rg)))
+print(len(g),'Abschnitte ·',len(V),'Verben ·',len(W),'Wörter ·',len(Rg),'Regionalismen')
