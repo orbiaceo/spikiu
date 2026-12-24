@@ -34,6 +34,16 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 25.12.2026 (22) · PROTOTYP „KANÄLE“ (**Leo, 25.12., 00:31: „Gehe zum nächsten Konzept.“**) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-kanaele.html` + Ordner `prototyp-kanaele/` (3 MP3, rund 4,6 MB; auch als Artifact). Ein Fernseher mit vier Kanälen, keine Menüs: Wischen auf dem Bild oder Zahl auf der Fernbedienung. Auf jedem Kanal läuft sofort etwas; jeder bleibt stehen, wo man war. Tasten am Gerät: „Noch einmal“ und „Pause“.
+- **1 Kurs:** 10 Lektionen `a1.*` als Sendung: zuschauen, dann antwortest du (die Figur wartet), dann „Gleich kommt …“. Zehn gezeichnete Gesprächspartner, davon acht neu (Kellner, Kellnerin, Verkäuferin, Passantin, Empfangsdame, Schalterbeamter, Ärztin, Nachbar), gleicher Baukasten wie in der Serie, also dort wiederverwendbar.
+- **2 Geschichten:** Lukas Station 1 als kleiner Film mit Untertiteln; neue Figur Lukas und sieben neue Szenen (Flughafen, Taxistand, Rückbank, E-Mail, vor dem Haus, Balkon, Ende).
+- **3 Grammatik:** 14 Zeichnungen der Gramática A als Cartoon: Sprechblasen erscheinen und sprechen, danach die Regel in ein bis drei gesprochenen Sätzen. Diese Kurzfassungen der Regeln und die deutschen Übersetzungen der Sprechblasen sind neu von Claude → **Leo gegenlesen**.
+- **4 Quiz:** Spikiu als Quizmaster, endlos, Wörter der zehn Lektionen.
+- Ton: 77 neue Aufnahmen Supertonic 3, Branch `tts/kanaele` (NICHT nach dev mergen).
+- Geprüft headless: 360×640 und 412×860, alle Kanäle, Pause, Wischen, Quiz, 0 JS-Fehler. **OFFEN:** Leos Handy-Test.
+- **WARTELISTE:** Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (21) · ENTSCHEIDUNG ZUR KASSETTE: WERKZEUG „INTENSIVES TRAINING“ (**Leo, 25.12., 00:31: „ein gutes Werkzeug, um ein intensives Training zu machen … hören, die Ausdrücke in der Fremdsprache und in der Muttersprache, sich wiederholen und wiederholen … nachsprechen … Lassen wir das als Werkzeug nicht verloren gehen. Das können wir anders umsetzen, nicht unbedingt als Kassette. Wobei diese Retro-Ambiente ist nicht unbedingt schlecht.“**) · nichts gebaut
 - **BEHALTEN wird die Methode:** hören → Fremdsprache und Muttersprache im Wechsel → wiederholen → nachsprechen in der Pause → mitspielen. Die Hülle (Kassette/Retro) ist offen. Technik wiederverwendbar: eine MP3 je Einheit mit Zeitmarken für die Karten (`prototyp-kassette/`).
 - **ZWISCHENBILANZ DER PROTOTYPEN:** Serie = führt als Form der ganzen App · Buchschnitt = Format für Buchmaterial · Kassette = Werkzeug für intensives Training.
