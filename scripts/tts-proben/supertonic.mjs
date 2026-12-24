@@ -71,7 +71,7 @@ for (const stimme of new Set(serie.map((x) => x[2]))) {
   const ttl = new T("float32", Float32Array.from(roh.style_ttl.data.flat(Infinity)), roh.style_ttl.dims);
   const sdp = new T("float32", Float32Array.from(roh.style_dp.data.flat(Infinity)), roh.style_dp.dims);
   for (const [id, sprache, , text] of serie.filter((x) => x[2] === stimme)) {
-    try { await writeFile(`${aus}/kass-${id}.wav`, wav(await synth(text, sprache, ttl, sdp), cfgs.ae.sample_rate)); console.log(id); }
+    try { await writeFile(`${aus}/tv-${id}.wav`, wav(await synth(text, sprache, ttl, sdp), cfgs.ae.sample_rate)); console.log(id); }
     catch (f) { console.log(`übersprungen ${id}: ${String(f).slice(0, 160)}`); }
   }
 }
