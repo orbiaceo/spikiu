@@ -70,7 +70,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 #opt button.hier{background:var(--sun);border-color:var(--sun)}#opt button.leise{background:none;border-color:transparent;justify-content:center;min-height:46px}
 #opt small{font-size:14.5px;text-align:right}
 #opt span[lang=es]{font-size:16px;font-weight:500;text-align:right}
-#frag{display:flex;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden}#frag:focus-within{outline:3px solid #1f93b0;outline-offset:2px}
+#frag{display:flex;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden}#frag:focus-within{border-color:#1f93b0}
 #q{flex:1;border:0;background:none;font:700 17px Nunito,sans-serif;color:var(--ink);padding:0 4px 0 16px;min-height:52px;outline:0;appearance:none}#q::placeholder{color:var(--mut);font-weight:600}#frag button{border:0;background:none;width:54px;display:grid;place-items:center}
 #treffer{display:grid;gap:8px}#treffer:empty{display:none}#treffer p{color:var(--mut);font-size:15px}
 #treffer>button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:7px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700}#treffer small{font-size:14px;color:var(--mut);font-weight:600;text-align:right}
@@ -455,7 +455,7 @@ function alle(){frage(sag('welche'),SECHS.map(k=>({t:T[k].n,e:T[k].k,f:()=>geh((
 function unklar(){frage(`${sag('unklar')} Was soll das Wort tun?`,[
   {t:'Sagen, wer etwas macht',f:()=>geh(()=>thema('4.1'))},{t:'Sagen, wem etwas gehört',f:()=>geh(()=>thema('4.2'))},
   {t:'Auf etwas zeigen',f:()=>geh(()=>thema('4.3'))},{t:'Etwas nicht nochmal sagen',f:()=>geh(()=>thema('9.1'))}],'nickt')}
-function thema(k){frage(`${gewesen[k]?sag('wieder'):sag('wahl')} ${T[k].kurz}`,[
+function thema(k,vor){frage(`${vor||(gewesen[k]?sag('wieder'):sag('wahl'))} ${T[k].kurz}`,[
   ...(T[k].ub.length?[{t:'Üben',e:'',c:'hier',f:()=>ziel(k,1)}]:[]),{t:'Lesen',e:T[k].k,c:T[k].ub.length?'':'hier',f:()=>ziel(k,0)},{t:'Reicht mir schon',c:'leise',f:schliess}],'nickt')}
 function oeffne(){$('huelle').hidden=false;$('rufer').hidden=true;weg=[];geh(start);$('zu').focus({preventScroll:true})}
 function schliess(){$('huelle').hidden=true;$('rufer').hidden=false;clearTimeout(i1);clearTimeout(i2);clearInterval(tT);$('rufer').focus({preventScroll:true})}
@@ -502,18 +502,62 @@ function suche(text){const roh=norm(text).split(' ').filter(Boolean);if(!roh.len
  const wortfrage=/heisst|sagt|bedeutet|spanisch/.test(ganz),regel=/unterschied|wann|regel|benutz|verwend/.test(ganz),aus=[];
  for(const k of [ganz,q.join(' ')])if(FORM[k]&&!aus.length)aus.push({typ:'form',titel:FORM[k].f,neben:'Verbform',p:26,auf:()=>form(k)});
  for(const e of REG){let sum=0,da=0;for(const w of q){let b=0;for(const t of e.terme)for(const x of t){const n=nah(w,x);if(n&&n+1/t.length>b)b=n+1/t.length}if(b){sum+=b;da++}}
-  if(!da)continue;const teil=da/q.length;if(teil<.5)continue;let p=sum/q.length*teil+e.plus;
+  if(!da)continue;const teil=da/q.length;let p=sum/q.length*teil+e.plus;if(teil<=.5&&p<9){if(q.length>1&&/wort|lage/.test(e.typ)&&q.some(w=>w.length>3&&e.terme.some(t=>t.length===1&&t[0]===w)))aus.push({...e,p:8});continue}
   if(e.terme.some(t=>t.length===q.length&&q.every(w=>t.includes(w))))p+=6;
   if(norm(e.titel)===ganz)p+=6;
   if(e.typ==='regio'&&q.includes(norm(e.titel)))p+=3;
   if(wortfrage&&/wort|verb|regio/.test(e.typ)||regel&&e.typ==='gram')p+=4;
   if(p>=3.5)aus.push({...e,p})}
- return aus.sort((a,b)=>b.p-a.p).slice(0,6)}
+ /* Ganze Sätze: erst Muster und Signalwörter, dann der Rest */
+ const S=satz(text),frei=aus.filter(e=>!S.some(x=>x.titel===e.titel&&x.p>=e.p)),alle=[...S.filter(x=>!frei.some(e=>e.titel===x.titel)),...frei];
+ return alle.sort((a,b)=>b.p-a.p).slice(0,6)}
+
+/* ── SÄTZE LESEN: Signalwörter und feste Muster → Thema. Er prüft Muster, nicht den ganzen Satz ── */
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEIN={soy:'estoy',eres:'estás',somos:'estamos',sois:'estáis'},HER={estoy:'soy','estás':'eres',estas:'eres',estamos:'somos','estáis':'sois',estais:'sois'},HABEN={soy:'tengo',estoy:'tengo',eres:'tienes','estás':'tienes',estas:'tienes',somos:'tenemos',estamos:'tenemos'};
+const gross1=(neu,alt)=>/^[A-ZÁÉÍÓÚ]/.test(alt)?neu[0].toUpperCase()+neu.slice(1):neu;
+const tausch=(t,re,f)=>es(esc(t.replace(re,(...a)=>gross1(f(...a),a[0]))));
+/* [Muster auf dem Originaltext, Abschnitt, Satz von Spikiu]. (?<!\p{L}) statt \b wegen der Akzente */
+const L='(?<!\\p{L})',E_='(?!\\p{L})',rx=(s,f='iu')=>new RegExp(L+'(?:'+s+')'+E_,f);
+const MUSTER=[
+ [rx('(soy|eres|somos|sois) (?=en (?!total|realidad|serio|el fondo))(en)'),'6.1',t=>`Fast. Wo jemand ist, sagst du mit ${es('estar')}: ${tausch(t,rx('soy|eres|somos|sois'),m=>SEIN[m.toLowerCase()])}`],
+ [rx('([Ee]stoy|[Ee]st[áa]s|[Ee]stamos|[Ee]st[áa]is) de \\p{Lu}\\p{L}+','u'),'6.1',t=>`Fast. Woher jemand kommt, sagst du mit ${es('ser')}: ${tausch(t,rx('estoy|est[áa]s|estamos|est[áa]is'),m=>HER[m.toLowerCase()])}`],
+ [rx('(soy|estoy|eres|est[áa]s|somos|estamos) (\\d+|\\p{L}+( y \\p{L}+)?) años'),'5.3',t=>`Fast. Das Alter „hat“ man im Spanischen: ${tausch(t,rx('soy|estoy|eres|est[áa]s|somos|estamos'),m=>HABEN[m.toLowerCase()])}`],
+ [rx('(soy|estoy|eres|est[áa]s|somos|estamos) (mucha |mucho )?(hambre|sed|sueño|miedo)'),'5.3',t=>`Fast. Hunger, Durst und Angst „hat“ man, mit ${es('tener')}: ${tausch(t,rx('soy|estoy|eres|est[áa]s|somos|estamos'),m=>HABEN[m.toLowerCase()])}`],
+ [rx('gusta (los|las)'),'5.5',t=>`Fast. Mehrere Dinge gefallen, also ${es('gustan')}: ${tausch(t,rx('gusta'),()=>'gustan')}`],
+ [rx('les? (lo|la|los|las)'),'9.2',t=>`Fast. Aus ${es('le lo')} wird ${es('se lo')}: ${tausch(t,rx('les?(?= (?:lo|la|los|las)(?!\\p{L}))'),()=>'se')}`],
+ [/(?<!\p{L})([Aa]|[Dd]e) el(?!\p{L})/u,'2.4',t=>`Fast. ${es('a el')} wird ${es('al')}, ${es('de el')} wird ${es('del')}: ${tausch(t,/(?<!\p{L})([Aa]|[Dd]e) el(?!\p{L})/u,(m,a)=>a.toLowerCase()==='a'?'al':'del')}`],
+ [rx('hay (el|la|los|las)'),'6.2',()=>`Nach ${es('hay')} steht kein ${es('el')} oder ${es('la')}. Für Bestimmtes nimmst du ${es('está')}.`],
+ [rx('(estoy|est[áa]s?|estamos|est[áa]is|est[áa]n) (\\p{L}+ )?\\p{L}*(ando|iendo|yendo)'),'6.3',()=>`${es('estar')} und ${es('-ando/-iendo')}: Das passiert gerade jetzt.`],
+ [rx('(estoy|est[áa]s?|estamos|est[áa]is|est[áa]n) en'),'6.1',()=>`Hier geht es um einen Ort. Dafür ist ${es('estar')} richtig.`],
+ [rx('(soy|eres|es|somos|sois|son) de'),'6.1',()=>`Woher jemand kommt oder wem etwas gehört: Dafür ist ${es('ser')} richtig.`],
+ [rx('(voy|vas|va|vamos|vais|van) a \\p{L}+(ar|er|ir|ír)(me|te|se|lo|la|nos|os)?'),'10.1',()=>`${es('ir a')} und ein Verb: Das hast du noch vor.`],
+ [rx('(he|has|ha|hemos|habéis|habeis|han) (\\p{L}+[aií]do|hecho|dicho|visto|puesto|escrito|vuelto|abierto|roto)'),'11.1',()=>`${es('haber')} und ein Partizip: Das ist das Perfekt.`]
+];
+/* Signalwort → Abschnitt, wenn kein Muster greift */
+const SIGNAL=[['me lo|te lo|se lo|nos lo|os lo|me la|te la|se la|nos la|me los|te los|se los|me las|te las|se las','9.2'],['gusta|gustan|encanta|encantan|duele|duelen|molesta|interesa','5.5'],['hay','6.2'],
+ ['(?:me|te|se|nos|os) (?:levant|duch|acuest|acost|llam|despiert|despert|vist|sient)\\p{L}+','5.4'],['(?:más|mas|menos) .*que|tan .*como|mejor que|peor que','3.3'],['por|para','8.2'],['porque|cuando|pero','13.1'],['también|tambien|tampoco','13.3'],
+ ['nada|nadie|nunca|ningún|ningun|ninguna','7.2'],['muy|mucho|mucha|muchos|muchas','3.5'],['este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|esto|eso','4.3'],['quién|quien|qué|cuál|cual|dónde|cuándo|cómo|cuánto|cuanto|cuánta|cuántos','7.1'],
+ ['conmigo|contigo','8.1'],['mi|mis|tu|tus|su|sus|nuestro|nuestra|vuestro|vuestra','4.2'],['yo|tú|usted|ustedes|vosotros|nosotros|ellos|ellas','4.1'],['en|de|con|a','8.1']].map(([s,id])=>[rx(s),id]);
+const DEUTSCH=new Set(norm('ich du er sie wir ihr der die das den dem und oder ist wie was wann warum wo nicht kein ein eine gibt sagt sagen heißt man im auf für mit zum zur von mein').split(' ')),KURZ=new Set(['es','da','das','van','he','ha','has','han','come','sale','den','dan','era']);
+function verbAbschnitt(v,z){return {Perfecto:'11.1',Indefinido:/^(hablar|comer|vivir|volver|conocer|salir|empezar|jugar|llegar|buscar|ver)$/.test(v.inf)?'11.2':'11.3',Imperfecto:'11.4',Futuro:'10.2'}[z]||(/^(ser|estar)$/.test(v.inf)?'6.1':/^(hablar|comer|vivir|buscar|llegar|leer)$/.test(v.inf)?'5.1':/^(querer|poder|pedir|jugar|dormir|volver|empezar)$/.test(v.inf)?'5.2':'5.3')}
+function satz(text){const t=text.trim().replace(/\s+/g,' '),w=norm(t).split(' ');if(w.length<2)return[];
+ const aus=[],da={},de=w.some(x=>DEUTSCH.has(x))||/[äöüß]/i.test(t),dazu=(id,p,sagt,sig)=>{if(!da[id]){da[id]=1;aus.push({typ:'gram',id,titel:T[id].n,neben:'Gramática '+id,p,auf:sagt?()=>muster(id,sagt,aus):()=>thema(id,sig&&`Ich sehe „${es(esc(sig))}“.`)})}};
+ if(!de)for(const [re,id,f] of MUSTER)if(re.test(t)){dazu(id,aus.length?22:32,aus.length?null:f(t),t.match(re)[0])}
+ /* Namen mitten im Satz (Leo) und das fragende cómo sind keine Verbformen */
+ const mitte=new Set((t.match(/(?<=\p{L},? )\p{Lu}\p{L}+/gu)||[]).map(norm)),formen=w.filter(x=>FORM[x]&&!(de&&KURZ.has(x))&&!mitte.has(x)&&!(x==='como'&&/c[óo]mo (est|se|te|va|son|es|yo|tú|un|una)/i.test(t)));let p=20;
+ /* ser/estar zuerst, dann die übrigen Verbformen, dann Signalwörter */
+ formen.sort((a,b)=>/^(ser|estar)$/.test(FORM[b].l[0][0].inf)-/^(ser|estar)$/.test(FORM[a].l[0][0].inf)).forEach(x=>{const [v,z]=FORM[x].l[0];dazu(verbAbschnitt(v,z),p--,null,FORM[x].f)});
+ if(!de){if(aus.length)p=Math.min(p,17);for(const [re,id] of SIGNAL)if(re.test(t)&&!(id==='4.3'&&da['6.1'])){const m=t.match(re)[0];dazu(id,p--,null,m.length<22?m:'')}}
+ return aus.slice(0,4)}
+function muster(id,sagt,alle){gewesen[id]=1;const n=alle.find(e=>e.id!==id&&e.p>=16);
+ frage(sagt,[{t:'Warum?',e:'',c:'hier',f:()=>geh(()=>thema(id))},...(T[id].ub.length?[{t:'Üben',f:()=>ziel(id,1)}]:[]),...(n?[{t:n.titel,f:()=>geh(()=>thema(n.id))}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],/^Fast|^Nach/.test(sagt)?'gruebelt':'nickt');
+ $('neben').textContent='Ich schaue nur auf diese Stelle, nicht auf den ganzen Satz.'}
 
 /* ── Antworten ── */
 function nochmal(){$('q').value='';$('q').focus();zeige()}
 function form(k){const {f,l}=FORM[k],g={};l.forEach(([v,z,i])=>{const s=z+i;(g[s]=g[s]||{z,i,v:[]}).v.push(v)});
- const vs=[...new Set(l.map(x=>x[0]))],z=l[0][1],id={Perfecto:'11.1',Indefinido:/^(hablar|comer|vivir|volver|conocer|salir|empezar|jugar|llegar|buscar|ver)$/.test(vs[0].inf)?'11.2':'11.3',Imperfecto:'11.4',Futuro:'10.2'}[z]||(/^(hablar|comer|vivir|buscar|llegar|leer)$/.test(vs[0].inf)?'5.1':/^(querer|poder|pedir|jugar|dormir|volver|empezar)$/.test(vs[0].inf)?'5.2':/^(ser|estar)$/.test(vs[0].inf)?'6.1':'5.3');
+ const vs=[...new Set(l.map(x=>x[0]))],id=verbAbschnitt(vs[0],l[0][1]);
  frage(`${es(f)} ist ${Object.values(g).map(x=>`${es(WER[x.i])} im ${ZF[x.z]} von ${x.v.map(v=>`${es(v.inf)} (${v.de})`).join(' und ')}`).join(', oder ')}.${vs.length>1?' Ja, wirklich dasselbe Wort.':''}`,
  [...vs.slice(0,2).map((v,i)=>({t:'Alle Formen',e:v.inf,c:i?'':'hier',f:()=>{schliess();formen(v,k)}})),{t:'Erklärung',f:()=>geh(()=>thema(id))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'gruebelt')}
 function verb(v){frage(`${es(v.inf)} heißt ${v.de}. ${es('yo '+v.f.Presente[0])}, ${es('tú '+v.f.Presente[1])} …`,[{t:'Alle Formen',e:v.inf,c:'hier',f:()=>{schliess();formen(v)}},{t:'Etwas anderes fragen',f:nochmal}],'nickt')}
@@ -526,7 +570,7 @@ function regio(r){const q=norm($('q').value),o=r.v.find(x=>q.includes(norm(x[0])
 function lage(k){const w=WORT.filter(x=>x[2]===k).slice(0,3).map(x=>es(x[0])).join(', ');frage(`${LAGE[k]}: Da brauchst du zum Beispiel ${w}.`,[{t:'Gespräch üben',c:'hier',f:()=>{schliess();raum(['gef'])}},{t:'Wörter dazu',f:()=>{schliess();raum(['karten'])}},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')}
 
 /* ── Suchfeld: beim Tippen rückt alles nach oben, damit die Tastatur nichts verdeckt ── */
-const BEISPIEL=['ser oder estar','fui','Brille','Bus in Mexiko','im Café','kein Ton'];
+const BEISPIEL=['ser oder estar','fui','Brille','Bus in Mexiko','Soy en Madrid','im Café','kein Ton'];
 let treffer=[];
 function zeige(){const t=$('q').value.trim();$('blatt').classList.add('sucht');clearInterval(tT);clearTimeout(i1);clearTimeout(i2);spkCapySpeak(gross,false);mimik('');
  treffer=t?suche(t):[];

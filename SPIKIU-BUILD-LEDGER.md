@@ -34,6 +34,13 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (4) · CAPY-WEGWEISER LIEST SÄTZE (**Leo, 11:07, Screenshot „Soy en Madrid“ → „Dazu hab ich nichts“: „Es ist sehr gut, nur wenn ein User … so einen Satz schreibt wie Soy en Madrid oder Estoy en Madrid, sollte der Capy anhand der Items Soy und Estoy das Thema finden können“**)
+- Ursache: Verbformen wurden nur gefunden, wenn sie allein im Feld standen. Jetzt liest `satz()` jedes Wort: Formen der 28 Verben → Abschnitt, dazu Signalwörter (gusta, hay, por/para, más … que, también …). Spikiu sagt, woran er es erkennt: „Ich sehe ‚tengo‘.“
+- 13 feste Muster (`MUSTER`), davon 8 mit Hinweis auf einen typischen Fehler: soy en → estoy en · estoy de + Eigenname → soy de · soy 30 años → tengo · estoy hambre → tengo · gusta los → gustan · le lo → se lo · a el/de el → al/del · hay la. „La fiesta es en Madrid“ bleibt ohne Korrektur (richtig).
+- Unter der Antwort steht: „Ich schaue nur auf diese Stelle, nicht auf den ganzen Satz.“
+- Rahmen des Suchfelds war seitlich abgeschnitten (gleicher Screenshot): behoben.
+- Grenze: Verben außerhalb der 28 erkennt er im Satz nicht; dann zählen Signalwörter und bekannte Vokabeln („Necesito la cuenta“ → la cuenta), sonst „Dazu hab ich nichts“ („Creo que no“).
+
 Stand: 24.12.2026 (3) · CAPY-WEGWEISER: SUCHFELD „FRAG MICH“ (**Leo, Sprachgespräch 24.12.: der Capy soll „ein Multi-Expert“ sein: „jede Frage kann beantwortet werden, solange das sich auf den Inhalt unseres Programms bezieht“ · zum Suchfeld mit Stichwortverzeichnis: „Das ist eine gute Idee. Kannst du den Prototyp nochmal ergänzen damit?“**)
 - `prototyp-capy-wegweiser.html`: Suchfeld unter den Knöpfen (Zuhause + Übung). Beim Antippen rückt es nach oben (Tastatur verdeckt nichts), Treffer erscheinen beim Tippen; Eingabetaste öffnet einen klaren Treffer direkt, bei mehreren bleibt die Liste.
 - Register aus den App-Quellen, erzeugt von NEU `werkzeuge/capy-register-daten.py`: 52 Grammatik-Abschnitte samt Buch-Register, 28 Verben mit allen Formen (`buch/content/verbos.json`), Wortfelder, 32 Regionalismen, 10 Gesprächsthemen, Räume, 5 Hilfe-Fragen (gekürzt aus `faq.html`). Dazu eine Handliste, wie Lernende fragen („Akkusativ“, „Vergangenheit“, „kein Ton“).
