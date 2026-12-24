@@ -64,18 +64,14 @@ async function synth(text, sprache, ttl, sdp) {
 }
 
 await mkdir(aus, { recursive: true });
-for (const stimme of STIMMEN) {
+// Prototyp „Serie“, Folge 1: Liste [id, sprache, stimme, text]
+const serie = JSON.parse(await readFile(new URL("file://" + process.env.GITHUB_WORKSPACE + "/scripts/tts-proben/serie.json"), "utf8"));
+for (const stimme of new Set(serie.map((x) => x[2]))) {
   const roh = JSON.parse((await hole(`voice_styles/${stimme}.json`)).toString());
   const ttl = new T("float32", Float32Array.from(roh.style_ttl.data.flat(Infinity)), roh.style_ttl.dims);
   const sdp = new T("float32", Float32Array.from(roh.style_dp.data.flat(Infinity)), roh.style_dp.dims);
-  for (const [sprache, liste] of Object.entries(saetze)) {
-    for (const [k, text] of liste.entries()) {
-      try {
-        await writeFile(`${aus}/${sprache}-${k + 1}-${stimme}.wav`, wav(await synth(text, sprache, ttl, sdp), cfgs.ae.sample_rate));
-        console.log(sprache, k + 1, stimme);
-      } catch (fehler) {
-        console.log(`übersprungen ${sprache}-${k + 1}-${stimme}: ${String(fehler).slice(0, 160)}`);
-      }
-    }
+  for (const [id, sprache, , text] of serie.filter((x) => x[2] === stimme)) {
+    try { await writeFile(`${aus}/serie1-${id}.wav`, wav(await synth(text, sprache, ttl, sdp), cfgs.ae.sample_rate)); console.log(id); }
+    catch (f) { console.log(`übersprungen ${id}: ${String(f).slice(0, 160)}`); }
   }
 }
