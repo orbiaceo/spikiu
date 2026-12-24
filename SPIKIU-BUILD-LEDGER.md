@@ -34,6 +34,12 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (16) · STARTSEITE: ERST DIE SPRACHE, DANN DAS HÄPPCHEN (**Leo, 24.12., 18:57: „dieses geschenkte Häppchen, soll nicht auf Spanisch sein, in keiner Sprache, sondern erst wenn der Benutzer wählt, welche Sprache er lernen möchte, dann erscheint das Beispiel. Und dann wird er weitergeführt durch das Assessment.“**) · auf dev, NICHT auf main
+- `index.html`: Im Café fragt Spikiu zuerst „Welche Sprache möchtest du lernen?“ (alle außer der Muttersprache). Erst nach dem Tipp erscheint die Mini-Szene, jetzt auch auf Englisch und Griechisch (Griechisch mit Umschrift). Wechseln: Knopf mit Flagge oben rechts im Bild.
+- Am Ende: „Gib mir zwei Minuten, dann mache ich dir deinen Plan.“ + „Ja, mach mir meinen Plan →“ (statt „Weiter in Lektion 1“). Führt mit `assessment.html?ziel=…` direkt zur Stufe; die Sprache wird nicht noch einmal gefragt. Wer unten ohne Wahl startet, bekommt die Sprachfrage im Eingang.
+- Wer schon ein Profil hat, sieht das Café in seiner Sprache und „Weiter lernen“.
+- Geprüft headless: alle 12 Sprachpaare, 0 JS-Fehler. Offen: griechische Sätze und Umschrift gegenlesen; Aufnahmen en/el über Branch `audio/startseite`.
+
 Stand: 24.12.2026 (15) · „DEIN PLAN“ IM ECHTEN EINGANG UND IN MEIN KURS (**Leo, 24.12., 18:43 zum Prototyp: „Wunderbar gemacht, so setzen wir das um.“**) · auf dev, NICHT auf main
 - NEU `plan.js` (Regeln, Texte de/es/en/el, Anzeige; keine KI, keine Tokens), geladen von `haus.html`. Gespeichert: `profile.plan {zeit, termin, neu, seit}` + `profile.motivation`; Fortschritt der Portionen in `spikiu_plan`, Kapitel wie bisher in `spikiu_kapitel`.
 - `assessment.html`: fünf Schritte (Sprache · Stufe · Wofür · Zeit · Termin), danach `haus.html?tuer=plan`. `?plan=1` = „Etwas ändern“: nur Wofür/Zeit/Termin, Stufe und Weg bleiben unberührt.

@@ -34,6 +34,9 @@ h1 em{font-style:normal;color:var(--cyan)}
 .pic{position:relative;background:#fbf6ee;aspect-ratio:16/9;overflow:hidden}
 .pic img{position:absolute;inset:-12% 0 auto;width:100%;height:auto}
 .tag{position:absolute;left:12px;top:12px;background:#fff;border:1.5px solid var(--line);border-radius:999px;font:800 .7rem 'Nunito',system-ui,sans-serif;padding:4px 10px}
+.tag[hidden]{display:none}.tag.wechsel{left:auto;right:12px;color:var(--ink);cursor:pointer;min-height:36px;top:8px;padding:4px 12px;font-size:.8rem}
+.kaps.wahl{grid-template-columns:repeat(3,minmax(0,1fr))}.opts .kaps.wahl .kap{text-align:center;padding:12px 4px 10px;border-radius:18px}.kaps.wahl .kap i{width:48px;height:48px;font-size:1.7rem;margin-bottom:6px}.kaps.wahl .kap span{font-size:.86rem}
+.um{display:block;font-weight:600;font-size:.78rem;color:var(--muted)}
 .talk{padding:14px 14px 16px}
 .row{display:flex;gap:8px;align-items:flex-end;margin-bottom:6px}
 .capy{width:42px;height:42px;flex:none;display:grid;place-items:center}
@@ -111,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
   <p class="lead" id="lead"></p>
 
   <section class="scene" aria-live="polite">
-    <div class="pic"><img src="/bilder/spikiu-szene-cafe.webp" alt=""><span class="tag" id="tag"></span></div>
+    <div class="pic"><img src="/bilder/spikiu-szene-cafe.webp" alt=""><span class="tag" id="tag" hidden></span><button class="tag wechsel" id="wechsel" type="button" hidden></button></div>
     <div class="talk">
       <div id="chat"></div>
       <div class="opts" id="opts"></div>
@@ -150,15 +153,25 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;marg
 {
 const CAPY='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><path d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
 
-/* Die Mini-Szene: Lektion 1 · Im Café. Zielsprache folgt der Muttersprache. */
+/* Die Mini-Szene: Lektion 1 · Im Café. Leo, 24.12.2026, 18:57: Das Häppchen erscheint in KEINER Sprache, bevor der Besucher
+   gewählt hat, was er lernen möchte. Danach geht es mit dieser Sprache in den Eingang (assessment.html?ziel=…), ohne neue Frage.
+   NEUE SPRACHE: Block hier + Zeile in FLAGGE + Namen in T[…].sprachen/doneZ; Aufnahmen über einen Branch audio/….
+   um = Umschrift für fremde Schrift. */
 const SZENE={
  es:{voice:'es-ES',steps:[
   {sp:'¡Hola! ¿Qué le pongo?',ok:'Un café, por favor.',no:'Una ventana, por favor.',re:'¿Una ventana? ¡Solo café!'},
   {sp:'¿Con leche?',ok:'Sí, con leche.',no:'Sí, con zapatos.',re:'¿Zapatos? ¡Mejor con leche!'}],end:'Aquí tiene. ¡Gracias!'},
  de:{voice:'de-DE',steps:[
   {sp:'Hallo! Was darf’s sein?',ok:'Einen Kaffee, bitte.',no:'Ein Fenster, bitte.',re:'Ein Fenster? Nur Kaffee!'},
-  {sp:'Mit Milch?',ok:'Ja, mit Milch.',no:'Ja, mit Schuhen.',re:'Schuhe? Lieber mit Milch!'}],end:'Bitte schön. Danke!'}
+  {sp:'Mit Milch?',ok:'Ja, mit Milch.',no:'Ja, mit Schuhen.',re:'Schuhe? Lieber mit Milch!'}],end:'Bitte schön. Danke!'},
+ en:{voice:'en-US',steps:[
+  {sp:'Hello! What can I get you?',ok:'A coffee, please.',no:'A window, please.',re:'A window? Only coffee!'},
+  {sp:'With milk?',ok:'Yes, with milk.',no:'Yes, with shoes.',re:'Shoes? Better with milk!'}],end:'Here you are. Thank you!'},
+ el:{voice:'el-GR',um:{'Γεια σας! Τι να σας φέρω;':'Ja sas! Ti na sas féro?','Έναν καφέ, παρακαλώ.':'Énan kafé, parakaló.','Ένα παράθυρο, παρακαλώ.':'Éna paráthiro, parakaló.','Παράθυρο; Μόνο καφές!':'Paráthiro? Móno kafés!','Με γάλα;':'Me gála?','Ναι, με γάλα.':'Ne, me gála.','Ναι, με παπούτσια.':'Ne, me papútsia.','Παπούτσια; Καλύτερα με γάλα!':'Papútsia? Kalítera me gála!','Ορίστε. Ευχαριστώ!':'Oríste. Efcharistó!'},steps:[
+  {sp:'Γεια σας! Τι να σας φέρω;',ok:'Έναν καφέ, παρακαλώ.',no:'Ένα παράθυρο, παρακαλώ.',re:'Παράθυρο; Μόνο καφές!'},
+  {sp:'Με γάλα;',ok:'Ναι, με γάλα.',no:'Ναι, με παπούτσια.',re:'Παπούτσια; Καλύτερα με γάλα!'}],end:'Ορίστε. Ευχαριστώ!'}
 };
+const FLAGGE={es:['🇪🇸','#ffd0b0'],de:['🇩🇪','#ffe08a'],en:['🇬🇧','#d3eef6'],el:['🇬🇷','#cdbdf2']};
 /* Spikius Antwort auf die witzig falsche Wahl — in der Rolle, statt Regieanweisung (Leo, 17.12.) */
 const GLOSS_RE={
  de:['Ein Fenster? Nur Kaffee!','Schuhe? Lieber mit Milch!'],
@@ -175,9 +188,9 @@ const GLOSS={
 const KAP_EM=['📖','🎧','🗣️','✏️'],KAP_BG=['#ffd0b0','#d3eef6','#c7e89a','#ffe7a3'],KAP2_EM=['📚','✍️','📘','🪅'],KAP2_BG=['#f7bcd8','#ffe08a','#cdbdf2','#ffb27a'];
 
 const T={
-de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'Sprache lernt man nicht.',h1:'Man <em>betritt</em> sie.',lead:'Die Tür ist offen.<br>Spikiu wartet schon im Café.',
+de:{wahl:'Hallo! Welche Sprache möchtest du lernen?',hWahl:'Tipp auf die Sprache, die du lernen möchtest. Dann bestellst du deinen ersten Kaffee.',wechsel:'Sprache wechseln',sprachen:{es:'Spanisch',de:'Deutsch',en:'Englisch',el:'Griechisch'},doneZ:{en:'Du hast gerade auf Englisch bestellt.',el:'Du hast gerade auf Griechisch bestellt.',es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deutsch bestellt.'},back:'Weiter lernen →',pre:'Sprache lernt man nicht.',h1:'Man <em>betritt</em> sie.',lead:'Die Tür ist offen.<br>Spikiu wartet schon im Café.',
  tag:'Lektion 1 · Im Café',lang:'Spanisch',tip:'',hIntro:'Ich bin Spikiu. Wenn du nicht weiterkommst, tipp mich an.',hFrage:'Tipp eine der zwei Antworten an. Mit 🔊 hörst du meinen Satz noch einmal.',hFalsch:'Fast! Lies unter meiner Frage, was sie heißt. Welche Antwort passt?',hEnde:'So geht jede Lektion. Ich bin immer dabei.',
- doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Das war ein Stück aus Lektion 1. Worauf wartest du?',go:'Weiter in Lektion 1 →',skip:'Erst mal nur schauen ↓',
+ doneT:'Du hast gerade auf Spanisch bestellt.',doneP:'Gib mir zwei Minuten, dann mache ich dir deinen Plan.',go:'Ja, mach mir meinen Plan →',skip:'Erst mal nur schauen ↓',
  peekH:'So sieht jede Lektion aus',
  kap:['Wörter','Hören','Sprechen','Heft'],kapD:['Hier lernst du die Wörter der Lektion: hören, sehen, verstehen.','Hier trainierst du dein Hörverstehen: Sätze hören und wiedererkennen.','Spikiu fragt, du wählst deine Antwort und sagst sie laut nach.','Am Ende bekommst du eine Seite für dein Heft: Wortschatz und kleine Tests zum Mitnehmen.'],peekX:'Lernräume',kap2:['Lesen','Schreiben','Grammatik','Spiele'],kap2D:['Kurze Geschichten und ein Lernroman: jedes Wort zum Antippen.','Hier schreibst du eigene Sätze. Spikius Rückmeldung gibt es im Coach-Abo.','Die Grammatik in kleinen Karten: lesen und gleich üben.','Kurze Spiele mit deinen Wörtern, zum Auflockern.'],
  myth:'Die meisten lernen jahrelang und warten, bis sie sich „bereit“ fühlen. <b>Hier tauchst du ab dem ersten Satz in die Sprache ein.</b>',
@@ -188,9 +201,9 @@ de:{doneZ:{es:'Du hast gerade auf Spanisch bestellt.',de:'Du hast gerade auf Deu
   {c:'p2',nm:'Coach',pr:'8,90 €',ln:'Spikiu als dein privater Sprachcoach.',li:['Alles aus „Kurs“','Freie Konversation, die sich dir anpasst','Schreibwerkstatt mit Rückmeldung','Heft-Seiten aus deinen eigenen Sätzen']}],
  note:'Jederzeit kündbar · „Frei“ ganz ohne Zahlungsdaten',
  finH:'Tauch in die Sprache ein.<br>Jetzt.',finP:'Keine Anmeldung. Nichts zu bezahlen.',finB:'Kostenlos starten →'},
-es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'Un idioma no se aprende.',h1:'Se <em>entra</em> en él.',lead:'La puerta está abierta.<br>Spikiu ya te espera en el café.',
+es:{wahl:'¡Hola! ¿Qué idioma quieres aprender?',hWahl:'Toca el idioma que quieres aprender. Después pides tu primer café.',wechsel:'Cambiar de idioma',sprachen:{es:'Español',de:'Alemán',en:'Inglés',el:'Griego'},doneZ:{en:'Acabas de pedir en inglés.',el:'Acabas de pedir en griego.',es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},back:'Seguir aprendiendo →',pre:'Un idioma no se aprende.',h1:'Se <em>entra</em> en él.',lead:'La puerta está abierta.<br>Spikiu ya te espera en el café.',
  tag:'Lección 1 · En el café',lang:'alemán',tip:'',hIntro:'Soy Spikiu. Si te atascas, tócame.',hFrage:'Toca una de las dos respuestas. Con 🔊 vuelves a oír mi frase.',hFalsch:'¡Casi! Lee debajo de mi pregunta lo que significa. ¿Qué respuesta encaja?',hEnde:'Así es cada lección. Yo siempre estoy contigo.',
- doneT:'Acabas de pedir en alemán.',doneP:'Esto era un trocito de la lección 1. ¿A qué esperas?',go:'Seguir con la lección 1 →',skip:'Primero solo mirar ↓',
+ doneT:'Acabas de pedir en alemán.',doneP:'Dame dos minutos y te hago tu plan.',go:'Sí, hazme mi plan →',skip:'Primero solo mirar ↓',
  peekH:'Así es cada lección',
  kap:['Palabras','Escuchar','Hablar','Cuaderno'],kapD:['Aquí aprendes las palabras de la lección: oír, ver, entender.','Aquí entrenas la comprensión auditiva: oír frases y reconocerlas.','Spikiu pregunta, tú eliges tu respuesta y la repites en voz alta.','Al final recibes una página para tu cuaderno: vocabulario y pequeños tests para llevar.'],peekX:'Espacios para aprender',kap2:['Leer','Escribir','Gramática','Juegos'],kap2D:['Historias cortas y una novela para aprender: puedes tocar cada palabra.','Aquí escribes tus propias frases. Los comentarios de Spikiu están en el plan Coach.','La gramática en tarjetas pequeñas: leer y practicar enseguida.','Juegos cortos con tus palabras, para relajarte.'],
  myth:'Casi todos estudian idiomas durante años y esperan a sentirse «preparados». <b>Aquí te sumerges en la lengua desde la primera frase.</b>',
@@ -201,9 +214,9 @@ es:{doneZ:{es:'Acabas de pedir en español.',de:'Acabas de pedir en alemán.'},b
   {c:'p2',nm:'Coach',pr:'8,90 €',ln:'Spikiu como tu profesor particular.',li:['Todo lo de «Curso»','Conversación libre que se adapta a ti','Taller de escritura con comentarios','Páginas del cuaderno hechas con tus propias frases']}],
  note:'Cancela cuando quieras · «Libre» sin datos de pago',
  finH:'Sumérgete ya en la lengua.<br>No esperes.',finP:'Sin registro. Sin pagar nada.',finB:'Empezar gratis →'},
-en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'You don’t learn a language.',h1:'You <em>step into</em> it.',lead:'The door is open.<br>Spikiu is already waiting in the café.',
+en:{wahl:'Hello! Which language would you like to learn?',hWahl:'Tap the language you’d like to learn. Then you order your first coffee.',wechsel:'Change language',sprachen:{es:'Spanish',de:'German',en:'English',el:'Greek'},doneZ:{en:'You just ordered in English.',el:'You just ordered in Greek.',es:'You just ordered in Spanish.',de:'You just ordered in German.'},back:'Keep learning →',pre:'You don’t learn a language.',h1:'You <em>step into</em> it.',lead:'The door is open.<br>Spikiu is already waiting in the café.',
  tag:'Lesson 1 · At the café',lang:'Spanish',tip:'',hIntro:'I’m Spikiu. Whenever you get stuck, tap me.',hFrage:'Tap one of the two answers. 🔊 plays my sentence again.',hFalsch:'Almost! Read what my question means, right under it. Which answer fits?',hEnde:'That’s how every lesson works. I’m always with you.',
- doneT:'You just ordered in Spanish.',doneP:'That was a piece of Lesson 1. What are you waiting for?',go:'Continue with Lesson 1 →',skip:'Just looking for now ↓',
+ doneT:'You just ordered in Spanish.',doneP:'Give me two minutes and I’ll make you your plan.',go:'Yes, make me my plan →',skip:'Just looking for now ↓',
  peekH:'Every lesson looks like this',
  kap:['Words','Listen','Speak','Notebook'],kapD:['Here you learn the lesson’s words: hear them, see them, understand them.','Here you train your listening: hear sentences and recognise them.','Spikiu asks, you choose your answer and say it out loud.','At the end you get a page for your notebook: vocabulary and small tests to take away.'],peekX:'Learning rooms',kap2:['Read','Write','Grammar','Games'],kap2D:['Short stories and a learning novel: tap any word.','Here you write your own sentences. Spikiu’s feedback comes with the Coach plan.','Grammar in small cards: read it and practise right away.','Short games with your words, to loosen up.'],
  myth:'Most people study for years and wait until they feel “ready”. <b>Here you dive into the language from the first sentence.</b>',
@@ -214,9 +227,9 @@ en:{doneZ:{es:'You just ordered in Spanish.',de:'You just ordered in German.'},b
   {c:'p2',nm:'Coach',pr:'€8.90',ln:'Spikiu as your private language coach.',li:['Everything in “Course”','Free conversation that adapts to you','Writing workshop with feedback','Notebook pages made from your own sentences']}],
  note:'Cancel anytime · “Free” needs no payment details',
  finH:'Dive into the language.<br>Now.',finP:'No sign-up. Nothing to pay.',finB:'Start free →'},
-el:{doneZ:{es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Μια γλώσσα δεν τη μαθαίνεις.',h1:'<em>Μπαίνεις</em> μέσα της.',lead:'Η πόρτα είναι ανοιχτή.<br>Ο Spikiu σε περιμένει ήδη στο καφέ.',
+el:{wahl:'Γεια σου! Ποια γλώσσα θέλεις να μάθεις;',hWahl:'Πάτησε τη γλώσσα που θέλεις να μάθεις. Μετά παραγγέλνεις τον πρώτο σου καφέ.',wechsel:'Αλλαγή γλώσσας',sprachen:{es:'Ισπανικά',de:'Γερμανικά',en:'Αγγλικά',el:'Ελληνικά'},doneZ:{en:'Μόλις παράγγειλες στα αγγλικά.',el:'Μόλις παράγγειλες στα ελληνικά.',es:'Μόλις παράγγειλες στα ισπανικά.',de:'Μόλις παράγγειλες στα γερμανικά.'},back:'Συνέχισε να μαθαίνεις →',pre:'Μια γλώσσα δεν τη μαθαίνεις.',h1:'<em>Μπαίνεις</em> μέσα της.',lead:'Η πόρτα είναι ανοιχτή.<br>Ο Spikiu σε περιμένει ήδη στο καφέ.',
  tag:'Μάθημα 1 · Στο καφέ',lang:'ισπανικά',tip:'',hIntro:'Είμαι ο Spikiu. Όταν κολλήσεις, πάτα με.',hFrage:'Πάτησε μία από τις δύο απαντήσεις. Με το 🔊 ακούς ξανά τη φράση μου.',hFalsch:'Σχεδόν! Διάβασε κάτω από την ερώτησή μου τι σημαίνει. Ποια απάντηση ταιριάζει;',hEnde:'Έτσι είναι κάθε μάθημα. Είμαι πάντα μαζί σου.',
- doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Αυτό ήταν ένα κομμάτι από το μάθημα 1. Τι περιμένεις;',go:'Συνέχεια στο μάθημα 1 →',skip:'Πρώτα μόνο μια ματιά ↓',
+ doneT:'Μόλις παράγγειλες στα ισπανικά.',doneP:'Δώσε μου δύο λεπτά και σου φτιάχνω το πλάνο σου.',go:'Ναι, φτιάξε μου το πλάνο μου →',skip:'Πρώτα μόνο μια ματιά ↓',
  peekH:'Έτσι είναι κάθε μάθημα',
  kap:['Λέξεις','Άκου','Μίλα','Τετράδιο'],kapD:['Εδώ μαθαίνεις τις λέξεις του μαθήματος: τις ακούς, τις βλέπεις, τις καταλαβαίνεις.','Εδώ εξασκείς την κατανόηση προφορικού λόγου: ακούς φράσεις και τις αναγνωρίζεις.','Ο Spikiu ρωτάει, εσύ διαλέγεις την απάντησή σου και τη λες δυνατά.','Στο τέλος παίρνεις μια σελίδα για το τετράδιό σου: λεξιλόγιο και μικρά τεστ για να τα πάρεις μαζί σου.'],peekX:'Χώροι μάθησης',kap2:['Διάβασε','Γράψε','Γραμματική','Παιχνίδια'],kap2D:['Σύντομες ιστορίες και ένα μυθιστόρημα: πατάς όποια λέξη θέλεις.','Εδώ γράφεις δικές σου φράσεις. Τα σχόλια του Spikiu είναι στο πρόγραμμα Coach.','Η γραμματική σε μικρές κάρτες: τη διαβάζεις και την εξασκείς αμέσως.','Σύντομα παιχνίδια με τις λέξεις σου, για να χαλαρώσεις.'],
  myth:'Οι περισσότεροι μαθαίνουν χρόνια και περιμένουν να νιώσουν «έτοιμοι». <b>Εδώ βουτάς στη γλώσσα από την πρώτη φράση.</b>',
@@ -242,23 +255,23 @@ function speak(txt){
 /* Wer schon ein Profil hat: CTAs führen ins Haus („Weiter lernen“), die Szene spricht seine Zielsprache */
 let PROF={};try{const u=JSON.parse(localStorage.getItem('spikiu_user')||'{}');PROF=u.profile||{};if(!PROF.zielsprache&&u.targetLang)PROF.zielsprache=u.targetLang}catch(e){}
 const hatProfil=!!(PROF.zielsprache||PROF.muttersprache);
-const ZIEL=()=>SZENE[PROF.zielsprache]&&PROF.zielsprache!==L?PROF.zielsprache:(L==='es'?'de':'es');
+let Z=SZENE[PROF.zielsprache]?PROF.zielsprache:null;   // gewählte Zielsprache; null = noch nicht gewählt, dann keine Szene
+const ZIEL=()=>Z;
 const sz=()=>SZENE[ZIEL()];
+const um=x=>sz().um&&sz().um[x]?'<small class="um">'+sz().um[x]+'</small>':'';
 function bubble(txt,i,gl){
   const g=L==='es'?GLOSS.es:GLOSS[L],gloss=gl!==undefined?gl:g[i];
   /* Spikiu nur einmal oben bei der Begrüßung, danach nur die Blase (Leo, 17.12.) — Platz bleibt, damit die Blasen fluchten */
   const cap=i===0?'<button class="capy" id="capyBtn" type="button" data-capy="1" aria-label="Spikiu">'+CAPY+'</button>':'<div class="capy" aria-hidden="true"></div>';
-  return '<div class="row">'+cap+'<div class="bub">'+txt+' <span class="gl"><small>'+gloss+'</small><button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button></span></div></div>';
+  return '<div class="row">'+cap+'<div class="bub"><span lang="'+Z+'">'+txt+'</span>'+um(txt)+' <span class="gl"><small>'+gloss+'</small><button class="say" data-t="'+txt+'" aria-label="🔊">🔊</button></span></div></div>';
 }
 function render(){
   const t=T[L];document.documentElement.lang=L;
   const akt=LANGS.find(x=>x[0]===L)||LANGS[0];
   $('langs').innerHTML='<button class="lbtn" type="button" data-lopen="1" aria-haspopup="listbox" aria-expanded="false" aria-label="'+akt[2]+'">🌐 '+akt[1]+' ▾</button>'
     +'<div class="lmenu" id="lmenu" role="listbox">'+LANGS.map(([k,,n])=>'<button type="button" role="option" aria-selected="'+(k===L)+'" data-l="'+k+'" lang="'+k+'" class="'+(k===L?'on':'')+'"><span>'+n+'</span>'+(k===L?'<span aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>';
-  for(const k of ['pre','h1','tag','go','skip','peekH','peekX','myth','planH','note','finH','finP','finB','doneT','doneP'])$(k).innerHTML=t[k];
-  $('doneT').textContent=t.doneZ[ZIEL()];
+  for(const k of ['pre','h1','tag','skip','peekH','peekX','myth','planH','note','finH','finP'])$(k).innerHTML=t[k];
   $('lead').innerHTML=t.lead;
-  if(hatProfil){for(const id of ['go','finB']){$(id).href='haus.html';$(id).textContent=t.back}}
   $('kaps').innerHTML=t.kap.map((k,i)=>'<button type="button" class="kap" data-kap="1:'+i+'"><i style="background:'+KAP_BG[i]+'">'+KAP_EM[i]+'</i><span>'+k+'</span></button>').join('');
   $('kaps2').innerHTML=t.kap2.map((k,i)=>'<button type="button" class="kap" data-kap="2:'+i+'"><i style="background:'+KAP2_BG[i]+'">'+KAP2_EM[i]+'</i><span>'+k+'</span></button>').join('');
   $('kinfo1').textContent='';$('kinfo2').textContent='';
@@ -268,17 +281,27 @@ function render(){
 /* Spikiu hilft auf Tippen (Leo, 17.12.): erstes Tippen = Vorstellung + Hilfe, danach nur die Hilfe für den Moment. Nur Text (Startseite spielt nur Aufnahmen). Hüpft einmal, wenn 5 s nichts passiert. */
 let zustand='frage',hilfeGezeigt=false,regte=false,hopT=0;
 function hilfe(){
-  const t=T[L],h=zustand==='fertig'?t.hEnde:zustand==='falsch'?t.hFalsch:t.hFrage;
+  const t=T[L],h=zustand==='wahl'?t.hWahl:zustand==='fertig'?t.hEnde:zustand==='falsch'?t.hFalsch:t.hFrage;
   regte=true;
   $('hint').className='hint sp';$('hint').textContent=(hilfeGezeigt?'':t.hIntro+' ')+h;hilfeGezeigt=true;
 }
 function hopPlanen(){clearTimeout(hopT);regte=false;hopT=setTimeout(()=>{const c=$('capyBtn');if(regte||!c)return;c.classList.add('hop');setTimeout(()=>c.classList.remove('hop'),1000)},5000)}
-function restart(){step=0;zustand='frage';$('chat').innerHTML='';$('done').style.display='none';$('opts').style.display='grid';showStep()}
+function restart(){step=0;zustand='frage';$('chat').innerHTML='';$('done').style.display='none';$('opts').style.display='grid';if(Z===L)Z=null;knoepfe();if(Z)showStep();else zeigWahl()}
+/* Wohin die Knöpfe führen: gewählte Sprache mitnehmen; wer sie schon lernt, geht ins Haus */
+function knoepfe(){const t=T[L],da=hatProfil&&Z&&Z===PROF.zielsprache;
+  for(const id of ['go','finB']){$(id).href=da?'haus.html':'assessment.html'+(Z?'?ziel='+Z:'');$(id).textContent=da?t.back:t[id]}
+  $('tag').hidden=$('wechsel').hidden=!Z;
+  if(Z){$('doneT').textContent=t.doneZ[Z];$('doneP').textContent=da?'':t.doneP;$('wechsel').textContent=FLAGGE[Z][0]+' '+t.sprachen[Z]+' ▾';$('wechsel').setAttribute('aria-label',t.sprachen[Z]+'. '+t.wechsel)}}
+function zeigWahl(){const t=T[L];zustand='wahl';
+  $('chat').innerHTML='<div class="row"><button class="capy" id="capyBtn" type="button" data-capy="1" aria-label="Spikiu">'+CAPY+'</button><div class="bub">'+t.wahl+'</div></div>';
+  const z=Object.keys(SZENE).filter(k=>k!==L);
+  $('opts').innerHTML='<div class="kaps wahl">'+z.map(k=>'<button type="button" class="kap" data-z="'+k+'"><i style="background:'+FLAGGE[k][1]+'">'+FLAGGE[k][0]+'</i><span>'+t.sprachen[k]+'</span></button>').join('')+'</div>';
+  $('hint').className='hint';$('hint').textContent='';hopPlanen()}
 function showStep(){
   const s=sz().steps[step];
   $('chat').insertAdjacentHTML('beforeend',bubble(s.sp,step));
   const pair=Math.random()<.5?[s.ok,s.no]:[s.no,s.ok];
-  $('opts').innerHTML=pair.map(x=>'<button data-a="'+(x===s.ok?1:0)+'">'+x+'</button>').join('');
+  $('opts').innerHTML=pair.map(x=>'<button data-a="'+(x===s.ok?1:0)+'"><span lang="'+Z+'">'+x+'</span>'+um(x)+'</button>').join('');
   $('hint').className='hint';$('hint').textContent=T[L].tip;zustand='frage';hopPlanen();
   speak(s.sp);
 }
@@ -311,6 +334,8 @@ document.addEventListener('click',e=>{
     document.querySelectorAll('.kap.on').forEach(x=>x.classList.remove('on'));$('kinfo1').textContent='';$('kinfo2').textContent='';
     if(!war){b.classList.add('on');$('kinfo'+r).textContent=(r==='1'?t.kapD:t.kap2D)[+i]}
     return}
+  if(b.dataset.z){touched=true;Z=b.dataset.z;restart();return}
+  if(b.id==='wechsel'){Z=null;restart();return}
   if(b.dataset.capy){hilfe();return}
   if(b.dataset.t){touched=true;regte=true;speak(b.dataset.t);return}
   if(b.dataset.a!==undefined)answer(b);

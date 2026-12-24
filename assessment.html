@@ -131,6 +131,8 @@ var step = 0, ersterSchritt = 0;
 (function(){ var p = bisher().profile || {};                       // frühere Antworten sind vorgewählt
   if (Array.isArray(p.motivation)) st.wofuer = p.motivation.filter(function(m){ return WOFUER.some(function(x){ return x[0]===m; }); });
   if (p.plan){ st.zeit = String(p.plan.zeit); st.termin = p.plan.termin; }
+  var zq = (location.search.match(/[?&]ziel=(\w+)/)||[])[1];      // auf der Startseite schon gewählt (24.12.2026): nicht noch einmal fragen
+  if (langBy('code',zq) && zq!==st.mutter){ st.ziel = zq; step = 1; }
   if (/[?&]plan=1\b/.test(location.search) && p.zielsprache){ st.ziel = p.zielsprache; st.stand = p.level; step = ersterSchritt = 2; }
 })();
 function T(){ return UI[st.mutter]; }
