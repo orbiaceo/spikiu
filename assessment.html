@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spikiu — Los geht's</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="geraet.css">
 <style>
 /* ── EINGANG „ZAUBERSTAB“ (Leo, 25.11.2026: Vorschlag B aus prototyp-eingang-zauberstab.html) ──
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--minz);color:var(--ink);font:16px/1.4 'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-.app{max-width:460px;height:100%;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.app{max-width:460px;height:100%;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;overflow:clip}   /* clip: sonst lässt sich die Maske unten ins Bild schieben */
 header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1.5px solid var(--line);flex:none}
 .back{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:800 1.1rem 'Nunito',system-ui,sans-serif;color:var(--ink);cursor:pointer;visibility:hidden}
 .dots{flex:1;display:flex;gap:6px}
@@ -70,6 +70,8 @@ main{flex:1;display:flex;flex-direction:column;padding:14px 16px 18px;gap:12px;o
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="grip"></div><h3 id="sheetH"></h3><div class="list" id="list"></div></div>
 </div>
 
+<script src="/capy-vivo.js"></script>
+<script src="/einstufung.js"></script>
 <script>
 /* ── Daten-Vertrag mit haus/chat/szene UNVERÄNDERT: spikiu_user { name?, nativeLang 'Deutsch'|'Español'|'English'|'Ελληνικά',
    targetLangDisplay, profile{ targetLang 'Spanish'|…, level A0–B2, motivation[], muttersprache, zielsprache, koennen, … } },
@@ -124,8 +126,10 @@ function tile(key,v,em,bg,label,multi){
 }
 function say(s){ return '<div class="say"><div class="capy">'+CAPY+'</div><div class="bub">'+s+'</div></div>'; }
 
+var test = null;   // laufende Einstufung (einstufung.js)
 function render(){
-  var m = $('main'); m.classList.remove('fade'); void m.offsetWidth; m.classList.add('fade');
+  if (test){ test.ende(); test=null; }
+  var m = $('main'); m.style.overflowY = step===1 ? 'auto' : ''; m.classList.remove('fade'); void m.offsetWidth; m.classList.add('fade');
   document.documentElement.lang = st.mutter; document.title = T().title;
   $('back').setAttribute('aria-label', T().back); $('back').title = T().back;
   $('back').style.visibility = step ? 'visible' : 'hidden';
@@ -136,6 +140,9 @@ function render(){
     m.innerHTML = '<button type="button" class="mutter" id="mut" aria-haspopup="dialog"><span class="fl">'+M.f+'</span><span><small>'+T().mutter+':</small><br><b>'+M.native+'</b></span><span class="pf">▾</span></button>'
       + say(T().s1)
       + '<div class="grid g'+ziele.length+'">'+ziele.map(function(L){ return tile('ziel',L.code,L.f,L.bg,L.n[st.mutter]); }).join('')+'</div>';
+  } else if (step===1 && window.spikiuEinstufung && window.spikiuEinstufung.kann(st.mutter, st.ziel)){
+    /* 24.12.2026: Spikiu stuft mit kurzen Sätzen ein (einstufung.js). Andere Sprachpaare: die fünf Kacheln darunter. */
+    test = window.spikiuEinstufung.starte(m, function(level){ st.stand=level; step=2; render(); }, st.stand);
   } else if (step===1){
     m.innerHTML = say(T().s2) + '<div class="grid g5">'+STAND.map(function(s,i){ return tile('stand',s[0],s[1],s[2],T().stand[i]); }).join('')+'</div>';
   } else {
@@ -159,12 +166,13 @@ document.addEventListener('click', function(e){
   var b = e.target.closest('button'); if (!b) return;
   if (b.id==='mut'){ maske(true); return; }
   if (b.dataset.mut){ st.mutter=b.dataset.mut; try{ localStorage.setItem('spikiu_lang', st.mutter); }catch(x){} if (st.ziel===st.mutter) st.ziel=null; maske(false); render(); return; }
-  if (b.id==='back'){ step=Math.max(0,step-1); render(); return; }
+  if (b.id==='back'){ if (test && test.zurueck()) return; step=Math.max(0,step-1); render(); return; }
   if (b.id==='go'){ finish(); return; }
   if (b.id==='skip'){ st.wofuer=[]; finish(); return; }
   if (b.dataset.k){
     var k=b.dataset.k, v=b.dataset.v;
     if (b.dataset.m){ var i=st[k].indexOf(v); if (i>-1) st[k].splice(i,1); else st[k].push(v); b.classList.toggle('sel'); b.setAttribute('aria-pressed', b.classList.contains('sel')); return; }
+    if (k==='ziel' && st.ziel!==v) st.stand=null;
     st[k]=v; b.classList.add('sel');
     setTimeout(function(){ step++; render(); }, 220);
   }

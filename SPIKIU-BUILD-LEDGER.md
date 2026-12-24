@@ -34,6 +34,13 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (13) · EINSTUFUNG MIT SPIKIU IM ECHTEN EINGANG (**Leo, 24.12., 17:03 zum Prototyp: „Super!“ · 17:04 zu Einbau und Satzliste: „Ok“**) · auf dev, NICHT auf main
+- NEU `einstufung.js` (Rechenweg, 28 Sätze, Ansicht), eingebaut in `assessment.html` Schritt 2. Nur de → es; alle anderen Paare behalten die fünf Kacheln (`spikiuEinstufung.kann(mutter, ziel)`). Neues Paar = neuer Block in `PAARE`.
+- Daten-Vertrag unverändert: ganz neu A0 · Samen A1 · Stamm A2 · Krone B1 · Blüte B2 → `finish()` setzt `koennen` und `spikiu_pfad.stufe` wie bisher. Zurück-Knopf nimmt Satz für Satz zurück; wer aus „Wofür?“ zurückkommt, sieht seinen Vorschlag.
+- Behoben: Die Sprachmaske konnte von unten ins Bild rutschen (`overflow:clip`).
+- Geprüft headless 360×620: alle fünf Ergebnisse bis in „Mein Kurs“, andere Sprachpaare, Zurück, 0 px Überlauf, 0 Fehler.
+- **OFFEN:** Leo prüft die 28 Sätze (Liste im Chat) und testet am Handy.
+
 Stand: 24.12.2026 (12) · PROTOTYP EINSTUFUNG MIT SPIKIU (**Leo, 24.12., 15:19 Idee: Spikiu führt „durch bestimmte Fragen … wo er beginnen soll“ · 16:38: „Machen wir jetzt die Einstufung mit dem Capy wie schon besprochen.“**) · nur Prototyp, `assessment.html` unverändert
 - NEU `prototyp-einstufung-spikiu.html` (auch als Artifact): ersetzt im Eingang nur den Schritt „Wie viel kannst du schon?“. Sprache davor und „Wofür?“ danach bleiben.
 - **Ablauf:** „Kannst du schon Spanisch?“ (Noch gar nicht → sofort Samen, ohne Prüfung · Ein bisschen · Ja, schon ganz gut) → 4 bis 7 Sätze aus Alltagsszenen (verstehen / antworten / Lücke), immer mit „Weiß ich nicht“ → Vorschlag Samen/Stamm/Krone/Blüte mit „Lieber leichter / Lieber schwerer“. Alles ohne Scrollen auf 360×640.
