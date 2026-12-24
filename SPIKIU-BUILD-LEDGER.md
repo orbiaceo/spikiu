@@ -28,6 +28,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 24.12.2026 · PROTOTYP CAPY-WEGWEISER, NUR PRONOMEN (**Leo, Sprachgespräch 24.12.: der Capy soll „eine Art Suchmaschine werden, innerhalb der App … deterministisch programmiert, also ohne KI“ · „so dynamisch und lebendig wie möglich“ · „Machen wir das mit den Pronomen. Ein Prototyp.“**)
+- NEU `prototyp-capy-wegweiser.html` (eigenständig, auch als Artifact; keine Tokens, kein Netz außer Schriften): Lücken-Übung → Capy antippen → höchstens drei Fragen → Ziel (Lesen oder Üben) → zurück zur eigenen Übung.
+- Fester Baum: der Raum gibt das Thema vor („Ja, genau die“), „Andere Pronomen“ (4.1, 4.2, 4.3, 9.1, 9.2, 9.3), „Ich weiß es nicht“ (vier Fragen nach der Funktion). Eine falsche Antwort in der Übung bestimmt Spikius ersten Satz.
+- Lebendig: `capy-vivo.js` unverändert eingebettet + neue Mimik (Kopfkratzen, Nicken, Gähnen nach 12 s, Einschlafen nach 32 s, Kraulen); Satzvorrat gemischt ohne direkte Wiederholung, jedes vierte Öffnen ein Witz.
+- Texte und Aufgaben aus `buch/content/kap-04` + `kap-09`, gekürzt. Zielseiten im Prototyp nachgebaut.
+- OFFEN (Leo): Test am Handy, Ton/Charme. Danach: Bau als Modul, Sprung direkt in die Übungen (`Gramatica-Karten.html` kennt heute nur `#s-9-1`), übrige 46 Abschnitte, Texte es/en/el; Grammatik gibt es bisher nur de → es.
+
 Stand: 23.12.2026 (4) · TONAUFNAHMEN FÜR DIE NEUEN BILDTEXTE DA
 - Lauf „Audio-Aufnahme“ 51198566434 auf `audio/gramatica-bilder` grün; Commit fb72cc1e (Supertonic 3, F3/M2, neue MP3 für Sprechblasen 9.1–13.3, 14.01 und die entnamten Überschriften) in dev gemergt.
 
