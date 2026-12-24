@@ -10,7 +10,8 @@
 /* ── EINGANG „ZAUBERSTAB“ (Leo, 25.11.2026: Vorschlag B aus prototyp-eingang-zauberstab.html) ──
    Drei kurze Bildschirme, jeder passt ohne Scrollen auf das Handy, jeder Tipp springt von selbst weiter:
    1 Muttersprache (Zeile, aus dem Browser erkannt, ▾ öffnet die Auswahl-Maske) + Zielsprache
-   2 Wie viel kannst du schon?   3 Wofür? (mehrere, überspringbar) → Haus.
+   2 Wie viel kannst du schon?   3 Wofür? (mehrere, überspringbar)   4 Zeit   5 Termin → haus.html?tuer=plan (Dein Plan, 24.12.2026).
+   ?plan=1 (aus „Dein Plan · Etwas ändern“): nur 3 bis 5, Stufe und Weg bleiben unberührt.
    Name, Wochenzeit, Zieldatum und Freitext fallen weg (Spikiu kann den Namen später fragen).
    Pastell Minze, Nunito, kleine Icon-Kacheln wie die acht Kapitel der Startseite. */
 :root{--minz:#eef7f1;--ink:#15163a;--muted:#5f7068;--sky:#e1f3f8;--mustard:#ffe7a3;--cyan:#1f93b0;--line:#dcebe1;--shadow:0 6px 18px rgba(21,22,58,.07)}
@@ -54,6 +55,10 @@ main{flex:1;display:flex;flex-direction:column;padding:14px 16px 18px;gap:12px;o
 .row{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1.5px solid var(--line);background:none;font:inherit;color:var(--ink);padding:12px 4px;cursor:pointer;min-height:52px;text-align:left}
 .row .fl{font-size:1.4rem}.row b{flex:1;font-weight:800}.row .ck{color:var(--cyan);font-weight:900;visibility:hidden}
 .row.sel{background:var(--sky)}.row.sel .ck{visibility:visible}
+/* Zeit und Termin (24.12.2026): drei breite Zeilen */
+.weil{color:var(--muted);font-weight:700;text-align:center;text-wrap:balance}
+.reihe{display:grid;gap:10px}.reihe .tile{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:72px}.reihe .tile i{margin:0;flex:none}
+.reihe .tile span{font-size:1.08rem;line-height:1.25}.reihe .tile small{display:block;color:var(--muted);font-size:.9rem;font-weight:700}
 .fade{animation:f .22s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}.sheet,.veil{transition:none}}
 </style>
@@ -85,21 +90,27 @@ var LANGS = [
 ];
 var STAND = [['A0','🌱','#c7e89a'],['A1','👋','#ffe08a'],['A2','💬','#d3eef6'],['B1','🚶','#ffd0b0'],['B2','🗣️','#cdbdf2']];
 var WOFUER = [['travel','✈️','#d3eef6'],['work','💼','#ffd0b0'],['exam','📝','#ffe08a'],['family','👪','#f7bcd8'],['study','🎓','#cdbdf2'],['interest','✨','#c7e89a'],['daily','☕','#ffb27a']];
+var ZEIT = [['5','☕','#ffe08a'],['15','🚌','#d3eef6'],['30','🛋️','#cdbdf2']];
+var TERMIN = [['bald','🗓️','#ffd0b0'],['monate','🌤️','#ffe08a'],['kein','🌿','#c7e89a']];
 var UI = {
   de:{ title:"Spikiu — Los geht's", back:'Ein Schritt zurück', mutter:'Meine Muttersprache',
-    s1:'¡Hola! Was lernst du?', s2:'Wie viel kannst du schon?', s3:'Wofür? Gern mehrere.', go:'Los geht’s →', skip:'Überspringen',
+    s1:'¡Hola! Was lernst du?', s2:'Wie viel kannst du schon?', s3:'Wofür? Gern mehrere.', go:"Weiter →", versprechen:"Gib mir zwei Minuten, dann mache ich dir deinen Plan.", warum3:"Damit das Wichtige zuerst kommt.", s4:"Wie viel Zeit hast du an einem guten Tag?", warum4:"Daraus schneide ich deine Portionen.", zeit:[["5 Minuten", "Ein Kaffee lang"], ["15 Minuten", "Eine Busfahrt"], ["30 Minuten", "In Ruhe auf dem Sofa"]], s5:"Gibt es einen Termin?", warum5:"Dann weiß ich, was warten kann.",
+    termin:[["In ein paar Wochen", "Eine Reise, eine Prüfung …"], ["In ein paar Monaten", "Genug Zeit für alles"], ["Kein Termin", "Ich lerne in meinem Tempo"]], skip:'Überspringen',
     stand:['Bei Null','Ein paar Wörter','Einfache Gespräche','Ich komme durch','Ziemlich sicher'],
     wofuer:['Reisen','Arbeit','Prüfung','Familie','Studium','Neugier','Alltag'] },
   es:{ title:'Spikiu — Empezamos', back:'Un paso atrás', mutter:'Mi lengua materna',
-    s1:'¡Hola! ¿Qué aprendes?', s2:'¿Cuánto sabes ya?', s3:'¿Para qué? Puedes elegir varias.', go:'¡Vamos! →', skip:'Saltar',
+    s1:'¡Hola! ¿Qué aprendes?', s2:'¿Cuánto sabes ya?', s3:'¿Para qué? Puedes elegir varias.', go:"Seguir →", versprechen:"Dame dos minutos y te hago tu plan.", warum3:"Así lo importante va primero.", s4:"¿Cuánto tiempo tienes en un buen día?", warum4:"Con eso corto tus porciones.", zeit:[["5 minutos", "Lo que dura un café"], ["15 minutos", "Un viaje en autobús"], ["30 minutos", "Con calma, en el sofá"]], s5:"¿Tienes una fecha?", warum5:"Así sé qué puede esperar.",
+    termin:[["En unas semanas", "Un viaje, un examen…"], ["En unos meses", "Tiempo para todo"], ["Sin fecha", "Aprendo a mi ritmo"]], skip:'Saltar',
     stand:['Desde cero','Unas palabras','Charlas sencillas','Me defiendo','Bastante seguro'],
     wofuer:['Viajes','Trabajo','Examen','Familia','Estudios','Curiosidad','Día a día'] },
   en:{ title:"Spikiu — Let's go", back:'One step back', mutter:'My mother tongue',
-    s1:'¡Hola! What are you learning?', s2:'How much do you know already?', s3:'What for? Pick as many as you like.', go:'Let’s go →', skip:'Skip',
+    s1:'¡Hola! What are you learning?', s2:'How much do you know already?', s3:'What for? Pick as many as you like.', go:"Continue →", versprechen:"Give me two minutes and I’ll make you your plan.", warum3:"So the important things come first.", s4:"How much time do you have on a good day?", warum4:"That’s how I cut your portions.", zeit:[["5 minutes", "One cup of coffee"], ["15 minutes", "A bus ride"], ["30 minutes", "Relaxed on the sofa"]], s5:"Is there a date?", warum5:"Then I know what can wait.",
+    termin:[["In a few weeks", "A trip, an exam …"], ["In a few months", "Time for everything"], ["No date", "I learn at my own pace"]], skip:'Skip',
     stand:['From zero','A few words','Simple chats','I get by','Fairly confident'],
     wofuer:['Travel','Work','Exam','Family','Studies','Curiosity','Everyday life'] },
   el:{ title:'Spikiu — Πάμε', back:'Ένα βήμα πίσω', mutter:'Η μητρική μου γλώσσα',
-    s1:'¡Hola! Τι μαθαίνεις;', s2:'Πόσα ξέρεις ήδη;', s3:'Για ποιο λόγο; Διάλεξε όσα θες.', go:'Πάμε →', skip:'Παράλειψη',
+    s1:'¡Hola! Τι μαθαίνεις;', s2:'Πόσα ξέρεις ήδη;', s3:'Για ποιο λόγο; Διάλεξε όσα θες.', go:"Συνέχεια →", versprechen:"Δώσε μου δύο λεπτά και σου φτιάχνω το πλάνο σου.", warum3:"Έτσι τα σημαντικά έρχονται πρώτα.", s4:"Πόσο χρόνο έχεις μια καλή μέρα;", warum4:"Έτσι κόβω τις μερίδες σου.", zeit:[["5 λεπτά", "Όσο ένας καφές"], ["15 λεπτά", "Μια διαδρομή με το λεωφορείο"], ["30 λεπτά", "Με την ησυχία σου στον καναπέ"]], s5:"Υπάρχει κάποια ημερομηνία;", warum5:"Έτσι ξέρω τι μπορεί να περιμένει.",
+    termin:[["Σε λίγες εβδομάδες", "Ένα ταξίδι, μια εξέταση…"], ["Σε λίγους μήνες", "Χρόνος για όλα"], ["Χωρίς ημερομηνία", "Μαθαίνω με τον ρυθμό μου"]], skip:'Παράλειψη',
     stand:['Από το μηδέν','Λίγες λέξεις','Απλές κουβέντες','Τα βγάζω πέρα','Αρκετά σίγουρα'],
     wofuer:['Ταξίδια','Δουλειά','Εξετάσεις','Οικογένεια','Σπουδές','Περιέργεια','Καθημερινότητα'] }
 };
@@ -115,8 +126,13 @@ function startSprache(){
   if (!UI[l]) { var b = (navigator.language||'').slice(0,2).toLowerCase(); l = UI[b] ? b : 'de'; }
   return l;
 }
-var st = { mutter: startSprache(), ziel: null, stand: null, wofuer: [] };
-var step = 0;
+var st = { mutter: startSprache(), ziel: null, stand: null, wofuer: [], zeit: null, termin: null };
+var step = 0, ersterSchritt = 0;
+(function(){ var p = bisher().profile || {};                       // frühere Antworten sind vorgewählt
+  if (Array.isArray(p.motivation)) st.wofuer = p.motivation.filter(function(m){ return WOFUER.some(function(x){ return x[0]===m; }); });
+  if (p.plan){ st.zeit = String(p.plan.zeit); st.termin = p.plan.termin; }
+  if (/[?&]plan=1\b/.test(location.search) && p.zielsprache){ st.ziel = p.zielsprache; st.stand = p.level; step = ersterSchritt = 2; }
+})();
 function T(){ return UI[st.mutter]; }
 function $(id){ return document.getElementById(id); }
 
@@ -133,20 +149,24 @@ function render(){
   document.documentElement.lang = st.mutter; document.title = T().title;
   $('back').setAttribute('aria-label', T().back); $('back').title = T().back;
   $('back').style.visibility = step ? 'visible' : 'hidden';
-  $('dots').innerHTML = [0,1,2].map(function(k){ return '<i class="'+(k<=step?'on':'')+'"></i>'; }).join('');
+  $('dots').innerHTML = [0,1,2,3,4].slice(ersterSchritt).map(function(k){ return '<i class="'+(k<=step?'on':'')+'"></i>'; }).join('');
   if (step===0){
     var M = langBy('code', st.mutter);
     var ziele = LANGS.filter(function(L){ return L.code!==st.mutter; });
     m.innerHTML = '<button type="button" class="mutter" id="mut" aria-haspopup="dialog"><span class="fl">'+M.f+'</span><span><small>'+T().mutter+':</small><br><b>'+M.native+'</b></span><span class="pf">▾</span></button>'
       + say(T().s1)
-      + '<div class="grid g'+ziele.length+'">'+ziele.map(function(L){ return tile('ziel',L.code,L.f,L.bg,L.n[st.mutter]); }).join('')+'</div>';
+      + '<div class="grid g'+ziele.length+'">'+ziele.map(function(L){ return tile('ziel',L.code,L.f,L.bg,L.n[st.mutter]); }).join('')+'</div><p class="weil">'+T().versprechen+'</p>';
   } else if (step===1 && window.spikiuEinstufung && window.spikiuEinstufung.kann(st.mutter, st.ziel)){
     /* 24.12.2026: Spikiu stuft mit kurzen Sätzen ein (einstufung.js). Andere Sprachpaare: die fünf Kacheln darunter. */
     test = window.spikiuEinstufung.starte(m, function(level){ st.stand=level; step=2; render(); }, st.stand);
   } else if (step===1){
     m.innerHTML = say(T().s2) + '<div class="grid g5">'+STAND.map(function(s,i){ return tile('stand',s[0],s[1],s[2],T().stand[i]); }).join('')+'</div>';
+  } else if (step===3 || step===4){
+    var z4 = step===3, W = z4 ? ZEIT : TERMIN, TX = z4 ? T().zeit : T().termin;
+    m.innerHTML = say(z4 ? T().s4 : T().s5) + '<p class="weil">'+(z4 ? T().warum4 : T().warum5)+'</p><div class="reihe">'
+      + W.map(function(s,i){ return tile(z4 ? 'zeit' : 'termin',s[0],s[1],s[2],TX[i][0]+'<small>'+TX[i][1]+'</small>'); }).join('')+'</div>';
   } else {
-    m.innerHTML = say(T().s3) + '<div class="grid g4">'+WOFUER.map(function(s,i){ return tile('wofuer',s[0],s[1],s[2],T().wofuer[i],true); }).join('')+'</div>'
+    m.innerHTML = say(T().s3) + '<p class="weil">'+T().warum3+'</p>' + '<div class="grid g4">'+WOFUER.map(function(s,i){ return tile('wofuer',s[0],s[1],s[2],T().wofuer[i],true); }).join('')+'</div>'
       + '<div class="foot"><button type="button" class="go" id="go">'+T().go+'</button><button type="button" class="skip" id="skip">'+T().skip+'</button></div>';
   }
 }
@@ -166,27 +186,36 @@ document.addEventListener('click', function(e){
   var b = e.target.closest('button'); if (!b) return;
   if (b.id==='mut'){ maske(true); return; }
   if (b.dataset.mut){ st.mutter=b.dataset.mut; try{ localStorage.setItem('spikiu_lang', st.mutter); }catch(x){} if (st.ziel===st.mutter) st.ziel=null; maske(false); render(); return; }
-  if (b.id==='back'){ if (test && test.zurueck()) return; step=Math.max(0,step-1); render(); return; }
-  if (b.id==='go'){ finish(); return; }
-  if (b.id==='skip'){ st.wofuer=[]; finish(); return; }
+  if (b.id==='back'){ if (test && test.zurueck()) return; if (ersterSchritt && step===ersterSchritt){ zumPlan(); return; } step=Math.max(0,step-1); render(); return; }
+  if (b.id==='go'){ step=3; render(); return; }
+  if (b.id==='skip'){ st.wofuer=[]; step=3; render(); return; }
   if (b.dataset.k){
     var k=b.dataset.k, v=b.dataset.v;
     if (b.dataset.m){ var i=st[k].indexOf(v); if (i>-1) st[k].splice(i,1); else st[k].push(v); b.classList.toggle('sel'); b.setAttribute('aria-pressed', b.classList.contains('sel')); return; }
     if (k==='ziel' && st.ziel!==v) st.stand=null;
     st[k]=v; b.classList.add('sel');
-    setTimeout(function(){ step++; render(); }, 220);
+    var war = step;
+    Array.prototype.forEach.call(b.parentNode.children, function(x){ x.classList.toggle('sel', x===b); });
+    setTimeout(function(){ if (step!==war) return; if (war===4){ step=5; finish(); return; } step=war+1; render(); }, 220);
   }
 });
 document.addEventListener('keydown', function(e){ if (e.key==='Escape') maske(false); });
 
+function planFeld(alt){ var p = alt.plan || {}; return { zeit: +st.zeit || 15, termin: st.termin || 'kein', neu: ersterSchritt ? !!p.neu : (st.stand||'A0')==='A0',
+  seit: (ersterSchritt && p.termin===st.termin && p.seit) || new Date().toLocaleDateString('sv-SE') }; }
+function zumPlan(){ try { sessionStorage.setItem('spk_haus_tuer','plan'); } catch(e){} window.location.href = 'haus.html?tuer=plan'; }
 function finish(){
+  if (ersterSchritt){   // nur der Plan ändert sich, Stufe und Weg bleiben
+    try { var n = bisher(); n.profile.motivation = st.wofuer.slice(); n.profile.plan = planFeld(n.profile); localStorage.setItem('spikiu_user', JSON.stringify(n)); } catch(e){ console.error('Plan nicht gespeichert', e); }
+    zumPlan(); return;
+  }
   var M = langBy('code', st.mutter), Z = langBy('code', st.ziel) || LANGS[0];
   var KOENNEN = { A0:'anfang', A1:'anfang', A2:'mittel', B1:'mittel', B2:'fortgeschritten' };
   var level = st.stand || 'A0', koennen = KOENNEN[level] || 'anfang';
   var u = bisher(), alt = u.profile || {};
   // Bestehende Felder (Name, Stimme, E-Mail …) bleiben erhalten — nur die Einstufung wird neu gesetzt.
   var profile = Object.assign({}, alt, {
-    targetLang: Z.v, targetLangDisplay: Z.n[st.mutter] || Z.native, level: level, motivation: st.wofuer.slice(),
+    targetLang: Z.v, targetLangDisplay: Z.n[st.mutter] || Z.native, level: level, motivation: st.wofuer.slice(), plan: planFeld({}),
     driveText: alt.driveText || '', weeklyTime: alt.weeklyTime || '', deadline: alt.deadline || 'none',
     muttersprache: st.mutter, zielsprache: Z.code, koennen: koennen, fremde_schrift: Z.code==='el', etappe: alt.etappe || 'samen'
   });
@@ -204,7 +233,7 @@ function finish(){
       else localStorage.setItem('spikiu_pfad', JSON.stringify({ zielsprache: Z.code, stufe: neueStufe, stationen: {} }));
     } catch (e) { console.error('Weg konnte nicht angelegt werden', e); }
   } catch (e) { console.error('Storage failed', e); }
-  window.location.href = 'haus.html';
+  zumPlan();
 }
 
 render();

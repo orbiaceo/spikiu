@@ -34,6 +34,15 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (15) · „DEIN PLAN“ IM ECHTEN EINGANG UND IN MEIN KURS (**Leo, 24.12., 18:43 zum Prototyp: „Wunderbar gemacht, so setzen wir das um.“**) · auf dev, NICHT auf main
+- NEU `plan.js` (Regeln, Texte de/es/en/el, Anzeige; keine KI, keine Tokens), geladen von `haus.html`. Gespeichert: `profile.plan {zeit, termin, neu, seit}` + `profile.motivation`; Fortschritt der Portionen in `spikiu_plan`, Kapitel wie bisher in `spikiu_kapitel`.
+- `assessment.html`: fünf Schritte (Sprache · Stufe · Wofür · Zeit · Termin), danach `haus.html?tuer=plan`. `?plan=1` = „Etwas ändern“: nur Wofür/Zeit/Termin, Stufe und Weg bleiben unberührt.
+- `haus.html`: Mein Kurs zeigt oben „Heute“; ein Tipp öffnet den echten Raum und hakt ab (Haken = betreten, wie bei den Kapiteln). Alles gemacht: „Schön. Das war’s für heute.“ + „Noch eine Portion“. Nach drei Tagen Pause: dieselbe Portion, freundlicher Gruß. Lektionen stehen in der Reihenfolge des Plans, auch ihre Nummern (`ihPfad` → `spikiuPlan.ordne`).
+- Wer schon ein Profil hat, sieht „Soll ich dir einen Plan machen?“. Nichts ändert sich ohne Tipp.
+- Gilt für alle Sprachpaare; Grammatik-Kapitel nur de → es (Gramática). Naher Termin: Kapitel außerhalb des Schwerpunkts kommen ganz am Schluss.
+- PREMIUM VORBEREITET, NICHT ENTSCHIEDEN: „Selbst sprechen“ (Kapitel 4, KI) ist im Plan, weil heute nichts gesperrt ist. Sobald Zahlung steht: `NICHT_IM_PLAN=[3]` in `plan.js` für Nutzer ohne Abo.
+- Geprüft: 18.432 Kombinationen gerechnet, ganzer Weg headless 360 px, vier Muttersprachen, 0 JS-Fehler. Offen: Handy-Test Leo; griechische und englische Texte gegenlesen.
+
 Stand: 24.12.2026 (14) · PROTOTYP „DEIN PLAN“ (**Leo, 24.12., 17:11, mit Bildern der App „Mr. Anatoly“ als Inspiration: „Das einzige, was uns fehlt, ist die Anpassung dessen was schon vorhanden ist massgeschneidert anzubieten.“ · zu Portionen statt Wochentagen: „passt!“**) · nur Prototyp, `assessment.html` und `haus.html` unverändert
 - `prototyp-plan-spikiu.html`: Versprechen → Einstufung (`einstufung.js`) → Wofür? → Zeit (5/15/30 Min.) → Termin (Wochen/Monate/keiner) → Plan mit Begründung → „Heute“ in Mein Kurs.
 - Regeln fest programmiert, keine KI, keine Tokens. Der Kurs bleibt derselbe; es ändern sich Reihenfolge der Lektionen, Schwerpunkt der Kapitel und Größe der Portion. PORTIONEN STATT WOCHENTAGE: Pause heißt weitermachen, nie Rückstand.

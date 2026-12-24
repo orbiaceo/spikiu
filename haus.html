@@ -480,6 +480,7 @@ body{--bg:#eef7f1;--linie:#dcebe1;--muted:#6f8279;--teal:#1f93b0;--teal2:#1f7f99
 <script src="lernpfad-sprache.js"></script>
 <script src="lernpfad.js"></script>
 <script src="fuehrung.js"></script>
+<script src="plan.js"></script>   <!-- Dein Plan (24.12.2026) -->
 <script src="glyphen.js"></script>
 <script>
 /* ── SPIKIU · CAPY VIVO (wiederverwendbarer Helfer) ──────────────────
@@ -823,6 +824,7 @@ function loadRoom(id){if(id==='eintauchen'||id==='uebung'||id==='bibliothek')id=
  if(id==='start')roomStart();
  if(id.indexOf('lek-')===0)roomLektion(id.slice(4));
  if(id.indexOf('anh-')===0)roomAnhang(+id.slice(4));
+ if(id==='plan')roomPlan();
  if(id==='raeume')roomRaeume();
  if(id.indexOf('kat-')===0)roomKat(+id.slice(4));
  if(id.indexOf('tuer-')===0)roomTuer(id.slice(5));
@@ -1262,7 +1264,8 @@ function ihGramOk(){return bkZiel()==='es'&&bkMutter()==='de';}
 function ihKapZiel(x,z){var q='thema='+encodeURIComponent(x.id)+(x.stufe&&x.stufe!=='a1'?'&stufe='+x.stufe:'');
  return ['gefuehrt.html?'+q,'gefuehrt.html?'+q+'&phase=hoeren','gefuehrt.html?'+q+'&phase=sprechen','szene.html?'+q,'spiele.html?spiel=golpe&von=wortschatz&zurueck=haus',ihGramOk()?'buch/Gramatica-Karten.html':null,'learnroman.html?'+q,   /* Phase 2 (22.11.): Szene + Lernroman öffnen das Thema der Lektion */
  'spiele.html?zurueck=haus'][z];}
-function ihPfad(){var F=window.spikiuFuehrung;if(!F||!F.bereit())return null;try{return F.pfad();}catch(e){return null;}}
+function ihPfad(){var F=window.spikiuFuehrung;if(!F||!F.bereit())return null;try{var p=F.pfad();return window.spikiuPlan?window.spikiuPlan.ordne(p):p;}catch(e){return null;}}
+function stufenName(s){return (STUFE_NAME[HL]||STUFE_NAME.de)[s]||s;}
 function ihNaechste(p){var o=p.filter(function(x){return x.status!=='gesetzt';});return o.length?o[0]:null;}
 function ihKachel(em,tt,ss,bg,go,extra){var b=stEl('button','st-k st-kq');b.style.background=bg;
  b.innerHTML='<span class="em">'+em+'</span><span class="tx"><span class="tt"></span><span class="ss"></span></span>'+(extra||'');
@@ -1321,9 +1324,12 @@ function krGitter(liste){var g=stEl('div','pk-gitter');liste.forEach(function(k,
 /* ── MEIN KURS ── */
 function ihInhalt(){var t=IT(),k=KT(),p=ihPfad();
  kopf('Spikiu · '+(k.ziel[bkZiel()]||bkZiel()),k.kurs);
- stSagt(k.kursSagt,3);
+ var P=window.spikiuPlan,satz=P&&p&&p.length?P.satz(p):null;
+ stSagt(satz||k.kursSagt,satz?2:3);
  if(!p||!p.length){var r=stEl('button','kr-los');r.textContent=k.raeume+' ›';r.onclick=function(){loadRoom('raeume');};S.appendChild(r);return;}
  var st=p[0].stufe,sn=(STUFE_NAME[HL]||STUFE_NAME.de)[st]||st,nx=ihNaechste(p);
+ /* 24.12.2026: oben „Heute“ aus dem Plan (plan.js); die markierte Lektion ist die des Plans */
+ var pj=P?P.karte(p,S):null;if(pj)nx={id:pj};
  var b=stEl('div','kr-blatt','<h2></h2><div class="kr-eb"></div>');b.querySelector('h2').textContent=k.kurs;b.querySelector('.kr-eb').textContent=t.stufe(sn);
  p.forEach(function(x,i){var fertig=x.status==='gesetzt',jetzt=nx&&x.id===nx.id;
   var z=stEl('button','kr-ix '+(fertig?'ok':(jetzt?'jetzt':'zu')),'<span class="nr"></span><span class="tx"><span class="tt"></span>'+(bkZiel()==='es'&&IH_ES[x.id]?'<span class="es" lang="es"></span>':'')+'</span><span class="st"></span>');
@@ -1335,6 +1341,7 @@ function ihInhalt(){var t=IT(),k=KT(),p=ihPfad();
  if(folge){var fn=(STUFE_NAME[HL]||STUFE_NAME.de)[folge]||folge;b.appendChild(stEl('div','kr-folge',kEsc(fn)));b.appendChild(stEl('div','kr-note',kEsc(t.naechsteStufe(fn))));}
  S.appendChild(b);
  var j=S.querySelector('.kr-ix.jetzt');if(j&&j.offsetTop>document.getElementById('stage').clientHeight*.7)document.getElementById('stage').scrollTop=j.offsetTop-200;}
+function roomPlan(){krLeer();var p=ihPfad();if(!p||!p.length||!window.spikiuPlan||!window.spikiuPlan.seite(p,S))loadRoom('start');}
 function roomLektion(id){krLeer();
  var t=IT(),k=KT(),p=ihPfad()||[],i=-1;p.forEach(function(x,q){if(x.id===id)i=q;});
  if(i<0){loadRoom('start');return;}
@@ -1522,9 +1529,9 @@ function submitName(){var v=(document.getElementById('nameIn').value||'').trim()
  [['Español',true],['Deutsch',false]].forEach(function(p){var b=document.createElement('button');b.textContent=p[0];
   b.onclick=function(){enterHouse();};lr.appendChild(b);});}
 function startTuer(){   /* 22.11.2026: ?tuer=kurs|raeume|regal (Leiste + Kurs-Knopf in den Räumen); kurs → zuletzt offene Lektion */
- var m=(location.search||'').match(/[?&]tuer=(regal|raeume|kurs|bibliothek|uebung)\b/),t=null;
+ var m=(location.search||'').match(/[?&]tuer=(plan|regal|raeume|kurs|bibliothek|uebung)\b/),t=null;
  try{t=sessionStorage.getItem('spk_haus_tuer');}catch(e){}
- if(m){if(m[1]==='regal'||m[1]==='raeume')return m[1];return t&&t.indexOf('lek-')===0?t:'start';}
+ if(m){if(m[1]==='regal'||m[1]==='raeume')return m[1];if(m[1]==='plan'&&(!t||t==='plan'))return 'plan';return t&&t.indexOf('lek-')===0?t:'start';}
  if(t&&(t==='regal'||t==='raeume'||t.indexOf('lek-')===0||t.indexOf('kat-')===0))return t;return 'start';}
 function enterHouse(){try{document.getElementById('hilfeKnopf').setAttribute('aria-label',H().hilfe);document.getElementById('hilfeKnopf').title=H().hilfe;}catch(e){}
  document.getElementById('welcome').classList.remove('active');
