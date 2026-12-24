@@ -34,6 +34,14 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (6) · CAPY-WEGWEISER: KEINE KI FÜR GRATIS, BEOBACHTEN STATT FRAGEN (**Leo, 24.12., 12:42: „Für Gratis-User benutzen wir keine KI.“ · Risiko: Konkurrenten könnten „einfach Quatsch als Ja beantworten. Dann haben wir eine Menge Müll“ · 12:43: „Ja, beobachten. Das ist eine sehr gute Lösung.“**)
+- **Gratis:** nie KI. Register und bereits Gelerntes gehen, sonst „Das weiß ich noch nicht“ mit Themen oder Tipp. Gezählt werden nur Spuren von Premium-Usern. Im Prototyp umschaltbar (Spikius Gedächtnis → Premium/Gratis).
+- **„Hat’s geholfen?“ entfällt (ersetzt (5)).** Spikiu schaut hin, je User und Verbindung zählt eine Spur: *geholfen* = am Ziel geübt, mindestens 2 von 3 auf Anhieb; ohne Übung dort 20 s geblieben. *Half nicht* = in unter 5 s wieder weg, oder der leise Knopf „Das war’s nicht“ (damit man neu suchen kann). Alles andere neutral.
+- **Was ein Angriff überhaupt kann:** keinen Text einschleusen (das Ziel wählt die KI aus der festen Liste, nie der User); höchstens eine falsche Verbindung stützen, eine gute abschießen oder Müll-Stichwörter ansammeln.
+- **VORSCHLÄGE für Phase 2 (noch nicht entschieden):** fest erst nach vielen verschiedenen Konten über mehrere Tage · „Das war’s nicht“ allein löscht nie, sondern löst eine neue Prüfung aus · eine neue Verbindung gilt zuerst nur für den Fragenden · Tageslimit für KI-Fragen je Konto · Spur je Konto rückrechenbar, damit ein gesperrtes Konto samt Wirkung verschwindet · ungenutzte Einträge verfallen · gezählt wird auf dem Server, nicht im Browser.
+- OFFEN: Während der Beta ist alles frei; dann ist zu klären, wer als Premium zählt.
+- Geprüft headless mit Test-KI: Übung gut/mit Patzern, Flucht, 21 s im Raum, doppelte Spur, „Das war’s nicht“, Gratis. Die echte KI ist weiter nicht von uns geprüft.
+
 Stand: 24.12.2026 (5) · CAPY-WEGWEISER LERNT: DAS SCHWUNGRAD (**Leo, Sprachgespräch 24.12.: „dann wird es gesammelt und am Ende haben wir so eine Database, die verwendet werden kann und somit ohne Tokens“ · Abnicken von Hand verworfen („kann bei Tausenden von User gigantisch werden“) · KI zeigt nur auf vorhandene Inhalte: „Ja, das ist besser.“ · „Phase 2 ist dann richtig echt mit Supabase“ · 11:23 „Lass uns das jetzt einbauen.“**)
 - **Regel:** Kennt Spikiu eine Eingabe nicht (oder „Nichts davon passt“), wählt die KI EIN Ziel aus einer festen Liste (52 Abschnitte, Räume, Gesprächsthemen, Hilfe). Sie schreibt nie Text für Lernende; jede Kennung außerhalb der Liste wird verworfen.
 - **Gespeichert:** Stichwörter → Ziel + Ja/Nein, nicht der Satz und nicht, wer fragt. Beim nächsten Mal antwortet Spikiu ohne KI, auch bei Tippfehlern. „Gehört nicht zu uns“ wird ebenfalls gemerkt.
@@ -41,7 +49,7 @@ Stand: 24.12.2026 (5) · CAPY-WEGWEISER LERNT: DAS SCHWUNGRAD (**Leo, Sprachgesp
 - **Zuhause → „Spikius Gedächtnis“** (nur Prototyp, für Leo): KI-Fragen gegen schon Gewusstes, alle Verbindungen, Ja/Nein als „andere User“ antippbar.
 - Prototyp: echte KI nur im Artifact (über das Claude-Konto dessen, der tippt); in der Repo-Datei sagt Spikiu, dass Nachdenken gerade nicht geht. Speicher = dieser Browser. Geprüft mit Test-KI (Ja/Nein, Ablehnung, Fehler, Abbruch, ungültige Antwort), NICHT mit der echten.
 - OFFEN Phase 2: Tabelle in Supabase, Endpunkt `api/` (Anfrage rund 8.600 Zeichen, Liste cachebar), Limit je User, Ja/Nein je User einmal, Namen in deutschen Eingaben ausfiltern (heute nur im spanischen Satz), Stichwörter erst teilen, wenn mehrere User dasselbe gefragt haben.
-- **OFFENE ENTSCHEIDUNG (Leo):** Darf die einmalige KI-Frage auch für Frei-Nutzer laufen? Sie widerspricht dem Grundsatz „Alles, was Tokens verbraucht, ist Premium“.
+- Frage nach KI für Frei-Nutzer: ENTSCHIEDEN, siehe (6): nein.
 
 Stand: 24.12.2026 (4) · CAPY-WEGWEISER LIEST SÄTZE (**Leo, 11:07, Screenshot „Soy en Madrid“ → „Dazu hab ich nichts“: „Es ist sehr gut, nur wenn ein User … so einen Satz schreibt wie Soy en Madrid oder Estoy en Madrid, sollte der Capy anhand der Items Soy und Estoy das Thema finden können“**)
 - Ursache: Verbformen wurden nur gefunden, wenn sie allein im Feld standen. Jetzt liest `satz()` jedes Wort: Formen der 28 Verben → Abschnitt, dazu Signalwörter (gusta, hay, por/para, más … que, también …). Spikiu sagt, woran er es erkennt: „Ich sehe ‚tengo‘.“

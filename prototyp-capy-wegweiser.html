@@ -75,10 +75,11 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 #treffer{display:grid;gap:8px}#treffer:empty{display:none}#treffer p{color:var(--mut);font-size:15px}
 #treffer>button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:7px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700}#treffer small{font-size:14px;color:var(--mut);font-weight:600;text-align:right}
 #treffer>.hier{background:var(--sun);border-color:var(--sun)}#treffer>.leise{background:none;border-color:transparent;justify-content:center}
-#hilfe{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}#hilfe:empty,.sucht #hilfe{display:none}#hilfe button{border:0;background:var(--btn);border-radius:14px;min-height:44px;min-width:64px;padding:6px 14px;font-weight:800}
 .zahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zahl div{background:#fff;border-radius:20px;padding:16px 18px;font-size:15px}.zahl .gut{background:var(--btn)}.zahl b{display:block;font-size:44px;line-height:1.05;font-weight:800}
 .merk{display:grid;gap:10px}.merk>div{background:#fff;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}.merk b{grid-column:1/-1;overflow-wrap:anywhere}.merk span,.merk small{color:var(--mut);font-size:15px}.merk .fest{background:var(--btn)}.merk .raus{opacity:.62}.merk .raus span{text-decoration:line-through}
+.merk .spur{grid-column:1/-1;margin-top:6px}
 .merk p{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.merk p button{flex:1;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+#rolle button{font:800 16px Nunito,sans-serif}
 .bei{display:flex;flex-wrap:wrap;gap:8px}.bei button{border:0;background:var(--btn);border-radius:14px;min-height:44px;padding:6px 14px;font-weight:700}
 #blatt.sucht{align-self:flex-start;height:100%;max-height:none;border-radius:0}.sucht .oben{margin-top:8px}.sucht #gross{width:84px;height:84px}.sucht #blase,.sucht #neben,.sucht #opt{display:none}.sucht .rolle{align-content:start;padding-top:12px}
 #blatt:not(.fragt) #frag{display:none}
@@ -89,7 +90,7 @@ h1{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
 <button id="rufer" class="schwebt" aria-label="Spikiu fragen"></button>
 <div id="huelle" hidden><section id="blatt" role="dialog" aria-modal="true" aria-label="Spikiu hilft">
  <div class="oben"><button class="r" id="zurueck" aria-label="Eine Frage zurück">‹</button><button id="gross" aria-label="Spikiu kraulen"></button><button class="r" id="zu" aria-label="Schließen">×</button></div>
- <div class="rolle"><p id="blase" aria-live="polite"></p><p id="neben"></p><div id="opt"></div><div id="hilfe" aria-live="polite"></div>
+ <div class="rolle"><p id="blase" aria-live="polite"></p><p id="neben"></p><div id="opt"></div>
  <form id="frag" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Frag mich: ser oder estar?" aria-label="Frag Spikiu"><button aria-label="Suchen"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form><div id="treffer" aria-live="polite"></div></div>
 </section></div>
 <script>/* ── SPIKIU · CAPY VIVO (wiederverwendbarer Helfer) ──────────────────
@@ -428,7 +429,7 @@ function leer(){clearTimeout(i1);clearTimeout(i2);$('neben').textContent='';
 function sprich(html,m){clearInterval(tT);mimik(m);const b=$('blase');b.innerHTML=html;if(ruhig)return;
  const w=[];(function f(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const p=document.createDocumentFragment();c.data.split(/(\s+)/).forEach(s=>{if(s.trim()){const e=document.createElement('span');e.textContent=s;e.style.opacity=0;w.push(e);p.append(e)}else p.append(s)});c.replaceWith(p)}else f(c)})})(b);
  let i=0;spkCapySpeak(gross,true);tT=setInterval(()=>{if(i<w.length)w[i++].style.opacity=1;else{clearInterval(tT);spkCapySpeak(gross,false)}},75)}
-function frage(html,opts,m){$('blatt').classList.remove('sucht','fragt');$('treffer').innerHTML=$('hilfe').innerHTML='';sprich(html,m);leer();$('opt').innerHTML=opts.map((o,i)=>`<button class="${o.c||''}" style="animation-delay:${i*45}ms"><span>${o.t}</span>${o.e?es(o.e):''}</button>`).join('');
+function frage(html,opts,m){$('blatt').classList.remove('sucht','fragt');$('treffer').innerHTML='';sprich(html,m);leer();$('opt').innerHTML=opts.map((o,i)=>`<button class="${o.c||''}" style="animation-delay:${i*45}ms"><span>${o.t}</span>${o.e?es(o.e):''}</button>`).join('');
  [...$('opt').children].forEach((b,i)=>b.onclick=opts[i].f);document.querySelector('.rolle').scrollTop=0}
 
 /* ── Der Baum ── */
@@ -439,7 +440,7 @@ function startHaus(){besuche++;const g=letzterRaum?`Na, wie war’s? Und was jet
  frage(g,[{t:'Gib mir einen Tipp',c:'hier',f:()=>geh(zeit)},
   {t:'Da weitermachen',e:zuletzt?'':'lo, la, le',f:()=>{schliess();zuletzt?raum([zuletzt]):uebung()}},
   {t:'Ich verstehe etwas nicht',f:()=>geh(alle)}],'gruebelt');
- if(offen)hilfe('Hat’s eben geholfen?');$('blatt').classList.add('fragt');if(zuletzt)$('opt').children[1].insertAdjacentHTML('beforeend',`<small>${Z[zuletzt][0]}</small>`)}
+ $('blatt').classList.add('fragt');if(zuletzt)$('opt').children[1].insertAdjacentHTML('beforeend',`<small>${Z[zuletzt][0]}</small>`)}
 function zeit(){frage(sag('zeit'),Object.keys(ZEIT).map(z=>({t:ZEIT[z],f:()=>geh(()=>lust(z))})),'nickt')}
 function lust(z){frage(sag('lust'),[...Object.keys(LUST).map(l=>({t:LUST[l],f:()=>geh(()=>tipp(z,l))})),
   {t:'Egal, sag du',c:'leise',f:()=>{const l=Object.keys(LUST)[[3,1,2,0][egalNr++%4]];geh(()=>tipp(z,l,sag('egal')))}}],'nickt')}
@@ -455,7 +456,7 @@ function start(){if(ort==='haus')return startHaus();let g,zurueck=vonZiel;besuch
  vonZiel=false;
  frage(`${g} ${geloest?sag('welche'):zurueck?`Oder nochmal ${es('lo, la, le')}?`:`Hier geht es um ${es('lo, la, le')}.`}`,[
   ...(geloest?[]:[{t:'Ja, genau die',e:'lo, la, le',c:'hier',f:()=>geh(()=>thema(HIER))}]),
-  {t:'Andere Pronomen',f:()=>geh(alle)},{t:'Ich weiß es nicht',f:()=>geh(unklar)},{t:'Lieber was anderes machen',c:'leise',f:()=>geh(zeit)}],'gruebelt');$('q').value='';if(offen)hilfe('Hat’s eben geholfen?');$('blatt').classList.add('fragt')}
+  {t:'Andere Pronomen',f:()=>geh(alle)},{t:'Ich weiß es nicht',f:()=>geh(unklar)},{t:'Lieber was anderes machen',c:'leise',f:()=>geh(zeit)}],'gruebelt');$('q').value='';$('blatt').classList.add('fragt')}
 function alle(){frage(sag('welche'),SECHS.map(k=>({t:T[k].n,e:T[k].k,f:()=>geh(()=>thema(k))})),'nickt')}
 function unklar(){frage(`${sag('unklar')} Was soll das Wort tun?`,[
   {t:'Sagen, wer etwas macht',f:()=>geh(()=>thema('4.1'))},{t:'Sagen, wem etwas gehört',f:()=>geh(()=>thema('4.2'))},
@@ -576,7 +577,7 @@ function lage(k){const w=WORT.filter(x=>x[2]===k).slice(0,3).map(x=>es(x[0])).jo
 
 /* ── DAS SCHWUNGRAD (Leo, 24.12.2026) ──
    Kennt Spikiu eine Frage nicht, zeigt die KI EINMAL auf einen vorhandenen Inhalt. Gespeichert wird nur:
-   Stichwörter → Ziel, dazu Ja/Nein aus „Hat’s geholfen?“. Die KI schreibt nie Text für Lernende.
+   Stichwörter → Ziel, dazu, ob es geholfen hat (beobachtet, nicht gefragt). Die KI schreibt nie Text für Lernende.
    Prototyp: Speicher = dieser Browser. Phase 2: gemeinsame Tabelle, die KI-Frage läuft über einen eigenen Endpunkt. */
 const FEST=3,RAUS=3,SPEICHER='spk_capy_gedaechtnis';
 let G={l:{},ki:0,frei:0};try{const x=JSON.parse(localStorage.getItem(SPEICHER));if(x&&x.l)G=x}catch(e){}
@@ -596,6 +597,9 @@ function kenne(k){if(!k)return null;if(G.l[k])return k;const a=k.split(' ');retu
 const stand=z=>z.nein>=RAUS&&z.nein>z.ja?'raus':z.ja>=FEST&&z.ja>=3*z.nein?'fest':'neu',wert=z=>(z.ja+1)/(z.ja+z.nein+2);
 const beste=k=>k&&G.l[k]?G.l[k].filter(z=>stand(z)!=='raus').sort((a,b)=>wert(b)-wert(a))[0]||null:null;
 
+/* Leo, 24.12.: keine KI für Gratis-User. Gelerntes hilft allen, gezählt wird nur Premium */
+let premium=true;
+function weissNicht(){sucheZu();geh(()=>frage('Das weiß ich noch nicht. Aber ich kenn mich hier aus.',[{t:'Themen zeigen',c:'hier',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'))}
 let offen=null,denkt=0,stopp=null,KI=null;
 const holeKI=()=>KI=KI||(window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null));holeKI();
 function auftrag(text,nicht){return `Du bist der Wegweiser einer Lern-App für Deutsche, die Spanisch lernen (A1 bis A2). Du beantwortest nichts. Du ordnest die Eingabe nur EINEM Inhalt aus der Liste zu, der dem Lernenden am besten weiterhilft.
@@ -611,7 +615,7 @@ ${Object.keys(ZIEL).map(k=>`${k} | ${ZIEL[k].n} | ${ZIEL[k].s}`).join('\n')}
 
 Eingabe: ${JSON.stringify(text.slice(0,200))}`}
 const DENK=['Moment. Da muss ich nachdenken.','Hm. Das ist neu. Ich überlege kurz.','Gute Frage. Gib mir einen Augenblick.'];
-async function nachdenken(text,nicht=[]){const nr=++denkt,k=kenne(stichwort(text))||stichwort(text);sucheZu();stopp=new AbortController();
+async function nachdenken(text,nicht=[]){if(!premium)return weissNicht();const nr=++denkt,k=kenne(stichwort(text))||stichwort(text);sucheZu();stopp=new AbortController();
  frage(DENK[nr%3],[{t:'Abbrechen',c:'leise',f:()=>{denkt++;stopp.abort();weg=[];geh(start)}}]);clearTimeout(i1);clearTimeout(i2);mimik('gruebelt',0);
  const aus=t=>frage(t,[{t:'Nochmal versuchen',c:'hier',f:()=>nachdenken(text,nicht)},{t:'Themen zeigen',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)}],'schuettelt');
  const ki=await Promise.race([holeKI(),new Promise(r=>setTimeout(()=>r(null),15000))]);if(nr!==denkt)return;
@@ -625,19 +629,26 @@ async function nachdenken(text,nicht=[]){const nr=++denkt,k=kenne(stichwort(text
 /* Antwort aus dem Gedächtnis oder frisch nachgedacht */
 function gelernt(k,e,text,neu){if(!neu){G.frei++;sichern()}
  if(e.z===null)return geh(()=>frage(neu?'Dazu steht bei uns nichts. Das merk ich mir.':'Das wurde ich schon mal gefragt. Dazu steht bei uns nichts.',[{t:'Themen zeigen',c:'hier',f:()=>geh(alle)},{t:'Gib mir einen Tipp',f:()=>geh(zeit)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'));
- offen=stand(e)==='fest'?null:{k,e,text};
- geh(()=>{ZIEL[e.z].auf(/^\d/.test(e.z)?`${neu?'Ich glaube, das ist es:':'Das hat mich schon mal jemand gefragt:'} ${ZIEL[e.z].n}.`:undefined);if(offen&&offen.e===e)hilfe('Hat’s geholfen?')})}
-function hilfe(t){$('hilfe').innerHTML=`<span>${t}</span><button data-ja>Ja</button><button data-nein>Nein</button>`}
-$('hilfe').onclick=x=>{const b=x.target.closest('button');if(!b||!offen)return;const {k,e,text}=offen,vor=stand(e);offen=null;
- if('ja' in b.dataset){e.ja++;sichern();$('hilfe').innerHTML=`<span>${vor!=='fest'&&stand(e)==='fest'?'Gut. Das vergesse ich nicht mehr.':'Schön. Das merk ich mir.'}</span>`;mimik('nickt')}
- else{e.nein++;sichern();const nicht=G.l[k].filter(z=>z.z!==null&&(z===e||z.nein>z.ja)).map(z=>z.z),z=beste(k);
-  geh(()=>frage('Schade. Dann war das die falsche Tür.',[{t:'Denk nochmal nach',c:'hier',f:()=>z&&z!==e&&!nicht.includes(z.z)?gelernt(k,z,text):nachdenken(text,nicht)},{t:'Themen zeigen',f:()=>geh(alle)},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'schuettelt'))}};
+ offen=premium?{k,e,text}:null;
+ geh(()=>{ZIEL[e.z].auf(/^\d/.test(e.z)?`${neu?'Ich glaube, das ist es:':'Das hat mich schon mal jemand gefragt:'} ${ZIEL[e.z].n}.`:undefined);if(premium){const b=document.createElement('button');b.className='leise';b.innerHTML='<span>Das war’s nicht</span>';b.onclick=()=>falscheTuer(k,e,text);$('opt').append(b)}})}
+/* HINSCHAUEN statt fragen (Leo, 24.12.: „Ja, beobachten.“). Was danach passiert, zählt, je User einmal:
+   geholfen  = Übung am Ziel, mindestens 2 von 3 beim ersten Versuch; ohne Übung dort: 20 Sekunden geblieben
+   half nicht = nach weniger als 5 Sekunden wieder weg, ohne etwas zu tun, oder „Das war’s nicht“
+   Alles andere bleibt neutral. */
+const BLEIBT=20000,FLIEHT=5000;
+function zaehle(o,was,spur){if(!premium||o.e.ich)return;o.e.ich=was;o.e[was]++;o.e.spur=spur;sichern()}
+function betritt(){if(offen&&!offen.seit)offen.seit=Date.now()}
+function verlaesst(){const o=offen;offen=null;if(!o||!o.seit)return;const d=Date.now()-o.seit,s=Math.round(d/1000);
+ if(d<FLIEHT&&!o.getan)zaehle(o,'nein',`nach ${s} s wieder weg`);else if(d>=BLEIBT&&!(T[o.e.z]&&T[o.e.z].ub.length))zaehle(o,'ja',`${s} s geblieben`)}
+function geuebt(n,sofort){const o=offen;if(!o)return;o.getan=1;if(n===0)o.r=0;if(sofort)o.r++;if(n===2&&o.r>=2)zaehle(o,'ja',`Übung: ${o.r} von 3 auf Anhieb`)}
+function falscheTuer(k,e,text){zaehle({e},'nein','„Das war’s nicht“');offen=null;const nicht=G.l[k].filter(z=>z.z!==null&&(z===e||z.nein>z.ja)).map(z=>z.z),z=beste(k);
+ if(z&&z!==e&&!nicht.includes(z.z))gelernt(k,z,text);else nachdenken(text,nicht)}
 
 /* Blick ins Gedächtnis: nur für Leo, nicht für Lernende */
 let sicher=0;
 function gedaechtnis(){ort='haus';scrollTo(0,0);const K=Object.keys(G.l),n=G.ki+G.frei;sicher=0;
- R.innerHTML=kopf('<button data-h>‹ Zuhause</button>','Nur im Prototyp')+`<p class="gruss">Spikius Gedächtnis</p><div class="zahl"><div><b>${G.ki}</b>mal die KI gefragt</div><div class="gut"><b>${G.frei}</b>mal schon gewusst</div></div>`
- +(K.length?`<p class="de">Tipp auf Ja oder Nein, als wärst du ein anderer User. Ab ${FEST} Ja sitzt es, ab ${RAUS} Nein fliegt es raus.</p><div class="merk">${K.flatMap(k=>G.l[k].map((z,i)=>`<div class="${stand(z)}"><b>${k}</b><span>${z.z===null?'steht nicht bei uns':ZIEL[z.z].n}</span><small>${z.z===null?'keine KI mehr nötig':{neu:'noch unsicher',fest:'sitzt',raus:'rausgeflogen'}[stand(z)]}</small>${z.z===null?'':`<p><button data-g="${k}|${i}|ja">Ja ${z.ja}</button><button data-g="${k}|${i}|nein">Nein ${z.nein}</button></p>`}</div>`)).join('')}</div><button class="neben" data-leer>Alles vergessen</button>`
+ R.innerHTML=kopf('<button data-h>‹ Zuhause</button>','Nur im Prototyp')+`<p class="gruss">Spikius Gedächtnis</p><div class="zahl"><div><b>${G.ki}</b>mal die KI gefragt</div><div class="gut"><b>${G.frei}</b>mal schon gewusst</div></div><div class="wahl" id="rolle"><button data-p="1" class="${premium?'ja':''}" aria-pressed="${premium}">Premium</button><button data-p="0" class="${premium?'':'ja'}" aria-pressed="${!premium}">Gratis</button></div><p class="de">${premium?'Du spielst einen Premium-User: Spikiu darf nachdenken.':'Du spielst einen Gratis-User: keine KI, nur was Spikiu schon weiß.'}</p>`
+ +(K.length?`<p class="de">Spikiu schaut, ob es geholfen hat. Deine Spur zählt einmal. Mit den Knöpfen spielst du andere User.</p><div class="merk">${K.flatMap(k=>G.l[k].map((z,i)=>`<div class="${stand(z)}"><b>${k}</b><span>${z.z===null?'steht nicht bei uns':ZIEL[z.z].n}</span><small>${z.z===null?'keine KI mehr nötig':{neu:'noch unsicher',fest:'sitzt',raus:'rausgeflogen'}[stand(z)]}</small>${z.z===null?'':`<p><button data-g="${k}|${i}|ja">Half ${z.ja}</button><button data-g="${k}|${i}|nein">Half nicht ${z.nein}</button></p>${z.spur?`<small class="spur">Deine Spur: ${z.spur}</small>`:''}`}</div>`)).join('')}</div><button class="neben" data-leer>Alles vergessen</button>`
  :`<div class="karte"><p>Noch leer. Frag Spikiu etwas, das er nicht kennt, zum Beispiel ${es('Creo que no')}.</p></div>`)}
 
 /* ── Suchfeld: beim Tippen rückt alles nach oben, damit die Tastatur nichts verdeckt ── */
@@ -648,8 +659,8 @@ function zeige(){const t=$('q').value.trim();$('blatt').classList.add('sucht');c
  /* Gelerntes steht vor dem Register */
  const k=t&&kenne(stichwort(t)),e=beste(k);if(e){if(e.z===null){if(!treffer.length)treffer=[{typ:'gelernt',titel:'Dazu steht bei uns nichts',neben:'',p:50,k,e}]}else treffer=[{typ:'gelernt',titel:ZIEL[e.z].n,neben:'schon mal gefragt',p:50,k,e},...treffer.filter(x=>x.titel!==ZIEL[e.z].n)].slice(0,6)}
  $('treffer').innerHTML=!t?`<p>Zum Beispiel</p><div class="bei">${BEISPIEL.map(b=>`<button type="button" data-b>${b}</button>`).join('')}</div>`
-  :treffer.length?treffer.map((e,i)=>`<button type="button" data-i="${i}"><span${/wort|form/.test(e.typ)?' lang="es"':''}>${e.titel}</span><small>${e.neben}</small></button>`).join('')+(norm(t).length>2&&treffer[0].typ!=='gelernt'?'<button type="button" class="leise" data-denk>Nichts davon passt</button>':'')
-  :`<p>${norm(t).length<3?'…':'Das kenn ich noch nicht.'}</p>${norm(t).length<3?'':'<button type="button" class="hier" data-denk><span>Denk mal nach</span></button><button type="button" data-tipp><span>Dann gib mir einen Tipp</span></button>'}`}
+  :treffer.length?treffer.map((e,i)=>`<button type="button" data-i="${i}"><span${/wort|form/.test(e.typ)?' lang="es"':''}>${e.titel}</span><small>${e.neben}</small></button>`).join('')+(norm(t).length>2&&treffer[0].typ!=='gelernt'&&premium?'<button type="button" class="leise" data-denk>Nichts davon passt</button>':'')
+  :`<p>${norm(t).length<3?'…':'Das kenn ich noch nicht.'}</p>${norm(t).length<3?'':(premium?'<button type="button" class="hier" data-denk><span>Denk mal nach</span></button>':'')+'<button type="button" data-tipp><span>Dann gib mir einen Tipp</span></button>'}`}
 function oeffneTreffer(e){const t=$('q').value.trim();sucheZu();if(e.typ==='gelernt')gelernt(e.k,e.e,t);else geh(e.auf)}
 function sucheZu(){$('blatt').classList.remove('sucht');$('treffer').innerHTML='';$('q').blur()}
 $('q').onfocus=zeige;$('q').oninput=zeige;
@@ -661,24 +672,24 @@ const R=$('raum'),kopf=(l,r)=>`<header>${l}<span>${r}</span></header>`,luecke=(s
 const winke=()=>{const r=$('rufer');r.classList.remove('winkt');void r.offsetWidth;r.classList.add('winkt')};
 function aufgabe(el,satz,opt,ok,gut,schlecht){el.querySelector('.wahl').onclick=e=>{const b=e.target.closest('button');if(!b||el.dataset.ok)return;const i=[...b.parentNode.children].indexOf(b),s=el.querySelector('.sagt');
   if(i===ok){el.dataset.ok=1;b.className='ja';const l=el.querySelector('.satz i');l.textContent=opt[i];l.className='ja';s.innerHTML=gut()}else{b.className='nein';b.disabled=true;s.innerHTML=schlecht(opt[i]);winke()}}}
-function haus(){ort='haus';scrollTo(0,0);$('rufer').hidden=false;
+function haus(){verlaesst();ort='haus';scrollTo(0,0);$('rufer').hidden=false;
  R.innerHTML=kopf('<span>Zuhause</span>','Prototyp')+`<p class="gruss">Hallo, ${NAME}!</p><div class="tueren"><button style="background:#fff;border:1.5px solid var(--line)" data-u><span>Deine Übung</span>${es('lo, la, le')}</button>${['gef','roman','pinata','karten'].map(k=>`<button style="background:${Z[k][2]}" data-r="${k}"><span>${Z[k][0]}</span></button>`).join('')}</div><button class="neben" style="width:calc(100% - 100px)" data-merk>Spikius Gedächtnis</button>`}
 /* Platzhalter: in der App öffnet sich hier der echte Raum */
-function raum(rr){const [k,...rest]=rr,q=Z[k];ort='haus';zuletzt=letzterRaum=k;scrollTo(0,0);$('rufer').hidden=false;
+function raum(rr){const [k,...rest]=rr,q=Z[k];betritt();ort='haus';zuletzt=letzterRaum=k;scrollTo(0,0);$('rufer').hidden=false;
  R.innerHTML=kopf('<button data-h>‹ Zuhause</button>',q[4]?'Premium':'')+`<div class="raumkarte" style="background:${q[2]}"><b>${q[0]}</b><span>${q[1]}</span></div><p class="de">In der App öffnet sich hier der echte Raum.</p><button class="haupt" id="los">${rest.length?`Danach: ${Z[rest[0]][0]}`:'Fertig'}</button>`;
  $('los').onclick=()=>rest.length?raum(rest):haus()}
-function uebung(){ort='uebung';scrollTo(0,0);$('rufer').hidden=false;
+function uebung(){verlaesst();ort='uebung';scrollTo(0,0);$('rufer').hidden=false;
  const o=['la','las','les'];
  R.innerHTML=kopf('<button data-haus>‹ Zuhause</button>','Deine Übung')+`<div class="karte"><p class="satz" lang="es">${luecke('¿Las gafas? No _ encuentro.',geloest&&'las')}</p><p class="de">Die Brille? Ich finde sie nicht.</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt">${geloest?'Den hast du schon.':'Was passt?'}</p></div>`;
  const k=R.querySelector('.karte');if(geloest){k.dataset.ok=1;k.querySelectorAll('button')[1].className='ja';k.querySelector('.satz i').className='ja'}
  aufgabe(k,'',o,1,()=>{geloest=true;daneben=null;return sag('richtig')+' '+es('las gafas')+', also '+es('las')+'.'},x=>{daneben=x;return 'Noch nicht. Frag Spikiu.'})}
 function heim(){ort==='haus'?haus():uebung()}
-function ziel(k,ueb){schliess();gewesen[k]=1;vonZiel=true;scrollTo(0,0);ueb?ueben(k,0):lesen(k)}
+function ziel(k,ueb){betritt();schliess();gewesen[k]=1;vonZiel=true;scrollTo(0,0);ueb?ueben(k,0):lesen(k)}
 const ZUR=()=>`<button data-h>‹ ${ort==='haus'?'Zuhause':'Deine Übung'}</button>`;
-R.addEventListener('click',e=>{const t=e.target,x=t.closest('[data-r]');if(t.closest('[data-h]'))heim();else if(t.closest('[data-haus]'))haus();else if(t.closest('[data-u]'))uebung();else if(x)raum([x.dataset.r]);else if(t.closest('[data-merk]'))gedaechtnis();else if(t.closest('[data-leer]')){if(sicher++){G={l:{},ki:0,frei:0};sichern();gedaechtnis()}else t.closest('[data-leer]').textContent='Wirklich alles vergessen?'}else if(t.closest('[data-g]')){const [k,i,w]=t.closest('[data-g]').dataset.g.split('|');G.l[k][i][w]++;sichern();const y=scrollY;gedaechtnis();scrollTo(0,y)}});
+R.addEventListener('click',e=>{const t=e.target,x=t.closest('[data-r]');if(t.closest('[data-h]'))heim();else if(t.closest('[data-haus]'))haus();else if(t.closest('[data-u]'))uebung();else if(x)raum([x.dataset.r]);else if(t.closest('[data-merk]'))gedaechtnis();else if(t.closest('[data-p]')){premium=t.closest('[data-p]').dataset.p==='1';offen=null;gedaechtnis()}else if(t.closest('[data-leer]')){if(sicher++){G={l:{},ki:0,frei:0};sichern();gedaechtnis()}else t.closest('[data-leer]').textContent='Wirklich alles vergessen?'}else if(t.closest('[data-g]')){const [k,i,w]=t.closest('[data-g]').dataset.g.split('|');G.l[k][i][w]++;sichern();const y=scrollY;gedaechtnis();scrollTo(0,y)}});
 function lesen(k){const t=T[k];R.innerHTML=kopf(ZUR(),`Gramática ${k}`)+`<div class="karte"><h1 lang="es">${t.titel}</h1><p class="de">${t.tde}</p><p>${t.kurz}</p><div class="bsp">${t.bsp.map(b=>`<div><b lang="es">${b[0]}</b><span class="de">${b[1]}</span></div>`).join('')}</div></div>${t.ub.length?'<button class="haupt" id="los">Jetzt üben</button>':''}`;if($('los'))$('los').onclick=()=>ueben(k,0)}
-function ueben(k,n){const t=T[k],[s,o,ok,w,ort]=t.ub[n];scrollTo(0,0);
+function ueben(k,n){let patzer=0;const t=T[k],[s,o,ok,w,ort]=t.ub[n];scrollTo(0,0);
  R.innerHTML=kopf(ZUR(),`${t.k||'Gramática '+k} · ${n+1} von 3`)+`<div class="karte">${ort?`<p class="de">${ort}</p>`:''}<p class="satz" lang="es">${luecke(s)}</p><div class="wahl">${o.map(x=>`<button lang="es">${x}</button>`).join('')}</div><p class="sagt"></p></div><button class="haupt" id="los" hidden>${n<2?'Weiter':ort==='haus'?'Fertig':'Zurück zu deiner Übung'}</button>`;
- aufgabe(R.querySelector('.karte'),s,o,ok,()=>{const l=$('los');l.hidden=false;l.onclick=()=>n<2?ueben(k,n+1):heim();return n<2?`${sag('richtig')} ${w}`:`${w} ${sag('fertig')}`},()=>`${sag('falsch')} ${w||'Schau nochmal hin.'}`)}
+ aufgabe(R.querySelector('.karte'),s,o,ok,()=>{geuebt(n,!patzer);const l=$('los');l.hidden=false;l.onclick=()=>n<2?ueben(k,n+1):heim();return n<2?`${sag('richtig')} ${w}`:`${w} ${sag('fertig')}`},()=>{patzer=1;if(offen)offen.getan=1;return `${sag('falsch')} ${w||'Schau nochmal hin.'}`})}
 haus();
 }</script></body></html>
