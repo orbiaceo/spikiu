@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einstufung mit Spikiu</title>
+<meta name="claude:search" content="Klickbarer Prototyp für den Eingang der Sprachlern-App Spikiu. Ein Capybara zeigt kurze spanische Sätze aus Alltagsszenen, der Lernende tippt, was passt, und nach vier bis sieben Sätzen schlägt das Capybara eine Startstufe vor. Helles Minzgrün, Handyformat, ohne KI.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYP · Einstufung mit Spikiu (Leo, 24.12.2026). Ersetzt im Eingang nur den Schritt „Wie viel kannst du schon?“. Keine KI, keine Tokens. */
+:root{color-scheme:light;--minz:#eef7f1;--ink:#15163a;--mut:#56626b;--line:#cfe3d7;--btn:#c9ecd9;--sun:#ffd24a;--cyan:#1f93b0;--ok:#1f6b4b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{background:var(--minz);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+[lang=es]{font-family:Lora,Georgia,serif}p,h1{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{max-width:460px;min-height:100%;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1.5px solid var(--line);min-height:62px}
+header .back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.15rem}
+.weg{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.weg i{display:block;height:100%;width:0;background:var(--cyan);border-radius:9px;transition:width .5s}
+.logo{font-weight:900}.logo em{font-style:normal;color:var(--cyan)}
+main{flex:1;display:flex;flex-direction:column;align-items:stretch;padding:10px 18px 18px;gap:12px}
+#wer{width:112px;height:112px;margin:0 auto;padding:0;border:0;background:none;flex:none}#wer.gross{width:168px;height:168px;margin-top:26px}
+#wer svg{width:100%;height:100%;display:block;overflow:visible}
+.sagt{text-align:center;font-size:1.22rem;font-weight:800;line-height:1.25;min-height:1.6em;text-wrap:balance}
+.klein{text-align:center;color:var(--mut);font-size:.98rem;font-weight:700;text-wrap:balance}
+.satz{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px 16px;text-align:center;display:grid;gap:6px}
+.satz small{font-size:.9rem;color:var(--mut);font-weight:700}.satz p{font-size:1.45rem;line-height:1.28;font-weight:600;text-wrap:balance}
+.satz i{font-style:normal;display:inline-block;min-width:2.4em;border-bottom:3px solid var(--ink);line-height:1.1}.satz i.da{color:var(--ok);border-color:var(--ok)}
+.wahl{display:grid;gap:9px}
+.wahl button{min-height:54px;padding:9px 18px;border-radius:17px;border:1.5px solid var(--line);background:#fff;font-weight:800;line-height:1.25;transition:background .15s,border-color .15s;animation:rein .25s both}
+.wahl button[lang=es]{font-weight:600;font-size:1.12rem}.wahl .ja{background:var(--btn);border-color:var(--ok)}.wahl .nein{background:#f3efe9;color:var(--mut)}
+.wahl .leise{background:none;border-color:transparent;min-height:46px;color:var(--mut)}.wahl .haupt{background:var(--sun);border-color:var(--sun)}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+.start{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:4px;text-align:center}.start b{font-size:1.75rem;font-weight:900;line-height:1.15}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+details{background:#fff;border-radius:18px;border:1.5px dashed var(--line);padding:4px 16px;font-size:.92rem}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mut)}
+details ol{margin:0 0 12px;padding-left:1.3em;display:grid;gap:7px}details li span{color:var(--mut)}
+@media(max-height:680px){#wer{width:88px;height:88px}#wer.gross{width:132px;height:132px;margin-top:10px}main{gap:9px;padding-top:6px}.satz p{font-size:1.3rem}.wahl button{min-height:50px}}
+/* Leben: wie im Capy-Wegweiser */
+.schwebt{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.capy *{transform-box:view-box}.kopf{transform-origin:40px 42px;transition:transform .35s}.pfote{transform-origin:58px 66px;transition:transform .3s}
+.zz{display:none}.arm,.arm2,.gaehn,.lider{opacity:0;transition:opacity .2s}
+.nickt .kopf{animation:nick .36s ease-in-out 2}@keyframes nick{50%{transform:translateY(4px)}}
+.gruebelt .kopf{transform:rotate(-7deg)}.gruebelt .arm{opacity:1}.gruebelt .pfote{animation:kratz .26s linear 5 forwards}@keyframes kratz{0%,100%{transform:translate(-1px,-46px)}50%{transform:translate(2px,-41px)}}
+.gruesst .arm2{opacity:1}.gruesst .kopf{transform:rotate(-5deg)}.gruesst .pfote{animation:gruesst .5s ease-in-out 4 forwards}@keyframes gruesst{0%,100%{transform:translate(12px,-36px)}50%{transform:translate(18px,-33px)}}
+.gaehnt .gaehn,.gaehnt .lider{opacity:1}.gaehnt .spk-capy-mouth,.gaehnt .spk-capy-eyes{opacity:0}
+.freut{animation:freut .5s cubic-bezier(.3,1.4,.5,1)}@keyframes freut{35%{transform:translateY(-14px)}}
+</style>
+<div class="app"><header><button class="back" id="zurueck" aria-label="Ein Schritt zurück">‹</button><div class="weg" aria-hidden="true"><i id="weg"></i></div><span class="logo">Spi<em>k</em>iu</span></header>
+<main><button id="wer" class="gross" aria-label="Spikiu"></button><div id="b" style="display:contents" aria-live="polite"></div></main></div>
+<script>/* ── SPIKIU · CAPY VIVO (wiederverwendbarer Helfer) ──────────────────
+   Macht ein bereits gerendertes Capy-<svg> lebendig — ohne Abhängigkeiten,
+   eigener CSS-Namensraum (spk-capy-*), stört nichts.
+
+     window.spkCapyAlive(svgEl, { tapTarget, clamp, eyeY });
+
+   Das SVG braucht eine Augen-Gruppe <g class="spk-capy-eyes">…</g>
+   (zwei dunkle Augen + zwei Glanzpunkte). Der Helfer:
+     • blinzelt automatisch (Augen-Gruppe kurz zu Schlitzen),
+     • lässt den Blick dem Zeiger folgen (geklemmt, sanft),
+     • macht beim Antippen einen kurzen Freuden-Hüpfer (ohne den Klick
+       zu schlucken — Panel/Handler feuern weiter).
+   Atmen bleibt der Seite (CSS) überlassen. Mehrfach-Aufruf je SVG = no-op.
+   prefers-reduced-motion → ruhig (kein Tracking/Hüpfer/Blinzeln).        */
+(function () {
+  if (window.spkCapyAlive) return;
+
+  var STYLE_ID = 'spk-capy-vivo-style';
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = ''
+      + '.spk-capy-eyes{transform-box:fill-box;transform-origin:center;transition:transform .14s ease-out}'
+      + '@keyframes spk-capy-hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}55%{transform:translateY(0)}74%{transform:translateY(-4px)}}'
+      + '.spk-capy-hop{animation:spk-capy-hop .5s cubic-bezier(.3,1.4,.5,1) !important}'
+      // — Sprech-Zustand: Mund auf/zu + zwei weiche Aura-Ringe (wie prototyp-voz.html) —
+      + '.spk-capy-mouth{transform-box:fill-box;transform-origin:center}'
+      + '@keyframes spk-capy-talk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.1) scaleX(1.1)}}'
+      + '.spk-capy-speaking .spk-capy-mouth{animation:spk-capy-talk .4s ease-in-out infinite}'
+      + '.spk-capy-aura{transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}'
+      + '@keyframes spk-capy-ring{0%{transform:scale(.55);opacity:.45}100%{transform:scale(1.25);opacity:0}}'
+      + '.spk-capy-speaking .spk-capy-aura{animation:spk-capy-ring 1.6s ease-out infinite}'
+      + '.spk-capy-speaking .spk-capy-aura2{animation-delay:.8s}';
+    var st = document.createElement('style');
+    st.id = STYLE_ID; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Aura-Ringe einmalig in den SVG hängen (hinter den Capy). Idempotent.
+  function ensureAura(svg) {
+    if (svg.__spkAura) return;
+    svg.__spkAura = true;
+    svg.style.overflow = 'visible';                // Ringe dürfen über die viewBox hinaus
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 2; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'spk-capy-aura' + (i ? ' spk-capy-aura2' : ''));
+      c.setAttribute('cx', '40'); c.setAttribute('cy', '42'); c.setAttribute('r', '28');
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#2d6a4f'); c.setAttribute('stroke-width', '2');
+      svg.insertBefore(c, svg.firstChild);         // hinter den Capy einsortieren
+    }
+  }
+
+  // Sprech-Zustand schalten (wiederverwendbar): Mund auf/zu + Aura-Ringe.
+  // Braucht im SVG den Mund-Pfad <… class="spk-capy-mouth">. reduced-motion → ruhig
+  // (kein hektischer Mund, keine Ringe). Defensiv/idempotent.
+  window.spkCapySpeak = function (svg, on) {
+    if (!svg) return;
+    injectStyle();
+    if (reducedMotion()) return;                   // ruhig: kein Mund/keine Ringe
+    if (on) ensureAura(svg);
+    svg.classList.toggle('spk-capy-speaking', !!on);
+  };
+
+  window.spkCapyAlive = function (svg, opts) {
+    // Handle mit .speak(on) — auch dann nutzbar, wenn unten früh zurückgekehrt wird.
+    var handle = { speak: function (on) { window.spkCapySpeak(svg, on); } };
+    if (!svg) return handle;
+    if (svg.__spkAlive) return handle;             // idempotent je SVG
+    var eyes = svg.querySelector('.spk-capy-eyes');
+    if (!eyes) return handle;                      // ohne Augen-Gruppe: blinzeln no-op, Sprech-Handle bleibt
+    svg.__spkAlive = true;
+    opts = opts || {};
+    injectStyle();
+
+    if (reducedMotion()) return handle;            // ruhig: nur Atmen (CSS der Seite)
+
+    var CLAMP = (typeof opts.clamp === 'number') ? opts.clamp : 2.4;  // viewBox-Einheiten
+    var EYEY  = (typeof opts.eyeY  === 'number') ? opts.eyeY  : 0.34; // Augenhöhe im SVG
+    var tx = 0, ty = 0, blinking = false;
+
+    function apply() {
+      eyes.style.transform = 'translate(' + tx + 'px,' + ty + 'px)' + (blinking ? ' scaleY(.1)' : '');
+    }
+
+    // — Blinzeln (zufälliges Intervall) —
+    function scheduleBlink() {
+      setTimeout(function () {
+        blinking = true; apply();
+        setTimeout(function () { blinking = false; apply(); }, 130);
+        scheduleBlink();
+      }, 2500 + Math.random() * 3500);
+    }
+    setTimeout(scheduleBlink, 1400 + Math.random() * 1200);
+
+    // — Blick folgt dem Zeiger (geklemmt, Bezug = SVG-Mitte) —
+    function track(px, py) {
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      var cx = r.left + r.width / 2, cy = r.top + r.height * EYEY;
+      var dx = (px - cx) / 40, dy = (py - cy) / 40;
+      tx = Math.max(-CLAMP, Math.min(CLAMP, dx));
+      ty = Math.max(-CLAMP, Math.min(CLAMP, dy));
+      apply();
+    }
+    function recenter() { tx = 0; ty = 0; apply(); }
+    document.addEventListener('mousemove', function (e) { track(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('touchmove', function (e) { var p = e.touches && e.touches[0]; if (p) track(p.clientX, p.clientY); }, { passive: true });
+    document.addEventListener('mouseleave', recenter);
+    window.addEventListener('blur', recenter);
+
+    // — Tipp = Freuden-Hüpfer (schluckt den Klick NICHT) —
+    var tapTarget = opts.tapTarget || svg;
+    tapTarget.addEventListener('pointerdown', function () {
+      svg.classList.remove('spk-capy-hop');
+      void svg.getBoundingClientRect().width;      // Reflow → Animation neu starten
+      svg.classList.add('spk-capy-hop');
+    });
+    svg.addEventListener('animationend', function (e) {
+      if (e.animationName === 'spk-capy-hop') svg.classList.remove('spk-capy-hop');
+    });
+
+    return handle;
+  };
+})();
+</script>
+<script>{
+const CAPY=`<svg class="capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><g class="kopf"><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/></g><path class="lider" d="M29.5 24 Q33 27 36.5 24 M43.5 24 Q47 27 50.5 24" stroke="#3d2b1f" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/><ellipse class="gaehn" cx="40" cy="39.5" rx="4" ry="4.6" fill="#6b4226"/></g><path class="arm2" d="M60 54 Q74 50 73 34" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><path class="arm" d="M61 52 Q70 38 60 22" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse class="pfote" cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><text class="zz" x="62" y="14" font-size="11" font-weight="800" fill="#56626b">z</text></svg>`;
+/* ── KERN: Wo steht der Lernende? Fester Rechenweg, keine KI ──
+   z = wie viele Stufen jemand schon sicher kann (0 = keine … 4 = alle vier). Nach jeder Antwort wird jede Möglichkeit
+   neu gewichtet (Bayes). Der nächste Satz kommt immer von der Stufe, die gerade am meisten verrät. */
+const STUFEN=['a1','a2','b1','b2'];
+/* Wie wahrscheinlich ist „richtig“ / „weiß ich nicht“, wenn jemand z Stufen kann und der Satz von Stufe l (1–4) ist? */
+const pRichtig=(z,l)=>z>=l?.92:z===l-1?.42:.2,pWeissNicht=(z,l)=>z>=l?.03:z===l-1?.25:.5;
+const MIND=4,MAX=7,SICHER=.82;
+const START={bisschen:[.38,.32,.18,.08,.04],gut:[.08,.2,.32,.24,.16]};
+/* Der erste Satz soll gelingen: bewusst leichter als das, was am meisten verraten würde */
+const ERSTER={bisschen:1,gut:2};
+const summe=a=>a.reduce((x,y)=>x+y,0),norm1=a=>{const s=summe(a);return a.map(x=>x/s)};
+const lernt=(p,l,wie)=>norm1(p.map((w,z)=>w*(wie==='ja'?pRichtig(z,l):wie==='weissnicht'?pWeissNicht(z,l):1-pRichtig(z,l)-pWeissNicht(z,l))));
+const unruhe=p=>-summe(p.map(x=>x>0?x*Math.log2(x):0));
+function naechsteStufe(p,frei){let best=0,b=-1;for(const l of[1,2,3,4]){if(!frei(l))continue;let e=0;for(const w of['ja','nein','weissnicht']){const g=summe(p.map((x,z)=>x*(w==='ja'?pRichtig(z,l):w==='weissnicht'?pWeissNicht(z,l):1-pRichtig(z,l)-pWeissNicht(z,l))));if(g>0)e+=g*unruhe(lernt(p,l,w))}const n=unruhe(p)-e;if(n>b){b=n;best=l}}return best}
+/* 3 und 4 beginnen beide in der letzten Stufe: dort muss nichts mehr unterschieden werden */
+const gruppen=p=>[p[0],p[1],p[2],p[3]+p[4]];
+const fertig=(p,n)=>n>=MAX||n>=MIND&&Math.max(...gruppen(p))>=SICHER;
+const ergebnis=p=>{const g=gruppen(p);return g.indexOf(Math.max(...g))};
+
+/* ── DIE SÄTZE (de → es, Spanien). l = Stufe, art: V = verstehen, A = antworten, L = Lücke. Die erste Antwort ist die richtige. ── */
+const BANK=[
+[1,'A','Jemand fragt dich','¿Cómo te llamas?',['Me llamo Ana.','Tengo treinta años.','Soy de Berlín.']],
+[1,'V','Im Café','¿Qué quieres tomar?',['Was möchtest du trinken?','Was hat das gekostet?','Wo möchtest du sitzen?']],
+[1,'L','Du stellst dich vor','Yo _ de Alemania.',['soy','estoy','tengo']],
+[1,'V','Im Laden','¿Cuánto cuesta?',['Was kostet das?','Wie spät ist es?','Gibt es das in Groß?']],
+[1,'L','In der Stadt','En Madrid _ muchos bares.',['hay','está','son']],
+[1,'A','Am Bahnhof','¿A qué hora sale el tren?',['A las ocho.','Dos billetes, por favor.','En la estación.']],
+[1,'L','Über die Familie','Mi hermana _ dos hijos.',['tiene','tengo','es']],
+[2,'L','Vom Wochenende','Ayer _ al cine con Marta.',['fui','voy','iré']],
+[2,'V','Im Hotel','El ascensor no funciona, hay que subir a pie.',['Der Aufzug ist kaputt, man muss zu Fuß hoch.','Der Aufzug ist nur für Gäste mit Gepäck.','Der Aufzug fährt erst wieder ab acht.']],
+[2,'A','Beim Arzt','¿Qué te pasa?',['Me duele la cabeza.','Soy médico.','Paso por tu casa.']],
+[2,'L','Von früher','Cuando era pequeño, _ en un pueblo.',['vivía','vivo','viviré']],
+[2,'L','Zu Hause','¿Las llaves? _ tengo yo.',['Las','Los','Les']],
+[2,'A','Unterwegs','¿Has estado alguna vez en Sevilla?',['No, todavía no.','Sí, está lejos.','No, es Sevilla.']],
+[2,'L','Über die Familie','A mis padres les _ los gatos.',['gustan','gusta','gustamos']],
+[3,'L','Eine Einladung','Quiero que _ a mi fiesta.',['vengas','vienes','venir']],
+[3,'V','Am Telefon','Me quedé sin batería justo cuando ibas a llamarme.',['Mein Akku war leer, gerade als du anrufen wolltest.','Ich habe meine Batterie bei dir liegen lassen.','Ich bin zu Hause geblieben, weil du anrufen wolltest.']],
+[3,'A','Im Zug','¿Te importa si abro la ventana?',['No, para nada.','Sí, es importante.','La ventana es grande.']],
+[3,'L','Ein Wunsch','Si tuviera tiempo, _ más.',['leería','leo','leeré']],
+[3,'L','Im Gespräch','Llevo tres años _ español.',['estudiando','estudiar','estudiado']],
+[3,'V','Vor der Tür','Se me ha olvidado el paraguas.',['Ich habe den Regenschirm vergessen.','Man hat mir den Regenschirm gestohlen.','Mein Regenschirm ist kaputtgegangen.']],
+[3,'L','Unter Freunden','No creo que _ tarde.',['lleguen','llegan','llegar']],
+[4,'A','Eine Freundin erzählt','Al final me dejaron plantada.',['¡Qué faena! ¿Y no te avisaron?','¡Qué bien, me encantan las plantas!','Enhorabuena, ¿qué has plantado?']],
+[4,'L','Zu spät','Si me lo hubieras dicho, te _ ayudado.',['habría','había','he']],
+[4,'V','Über den Chef','No me extraña que esté harto.',['Kein Wunder, dass er die Nase voll hat.','Komisch, dass er schon satt ist.','Er fehlt mir, seit er weg ist.']],
+[4,'L','Unter Kollegen','Por mucho que _, no lo vas a convencer.',['insistas','insistes','insistir']],
+[4,'V','Auf dem Heimweg','Apenas había salido de casa cuando empezó a llover.',['Kaum aus dem Haus, fing es an zu regnen.','Wegen des Regens blieb ich lieber zu Hause.','Der Regen hörte auf, als ich losging.']],
+[4,'L','Im Büro','Me pidió que lo _ cuanto antes.',['hiciera','hacía','haré']],
+[4,'L','Über den Nachbarn','Habla como si lo _ todo.',['supiera','sabe','sabría']]
+].map(([l,art,wo,es,o],i)=>({i,l,art,wo,es,o}));
+/* ── Was dich in jeder Stufe erwartet ── */
+const ZIEL=[{e:'🌱',n:'Samen',t:'Bestellen, fragen, dich vorstellen.',lek:'Im Café'},{e:'🌿',n:'Stamm',t:'Erzählen, was war und was kommt.',lek:'Im Café'},{e:'🌳',n:'Krone',t:'Mit Lotte durch Lateinamerika.',lek:'Im Café'},{e:'🌸',n:'Blüte',t:'Zwischen den Zeilen lesen.',lek:'Im Café'}];
+const JA=['Genau.','Sitzt.','Na bitte.','Sehr schön.','Ja!'],NEIN=['Kommt noch.','Macht nichts.','Das kriegen wir.','Merk ich mir.'],WN=['Ehrlich ist gut.','Kein Problem.','Dafür bin ich da.'];
+const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,zieh=a=>a[Math.floor(Math.random()*a.length)],misch=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+$('wer').innerHTML='<div class="schwebt" style="height:100%">'+CAPY+'</div>';const er=$('wer').querySelector('svg');spkCapyAlive(er,{tapTarget:$('wer')});
+let mT;function mimik(m,ms=1300){er.classList.remove('nickt','gruebelt','gruesst','gaehnt');$('wer').classList.remove('freut');clearTimeout(mT);void er.getBoundingClientRect();if(m==='freut')$('wer').classList.add('freut');else if(m)er.classList.add(m);mT=setTimeout(()=>er.classList.remove(m),ms)}
+$('wer').onclick=()=>mimik(zieh(['nickt','gruesst','gruebelt']),1800);
+let p,verlauf,benutzt,start,letzteArt,sperre=false,stelle=0;
+const zeige=(html,gross)=>{$('wer').className=gross?'gross':'';$('b').innerHTML=html;scrollTo(0,0)},balken=x=>$('weg').style.width=x+'%';
+const an=(sel,f)=>$('b').querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>f(b,i));
+
+/* 1 · Eine Frage zum Einstieg. Wer noch nie Spanisch gelernt hat, wird nicht geprüft. */
+function anfang(){sperre=false;balken(6);verlauf=[];mimik('gruesst',2100);$('zurueck').style.visibility='hidden';
+ zeige(`<p class="sagt">¡Hola! Kannst du schon Spanisch?</p><div class="wahl"><button>Noch gar nicht</button><button>Ein bisschen</button><button>Ja, schon ganz gut</button></div>`,1);
+ an('.wahl button',(b,i)=>{if(i===0)return ende(0,'neu');start=i===1?'bisschen':'gut';p=START[start].slice();benutzt=new Set();letzteArt='';verlauf=[];naechster()})}
+
+/* 2 · Vier bis sieben Sätze */
+function naechster(){sperre=false;$('zurueck').style.visibility='visible';const l=verlauf.length?naechsteStufe(p,l=>BANK.some(s=>s.l===l&&!benutzt.has(s.i))):ERSTER[start],frei=BANK.filter(s=>s.l===l&&!benutzt.has(s.i)),anders=frei.filter(s=>s.art!==letzteArt),s=zieh(anders.length?anders:frei);benutzt.add(s.i);letzteArt=s.art;
+ const n=verlauf.length,o=misch(s.o),es=s.art!=='V';balken(12+n*12);
+ zeige(`<p class="sagt">${n===0?'Ich zeig dir ein paar Sätze.':s.art==='V'?'Was heißt das?':s.art==='A'?'Was sagst du?':'Was passt hier?'}</p><div class="satz"><small>${s.wo}</small><p lang="es">${s.es.replace('_','<i>&nbsp;</i>')}</p></div><div class="wahl">${o.map((x,i)=>`<button${es?' lang="es"':''} style="animation-delay:${i*40}ms">${x}</button>`).join('')}<button class="leise">Weiß ich nicht</button></div>`);
+ if(n===0)$('b').querySelector('.sagt').insertAdjacentHTML('beforeend',`<br><span class="klein">${s.art==='V'?'Was heißt das?':s.art==='A'?'Was sagst du?':'Was passt hier?'}</span>`);
+ an('.wahl button',(b,i)=>{if(sperre)return;sperre=true;const wie=i===3?'weissnicht':o[i]===s.o[0]?'ja':'nein',vor=p;p=lernt(p,s.l,wie);verlauf.push({s,wie,vor,gab:o[i]||''});
+  const alle=[...$('b').querySelectorAll('.wahl button')];if(wie==='nein')b.classList.add('nein');alle[o.indexOf(s.o[0])].classList.add('ja');
+  const lu=$('b').querySelector('.satz i');if(lu){lu.textContent=s.o[0];lu.className='da'}
+  $('b').querySelector('.sagt').textContent=zieh(wie==='ja'?JA:wie==='nein'?NEIN:WN);mimik(wie==='ja'?zieh(['nickt','freut']):wie==='nein'?'gruebelt':'nickt',900);
+  const nr=++stelle;setTimeout(()=>{if(nr!==stelle)return;fertig(p,verlauf.length)?denkt():naechster()},wie==='ja'?850:1700)})}
+function denkt(){balken(92);const nr=++stelle;zeige('<p class="sagt">Moment …</p>',1);mimik('gruebelt',1500);setTimeout(()=>nr===stelle&&ende(ergebnis(p)),ruhig?300:1400)}
+
+/* 3 · Vorschlag, nicht Urteil: eine Stufe leichter oder schwerer geht immer */
+function ende(z,neu,selbst){++stelle;balken(100);$('zurueck').style.visibility='visible';mimik('gruesst',2100);const r=ZIEL[z],ge=verlauf.filter(v=>v.wie==='ja').length;
+ zeige(`<p class="sagt">${neu?'Schön. Dann fangen wir ganz vorne an.':selbst?'Gern. Dann starten wir hier.':ge===0?'Dann fangen wir in Ruhe an.':'Hier fühlst du dich wohl:'}</p><div class="start"><b>${r.e} ${r.n}</b><span>${r.t}</span></div>
+ <div class="wahl"><button class="haupt" id="los">Passt, los geht’s</button></div>${neu?'':`<div class="wahl zwei"><button class="leise" id="leicht"${z===0?' disabled style="visibility:hidden"':''}>Lieber leichter</button><button class="leise" id="schwer"${z===3?' disabled style="visibility:hidden"':''}>Lieber schwerer</button></div>`}
+ ${verlauf.length?`<details><summary>Nur im Prototyp: So kam Spikiu darauf</summary><ol>${verlauf.map(v=>`<li><b lang="es">${v.s.es.replace('_','…')}</b><br><span>${ZIEL[v.s.l-1].n}-Satz · ${v.wie==='ja'?'richtig':v.wie==='nein'?'„'+v.gab+'“':'weiß ich nicht'}</span></li>`).join('')}</ol></details>`:''}`,1);
+ if($('leicht'))$('leicht').onclick=()=>ende(z-1,0,1);if($('schwer'))$('schwer').onclick=()=>ende(z+1,0,1);
+ $('los').onclick=()=>{zeige(`<p class="sagt">In der App geht es hier weiter mit „Wofür lernst du?“ und dann in deinen Kurs.</p><p class="klein">Du beginnst in ${r.e} ${r.n}.</p><div class="wahl"><button class="haupt" id="neu">Nochmal ausprobieren</button></div>`,1);mimik('freut');$('neu').onclick=anfang}}
+/* Zurück: nimmt die letzte Antwort zurück */
+$('zurueck').onclick=()=>{++stelle;const v=verlauf.pop();if(!v)return anfang();p=v.vor;benutzt.delete(v.s.i);letzteArt='';naechster()};
+/* Kleine Lebenszeichen, wenn jemand überlegt */
+if(!ruhig)setInterval(()=>{if(!document.hidden&&!sperre&&!er.classList.contains('gruebelt'))mimik(zieh(['nickt','gruebelt','gaehnt']),1500)},11000);
+anfang();
+}</script></body></html>

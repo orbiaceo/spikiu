@@ -34,6 +34,14 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (12) · PROTOTYP EINSTUFUNG MIT SPIKIU (**Leo, 24.12., 15:19 Idee: Spikiu führt „durch bestimmte Fragen … wo er beginnen soll“ · 16:38: „Machen wir jetzt die Einstufung mit dem Capy wie schon besprochen.“**) · nur Prototyp, `assessment.html` unverändert
+- NEU `prototyp-einstufung-spikiu.html` (auch als Artifact): ersetzt im Eingang nur den Schritt „Wie viel kannst du schon?“. Sprache davor und „Wofür?“ danach bleiben.
+- **Ablauf:** „Kannst du schon Spanisch?“ (Noch gar nicht → sofort Samen, ohne Prüfung · Ein bisschen · Ja, schon ganz gut) → 4 bis 7 Sätze aus Alltagsszenen (verstehen / antworten / Lücke), immer mit „Weiß ich nicht“ → Vorschlag Samen/Stamm/Krone/Blüte mit „Lieber leichter / Lieber schwerer“. Alles ohne Scrollen auf 360×640.
+- **Rechenweg fest, ohne KI:** jede Antwort gewichtet die vier Stufen neu, der nächste Satz kommt von der Stufe, die am meisten verrät; Schluss ab 4 Sätzen bei 82 % Sicherheit, spätestens nach 7. Der erste Satz ist bewusst leicht.
+- **Simulation (Annahmen, keine echten Lernenden):** bei normalen Antworten rund 80 % genau, etwa 98 % höchstens eine Stufe daneben; wer nur rät, wird öfter zu hoch eingestuft.
+- 28 Sätze de → es (7 je Stufe), Spanien-Spanisch, von Claude geschrieben: **Leo muss sie prüfen.**
+- OFFEN: Leos Test · Sätze für die anderen Zielsprachen und Muttersprachen (bis dahin dort die fünf Kacheln) · Bau in `assessment.html` mit unverändertem Daten-Vertrag (Samen → a1, Stamm → a2, Krone → b1, Blüte → b2).
+
 Stand: 24.12.2026 (11) · CAPY-WEGWEISER SCHRITT 1 ABGESCHLOSSEN (**Leo, 24.12., 16:37, nach Handy-Test: „Es funktioniert super. Wir schließen das jetzt ab.“**) · auf dev, NICHT auf main (Freigabe für live steht aus)
 - Fertig: `capy-wegweiser.js` + `capy-register.js` in Haus und Gramática, nur de → es, ohne KI.
 - **Vor main noch offen:** Wortlaut der ernsten Antwort (Nummern sind freigegeben) · Sitz des kleinen Capys oben rechts auf der Grammatikkarte (Leo hat sich dazu noch nicht geäußert).
