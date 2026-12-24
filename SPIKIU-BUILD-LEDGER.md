@@ -34,6 +34,11 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (10) · SPIKIU OHNE SATZ, DAFÜR LEBENDIG (**Leo, 24.12., 16:05: „kein Satz … nur Spikiu ein bisschen lebendiger, die Augen bewegt … keinen Satz im Voraus, sondern erst, wenn er geklickt wird“ · 16:06 zu „Tipp mich an“ nur bis zum ersten Antippen: „Gute Lösung, ja.“**) · auf dev · **ersetzt Satz + Knopf aus (9)**
+- Haus: nur noch Spikiu in der Mitte. „Tipp mich an“ steht bis zum allerersten Antippen (Merker `spk_capy_kennt`), danach nie wieder. Antippen: kleiner Hüpfer, dann öffnet sich das Fenster mit jedes Mal einem anderen Satz (7 Sätze, jedes vierte Mal ein Witz).
+- Leben: blinzelt, folgt dem Finger, schaut zu den Kacheln und zurück; alle 5–10 s eine kleine Geste (nicken, kratzen, gähnen), dann Ruhe. NEU Winken: nur nach 18 s ohne Berührung, höchstens dreimal je Seitenaufruf. Bei „weniger Bewegung“ im Handy steht er still.
+- Technik: ein einziger Spikiu, der beim Seitenwechsel umzieht. Ist das Fenster offen, verschwindet der hintere.
+
 Stand: 24.12.2026 (9) · SPIKIU IN DER MITTE (**Leo, Handy-Test 24.12., 16:00: „Es läuft gut. Manche Positionen … nicht so optimal … zentrieren in der Mitte und darunter unter ihm: Womit kann ich dir helfen? Brauchst du einen Tipp?“ · 16:01 zu Mein Kurs: „auch zentriert … mit einem kurzen Satz: Wenn du Hilfe brauchst, bin ich für dich da“**) · auf dev
 - Haus: Statt kleinem Spikiu links mit Sprechblase jetzt Spikiu groß in der Mitte (blinzelt, schwebt leicht), darunter ein Satz und ein gelber Knopf. Räume, Kategorien, Regal: „Womit kann ich dir helfen?“ + „Brauchst du einen Tipp?“ · Mein Kurs und Lektionen: „Wenn du Hilfe brauchst, bin ich da.“ + „Frag mich“. Fertige Lektionen behalten ihren eigenen Satz.
 - Technik: `stSagt(text, mitte)` in haus.html (1 = fragt, 2 = Text bleibt, 3 = „bin ich da“); gestaltet wird in `capy-wegweiser.js`. Andere Sprachpaare sehen weiter die alte Sprechblase. Die alten Erklärsätze entfallen für de → es.

@@ -40,12 +40,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #rufer.winkt .capy{animation:winkt .5s ease-in-out 3}@keyframes winkt{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .capy *{transform-box:view-box}
 .kopf{transform-origin:40px 42px}.pfote{transform-origin:58px 66px;transition:transform .3s}
-.arm,.gaehn,.lider,.zz{opacity:0;transition:opacity .2s}
+.arm,.arm2,.gaehn,.lider,.zz{opacity:0;transition:opacity .2s}
 .nickt .kopf{animation:nick .38s ease-in-out 2}@keyframes nick{50%{transform:translateY(4px)}}
 .schuettelt .kopf{animation:schuett .3s ease-in-out 2}@keyframes schuett{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .gruebelt .kopf{transform:rotate(-7deg)}.kopf{transition:transform .35s}
 .gruebelt .arm{opacity:1}.gruebelt .pfote{animation:kratz .26s linear 5 forwards}
 @keyframes kratz{0%,100%{transform:translate(-1px,-46px)}50%{transform:translate(2px,-41px)}}
+.gruesst .arm2{opacity:1}.gruesst .pfote{animation:gruesst .5s ease-in-out 4 forwards}.gruesst .kopf{transform:rotate(-5deg)}
+@keyframes gruesst{0%,100%{transform:translate(12px,-36px)}50%{transform:translate(18px,-33px)}}
 .gaehnt .gaehn{opacity:1}.gaehnt .spk-capy-mouth{opacity:0}.gaehnt .kopf{transform:translateY(-3px) rotate(4deg)}
 .gaehnt .spk-capy-eyes,.schlaeft .spk-capy-eyes{opacity:0}.gaehnt .lider,.schlaeft .lider{opacity:1}
 .schlaeft .kopf{transform:translateY(6px) rotate(6deg)}.schlaeft .zz{animation:zz 2.6s ease-out infinite}
@@ -79,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 @media(max-height:660px){#opt button{min-height:46px;padding-block:5px}#blase{font-size:17px;padding-block:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}`;
 /* Kanonisches Spikiu-SVG, 1:1; nur in Gruppen gefasst (Kopf, Augen, Pfote) + Gähnmund, Lider, Arm */
-const CAPY=`<svg class="capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><g class="kopf"><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/></g><path class="lider" d="M29.5 24 Q33 27 36.5 24 M43.5 24 Q47 27 50.5 24" stroke="#3d2b1f" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/><ellipse class="gaehn" cx="40" cy="39.5" rx="4" ry="4.6" fill="#6b4226"/></g><path class="arm" d="M61 52 Q70 38 60 22" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse class="pfote" cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><text class="zz" x="62" y="14" font-size="11" font-weight="800" fill="#56626b">z</text></svg>`;
+const CAPY=`<svg class="capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><g class="kopf"><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.5" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.5" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.2" fill="#fff"/><circle cx="48" cy="23" r="1.2" fill="#fff"/></g><path class="lider" d="M29.5 24 Q33 27 36.5 24 M43.5 24 Q47 27 50.5 24" stroke="#3d2b1f" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/><ellipse class="gaehn" cx="40" cy="39.5" rx="4" ry="4.6" fill="#6b4226"/></g><path class="arm2" d="M60 54 Q74 50 73 34" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><path class="arm" d="M61 52 Q70 38 60 22" stroke="#c9956a" stroke-width="8" stroke-linecap="round"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse class="pfote" cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/><text class="zz" x="62" y="14" font-size="11" font-weight="800" fill="#56626b">z</text></svg>`;
 W.innerHTML=`<style>${STIL}</style><button id="rufer" class="${ORT} schwebt" aria-label="Spikiu fragen">${CAPY}</button>
 <div id="huelle" hidden><section id="blatt" role="dialog" aria-modal="true" aria-label="Spikiu hilft">
  <div class="oben"><button class="r" id="zurueck" aria-label="Eine Frage zurück">‹</button><button id="gross" aria-label="Spikiu kraulen">${CAPY}</button><button class="r" id="zu" aria-label="Schließen">×</button></div>
@@ -94,7 +96,8 @@ const belebe=()=>{spkCapyAlive(klein,{tapTarget:$('rufer')});spkCapyAlive(gross,
 let G=null,laeuft=null;
 const laden=()=>laeuft=laeuft||(window.SPK_CAPY_REGISTER?Promise.resolve():hol('/capy-register.js')).then(()=>{G=motor(window.SPK_CAPY_REGISTER)}).catch(e=>{laeuft=null;throw e});
 let offen=false;
-function oeffne(){if(offen)return;offen=true;laden().then(()=>{$('huelle').hidden=false;$('rufer').style.visibility='hidden';G.los();$('zu').focus({preventScroll:true})}).catch(()=>{offen=false;location.href='/faq.html'})}
+const KENNT='spk_capy_kennt',kennt=()=>{try{return !!localStorage.getItem(KENNT)}catch(e){return true}};
+function oeffne(){if(offen)return;offen=true;try{localStorage.setItem(KENNT,'1')}catch(e){}const t=document.querySelector('.spk-cw-tipp');if(t)t.remove();laden().then(()=>{document.documentElement.classList.add('spk-cw-offen');$('huelle').hidden=false;$('rufer').style.visibility='hidden';G.los();$('zu').focus({preventScroll:true})}).catch(()=>{offen=false;location.href='/faq.html'})}
 function winke(){const r=$('rufer');r.classList.remove('winkt');void r.offsetWidth;r.classList.add('winkt')}
 
 /* ══ DER MOTOR ══ */
@@ -142,7 +145,7 @@ const S={
  wahl:['Ah, die.','Gute Wahl.','Kenn ich. Die mag keiner sofort.','Mhm. Kriegen wir hin.','Die sind harmloser, als sie aussehen.'],
  wieder:['Wir kennen die schon, oder?','Nochmal die? Gut so. Beim zweiten Mal sitzt es.'],
  witz:['Ich bin ein Wasserschwein. Ich habe Zeit.','Ich wollte mal Lehrer werden. Dann kam die Badewanne.','Mein Tipp gegen Stress: im Wasser sitzen und gucken.'],
- haus:[`Hola${NAME?', '+NAME:''}. Was machen wir?`,`Da bist du ja${NAME?', '+NAME:''}.`,'Setz dich. Womit kann ich helfen?','Keine Idee, was du machen sollst? Kein Problem.'],
+ haus:['Womit kann ich dir helfen?','Brauchst du einen Tipp?','Da bin ich. Was ist los?',`Hola${NAME?', '+NAME:''}. Was machen wir?`,'Wenn du Hilfe brauchst, bin ich da.','Setz dich. Was brauchst du?','Na, wohin heute?'],
  zeit:['Wie viel Zeit hast du?','Wie lange hast du?','Kurz oder in Ruhe?'],
  lust:['Und worauf hast du Lust?','Gut. Wonach ist dir?','Reicht völlig. Was darf’s sein?'],
  anders:['Dann vielleicht das.','Auch gut. Wie wär’s hiermit?','Ich hab noch was.'],
@@ -356,7 +359,7 @@ $('frag').onsubmit=e=>{e.preventDefault();if(KRISE.test($('q').value)){sucheZu()
 $('treffer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ernst' in b.dataset){sucheZu();geh(ernst)}else if(b.dataset.i)oeffneTreffer(treffer[b.dataset.i]);else if('baum' in b.dataset){const t=$('q').value.trim();sucheZu();geh(()=>baum(t))}else if('b' in b.dataset){$('q').value=b.textContent;$('frag').requestSubmit()}else{sucheZu();geh(zeit)}};
 
 /* ── Rahmen ── */
-function schliess(){$('huelle').hidden=true;$('rufer').style.visibility='';offen=false;$('blatt').classList.remove('sucht');clearTimeout(i1);clearTimeout(i2);clearInterval(tT);spkCapySpeak(gross,false);docke()}
+function schliess(){document.documentElement.classList.remove('spk-cw-offen');$('huelle').hidden=true;$('rufer').style.visibility='';offen=false;$('blatt').classList.remove('sucht');clearTimeout(i1);clearTimeout(i2);clearInterval(tT);spkCapySpeak(gross,false);docke()}
 $('zu').onclick=schliess;
 $('zurueck').onclick=()=>{if($('blatt').classList.contains('sucht')){sucheZu();$('blatt').classList.contains('fragt')||weg[weg.length-1]();return}if(weg.length<2)return schliess();weg.pop();weg[weg.length-1]()};
 $('huelle').onclick=e=>{if(e.target===$('huelle'))schliess()};
@@ -368,19 +371,41 @@ return{los(){nr=zahl();weg=[];geh(start)},schliess}}
 /* ══ ANDOCKEN: Es gibt immer nur EINEN Spikiu auf dem Bildschirm ══ */
 let docke=()=>{};
 const ANDOCKEN={
- /* Haus: Der Spikiu der Seite rückt groß in die Mitte und fragt darunter (Leo, 24.12., 16:00: „in der Mitte und
-    darunter unter ihm: Womit kann ich dir helfen? Brauchst du einen Tipp?“). Zeilen ohne .st-mitte behalten ihre Sprechblase.
-    Der schwebende kommt nur, wenn dieser Spikiu nicht zu sehen ist. */
- haus(){const buehne=document.getElementById('stage');if(!buehne)return;let zeile=null;
-  const seher=new IntersectionObserver(x=>{sichtbar=x[x.length-1].isIntersecting;docke()},{threshold:.35});let sichtbar=false;
+/* Haus: Spikiu groß in der Mitte, OHNE Satz (Leo, 24.12., 16:05: „keinen Satz im Voraus, sondern erst, wenn er geklickt wird“).
+    „Tipp mich an“ steht nur bis zum allerersten Antippen. Er lebt: blinzelt, schaut, ab und zu eine kleine Geste, dann Ruhe.
+    Es ist immer derselbe Spikiu, er zieht bei jedem Seitenwechsel in die neue Zeile um. Zeilen ohne .st-mitte behalten ihre
+    Sprechblase, .st-text behält ihren Satz. Der schwebende kommt nur, wenn dieser hier nicht zu sehen ist. */
+ haus(){const buehne=document.getElementById('stage');if(!buehne)return;let zeile=null,sichtbar=false;
+  const seher=new IntersectionObserver(x=>{sichtbar=x[x.length-1].isIntersecting;docke()},{threshold:.35});
   docke=()=>{$('rufer').hidden=!!(zeile&&zeile.isConnected&&sichtbar)};
-  const s=document.createElement('style');s.textContent='.spk-cw-av{cursor:pointer;-webkit-tap-highlight-color:transparent}.spk-cw-frag{display:block;margin:.55rem 0 0;padding:.42rem .95rem;min-height:38px;border:0;border-radius:999px;background:#ffd24a;color:#15163a;font:800 .92rem/1.2 Nunito,sans-serif;cursor:pointer}'
-   +'.spk-cw-mitte{flex-direction:column;align-items:center;gap:.35rem;margin:0 0 1.1rem;text-align:center}.spk-cw-mitte .av{flex:none!important;width:104px!important;height:104px!important;margin:0;animation:spk-cw-schwebt 4s ease-in-out infinite}.spk-cw-mitte .av svg{width:100%;height:100%;display:block}'
-   +'.spk-cw-mitte .says{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;flex:none;max-width:21rem;font:800 1.2rem/1.3 Nunito,sans-serif;color:#15163a}.spk-cw-mitte .says::before,.spk-cw-mitte .says::after{display:none!important}.spk-cw-mitte .spk-cw-frag{margin:.6rem auto 0;min-height:46px;padding:.6rem 1.3rem;font-size:1rem}'
-   +'@keyframes spk-cw-schwebt{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.spk-cw-mitte .av{animation:none}}';document.head.append(s);
+  const s=document.createElement('style');s.textContent='.spk-cw-av{cursor:pointer;-webkit-tap-highlight-color:transparent}'
+   +'.spk-cw-mitte{flex-direction:column;align-items:center;gap:.2rem;margin:0 0 .9rem;text-align:center}.spk-cw-mitte .av{flex:none!important;width:112px!important;height:112px!important;margin:0;border-radius:40px}.spk-cw-mitte .av>div{width:100%;height:100%}'
+   +'.spk-cw-mitte .says{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;flex:none;max-width:21rem;font:800 1.1rem/1.3 Nunito,sans-serif;color:#15163a}.spk-cw-mitte .says::before,.spk-cw-mitte .says::after{display:none!important}.spk-cw-mitte .says:empty{display:none}'
+   +'.spk-cw-offen .spk-cw-mitte .av{visibility:hidden}.spk-cw-tipp{display:inline-block;background:#fff;border:1.5px solid #cfe3d7;border-radius:999px;padding:.3rem .95rem;font-size:.95rem}';document.head.append(s);
+  /* der eine Spikiu */
+  const leib=document.createElement('div'),L=leib.attachShadow({mode:'open'});L.innerHTML=`<style>${STIL}svg{width:100%;height:100%;display:block;overflow:visible}</style><div class="schwebt" style="height:100%">${CAPY}</div>`;
+  const v=document.getElementById('spk-capy-vivo-style');if(v)L.append(v.cloneNode(true));
+  const er=L.querySelector('svg');spkCapyAlive(er,{tapTarget:leib});
+  const auf=()=>{ruhe();setTimeout(oeffne,ruhig?0:240)};
+  leib.onclick=auf;
+  /* Leben: eine kleine Geste, dann Pause. Winken nur, wenn jemand länger nichts tut. */
+  const GESTEN=['nickt','gruebelt','gaehnt','gruesst'];let uhr=0,letzte=Date.now(),gewinkt=0,vorige='';
+  function ruhe(){er.classList.remove(...GESTEN)}
+  function geste(g,ms){ruhe();void er.getBoundingClientRect();er.classList.add(g);setTimeout(()=>er.classList.remove(g),ms)}
+  const schaue=(x,y)=>document.dispatchEvent(new MouseEvent('mousemove',{clientX:x,clientY:y}));
+  function blick(){const ziele=[...buehne.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(q=>q.top>0&&q.top<innerHeight-80),z=ziele[Math.floor(Math.random()*ziele.length)],m=er.getBoundingClientRect();
+   if(z)schaue(z.left+z.width/2,z.top+z.height/2);setTimeout(()=>schaue(m.left+m.width/2,m.top+m.height/2.6),1500)}
+  function lebe(){clearTimeout(uhr);uhr=setTimeout(()=>{lebe();if(offen||document.hidden||!sichtbar||!leib.isConnected)return;
+    if(Date.now()-letzte>18000&&gewinkt<3){gewinkt++;letzte=Date.now();return geste('gruesst',2100)}
+    const w=['blick','blick','nickt','gruebelt','gaehnt'].filter(x=>x==='blick'||x!==vorige),g=vorige=w[Math.floor(Math.random()*w.length)];g==='blick'?blick():geste(g,g==='gaehnt'?1700:1400)},5500+Math.random()*4500)}
+  if(!ruhig){for(const t of['pointerdown','scroll','keydown'])addEventListener(t,()=>{letzte=Date.now()},{passive:true,capture:true});lebe()}
   const schau=()=>{const r=buehne.querySelector('.st-row');if(r===zeile)return;if(zeile)seher.unobserve(zeile);zeile=r;sichtbar=false;
-   if(r){const av=r.querySelector('.av'),sa=r.querySelector('.says');if(av&&sa&&!sa.querySelector('.spk-cw-frag')){av.classList.add('spk-cw-av');av.onclick=oeffne;const m=r.classList.contains('st-mitte');if(m){r.classList.add('spk-cw-mitte');if(!r.classList.contains('st-text'))sa.textContent=r.classList.contains('st-da')?'Wenn du Hilfe brauchst, bin ich da.':'Womit kann ich dir helfen?';if(window.capyBig){av.innerHTML=window.capyBig();spkCapyAlive(av.firstChild,{tapTarget:av})}}
-    const b=document.createElement('button');b.type='button';b.className='spk-cw-frag';b.textContent=m&&!r.classList.contains('st-da')&&!r.classList.contains('st-text')?'Brauchst du einen Tipp?':'Frag mich';b.onclick=oeffne;sa.append(b)}seher.observe(r);sichtbar=true}docke()};
+   if(r){const av=r.querySelector('.av'),sa=r.querySelector('.says');if(av&&sa){av.classList.add('spk-cw-av');av.setAttribute('role','button');av.tabIndex=0;av.setAttribute('aria-label','Spikiu fragen');av.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf()}};
+     if(r.classList.contains('st-mitte')){r.classList.add('spk-cw-mitte');av.replaceChildren(leib);ruhe();
+      if(!r.classList.contains('st-text'))sa.textContent='';
+      if(!kennt()){const t=document.createElement('span');t.className='spk-cw-tipp';t.textContent='Tipp mich an';t.style.cursor='pointer';t.onclick=auf;if(sa.textContent)sa.append(document.createElement('br'));sa.append(t)}}
+     else av.onclick=oeffne}
+    seher.observe(r);sichtbar=true}docke()};
   new MutationObserver(schau).observe(buehne,{childList:true});schau()},
  /* Grammatikbuch: klein oben rechts auf der Karte. Bei einer falschen Antwort winkt er. */
  gramatica(){const reel=document.getElementById('reel');if(!reel)return;new MutationObserver(l=>{if(l.some(m=>[...m.addedNodes].some(n=>n.classList&&n.classList.contains('no')&&n.classList.contains('fb'))))winke()}).observe(reel,{childList:true,subtree:true})}
