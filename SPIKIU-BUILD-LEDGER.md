@@ -34,6 +34,17 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (19) · PROTOTYP „BUCHSCHNITT“ (**Leo, 24.12., 23:20 zur Serie: „Die Stimmen sind perfekt.“ · „Lass uns dann die anderen Prototypen ausprobieren … das erste auf der Reihe.“**) · nur Prototyp auf dev, App unverändert
+- **Serie:** gefällt Leo sehr, Stimmen abgenommen. Offen bleibt der Test mit der Testerin ohne Erklärung.
+- NEU `prototyp-buchschnitt.html` (auch als Artifact, eine Datei, Ton und Bilder eingebettet, keine Tokens): die ganze App als ein Buch mit 86 Seiten hinter dem Umschlag.
+- **Rand = Daumenregister** wie beim Wörterbuch: vier feste Farben von oben nach unten Kurs (1–10) · Grammatik · Geschichten · Spiele. Daumen fährt entlang, die Seiten blättern mit, eine Fahne nennt Ort und Seite, Loslassen = da. Der schwarze Strich zeigt, wo man ist. **Das rote Lesezeichen** bleibt im Kurs liegen, wenn man über den Rand wegblättert; ein roter Knopf führt zurück.
+- Blättern: gelber Knopf, Wischen (das Blatt folgt dem Finger) oder Rand. Jede Seite passt ganz auf den Bildschirm.
+- Atem in jeder Lektion (5 Seiten): Einatmen = Bild, Wörter, Gespräch · Pause = kurz erklärt · Ausatmen = selbst antworten.
+- Echte Inhalte: 10 Lektionen `a1.*`, 14 Abschnitte Gramática A mit Zeichnungen, Lukas Station 1, 6 Spielseiten; nur vorhandene Aufnahmen (F3/M2).
+- Titelseite wie bei der Serie; „Ich kann schon etwas Spanisch“ führt zum Inhaltsverzeichnis (wie beim Buch: vorblättern).
+- Geprüft headless: alle Seiten bei 360×640 und 412×860 ohne Überlauf, Wischen, Rand, Lesezeichen, 0 JS-Fehler. **OFFEN:** Leos Handy-Test, vor allem ob das Fahren am Rand flüssig ist und der Daumen dort gut hinkommt.
+- **WARTELISTE:** Kassette · Kanäle · Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 24.12.2026 (18) · PROTOTYP „SERIE“, FOLGE 1 (**Leo, 24.12., 22:23: „Ja, mein Lieber, fang mit der Serie an.“**) · nur Prototyp auf dev, App unverändert
 - **ANLASS (Leo, 24.12.):** Eine 55-jährige Anfängerin testete die neueste Fassung (17): mit den Karten kam sie zurecht, mit Startseite, Einstufung und Capy nicht. Schon eine frühere Testerin war verloren. Maßstab ab jetzt: **jeder, der ein Handy bedienen kann, kommt ohne Hilfe zurecht.** Nicht flicken, sondern eine neue Form; die Inhalte bleiben.
 - NEU `prototyp-serie.html` (auch als Artifact, eine Datei, Ton eingebettet, keine Tokens): Man wohnt mit María in Madrid und begleitet sie nachts ins Krankenhaus. Haus → Marías Nachricht → Taxi → Notaufnahme → Wartezimmer → Arzt → Doña Pilar im Treppenhaus → Fortsetzung folgt. Figuren aus dem Lernroman Lukas (María, Paco, Doña Pilar), Wortschatz an `a1.arzt` angelehnt.
