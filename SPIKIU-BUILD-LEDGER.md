@@ -34,6 +34,11 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 24.12.2026 (11) · CAPY-WEGWEISER SCHRITT 1 ABGESCHLOSSEN (**Leo, 24.12., 16:37, nach Handy-Test: „Es funktioniert super. Wir schließen das jetzt ab.“**) · auf dev, NICHT auf main (Freigabe für live steht aus)
+- Fertig: `capy-wegweiser.js` + `capy-register.js` in Haus und Gramática, nur de → es, ohne KI.
+- **Vor main noch offen:** Wortlaut der ernsten Antwort (Nummern sind freigegeben) · Sitz des kleinen Capys oben rechts auf der Grammatikkarte (Leo hat sich dazu noch nicht geäußert).
+- **Als Nächstes:** Schritt 2 Räume ohne KI · Schritt 3 Premium-Räume · Einstufung mit dem Capy · Phase 2 mit Supabase: Lernen („Schwungrad“), samt Schutzregeln aus (6), die noch Vorschlag sind.
+
 Stand: 24.12.2026 (10) · SPIKIU OHNE SATZ, DAFÜR LEBENDIG (**Leo, 24.12., 16:05: „kein Satz … nur Spikiu ein bisschen lebendiger, die Augen bewegt … keinen Satz im Voraus, sondern erst, wenn er geklickt wird“ · 16:06 zu „Tipp mich an“ nur bis zum ersten Antippen: „Gute Lösung, ja.“**) · auf dev · **ersetzt Satz + Knopf aus (9)**
 - Haus: nur noch Spikiu in der Mitte. „Tipp mich an“ steht bis zum allerersten Antippen (Merker `spk_capy_kennt`), danach nie wieder. Antippen: kleiner Hüpfer, dann öffnet sich das Fenster mit jedes Mal einem anderen Satz (7 Sätze, jedes vierte Mal ein Witz).
 - Leben: blinzelt, folgt dem Finger, schaut zu den Kacheln und zurück; alle 5–10 s eine kleine Geste (nicken, kratzen, gähnen), dann Ruhe. NEU Winken: nur nach 18 s ohne Berührung, höchstens dreimal je Seitenaufruf. Bei „weniger Bewegung“ im Handy steht er still.
