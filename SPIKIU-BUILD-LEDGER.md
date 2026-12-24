@@ -34,6 +34,12 @@ Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›�
 - **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
 - Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
+Stand: 25.12.2026 (21) · ENTSCHEIDUNG ZUR KASSETTE: WERKZEUG „INTENSIVES TRAINING“ (**Leo, 25.12., 00:31: „ein gutes Werkzeug, um ein intensives Training zu machen … hören, die Ausdrücke in der Fremdsprache und in der Muttersprache, sich wiederholen und wiederholen … nachsprechen … Lassen wir das als Werkzeug nicht verloren gehen. Das können wir anders umsetzen, nicht unbedingt als Kassette. Wobei diese Retro-Ambiente ist nicht unbedingt schlecht.“**) · nichts gebaut
+- **BEHALTEN wird die Methode:** hören → Fremdsprache und Muttersprache im Wechsel → wiederholen → nachsprechen in der Pause → mitspielen. Die Hülle (Kassette/Retro) ist offen. Technik wiederverwendbar: eine MP3 je Einheit mit Zeitmarken für die Karten (`prototyp-kassette/`).
+- **ZWISCHENBILANZ DER PROTOTYPEN:** Serie = führt als Form der ganzen App · Buchschnitt = Format für Buchmaterial · Kassette = Werkzeug für intensives Training.
+- Vorschlag Claude, NICHT entschieden: Training am Ende einer Serien-Folge mit genau den Sätzen, die man darin gehört und gesagt hat.
+- **WARTELISTE:** Kanäle · Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (20) · PROTOTYP „KASSETTE“ + ENTSCHEIDUNG ZUM BUCHSCHNITT (**Leo, 24.12., 23:55: „Der Buchschnitt gefällt mir nicht für die ganze App, aber für das Grammatikbuch und für den Lernroman … als Bedienungsmaschine für alle Inhalte, die als Buch dargestellt werden können. Alles, was wir auch in Zukunft erzeugen werden als Buchmaterial … Momentan gewinnt der erste Prototyp … die Serie. Gehen wir jetzt zum nächsten Prototyp.“**) · nur Prototyp auf dev, App unverändert
 - **BUCHSCHNITT = Format für alles Buchmaterial** (Gramática, Lernroman, künftige Bücher), als Idee festgehalten. NICHT die Form der ganzen App. Noch nicht einbauen.
 - **ZWISCHENSTAND: Die Serie führt** als Form der App; die übrigen Prototypen werden trotzdem der Reihe nach gebaut.
