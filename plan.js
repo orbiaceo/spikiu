@@ -12,7 +12,7 @@
 (function(w){
 'use strict';
 var MIN=[5,4,10,10,4,6,12,4];                       // Richtwerte, wie tuerWege() in haus.html
-/* Sobald Konten und Zahlung stehen: hier die Kapitel nennen, die ohne Abo NICHT in den Plan dürfen (3 = Selbst sprechen, mit KI). */
+/* Leo, 24.12.2026, 18:52: „weg mit dem Schloss“. Sobald Konten und Zahlung stehen: ohne Abo [3] (Selbst sprechen, mit KI). Der Plan lässt es weg, zeigt nie ein Schloss. */
 var NICHT_IM_PLAN=[];
 var ZWECK={                                          // Lektionen zuerst · Kapitel im Mittelpunkt
  travel:{em:'✈️',lek:['cafe','restaurant','taxi','hotel','bahnhof','wegbeschreibung','einkaufen','arzt','wetter','familie'],kap:[0,1,2,3]},

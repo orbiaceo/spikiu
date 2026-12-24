@@ -40,7 +40,7 @@ Stand: 24.12.2026 (15) · „DEIN PLAN“ IM ECHTEN EINGANG UND IN MEIN KURS (**
 - `haus.html`: Mein Kurs zeigt oben „Heute“; ein Tipp öffnet den echten Raum und hakt ab (Haken = betreten, wie bei den Kapiteln). Alles gemacht: „Schön. Das war’s für heute.“ + „Noch eine Portion“. Nach drei Tagen Pause: dieselbe Portion, freundlicher Gruß. Lektionen stehen in der Reihenfolge des Plans, auch ihre Nummern (`ihPfad` → `spikiuPlan.ordne`).
 - Wer schon ein Profil hat, sieht „Soll ich dir einen Plan machen?“. Nichts ändert sich ohne Tipp.
 - Gilt für alle Sprachpaare; Grammatik-Kapitel nur de → es (Gramática). Naher Termin: Kapitel außerhalb des Schwerpunkts kommen ganz am Schluss.
-- PREMIUM VORBEREITET, NICHT ENTSCHIEDEN: „Selbst sprechen“ (Kapitel 4, KI) ist im Plan, weil heute nichts gesperrt ist. Sobald Zahlung steht: `NICHT_IM_PLAN=[3]` in `plan.js` für Nutzer ohne Abo.
+- PREMIUM ENTSCHIEDEN (**Leo, 24.12., 18:52: „Ja, weg mit dem Schloss“**): Bei Nutzern ohne Abo lässt der Plan „Selbst sprechen“ (Kapitel 4, KI) einfach weg, nie ein Schloss mitten im Plan. NOCH NICHT AKTIV, weil heute nichts gesperrt ist. Sobald Zahlung und Konten stehen: `NICHT_IM_PLAN=[3]` in `plan.js` für Nutzer ohne Abo.
 - Geprüft: 18.432 Kombinationen gerechnet, ganzer Weg headless 360 px, vier Muttersprachen, 0 JS-Fehler. Offen: Handy-Test Leo; griechische und englische Texte gegenlesen.
 
 Stand: 24.12.2026 (14) · PROTOTYP „DEIN PLAN“ (**Leo, 24.12., 17:11, mit Bildern der App „Mr. Anatoly“ als Inspiration: „Das einzige, was uns fehlt, ist die Anpassung dessen was schon vorhanden ist massgeschneidert anzubieten.“ · zu Portionen statt Wochentagen: „passt!“**) · nur Prototyp, `assessment.html` und `haus.html` unverändert
