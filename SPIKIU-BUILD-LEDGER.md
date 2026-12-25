@@ -36,10 +36,24 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
 > · **Theater** (`prototyp-theater.html`): kleine Endaufgabe einer Lektion: „Jetzt bist du dran, du bist Schauspieler“, erst Probe, dann Vorstellung; Spikiu als Souffleur.
 > · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
+> · **Puzzle** (`prototyp-puzzle.html`): **Format für bestimmte Übungen** (Leo, 25.12.: „ein fantastisches Format“). Wort hören, passendes Bildteil antippen, das Bild wächst und wird am Ende lebendig. Wo, wann und auf welcher Stufe: offen, wird besprochen.
 > · **Nachricht** (Vorlage `prototyp-brieffreund.html`; Name von Claude, Leo kann ihn ändern): Interaktion herausfordern. Eine Figur schreibt dir, du antwortest und schickst ab, in der nächsten Sitzung kommt ihre Reaktion darauf. Aussehen eher E-Mail oder WhatsApp als Brief. Nur Werkzeug innerhalb der App.
 > · **Navi** (`prototyp-navi.html`): Übungen zu Bewegung und Weg: gehen, fahren, links, rechts, geradeaus, weitergehen, anhalten. Idee für später: kleine Lektion „Sich in der Stadt zurechtfinden“, in der Spikiu auf Spanisch ansagt und man die Figur auf der Karte lenkt. Nicht als Form der App.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (35) · PROTOTYP „STAMMTISCH“, KURZ (der letzte der Reihe) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-stammtisch.html` (eine Datei, 367 KB; auch als Artifact): vier Gäste am runden Tisch statt eines Menüs. Spikiu = Lektion · Lukas = Geschichte · der Lehrer = Regeln · der Joker = Spiele.
+- **Jeder weiß, wo ihr wart:** je Gast zwei kurze Besuche; beim zweiten knüpft er an. Was man geschafft hat, bleibt auf dem Tisch liegen (Kaffee, Buch, Zettel, Brot, Milch, Wasser), keine Zahlen.
+- Wer nicht wählen will, drückt den großen Knopf „Weiter mit …“; „Zurück zum Tisch“ immer am selben Platz.
+- Kein neuer Ton: die deutschen Begrüßungen der Gäste sind stumm. Der Merkstand gilt nur, solange die Seite offen ist.
+- Geprüft headless: 360×640 und 412×860, alle acht Besuche, 0 JS-Fehler. **OFFEN:** Leos Urteil; Korrekturlesen der kurzen Regeltexte.
+- **WARTELISTE:** leer. Nächster Schritt: Gespräch über das Zusammensetzen.
+
+Stand: 25.12.2026 (34) · PUZZLE = FORMAT FÜR BESTIMMTE ÜBUNGEN (**Leo, 25.12., 13:48: „Der Puzzle ist ein fantastisches Format, um bestimmte Übungen zu machen. Also wir finden jetzt Formate, die noch besser sind als unsere Spiele, als unsere Spielkasten, das wir haben. Wir werden einiges ändern … Danach sprechen wir darüber, wie wir das einsetzen, wo und wann, in welche Stufe.“**) · nichts gebaut
+- Puzzle steht in der Formatliste.
+- **Der bisherige Spielekasten steht zur Überprüfung:** Die neuen Formate sollen einiges davon ersetzen. Welche Spiele bleiben, ist noch nicht entschieden, also vorerst nichts löschen.
+- **ZU BESPRECHEN:** welches Format wo, wann und auf welcher Stufe.
 
 Stand: 25.12.2026 (33) · PROTOTYP „PUZZLE“, KURZ (der Reihe nach) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-puzzle.html` (eine Datei, 77 KB; auch als Artifact): Man hört ein spanisches Wort und tippt das passende von drei Teilen an; sechs Teile ergeben einen erfundenen Platz in Madrid (el sol, el árbol, el taxi, la casa, el perro, la fuente).
