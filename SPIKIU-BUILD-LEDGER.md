@@ -34,8 +34,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
 > · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
 > · **Nachricht** (Vorlage `prototyp-brieffreund.html`; Name von Claude, Leo kann ihn ändern): Interaktion herausfordern. Eine Figur schreibt dir, du antwortest und schickst ab, in der nächsten Sitzung kommt ihre Reaktion darauf. Aussehen eher E-Mail oder WhatsApp als Brief. Nur Werkzeug innerhalb der App.
+> · **Navi** (`prototyp-navi.html`): Übungen zu Bewegung und Weg: gehen, fahren, links, rechts, geradeaus, weitergehen, anhalten. Idee für später: kleine Lektion „Sich in der Stadt zurechtfinden“, in der Spikiu auf Spanisch ansagt und man die Figur auf der Karte lenkt. Nicht als Form der App.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (28) · NAVI = WERKZEUG FÜR BEWEGUNGSVERBEN, FÜR SPÄTER (**Leo, 25.12., 12:29: „Das können wir nicht übernehmen, aber als Werkzeug, um eben Übungen zu machen, wo es um Bewegungsverben geht … fahren, gehen. Man könnte eine kleine Lektion, wie sich in der Stadt zurechtfinden … links, rechts und jetzt weitergehen. Da stoppst du und so weiter … Merken wir uns da in dem Ledger bitte für später.“**) · nichts gebaut
+- In die Formatliste oben aufgenommen. **MERKEN FÜR SPÄTER:** Lektion „Sich in der Stadt zurechtfinden“ im Format Navi.
+- **WARTELISTE:** Stadtführer · Theater · Puzzle · Stammtisch.
 
 Stand: 25.12.2026 (27) · PROTOTYP „NAVI“, KURZ (**Leo, 25.12., 12:17: „Nächstes Konzept !“**) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-navi.html` (eine Datei, 319 KB; auch als Artifact): Ziel wählen (Im Café bestellen · Nach dem Weg fragen · Sagen, was wehtut), dann zeigt das Schild immer nur den nächsten Schritt; Spikiu fährt auf einem erfundenen Stadtplan. Je Ziel ein Wort, einmal Hören, ein Satz.
