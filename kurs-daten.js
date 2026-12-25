@@ -78,6 +78,50 @@ window.KursDaten={
   ],
   uebersicht:[['Was soll ich jetzt machen?','Tipp einfach auf „Weiter“. Dann bist du genau dort, wo du aufgehört hast.'],['Wozu sind die sechs Bereiche?','Wenn du nur eine Sache üben willst, zum Beispiel Hören. Dein Lesezeichen bleibt dabei liegen.']]
  },
+ /* Kleine Wörter und Formen der Stunde, damit Spikiu zu JEDEM Wort etwas Einfaches sagen kann: Wort: [Deutsch, Antwort?, Aufnahme?].
+    Bei Wörtern aus dem Wortschatz: nur die Antwort als Text (ersetzt „… heißt …“). */
+ glossar:{
+  cafe:{
+   'por favor':'*Por favor* heißt „bitte“. Du sagst es, wenn du etwas bestellst: *Un café, por favor.*',
+   'gracias':'*Gracias* heißt „danke“.',
+   'quiero':'*Quiero* heißt „ich möchte“. Zum Beispiel: *Quiero un café.*',
+   '¿cuánto es?':'*¿Cuánto es?* heißt „Was kostet das?“. Du fragst es, wenn du bezahlen willst.',
+   'un café con leche':['ein Kaffee mit Milch',null,'satz'],'un té con azúcar':['ein Tee mit Zucker'],
+   'por':['bitte','*Por* gehört hier zu *por favor*. Zusammen heißt das „bitte“. Merk es dir als ein Stück.','porfavor'],
+   'favor':['bitte','*Favor* gehört hier zu *por favor*. Zusammen heißt das „bitte“. Merk es dir als ein Stück.','porfavor'],
+   'cuánto':['wie viel','*Cuánto* heißt „wie viel“. Hier steht es in *¿cuánto es?*: Was kostet das?','cuanto'],
+   'es':['ist','*Es* heißt „ist“ oder „es ist“. Hier steht es in *¿cuánto es?*: Was kostet das?','cuanto'],
+   'el':['der, die, das','*El* ist der Begleiter für männliche Wörter: *el café*.','cafe'],
+   'la':['die, der, das','*La* ist der Begleiter für weibliche Wörter: *la leche*.','leche'],
+   'un':['ein','*Un* heißt „ein“ und steht bei männlichen Wörtern: *un café*, *un vaso*.','r1'],
+   'una':['eine','*Una* heißt „eine“ und steht bei weiblichen Wörtern: *una taza*.','una'],
+   'con':['mit','*Con* heißt „mit“: *con leche*, mit Milch.','r2'],
+   'sin':['ohne','*Sin* heißt „ohne“: *sin azúcar*, ohne Zucker.','sin'],
+   'o':['oder'],'y':['und'],'en':['in'],'de':['von','*De* heißt meistens „von“. *Un vaso de agua* ist ein Glas Wasser.','t2'],
+   'solo':['schwarz','*Solo* heißt „allein“. Beim Kaffee: schwarz, ohne Milch.','k2'],
+   'no':['nein','*No* heißt „nein“. Höflich ist: *No, gracias.*'],
+   'buenos días':['guten Tag','*Buenos días* heißt „guten Tag“ oder „guten Morgen“. Man sagt es bis zum Mittagessen.'],
+   'buen día':['schönen Tag','*¡Que tenga buen día!* heißt „Schönen Tag noch!“.','k4'],
+   'qué':['was','*Qué* heißt „was“. *¿Qué le pongo?* heißt „Was darf ich Ihnen bringen?“.','k1'],
+   'que':['dass','*¡Que tenga buen día!* ist ein fester Wunsch: „Schönen Tag noch!“','k4'],
+   'tenga':['haben Sie','*¡Que tenga buen día!* ist ein fester Wunsch: „Schönen Tag noch!“','k4'],
+   'le':['Ihnen, ihr','*Le* heißt „Ihnen“ oder „ihr“. *¿Qué le pongo?*: Was darf ich Ihnen bringen?','k1'],
+   'pongo':['ich bringe','*¿Qué le pongo?* sagt der Kellner. Es heißt: Was darf ich Ihnen bringen?','k1'],
+   'enseguida':['sofort','*Enseguida* heißt „sofort“ oder „kommt gleich“.','k3'],
+   'algo más':['noch etwas','*¿Algo más?* heißt „Noch etwas?“.','k3'],
+   'a usted':['Ihnen','*Gracias a usted* heißt „Ich danke Ihnen“.','k4'],
+   'usted':['Sie','*Usted* ist das höfliche „Sie“. *Gracias a usted*: Ich danke Ihnen.','k4'],
+   'María':['María','*María* ist die Frau im Text.','t1'],
+   'entra':['sie geht hinein','*Entra* heißt „sie geht hinein“. *María entra en el café.*','t1'],
+   'pide':['sie bestellt','*Pide* heißt „sie bestellt“.','t2'],
+   'cuesta':['es kostet','*Cuesta* heißt „es kostet“. *El café cuesta dos euros.*','t3'],
+   'paga':['sie bezahlt','*Paga* heißt „sie bezahlt“.','t4'],
+   'da':['er gibt','*Da* heißt „er gibt“. *Le da tres euros*: Er gibt ihr drei Euro.','t5'],
+   'el camarero':['der Kellner',null,'t5'],
+   'dos':['zwei',null,'t3'],'tres':['drei',null,'t5'],'cinco':['fünf',null,'t4'],
+   'euros':['Euro','*Euros* heißt „Euro“. Im Spanischen bekommt die Mehrzahl ein s.','t3']
+  }
+ },
  /* Wort → Zeichnung (fehlt sie, zeigt die Karte nur das Wort) und Aufnahme */
  wort:{
   cafe:{'el café':['cafe','cafe'],'el té':['te','te'],'la leche':['leche','leche'],'el agua':['agua','agua'],'un vaso':['vaso','vaso'],'la taza':['taza','taza'],'el azúcar':['azucar','azucar'],'la cuenta':['cuenta','cuenta'],'por favor':[null,'porfavor'],'gracias':[null,'gracias'],'quiero':[null,'quiero'],'¿cuánto es?':[null,'cuanto']}

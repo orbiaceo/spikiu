@@ -177,6 +177,15 @@ const zahl=()=>{let n=1;try{n=(+localStorage.getItem('spk_capy_n')||0)+1;localSt
 function gruss(k,n){const h=new Date().getHours();return n%4===0?sag('witz'):h<6?sag('spaet'):h<7?sag('frueh'):h>=23?sag('spaet'):sag(k)}
 let nr=0;
 const zurueck={t:'Zurück zur Aufgabe',c:'hier',f:()=>schliess()};
+/* KURS (Leo, 25.12., 21:59): erst diese Karte, dann diese Stunde, dann das Wörterbuch. Das Grammatikbuch nie von selbst. Regeln: kurs-hilfe.js */
+const kurs=()=>{try{return KURS&&window.spikiuCapyKurs&&window.spikiuCapyKurs()||null}catch(e){return null}};
+const antwort=x=>frage(x.a,[zurueck,...(x.ton?[{t:'Anhören',f:x.ton}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');
+const ausStunde=t=>{const k=t&&kurs();return k?k.suche(t).map(e=>({typ:'kurs',titel:e.titel,neben:e.neben,p:e.p,art:e.art,auf:()=>antwort(e)})):[]};
+/* Themen aus dem Grammatikbuch werden zu EINER Zeile „kommt später“; die Durchsicht eines eigenen Satzes („Soy en Madrid“) bleibt */
+const nochNicht=(t,L)=>{const k=kurs();frage(`Das brauchst du in „${k?k.name:'dieser Stunde'}“ noch nicht. Es kommt später.`,[zurueck,{t:'Trotzdem zeigen',f:()=>geh(()=>L.length===1?frage(T[L[0]].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'):frage('Was davon?',L.map(id=>({t:T[id].n,f:()=>geh(()=>frage(T[id].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))})),'nickt'))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')};
+const einfach=(t,L)=>{const g=L.filter(e=>e.typ==='gram'),satz=g.filter(e=>e.p>=32).map(e=>({...e,typ:'satz',titel:esc(t),neben:'dein Satz'}));if(satz.length)return satz.slice(0,1);
+ const rest=L.filter(e=>e.typ!=='gram'&&e.typ!=='lage'),ids=[...new Set(g.map(e=>e.id||e.neben.replace('Gramática ','')).filter(id=>T[id]))];return ids.length&&!rest.some(e=>e.p>=16)?[{typ:'spaeter',titel:esc(t),neben:'kommt später',p:30,auf:()=>nochNicht(t,ids)}]:rest};
+const spaeter=id=>{const k=kurs();frage(`„${T[id].n}“ brauchst du in „${k?k.name:'dieser Stunde'}“ noch nicht.`,[zurueck,{t:'Trotzdem kurz erklären',f:()=>geh(()=>frage(T[id].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')};
 /* Kurs: erst zwei, drei Fragen zu genau dieser Seite, dann das Suchfeld */
 function kursStart(){let k=null;try{k=window.spikiuCapyKurs&&window.spikiuCapyKurs()}catch(e){}k=k||{fragen:[]};$('q').value='';
  frage(k.sagt||'Da bin ich. Was möchtest du wissen?',[...k.fragen.map(x=>({t:x.t,f:()=>geh(()=>frage(x.a,[{...zurueck,t:k.zurueck||zurueck.t},...(x.ton?[{t:'Anhören',f:x.ton}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))})),{t:k.zurueck||zurueck.t,c:'leise',f:()=>schliess()}],'nickt');
@@ -185,7 +194,7 @@ function start(){if(KURS)return kursStart();const h=hier();$('q').value='';
  if(h)frage(`${gruss('auf',nr)} Hier geht es um „${T[h.id].n}“.`,[{t:'Erklär’s mir kurz',c:'hier',f:()=>geh(()=>thema(h.id))},h.ueben?{t:'Nochmal lesen',f:()=>gram(h.id,0)}:T[h.id].u?{t:'Üben',f:()=>gram(h.id,1)}:null,{t:'Ich verstehe etwas nicht',f:()=>geh(()=>baum())},{t:'Lieber was anderes machen',c:'leise',f:()=>geh(zeit)}].filter(Boolean),'gruebelt');
  else{const p=plan(),z=zuletzt();frage(gruss('haus',nr),[p?{t:'Weiter im Plan',c:'hier',k:Z[p[0]][0],f:()=>raum(p)}:null,{t:'Gib mir einen Tipp',c:p?'':'hier',f:()=>geh(zeit)},z&&!p?{t:'Da weitermachen',k:Z[z][0],f:()=>raum([z])}:null,{t:'Ich verstehe etwas nicht',f:()=>geh(()=>baum())}].filter(Boolean),'gruebelt')}
  $('blatt').classList.add('fragt')}
-function thema(k,vor){if(KURS)return frage(`${vor?vor+' ':''}${T[k].kurz}`,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');const h=hier(),da=h&&h.id===k;frage(`${vor||(gewesen[k]?sag('wieder'):sag('wahl'))} ${T[k].kurz}`,[...(T[k].u?[{t:'Üben',k:T[k].u===1?'1 Übung':T[k].u+' Übungen',c:'hier',f:()=>gram(k,1)}]:[]),...(da&&!h.ueben?[]:[{t:'Lesen',c:T[k].u?'':'hier',f:()=>gram(k,0)}]),{t:'Reicht mir schon',c:'leise',f:schliess}],'nickt');gewesen[k]=1}
+function thema(k,vor){if(KURS)return spaeter(k);const h=hier(),da=h&&h.id===k;frage(`${vor||(gewesen[k]?sag('wieder'):sag('wahl'))} ${T[k].kurz}`,[...(T[k].u?[{t:'Üben',k:T[k].u===1?'1 Übung':T[k].u+' Übungen',c:'hier',f:()=>gram(k,1)}]:[]),...(da&&!h.ueben?[]:[{t:'Lesen',c:T[k].u?'':'hier',f:()=>gram(k,0)}]),{t:'Reicht mir schon',c:'leise',f:schliess}],'nickt');gewesen[k]=1}
 function zeigKarte(html){frage('Bitte sehr.',[{t:'Etwas anderes fragen',f:nochmal}],'nickt');$('neben').insertAdjacentHTML('afterend',`<div class="karte" id="karte">${html}</div>`)}
 function zeit(){frage(sag('zeit'),Object.keys(ZEIT).map(z=>({t:ZEIT[z],f:()=>geh(()=>lust(z))})),'nickt')}
 function lust(z){frage(sag('lust'),[...Object.keys(LUST).map(l=>({t:LUST[l],f:()=>geh(()=>tipp(z,l))})),
@@ -294,19 +303,19 @@ function satz(text){const t=text.trim().replace(/\s+/g,' '),w=norm(t).split(' ')
  formen.sort((a,b)=>/^(ser|estar)$/.test(FORM[b].l[0][0].inf)-/^(ser|estar)$/.test(FORM[a].l[0][0].inf)).forEach(x=>{const [v,z]=FORM[x].l[0];dazu(verbAbschnitt(v,z),p--,null,FORM[x].f)});
  if(!de){if(aus.length)p=Math.min(p,17);for(const [re,id] of SIGNAL)if(re.test(t)&&!(id==='4.3'&&da['6.1'])){const m=t.match(re)[0];dazu(id,p--,null,m.length<22?m:'')}}
  return aus.slice(0,4)}
-function muster(id,sagt,alle){gewesen[id]=1;const n=alle.find(e=>e.id!==id&&e.p>=16);
+function muster(id,sagt,alle){if(KURS)return frage(sagt,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],/^Fast|^Nach/.test(sagt)?'gruebelt':'nickt');gewesen[id]=1;const n=alle.find(e=>e.id!==id&&e.p>=16);
  frage(sagt,[{t:'Warum?',e:'',c:'hier',f:()=>geh(()=>thema(id))},...(T[id].u&&!KURS?[{t:'Üben',f:()=>gram(id,1)}]:[]),...(n?[{t:n.titel,f:()=>geh(()=>thema(n.id))}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],/^Fast|^Nach/.test(sagt)?'gruebelt':'nickt');
  $('neben').textContent='Ich schaue nur auf diese Stelle, nicht auf den ganzen Satz.'}
 
 /* ── Antworten ── */
 function nochmal(){$('q').value='';zeige();$('q').focus()}
-function form(k){const {f,l}=FORM[k],g={};l.forEach(([v,z,i])=>{const s=z+i;(g[s]=g[s]||{z,i,v:[]}).v.push(v)});
+function form(k){const {f,l}=FORM[k],g={};if(KURS)return frage(`${es(f)} gehört zu ${es(l[0][0].inf)}. Das heißt „${l[0][0].de.split(',')[0].trim()}“.`,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');l.forEach(([v,z,i])=>{const s=z+i;(g[s]=g[s]||{z,i,v:[]}).v.push(v)});
  const vs=[...new Set(l.map(x=>x[0]))],id=verbAbschnitt(vs[0],l[0][1]);
  frage(`${es(f)} ist ${Object.values(g).map(x=>`${es(WER[x.i])} im ${ZF[x.z]} von ${x.v.map(v=>`${es(v.inf)} (${v.de})`).join(' und ')}`).join(', oder ')}.${vs.length>1?' Ja, wirklich dasselbe Wort.':''}`,
  [...vs.slice(0,2).map((v,i)=>({t:'Alle Formen',e:v.inf,c:i?'':'hier',f:()=>geh(()=>formen(v,k))})),{t:'Erklärung',f:()=>geh(()=>thema(id))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'gruebelt')}
-function verb(v){frage(`${es(v.inf)} heißt ${v.de}. ${es('yo '+v.f.Presente[0])}, ${es('tú '+v.f.Presente[1])} …`,[{t:'Alle Formen',e:v.inf,c:'hier',f:()=>geh(()=>formen(v))},{t:'Etwas anderes fragen',f:nochmal}],'nickt')}
+function verb(v){if(KURS)return frage(`${es(v.inf)} heißt „${v.de}“.`,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');frage(`${es(v.inf)} heißt ${v.de}. ${es('yo '+v.f.Presente[0])}, ${es('tú '+v.f.Presente[1])} …`,[{t:'Alle Formen',e:v.inf,c:'hier',f:()=>geh(()=>formen(v))},{t:'Etwas anderes fragen',f:nochmal}],'nickt')}
 function formen(v,k){zeigKarte(`<b class="gr" lang="es">${v.inf}</b><span class="de">${v.de}</span>${Object.keys(v.f).map(z=>`<div class="zf"><b>${ZF[z]}</b><div>${[0,3,1,4,2,5].map(i=>`<span lang="es"${norm(v.f[z][i])===k?' class="da"':''}>${v.f[z][i]}</span>`).join('')}</div></div>`).join('')}`)}
-function wort(s,d,t){const mehr=WORT.filter(w=>w[2]===t&&w[0]!==s&&/^(el|la|los|las) /.test(w[0])),n=(WORT.findIndex(w=>w[0]===s)*7)%Math.max(1,mehr.length-3);
+function wort(s,d,t){if(KURS)return frage(`${es(s)} heißt „${d}“.`,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');const mehr=WORT.filter(w=>w[2]===t&&w[0]!==s&&/^(el|la|los|las) /.test(w[0])),n=(WORT.findIndex(w=>w[0]===s)*7)%Math.max(1,mehr.length-3);
  frage(`${d}: ${es(s)}.`,[{t:'Noch drei dazu',c:'hier',f:()=>geh(()=>frage(mehr.slice(n,n+3).map(w=>`${es(w[0])}, ${w[1]}.`).join('<br>'),[KURS?zurueck:{t:'Wortkarten üben',c:'hier',f:()=>{schliess();raum(['karten'])}},{t:'Etwas anderes fragen',f:nochmal}],'nickt'))},
   ...(KURS?[{...zurueck,c:''}]:LAGE[t]?[{t:'Im Gespräch benutzen',f:()=>{schliess();raum(['gef'],LAGE[t]?t:'')}}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')}
 function regio(r){const q=norm($('q').value),o=r.v.find(x=>q.includes(norm(x[0]))),[a,b]=o&&o!==r.v[0]?[o,r.v[0]]:[r.v[0],r.v[1]],wo=x=>`${/Andes|Anden|Karibik/.test(x[0])?(x[0]==='Karibik'?'in der ':'in den '):x[0].startsWith('Río')?'am ':'in '}${x[0]} ${es(x[1])}`;
@@ -332,7 +341,7 @@ function themen(t){const P={},sig={},dazu=(e,p,w)=>{const k=e.typ+e.titel;(P[k]=
   if(FORM[w]&&!KURZ.has(w)&&w.length>2){const [v,z]=FORM[w].l[0],e=gr(verbAbschnitt(v,z));if(e)dazu(e,9,roh(w))}}
  const L=Object.values(P).sort((a,b)=>b.p-a.p);return L.filter(x=>x.p>=L[0].p*.6&&x.p>=4).slice(0,6).map(x=>({...x.e,sig:sig[x.e.typ+x.e.titel]}))}
 
-function lange(t){const L=themen(t),nein={t:'Nein, etwas anderes',c:'leise',f:()=>geh(()=>baum(t))};sucheZu();
+function lange(t){const S=KURS&&!ausStunde(t).length?einfach(t,themen(t)).slice(0,1):ausStunde(t);if(S.length){sucheZu();return S.length===1||S[0].p-S[1].p>=2?geh(S[0].auf):geh(()=>frage('Meinst du eins davon?',[...S.map(e=>({t:e.titel,f:()=>geh(e.auf)})),{t:'Nein, etwas anderes',c:'leise',f:()=>geh(()=>baum(t))}],'gruebelt'))}const L=themen(t),nein={t:'Nein, etwas anderes',c:'leise',f:()=>geh(()=>baum(t))};sucheZu();
  if(/(diese|die|der|dieser) (übung|uebung|aufgabe)|(übung|uebung|aufgabe) (hier|nicht)/i.test(t)&&!L.length)return geh(()=>dieUebung(t));
  if(!L.length){const mut=/aufgeben|schaff\S*.*nicht|zu schwer|verzweifel|so schwer|keine lust/i.test(t);return geh(()=>baum(t,mut?'Das kenn ich. Machen wir es klein.':'Das war mir zu lang.'))}
  const s=L[0].sig,gleich=s&&L.every(x=>x.sig===s);
@@ -347,7 +356,7 @@ const REGELN=[['Verben',[['Gegenwart',kap('5')],['ser, estar, hay',kap('6')],['V
  ['Nomen und Adjektive',[['el, la und Mehrzahl',kap('2')],['Adjektive',kap('3')]]],['Fragen, Nein, Zahlen',kap('7')],['Aussprache',kap('1')]];
 const liste=(L,g)=>frage(g,L.map(id=>({t:GRAM.find(x=>x.id===id).n,f:()=>geh(()=>thema(id))})),'nickt');
 const knoten=(K,g)=>frage(g,K.map(([n,x])=>({t:n,f:()=>geh(()=>typeof x[0]==='string'?liste(x,'Was davon?'):knoten(x,'Und genauer?'))})),'nickt');
-function regel(){knoten(REGELN,'Worum dreht es sich?')}
+function regel(){const k=kurs();if(k&&k.regeln.length)return frage(`Das sind die Helfer aus „${k.name}“. Welcher?`,k.regeln.map(x=>({t:es(x.t),f:()=>geh(()=>antwort(x))})),'nickt');knoten(REGELN,'Worum dreht es sich?')}
 function eingabe(sagt,platz){$('q').value='';$('q').placeholder=platz;zeige();$('q').focus();$('treffer').innerHTML=`<p>${sagt}</p>`}
 function baum(t,vor){frage(`${vor?vor+' ':''}Wobei hängst du?`,[{t:'Ein Wort',f:()=>eingabe('Nur das eine Wort, deutsch oder spanisch.','Ein Wort')},{t:'Eine Regel',f:()=>geh(regel)},
   {t:'Ein Satz von mir',f:()=>eingabe('Schreib ihn auf Spanisch. Ich schau auf typische Stellen.','Dein Satz auf Spanisch')},...(hier()?[{t:'Die Übung hier',f:()=>geh(()=>thema(hier().id))}]:[]),
@@ -360,10 +369,10 @@ let treffer=[];
 const nebenbei=e=>KURS&&e.typ==='gram'?'Grammatik':e.neben;
 function zeige(){const t=$('q').value.trim();$('blatt').classList.add('sucht');clearInterval(tT);clearTimeout(i1);clearTimeout(i2);spkCapySpeak(gross,false);mimik('');
  if(t&&KRISE.test(t)){treffer=[];$('treffer').innerHTML='<button type="button" data-ernst><span>Du bist nicht allein. Tipp hier.</span></button>';return}
- if(t&&istLang(t)){treffer=themen(t);$('treffer').innerHTML='<p>Ein Wort oder ein Thema reicht mir.</p>'+treffer.map((e,i)=>`<button type="button" data-i="${i}"><span>${e.titel}</span><small>${nebenbei(e)}</small></button>`).join('')+'<button type="button" class="leise" data-baum>Hilf mir suchen</button>';return}
- treffer=t?suche(t):[];
- $('treffer').innerHTML=!t?`<p>Zum Beispiel</p><div class="bei">${BEISPIEL.map(b=>`<button type="button" data-b>${b}</button>`).join('')}</div>`
-  :treffer.length?treffer.map((e,i)=>`<button type="button" data-i="${i}"><span${/wort|form/.test(e.typ)?' lang="es"':''}>${e.titel}</span><small>${nebenbei(e)}</small></button>`).join('')+(norm(t).length>2?'<button type="button" class="leise" data-baum>Nichts davon passt</button>':'')
+ const S=ausStunde(t);if(t&&!S.length&&istLang(t)){treffer=KURS?einfach(t,themen(t)):themen(t);$('treffer').innerHTML='<p>Ein Wort oder ein Thema reicht mir.</p>'+treffer.map((e,i)=>`<button type="button" data-i="${i}"><span>${e.titel}</span><small>${nebenbei(e)}</small></button>`).join('')+'<button type="button" class="leise" data-baum>Hilf mir suchen</button>';return}
+ treffer=S.length?S:t?(KURS?einfach(t,suche(t)):suche(t)):[];
+ $('treffer').innerHTML=!t?`<p>Zum Beispiel</p><div class="bei">${(KURS&&kurs()?kurs().beispiele:BEISPIEL).map(b=>`<button type="button" data-b>${b}</button>`).join('')}</div>`
+  :treffer.length?treffer.map((e,i)=>`<button type="button" data-i="${i}"><span${/wort|form/.test(e.typ)||e.typ==='kurs'&&e.art!=='frage'?' lang="es"':''}>${e.titel}</span><small>${nebenbei(e)}</small></button>`).join('')+(norm(t).length>2?'<button type="button" class="leise" data-baum>Nichts davon passt</button>':'')
   :`<p>${norm(t).length<3?'…':'Das kenn ich noch nicht.'}</p>${norm(t).length<3?'':'<button type="button" class="hier" data-baum><span>Hilf mir suchen</span></button>'+(KURS?'':'<button type="button" data-tipp><span>Dann gib mir einen Tipp</span></button>')}`}
 function oeffneTreffer(e){sucheZu();geh(e.auf)}
 function sucheZu(){$('blatt').classList.remove('sucht');$('treffer').innerHTML='';$('q').blur()}

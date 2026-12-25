@@ -42,6 +42,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (46) · ⭐ REGEL FÜR SPIKIU ALS HELFER: ERST DIE KARTE, NIE GLEICH DAS BUCH (**Leo, 25.12., 21:59, Screenshots: Karte „por favor“, Suche „por favor“ → Erklärung zu por/para: „eine super überkomplizierte Erklärung, die sich nicht auf die Karte bezieht … Wir wollen so einfach wie möglich bleiben. So nah wie möglich an das, was gerade in der jeweiligen Karte oder Situation gelernt wird.“**) · auf dev, /kurs.html
+- **Verbindliche Reihenfolge, feste Regeln, keine KI:** 1. diese Karte · 2. diese Stunde (Wörter, Dialog, Text, Reiter, Fragen) · 3. Wörterbuch, nur die Übersetzung · 4. Grammatikbuch nie von selbst: „Das brauchst du in ‚Im Café‘ noch nicht. Es kommt später.“ mit „Trotzdem zeigen“.
+- **Behoben:** „por favor“, „favor“, „por“, „bitte“ → „Por favor heißt ‚bitte‘. Du sagst es, wenn du etwas bestellst: Un café, por favor.“ mit „Anhören“.
+- NEU `kurs-hilfe.js` (die Regeln) · `glossar` in `kurs-daten.js` (kleine Wörter und Formen je Stunde) · „Eine Regel“ zeigt nur noch die Reiter dieser Stunde · Beispiele unter dem Suchfeld kommen von der Karte.
+- **PFLICHT für jede neue Stunde:** `node scripts/kurs-hilfe-pruefen.js` muss „alles beantwortet“ melden: Jedes spanische Wort der Stunde hat eine einfache Antwort (Café: 51 Wörter).
+- Erhalten: eigener Satz („Soy en Madrid“ → „Estoy en Madrid“), kein Ton, ernste Antwort. Alte App im Vergleich vorher/nachher: gleich.
+- **OFFEN:** Leos Handy-Test; Glossartexte gegenlesen.
+
 Stand: 25.12.2026 (45) · „FRAG MICH“: SPIKIU ANTIPPEN IM KURS (**Leo, 25.12., 21:07: „Baut sie ein.“**) · auf dev, /kurs.html
 - **Drei Stufen Hilfe:** Satz antippen = noch einmal hören (kleiner Lautsprecher am Satz) · „Hilf mir“ = Lösung dieser Aufgabe · **Spikiu antippen („Frag mich“)** = er kommt nach vorne, bietet Fragen zu genau dieser Seite an, darunter das Suchfeld; „Zurück zur Aufgabe“ führt an dieselbe Stelle.
 - **Fragen je Seite:** `kurs-daten.js` → `fragen.cafe`, 16 Seiten, je 2 bis 3 Fragen, teils mit „Anhören“. Texte von Claude, **Leo liest gegen.**

@@ -25,8 +25,13 @@ function seite(fach,k,...nach){still();seiteOffen=false;kopf.hidden=false;const 
 /* Satz antippen = noch einmal hören · Spikiu antippen = er kommt nach vorne (capy-wegweiser.js) und kennt die Seite */
 wortfeld.onclick=()=>wieder();
 ruf.onclick=()=>{still();window.spikiuCapy?window.spikiuCapy.oeffne():wieder()};
-const spanisch=t=>t.replace(/\*([^*]+)\*/g,'<span lang="es">$1</span>');
-window.spikiuCapyKurs=()=>{const s=seiteOffen&&(D.fragen[thema]||[])[jetzt.s],L=s||D.fragen.uebersicht;return{zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:L.map(([t,a,ton])=>({t,a:spanisch(a),ton:ton&&(()=>sag([ton]))}))}};
+const spanisch=window.KursHilfe.spanisch,H=window.KursHilfe;
+window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
+ const name=STUNDEN.find(x=>x.id===thema).n,R=(D.seiten[thema].find(p=>p[1]==='reiter')||[,,{reiter:[]}])[2].reiter;
+ return{name,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
+  regeln:R.map(([k,b,a,ton])=>mach({t:k.replace('<br>',' · '),a:`<span lang="es">${b}</span><br>${a}`,ton})),
+  beispiele:[...H.karte(D,L,thema,da?jetzt.s:0).filter(z=>z.length<16).slice(0,3),'kein Ton'],
+  suche:t=>H.suche(D,L,thema,da?jetzt.s:-1,t).map(e=>({titel:e.titel,neben:e.neben,p:e.p,art:e.art,...mach({a:e.a,ton:e.ton})}))}};
 const unten=(t,fn,k='Übersicht',kf=()=>uebersicht(),c='gross')=>{const b=el('button',c,t),u=el('button','klein',k);b.onclick=fn;u.onclick=kf;foot.replaceChildren(b,u)};
 /* Ein Knopf, zwei Zustände. Gibt die Funktion zurück, die auf „gelöst“ schaltet. */
 const knopf=(hilf,text='Weiter')=>{unten('Hilf mir',hilf,undefined,undefined,'gross hilfe');const b=foot.firstChild;return()=>{b.className='gross';b.textContent=text;b.onclick=weiter}};
