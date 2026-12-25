@@ -28,6 +28,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+Stand: 25.12.2026 (24) · PROTOTYP „REZEPT“, KURZ (**Leo, 25.12., 11:53: „Macht das Rezept kurz, nicht so viel Inhalt, nur um zu sehen, wie das funktioniert … Man muss nicht so viel aufbauen.“**) · nur Prototyp auf dev, App unverändert
+- **AB JETZT PROTOTYPEN KLEIN:** nur so viel Inhalt, dass man die Form versteht.
+- NEU `prototyp-rezept.html` (eine Datei, 116 KB; auch als Artifact): ein Rezept „Einen Kaffee bestellen“. Oben das Ergebnis („So sieht es am Ende aus“), vier Wörter als Zutaten, vier Schritte zum Abhaken mit je einer Übung: Wörter in die Tasse tippen · Frage des Kellners verstehen · einen Satz legen · Heft. Am Ende wird der Kaffee serviert.
+- Kein neuer Ton. Figur und Stimme des Kellners aus `prototyp-kanaele.html`.
+- Gedacht als Form EINER Lektion, nicht als Ordnung der ganzen App.
+- Geprüft headless: 360×640 und 412×860, ganzer Ablauf, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (23) · ENTSCHEIDUNG ZU „KANÄLE“: WERKZEUG „ANIMATION“, NICHT DIE APP (**Leo, 25.12., 11:51: „eine Fähigkeit, Animationen zu erstellen, was ein fantastisches Mittel ist. Es erinnert mich sehr an South Park … Deswegen notieren wir das als Werkzeug innerhalb der Vielfalt der Materialien, aber nicht als Format für die gesamte App, absolut nicht.“**) · nichts gebaut
 - **BEHALTEN wird die Animation:** gezeichnete Figuren aus einem Baukasten, die mit eigener Stimme sprechen, in gezeichneten Szenen; dazu Zeichnungen, deren Sprechblasen aufgehen und sprechen. Alles Code plus Aufnahmen, keine Tokens beim Abspielen. Vorlagen: `prototyp-serie.html`, `prototyp-kanaele.html`.
 - **VERWORFEN:** der Fernseher mit Kanälen als Form der App.
