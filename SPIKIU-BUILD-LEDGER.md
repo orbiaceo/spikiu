@@ -28,18 +28,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
-Stand: 25.12.2026 (1) · ENTSCHEIDUNG ZU „KANÄLE“: WERKZEUG „ANIMATION“, NICHT DIE APP (**Leo, 25.12., 11:51: „eine Fähigkeit, Animationen zu erstellen, was ein fantastisches Mittel ist. Es erinnert mich sehr an South Park … Deswegen notieren wir das als Werkzeug innerhalb der Vielfalt der Materialien, aber nicht als Format für die gesamte App, absolut nicht.“**) · nichts gebaut
+Stand: 25.12.2026 (23) · ENTSCHEIDUNG ZU „KANÄLE“: WERKZEUG „ANIMATION“, NICHT DIE APP (**Leo, 25.12., 11:51: „eine Fähigkeit, Animationen zu erstellen, was ein fantastisches Mittel ist. Es erinnert mich sehr an South Park … Deswegen notieren wir das als Werkzeug innerhalb der Vielfalt der Materialien, aber nicht als Format für die gesamte App, absolut nicht.“**) · nichts gebaut
 - **BEHALTEN wird die Animation:** gezeichnete Figuren aus einem Baukasten, die mit eigener Stimme sprechen, in gezeichneten Szenen; dazu Zeichnungen, deren Sprechblasen aufgehen und sprechen. Alles Code plus Aufnahmen, keine Tokens beim Abspielen. Vorlagen: `prototyp-serie.html`, `prototyp-kanaele.html`.
 - **VERWORFEN:** der Fernseher mit Kanälen als Form der App.
 - Stil: Vergleich mit South Park ist Leos Eindruck, kein Vorbild zum Nachzeichnen. Die Figuren bleiben eigene Spikiu-Figuren.
 - **ZWISCHENBILANZ DER PROTOTYPEN:** Serie = führt als Form der ganzen App · Buchschnitt = Format für Buchmaterial · Kassette = Werkzeug für intensives Training · Kanäle = Werkzeug Animation.
 - **WARTELISTE:** Rezept · Brieffreund · Navi · Stadtführer · Theater · Puzzle · Stammtisch.
-
-Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›“ (**Leo, 24.12. 11:04: „bei Hören und Sprechen sind die Texte länger. Und die Karte geht zu schnell voran … das unterbricht die kognitive Arbeit … die Karte nur, wenn der User draufklickt, weitergeht.“**)
-- `gefuehrt.html` · **Hören:** nach der richtigen Antwort springt die Karte nicht mehr von selbst weiter (kein `vonSelbst`); der Knopf „weiter ›“ steht unten rechts, ist bis zur Lösung gesperrt und führt dann zur nächsten Karte. Daumen nach links geht weiter wie bisher; Zurückspulen unverändert.
-- **Sprechen:** wartete schon auf den Knopf (seit 22.11.) — geprüft, bleibt so.
-- **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
-- Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
 Stand: 25.12.2026 (22) · PROTOTYP „KANÄLE“ (**Leo, 25.12., 00:31: „Gehe zum nächsten Konzept.“**) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-kanaele.html` + Ordner `prototyp-kanaele/` (3 MP3, rund 4,6 MB; auch als Artifact). Ein Fernseher mit vier Kanälen, keine Menüs: Wischen auf dem Bild oder Zahl auf der Fernbedienung. Auf jedem Kanal läuft sofort etwas; jeder bleibt stehen, wo man war. Tasten am Gerät: „Noch einmal“ und „Pause“.
@@ -185,6 +179,12 @@ Stand: 24.12.2026 (4) · CAPY-WEGWEISER LIEST SÄTZE (**Leo, 11:07, Screenshot �
 - Unter der Antwort steht: „Ich schaue nur auf diese Stelle, nicht auf den ganzen Satz.“
 - Rahmen des Suchfelds war seitlich abgeschnitten (gleicher Screenshot): behoben.
 - Grenze: Verben außerhalb der 28 erkennt er im Satz nicht; dann zählen Signalwörter und bekannte Vokabeln („Necesito la cuenta“ → la cuenta), sonst „Dazu hab ich nichts“ („Creo que no“).
+
+Stand: 24.12.2026 (4) · LEKTION: HÖREN UND SPRECHEN WARTEN AUF „WEITER ›“ (**Leo, 24.12. 11:04: „bei Hören und Sprechen sind die Texte länger. Und die Karte geht zu schnell voran … das unterbricht die kognitive Arbeit … die Karte nur, wenn der User draufklickt, weitergeht.“**)
+- `gefuehrt.html` · **Hören:** nach der richtigen Antwort springt die Karte nicht mehr von selbst weiter (kein `vonSelbst`); der Knopf „weiter ›“ steht unten rechts, ist bis zur Lösung gesperrt und führt dann zur nächsten Karte. Daumen nach links geht weiter wie bisher; Zurückspulen unverändert.
+- **Sprechen:** wartete schon auf den Knopf (seit 22.11.) — geprüft, bleibt so.
+- **Wörter** (Entdecken + Erkennen, kurze Strings): laufen weiter von selbst, wie Leo will.
+- Geprüft headless (Restaurant): Hören 1/4 gelöst → nach 9 s noch 1/4, „weiter ›“ aktiv → 2/4; Sprechen 1/3 gelöst → nach 9 s noch 1/3 → weiter → 2/3. 0 JS-Fehler, node --check grün.
 
 Stand: 24.12.2026 (3) · CAPY-WEGWEISER: SUCHFELD „FRAG MICH“ (**Leo, Sprachgespräch 24.12.: der Capy soll „ein Multi-Expert“ sein: „jede Frage kann beantwortet werden, solange das sich auf den Inhalt unseres Programms bezieht“ · zum Suchfeld mit Stichwortverzeichnis: „Das ist eine gute Idee. Kannst du den Prototyp nochmal ergänzen damit?“**)
 - `prototyp-capy-wegweiser.html`: Suchfeld unter den Knöpfen (Zuhause + Übung). Beim Antippen rückt es nach oben (Tastatur verdeckt nichts), Treffer erscheinen beim Tippen; Eingabetaste öffnet einen klaren Treffer direkt, bei mehreren bleibt die Liste.
