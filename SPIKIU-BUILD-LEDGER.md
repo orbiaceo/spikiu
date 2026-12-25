@@ -42,6 +42,16 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (43) · ⭐ UMBAU BEGONNEN: ERSTE ECHTE STUNDE „IM CAFÉ“ UNTER /kurs.html (**Leo, 25.12., 19:09: „Ja, leg los.“**) · neue Seite auf dev, alte App unberührt
+- **Sicherung:** Zweig `sicherung/vor-kurs-2026-12-25` = Stand von dev vor dem Umbau.
+- **NEU, nur neue Dateien:** `kurs.html` (Seite) · `kurs.js` (Ablauf, Lesezeichen) · `kurs-daten.js` (Aufbau je Stunde) · `kurs-bilder.js` (alle Zeichnungen und Figuren an einem Ort) · `kurs.css` · `audio/kurs/spikiu/` und `audio/kurs/cafe/` (58 Aufnahmen). haus.html und alle Räume: keine Zeile geändert, noch kein Link dorthin.
+- **Eine Wahrheit:** Wörter, Dialog, Lesetext, Musterlösung kommen live aus `lernpfad-daten.js` (Station a1.cafe). Neue Stunde = Eintrag in `kurs-daten.js` + Aufnahmen.
+- **Die Stunde, 16 Seiten:** 12 Wörter in drei Vierergruppen (je lernen, dann aus dem Kopf) · Hören: Dialog zwischen Gast und Kellner · Heft einrichten, Satz abschreiben, eigene Aufgabe mit Vergleich · drei Grammatik-Reiter (un/una, con/sin, quiero) + zwei Fragen · Lesetext mit automatischem Vorlesen + Frage · ganzes Gespräch als Gast.
+- **Leos Notizen umgesetzt:** eigenes Heft (3), Reiter je Lektion (5), automatisch vorlesen (6), Wort nur einmal (9), verschiedene Stimmen (8: M2, M3, M5, F1–F5), keine spanischen Wörter in Spikius deutschen Sätzen, damit nichts falsch klingt (7). **Noch offen:** weichere Stimme für Spikiu (7), Zeitprogramm (1), Webshop (4).
+- Speichert nur unter `spikiu_kurs`. Feedbackfenster ist eingebunden (für Tester mit Schlüssel).
+- Stunde 2–10 stehen im Verzeichnis als „in Arbeit“. Karten, Roman, Spiele hängen noch nicht in den Kacheln (Schritt 4).
+- Geprüft headless: 360×640 und 412×860, ganze Stunde, Ausflug, Neuladen, alle 58 Tondateien ladbar, 0 JS-Fehler. **OFFEN:** Leos Urteil auf dem Handy; Stimmen nicht angehört; Korrekturlesen der drei Reitertexte.
+
 Stand: 25.12.2026 (42) · UMBAU ZUM „KURS“: PLAN, NOCH NICHT FREIGEGEBEN (**Leo, 25.12., 19:04: „Ich bin total begeistert und würde das ins Repo bringen, also die jetzige App so umwandeln. Aber lass uns kurz mal überlegen, dass wir nichts kaputt machen, okay?“**) · nichts gebaut
 - **Befund:** spikiu.com läuft auf `main` (letzter Stand 14.11.2026), `dev` ist nur die Testversion und 1174 Commits voraus. Der Umbau auf dev berührt die öffentliche Seite also nicht.
 - **Befund:** Jede Station in `lernpfad-daten*.js` hat schon `wortschatz`, `dialog`, `lesetext`, `schreibaufgabe`, `grammatik`: das passt fast eins zu eins auf die sechs Kacheln. Vorhanden: Spanisch 40 Stationen (A1–B2), Deutsch, Englisch, Griechisch je 30 (A1–B1); je Stufe zehn Themen, nicht fünfzehn.
