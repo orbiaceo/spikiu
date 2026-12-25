@@ -1,16 +1,1 @@
-[["a1","de","M4","Hallo! Ich bin Lukas. Ich wohne jetzt in Madrid."],
-["a2","de","M4","Jeden Morgen gehe ich ins Café und sage:"],
-["a3","es","M4","Un café, por favor."],
-["a4","de","M4","Und du? Was trinkst du gern?"],
-["du_cafe","es","M2","Me gusta el café."],
-["du_te","es","M2","Me gusta el té."],
-["du_zumo","es","M2","Me gusta el zumo."],
-["b_cafe","de","M4","Ah, du trinkst auch gern Kaffee! Dann habe ich heute für uns beide bestellt:"],
-["b_te","de","M4","Ah, du trinkst gern Tee! Dann habe ich heute für uns beide bestellt:"],
-["b_zumo","de","M4","Ah, du trinkst gern Saft! Dann habe ich heute für uns beide bestellt:"],
-["c_cafe","es","M4","Dos cafés, por favor."],
-["c_te","es","M4","Un café y un té, por favor."],
-["c_zumo","es","M4","Un café y un zumo, por favor."],
-["d1","de","M4","Der Kellner hat gelacht. Ich war ja allein! Kommst du mich besuchen?"],
-["du_si","es","M2","¡Sí, claro!"],
-["du_no","es","M2","Ahora no puedo."]]
+[["wohin","de","M2","Wohin möchtest du?"],["wort","de","M2","Jetzt: ein neues Wort."],["hoeren","de","M2","Als Nächstes: Hör gut zu."],["sagen","de","M2","Jetzt sagst du es selbst."],["neu","de","M2","Deine Route wird neu berechnet."],["wieder","de","M2","Schön, dass du wieder da bist. Wir frischen kurz auf, dann geht es weiter."],["ziel","de","M2","Du hast dein Ziel erreicht."],["umweg","de","M2","Kleiner Umweg. Hör noch einmal."]]
