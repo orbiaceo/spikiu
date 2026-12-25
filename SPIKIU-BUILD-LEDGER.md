@@ -42,6 +42,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (45) · „FRAG MICH“: SPIKIU ANTIPPEN IM KURS (**Leo, 25.12., 21:07: „Baut sie ein.“**) · auf dev, /kurs.html
+- **Drei Stufen Hilfe:** Satz antippen = noch einmal hören (kleiner Lautsprecher am Satz) · „Hilf mir“ = Lösung dieser Aufgabe · **Spikiu antippen („Frag mich“)** = er kommt nach vorne, bietet Fragen zu genau dieser Seite an, darunter das Suchfeld; „Zurück zur Aufgabe“ führt an dieselbe Stelle.
+- **Fragen je Seite:** `kurs-daten.js` → `fragen.cafe`, 16 Seiten, je 2 bis 3 Fragen, teils mit „Anhören“. Texte von Claude, **Leo liest gegen.**
+- **Übernommen, nicht neu gebaut:** `capy-wegweiser.js` mit neuem Ort `data-ort="kurs"` (Schalter `KURS`): Suche, Sätze verstehen, lange Fragen, ernste Antwort laufen unverändert. Im Kurs: Aussehen des Kurses, kein schwebender Spikiu, keine Wege hinaus in die alten Räume, eigene Hilfe-Fragen.
+- **Alte App unverändert:** alte und neue Datei im Vergleich (Haus und Gramática, 10 Eingaben, Treffer und Antworten): gleich.
+- **Bekannt:** Antworten zu Grammatik jenseits der Stunde kommen als Kurzsatz aus der Gramática, noch nicht aus Reitern.
+- Geprüft headless: 360×640 und 412×860, alle 16 Seiten, 0 JS-Fehler. **OFFEN:** Leos Handy-Test.
+
 Stand: 25.12.2026 (44) · CAPY-WEGWEISER GEHÖRT IN DEN NEUEN KURS (**Leo, 25.12., 21:04: „Etwas, was wir nicht verlieren sollen, ist … die Funktion von der Capybara in der jetzigen App, die, wenn du sie draufklickst, dann tritt sie im Vordergrund und kann helfen, Erklärungen machen. Man kann in die Suchmaske etwas eingeben.“**) · wird besprochen, nichts gebaut
 - **Festgehalten:** `capy-wegweiser.js` + `capy-register.js` (Suche, Sätze verstehen, Rückfragen, ernste Antwort, keine KI) werden in den Kurs übernommen, nicht neu erfunden und nicht gelöscht.
 - **Vorschlag Claude (nicht entschieden):** drei Stufen Hilfe: Satz antippen = noch einmal hören · „Hilf mir“ = Lösung dieser Aufgabe · Spikiu selbst antippen = er tritt in den Vordergrund, kennt die Seite, bietet zwei oder drei passende Fragen an, darunter das Suchfeld; „Zurück zur Aufgabe“ führt genau an dieselbe Stelle. Beschriftet („Frag mich“), weil die Testerin Capy am 24.12. nicht von selbst verstand.

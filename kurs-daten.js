@@ -56,6 +56,28 @@ window.KursDaten={
    ['l','lesefrage',{sagt:'l2'}],
    ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['p1','p2','p3','p4'],ton:['k1','du1','k2','du2','k3','du3','k4'],falsch:['La cuenta, por favor.','¡Buenos días!','Un café, por favor.'],tisch:[null,null,'milchkaffee','milchkaffee']}]
   ]},
+ /* „Frag mich“: was man Spikiu auf der jeweiligen Seite fragen kann, in der Reihenfolge der Seiten. [Frage, Antwort, Aufnahme?] · *Wort* = Spanisch */
+ fragen:{
+  cafe:[
+   [['Warum mal el, mal la?','Im Spanischen ist jedes Hauptwort männlich oder weiblich. Lern den Begleiter gleich mit: *el café*, *la leche*.'],['Warum heißt es el agua?','*Agua* ist eigentlich weiblich. Es beginnt aber mit einem betonten a, darum steht *el* davor. So spricht es sich leichter.','agua']],
+   [['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],['Muss ich alles sofort können?','Nein. Die Wörter kommen in dieser Stunde immer wieder.']],
+   [['Glas oder Tasse?','*Un vaso* ist ein Glas, zum Beispiel für Wasser. *Una taza* hat einen Henkel, zum Beispiel für Kaffee.'],['Warum steht beim Glas un?','*Un vaso* heißt „ein Glas“, *el vaso* heißt „das Glas“. Im Café bestellst du meistens irgendeins, also mit *un*.','vaso']],
+   [['Wie spreche ich das z?','In Spanien wie das englische th, mit der Zunge zwischen den Zähnen. In Lateinamerika wie ein s. Beides ist richtig.','taza'],['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.']],
+   [['Ist quiero nicht unhöflich?','Mit *por favor* und einem Lächeln ist es im Café völlig in Ordnung.','quiero'],['Wann frage ich ¿cuánto es?','Wenn du bezahlen willst. Es heißt: Was macht das zusammen?','cuanto']],
+   [['Warum steht vorne ein ¿?','Im Spanischen beginnt jede Frage mit einem umgedrehten Fragezeichen. So weißt du beim Lesen gleich: Jetzt kommt eine Frage.'],['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und die richtige Antwort leuchtet.']],
+   [['Das ging mir zu schnell','Tipp auf „Hilf mir“. Dann hörst du alles noch einmal und kannst mitlesen.'],['Was heißt solo?','„Allein“. Beim Kaffee heißt es: schwarz, ohne Milch.']],
+   [['Geht auch ein Tablet?','Ja, wenn du mit einem Stift darauf schreibst. Leg dir dort ein eigenes Heft für Spanisch an.'],['Warum mit der Hand?','Weil du dabei auf jeden Buchstaben achtest. Vielen Menschen hilft das, sich Wörter zu merken.']],
+   [['Muss ich den Akzent schreiben?','Ja, am besten von Anfang an. Er zeigt dir, welche Silbe laut ist: *café*.','cafe'],['Was heißt con leche?','„Mit Milch“. *Con* heißt „mit“.']],
+   [['Welche Wörter brauche ich?','*Un té*, *con azúcar*, *por favor* und *la cuenta*.'],['Muss es genau so heißen?','Nein. *Quiero un té con azúcar, por favor* ist genauso richtig.']],
+   [['Wann un, wann una?','*Un* steht bei Wörtern mit *el*: *el café*, *un café*. *Una* steht bei Wörtern mit *la*: *la taza*, *una taza*.','r1'],['Woran erkenne ich das?','Oft am Ende: Wörter auf o sind meistens männlich, Wörter auf a meistens weiblich. Es gibt Ausnahmen, darum lern den Begleiter immer mit.']],
+   [['Wann un, wann una?','*Un* steht bei Wörtern mit *el*, *una* bei Wörtern mit *la*.','r1'],['Was heißt taza?','„Tasse“. Mit Begleiter: *la taza*.','taza']],
+   [['Was heißt sin?','„Ohne“. Zum Beispiel: *sin azúcar*, ohne Zucker.'],['Wann sage ich con?','Wenn etwas dazukommt. *Con* heißt „mit“: *con leche*, mit Milch.','r2']],
+   [['Was heißt pide?','„Sie bestellt“ oder „sie bittet um“. Die Grundform ist *pedir*.','t2'],['Was heißt le da?','„Er gibt ihr“. Das kleine *le* heißt hier „ihr“.','t5']],
+   [['Was kostet der Kaffee?','Zwei Euro. Im Text steht: *El café cuesta dos euros*.','t3'],['Was heißt paga con?','„Sie bezahlt mit“. Sie gibt ihm also einen Fünf-Euro-Schein.','t4']],
+   [['Was heißt ¿Qué le pongo?','„Was darf ich Ihnen bringen?“ So fragt man in Spanien im Café oder an der Theke.','k1'],['Was heißt enseguida?','„Sofort“ oder „kommt gleich“.','k3'],['Duzt er mich?','Nein, er siezt dich. Das zeigt das kleine *le* in *¿Qué le pongo?*']]
+  ],
+  uebersicht:[['Was soll ich jetzt machen?','Tipp einfach auf „Weiter“. Dann bist du genau dort, wo du aufgehört hast.'],['Wozu sind die sechs Bereiche?','Wenn du nur eine Sache üben willst, zum Beispiel Hören. Dein Lesezeichen bleibt dabei liegen.']]
+ },
  /* Wort → Zeichnung (fehlt sie, zeigt die Karte nur das Wort) und Aufnahme */
  wort:{
   cafe:{'el café':['cafe','cafe'],'el té':['te','te'],'la leche':['leche','leche'],'el agua':['agua','agua'],'un vaso':['vaso','vaso'],'la taza':['taza','taza'],'el azúcar':['azucar','azucar'],'la cuenta':['cuenta','cuenta'],'por favor':[null,'porfavor'],'gracias':[null,'gracias'],'quiero':[null,'quiero'],'¿cuánto es?':[null,'cuanto']}

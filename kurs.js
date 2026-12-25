@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const D=window.KursDaten,L=window.SpikiuLernpfad,{FACH,FOLGE,SPIKIU,fig,B1,ORT,STIFT,LAUTG}=window.KursBilder;
-const $=i=>document.getElementById(i),mitte=$('mitte'),foot=$('fuss'),satz=$('satz'),kopf=$('kopf'),plan=$('plan');
+const $=i=>document.getElementById(i),mitte=$('mitte'),foot=$('fuss'),satz=$('satz'),ruf=$('ruf'),wortfeld=$('wort'),kopf=$('kopf'),plan=$('plan');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e};
 const es=t=>`<span lang="es">${t}</span>`;
 /* ── Stunden ── */
@@ -19,10 +19,14 @@ const still=()=>{lauf++;audio.pause();document.querySelectorAll('.redet').forEac
 const eins=(k,wer)=>new Promise(r=>{const sp=wer==='sp',f=sp?satz:wer?mitte.querySelector(`[data-fig="${wer}"]`):null;let um;const aus=()=>{clearTimeout(um);if(audio.onended===aus)audio.onended=audio.onerror=null;f&&f.classList.remove('redet');r()};f&&f.classList.add('redet');audio.onended=audio.onerror=aus;audio.src=pfad(k,sp);um=setTimeout(aus,20000);const p=audio.play();p&&p.catch(()=>{clearTimeout(um);um=setTimeout(aus,600)})});
 const sag=async(...S)=>{still();const t=lauf;for(const[k,w]of S){if(t!==lauf)return false;await eins(k,w)}return t===lauf};
 /* ── Rahmen ── */
-const SP=SPIKIU.replace('<svg','<svg width="64" height="64"');let wieder=()=>{};
-const spricht=k=>{satz.innerHTML=SP+`<span>${D.spikiu[k]||k}</span>`};
-function seite(fach,k,...nach){still();kopf.hidden=false;const f=fach?FACH[fach][1]:'#d9eef3';kopf.style.setProperty('--f',f);mitte.style.setProperty('--f',fach?f:'#ffd24a');plan.hidden=!fach;plan.innerHTML=FOLGE.map(x=>`<i class="${x===fach?'jetzt':''}">${FACH[x][2]}${x===fach?FACH[x][0]:''}</i>`).join('');spricht(k);if(D.spikiu[k])vorab(pfad(k,1));wieder=()=>sag([k,'sp'],...nach);mitte.replaceChildren();foot.replaceChildren()}
-satz.onclick=()=>wieder();
+let wieder=()=>{};ruf.innerHTML=SPIKIU+'<b>Frag mich</b>';
+const spricht=k=>{wortfeld.innerHTML=`<span>${D.spikiu[k]||k}</span> ${LAUTG}`};
+function seite(fach,k,...nach){still();seiteOffen=false;kopf.hidden=false;const f=fach?FACH[fach][1]:'#d9eef3';kopf.style.setProperty('--f',f);mitte.style.setProperty('--f',fach?f:'#ffd24a');plan.hidden=!fach;plan.innerHTML=FOLGE.map(x=>`<i class="${x===fach?'jetzt':''}">${FACH[x][2]}${x===fach?FACH[x][0]:''}</i>`).join('');spricht(k);if(D.spikiu[k])vorab(pfad(k,1));wieder=()=>sag([k,'sp'],...nach);mitte.replaceChildren();foot.replaceChildren()}
+/* Satz antippen = noch einmal hören · Spikiu antippen = er kommt nach vorne (capy-wegweiser.js) und kennt die Seite */
+wortfeld.onclick=()=>wieder();
+ruf.onclick=()=>{still();window.spikiuCapy?window.spikiuCapy.oeffne():wieder()};
+const spanisch=t=>t.replace(/\*([^*]+)\*/g,'<span lang="es">$1</span>');
+window.spikiuCapyKurs=()=>{const s=seiteOffen&&(D.fragen[thema]||[])[jetzt.s],L=s||D.fragen.uebersicht;return{zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:L.map(([t,a,ton])=>({t,a:spanisch(a),ton:ton&&(()=>sag([ton]))}))}};
 const unten=(t,fn,k='Übersicht',kf=()=>uebersicht(),c='gross')=>{const b=el('button',c,t),u=el('button','klein',k);b.onclick=fn;u.onclick=kf;foot.replaceChildren(b,u)};
 /* Ein Knopf, zwei Zustände. Gibt die Funktion zurück, die auf „gelöst“ schaltet. */
 const knopf=(hilf,text='Weiter')=>{unten('Hilf mir',hilf,undefined,undefined,'gross hilfe');const b=foot.firstChild;return()=>{b.className='gross';b.textContent=text;b.onclick=weiter}};
@@ -56,8 +60,8 @@ const id=(l,s)=>`${D.stufe}.${STUNDEN[l].id}.${s}`,hat=(l,s)=>fertig.has(id(l,s)
 const ganz=l=>STUNDEN[l].s.length>0&&STUNDEN[l].s.every((_,i)=>hat(l,i));
 const marke=()=>{for(let l=0;l<STUNDEN.length;l++){if(!STUNDEN[l].s.length)return{l,s:0};const s=STUNDEN[l].s.findIndex((_,i)=>!hat(l,i));if(s>=0)return{l,s}}return{l:STUNDEN.length-1,s:0}};
 const letzte=()=>{let l=marke().l;while(l>0&&!STUNDEN[l].s.length)l--;return l};
-let jetzt={};
-const spiele=()=>{thema=STUNDEN[jetzt.l].id;const[f,a,o]=STUNDEN[jetzt.l].s[jetzt.s];ART[a](f,o)};
+let jetzt={},seiteOffen=false;
+const spiele=()=>{thema=STUNDEN[jetzt.l].id;const[f,a,o]=STUNDEN[jetzt.l].s[jetzt.s];ART[a](f,o);seiteOffen=true};
 const stunde=(l,s=0)=>{jetzt={art:'kurs',l,s};spiele()};
 function weiter(){const j=jetzt;fertig.add(id(j.l,j.s));if(j.art==='bereich'){if(j.vorher)vor.add(id(j.l,j.s));merke();const n=STUNDEN[j.l].s.findIndex((x,i)=>i>j.s&&x[0]===j.fach);if(n>=0){j.s=n;return spiele()}return uebersicht()}vor.delete(id(j.l,j.s));merke();naechste(j.s+1)}
 function naechste(s){const S=STUNDEN[jetzt.l].s;if(s>=S.length)return geschafft();if(!vor.has(id(jetzt.l,s))){jetzt.s=s;return spiele()}
