@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (41) · IDEENSAMMLUNG BEIM TESTEN VON „KURS“ (**Leo, 25.12., 17:51: „Notiere dir nur die Ideen, ohne es zu besprechen, ohne es zu entwickeln.“**) · nur notiert, wird später besprochen
+- **Idee 1 · Zeitprogramm mit der Einstufung** (17:52): Der Schüler erhält bei der Einstufung ein zeitliches Programm: „Das Ziel kannst du in 2 Monaten, in 3 Monaten erreichen, wenn du Montag, Mittwoch, Samstag so viel Zeit investierst.“ Die nötige Arbeitsmenge bis zu einem Niveau wird nicht nur abstrakt berechnet, sondern anhand des Materials, das wir anbieten. Ungefähr, nicht auf den Tag genau; eine Art Syllabus in der Zeit mit einem Kalender.
+<!-- IDEEN-ENDE -->
+
 Stand: 25.12.2026 (40) · ⭐ GERÜST BESTÄTIGT + PROTOTYP „KURS“ (**Leo, 25.12., mündlich: „Die Art und Weise, wie du das mit den 6 Kacheln gelöst hast, da bin ich beeindruckt. Das ist genau, was wir brauchen … Und die Funktion von Spikiu, der immer sagt, was zu tun ist, ist fantastisch.“; 17:07: „Kannst du den letzten Prototyp erweitern? Mit allen anderen Bereichen … Und diese letzte Idee zusammenbauen“**) · nur Prototyp auf dev, App unverändert
 - **Bestätigt von Leo:** sechs Kacheln; Spikiu sagt immer, was zu tun ist.
 - **Leos Kursmodell:** wie Cervantes oder Goethe: rund 15 Lektionen, etwa vier im Monat, A1 in rund drei Monaten. Der Lerner kann den Kurs Stufe für Stufe belegen, ist aber frei, in andere Räume zu gehen oder den Kurs nach Belieben zu gestalten.
