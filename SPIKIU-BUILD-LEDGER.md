@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (39) · ⭐ ENTSCHIEDEN: BILDER ZEICHNEN WIR SELBST (**Leo, 25.12., 17:01: „Ich würde diesen Stil nehmen, dass du selber zeichnest, dass wir nicht auf eine Database zugreifen, wie es der Fall ist in der App momentan … weil dann haben wir bessere Kontrolle. Wenn du etwas machst, was mir nicht gefällt, dann kannst du es ändern.“**) · nichts gebaut
+- Neue Bilder ab jetzt im Stil „Unterricht“ (Regeln: Stand 38), selbst gezeichnet, keine fremde Bilddatenbank mehr.
+- **Betroffen in der App:** 165 OpenMoji-Dateien (`bilder/om-*.svg`, zugeordnet in `icon-db.js`); dazu Icons in `buch/icons`. Szenenbilder von Roman und Grammatikbuch sind nicht gemeint, bis Leo etwas anderes sagt.
+- **Vorgehen (Vorschlag Claude):** nach Themen neu zeichnen, je Thema ein Musterblatt, Leo schaut drüber, erst dann ersetzen. Jedes Wort hat genau eine Zeichnung an einem Ort, eine Änderung gilt überall. Solange etwas fehlt, bleibt das alte Bild.
+
 Stand: 25.12.2026 (38) · „UNTERRICHT“ KOMMT SEHR GUT AN (**Leo, 25.12., 17:00: „Total super … das Layout, also die Farben, die du ausgewählt hast und auch die Zeichnungen, die Bilder sind zum Teil viel besser als das, was wir in der App momentan haben.“**) · nichts gebaut
 - `prototyp-unterricht.html` gilt ab jetzt als **Stilvorlage** (Vorschlag Claude): Farben, Zeichnungen, Rahmen. Ob der Stil in die App übernommen wird, ist noch nicht entschieden.
 - Rezept des Stils: heller Papiergrund, dunkles Tintenblau für alle Schrift, eine kräftige helle Farbe je Bereich, Gelb nur für den Knopf und die Hilfe · Zeichnungen als Vektoren im Code: flache Formen, eine Schattenfarbe, keine Verläufe · Figuren aus einem gemeinsamen Baukasten (gleicher Kopf, wechselnde Haare, Kleidung, Farben).
