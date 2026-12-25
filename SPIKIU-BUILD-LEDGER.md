@@ -42,6 +42,21 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (40) · ⭐ GERÜST BESTÄTIGT + PROTOTYP „KURS“ (**Leo, 25.12., mündlich: „Die Art und Weise, wie du das mit den 6 Kacheln gelöst hast, da bin ich beeindruckt. Das ist genau, was wir brauchen … Und die Funktion von Spikiu, der immer sagt, was zu tun ist, ist fantastisch.“; 17:07: „Kannst du den letzten Prototyp erweitern? Mit allen anderen Bereichen … Und diese letzte Idee zusammenbauen“**) · nur Prototyp auf dev, App unverändert
+- **Bestätigt von Leo:** sechs Kacheln; Spikiu sagt immer, was zu tun ist.
+- **Leos Kursmodell:** wie Cervantes oder Goethe: rund 15 Lektionen, etwa vier im Monat, A1 in rund drei Monaten. Der Lerner kann den Kurs Stufe für Stufe belegen, ist aber frei, in andere Räume zu gehen oder den Kurs nach Belieben zu gestalten.
+- NEU `prototyp-kurs.html` (eine Datei, 2,5 MB; auch als Artifact), baut auf „Unterricht“ auf:
+  · **Folgen:** „Weiter“ geht immer zum roten Lesezeichen. Drei Stunden spielbar (Café, Restaurant, Taxi).
+  · **Abschweifen:** jede Kachel öffnet ihren Bereich, gebaut wie die Übersicht: oben die aktuelle Stunde, darunter vier kleine Übungen. Extras verschieben das Lesezeichen nicht. Wer die Seite einer Stunde im Bereich schon gemacht hat, hört später „Das kennst du schon“ und kann sie überspringen oder wiederholen.
+  · **Vorblättern:** „Alle Stunden“, drei Monate zu je fünf Stunden.
+  · Der Stand bleibt auf dem Gerät gespeichert; „Alles von vorn“ unter „Alle Stunden“.
+- **Die 24 kleinen Übungen (Verteilung = Vorschlag Claude):** Wörter: Karteikarten, Puzzle, Sprichwörter, Mein Heft · Hören: Aussprache, Feines Ohr, Training, Der Schlag · Schreiben: Nachricht, Lücke, Satz bauen, Diktat · Grammatik: Grammatikbuch (Buchschnitt), El oder la, Verben, Es oder está · Lesen: Roman, Rezept, Schilder, Regional · Sprechen: Die Serie, Stadtführer, Theater, Sich vorstellen.
+- **Serie und Kurs verbunden (Vorschlag Claude):** Vor Stunde 2 und 3 schreibt María, warum man heute übt; am Ende folgt die Szene dazu.
+- Die Frage „Hast du schon einmal Spanisch gelernt?“ ist hier weggelassen: „Anfangen“ führt direkt auf Seite eins.
+- Die Stunden 4 bis 15 sind nur Titel (Themen 11 bis 15 erfunden: Wohnung, Arbeit, Freunde, Reisen, Ein Tag in Madrid). Rund 40 neue Zeichnungen im eigenen Stil.
+- Aufnahmen auf Branch `tts/kurs` (nicht nach dev mergen).
+- Geprüft headless: 360×640 und 412×860, drei Stunden, alle 24 Übungen, Lesezeichen nach Neuladen, Überspringen, 0 JS-Fehler. **OFFEN:** Leos Urteil; Stimmen nicht angehört; Korrekturlesen.
+
 Stand: 25.12.2026 (39) · ⭐ ENTSCHIEDEN: BILDER ZEICHNEN WIR SELBST (**Leo, 25.12., 17:01: „Ich würde diesen Stil nehmen, dass du selber zeichnest, dass wir nicht auf eine Database zugreifen, wie es der Fall ist in der App momentan … weil dann haben wir bessere Kontrolle. Wenn du etwas machst, was mir nicht gefällt, dann kannst du es ändern.“**) · nichts gebaut
 - Neue Bilder ab jetzt im Stil „Unterricht“ (Regeln: Stand 38), selbst gezeichnet, keine fremde Bilddatenbank mehr.
 - **Betroffen in der App:** 165 OpenMoji-Dateien (`bilder/om-*.svg`, zugeordnet in `icon-db.js`); dazu Icons in `buch/icons`. Szenenbilder von Roman und Grammatikbuch sind nicht gemeint, bis Leo etwas anderes sagt.
