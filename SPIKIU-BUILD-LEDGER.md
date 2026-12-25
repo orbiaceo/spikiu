@@ -31,12 +31,18 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > **FORMATE UND WERKZEUGE — NACHSCHLAGELISTE (Leo, 25.12.2026: „Nennen wir das Rezept, dann kann ich später darauf zugreifen … Dann sage ich dir, erstellen wir einen Abschnitt mit dem Format Rezept.“):**
 > Sagt Leo „mach das im Format …“, gilt der Name hier und die Datei als Vorlage. Farben und Details sind jedes Mal frei, das Konzept bleibt.
 > · **Serie** (`prototyp-serie.html`): führt als Form der ganzen App, noch nicht endgültig entschieden.
+> · **Stadtführer** (`prototyp-stadtfuehrer.html`): **WIRD VERWENDET** (Leo, 25.12.). Karte mit Orten; der Nutzer findet sofort, was er sucht, kleine Häppchen, Interaktion. Welche Rolle er neben der Serie bekommt, ist offen.
 > · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
 > · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
 > · **Nachricht** (Vorlage `prototyp-brieffreund.html`; Name von Claude, Leo kann ihn ändern): Interaktion herausfordern. Eine Figur schreibt dir, du antwortest und schickst ab, in der nächsten Sitzung kommt ihre Reaktion darauf. Aussehen eher E-Mail oder WhatsApp als Brief. Nur Werkzeug innerhalb der App.
 > · **Navi** (`prototyp-navi.html`): Übungen zu Bewegung und Weg: gehen, fahren, links, rechts, geradeaus, weitergehen, anhalten. Idee für später: kleine Lektion „Sich in der Stadt zurechtfinden“, in der Spikiu auf Spanisch ansagt und man die Figur auf der Karte lenkt. Nicht als Form der App.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (30) · STADTFÜHRER WIRD VERWENDET (**Leo, 25.12., 12:40: „Es ist ein ausgezeichnetes Format. Man weiß sofort, das zu finden. Also der Nutzer ist nicht verloren. Es sind kleine Häppchen. Es ist Interaktion. Auf jeden Fall, das werden wir verwenden. Ich muss nur danach tief nachdenken, wie wir das alles zusammen komponieren, zusammensetzen. Machen wir das nächste Konzept.“**) · nichts gebaut
+- **NÄCHSTER GROSSER SCHRITT, wenn alle Prototypen da sind:** Leo denkt nach, wie Serie, Stadtführer und die Werkzeuge zusammengesetzt werden. Bis dahin nichts in die App einbauen.
+- Vorschlag Claude, NICHT entschieden: Karte als Startseite, an jedem Ort spielt eine Folge der Serie.
+- **WARTELISTE:** Theater · Puzzle · Stammtisch.
 
 Stand: 25.12.2026 (29) · PROTOTYP „STADTFÜHRER“, KURZ (nächster der Reihe nach, Leo 24./25.12.) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-stadtfuehrer.html` (eine Datei, 387 KB; auch als Artifact): Karte mit sechs Orten (Café, Markt, Nachbarin, Hotel, Bahnhof, Ärztin). Je Ort eine Seite: Das hörst du · Das sagst du · Gut zu wissen; dann ein Satz zum Ausprobieren und ein Stempel auf der Karte.
