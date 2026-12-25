@@ -42,6 +42,18 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (37) · RICHTUNG „GEFÜHRTER UNTERRICHT“ + PROTOTYP „UNTERRICHT“ (**Leo, 25.12., mündlich nach dem Test von Serie und Haus**) · nur Prototyp auf dev, App unverändert
+- **Serie/Haus = die aktive Seite** (Leo): ideal als Konversationsübung, als Handeln, NACHDEM man sich Wortschatz, Aussprache und Alphabet woanders erarbeitet hat; eine Art Theaterprobe am Ende.
+- **Eine „disruptive Schule“** (Leo): getrennte, sehr kurze Tätigkeiten (2 bis 10 Minuten): Wörter mit Karten, Schreiben mit der Hand auf Papier, Grammatik, Bedeutungsfelder, dann die Probe. **Räume sind nur eine Metapher:** es geht um die klare Trennung der Tätigkeiten, jede mit einem Bild und einem Namen.
+- **Kacheln** (Leo): etwa sechs kleine Kacheln mit Icon; ein Tipp öffnet die ganze Welt dieses Bereichs.
+- **Führung wie im Sprachkurs** (Leo, Beispiel Instituto Cervantes: „Du entscheidest gar nichts“); am liebsten so gestaltet, dass jeder ohne Einführung weiß, was er zu tun hat. Ziel: ungeduldige und ungeübte Nutzer sofort packen.
+- NEU `prototyp-unterricht.html` (eine Datei, 619 KB; auch als Artifact): Titel → eine Frage („Hast du schon einmal Spanisch gelernt?“) → sofort Seite eins. Stunde „Im Café“, sieben Seiten durch sechs Bereiche. Danach die Übersicht: oben groß „Weiter“, darunter sechs Kacheln; jede Kachel öffnet ihren Bereich mit Themen.
+- **Rahmen (Vorschlag Claude):** oben ein Satz, was zu tun ist, in der Mitte genau eine Sache, unten ein Knopf. Der Knopf heißt „Hilf mir“, solange die Aufgabe offen ist, danach „Weiter“. Jeder Bereich hat überall denselben Namen, dasselbe Icon, dieselbe Farbe.
+- **Die sechs Bereiche sind ein Vorschlag von Claude, nicht entschieden:** Wörter · Hören · Schreiben · Grammatik · Lesen · Sprechen. Leos Bedeutungsfelder laufen als Thema (Café) durch alle sechs. Offen: eigener Bereich für Aussprache/Alphabet?
+- Wer „Ja, ein bisschen“ sagt, beginnt direkt mit dem Sprechen statt mit einer Einstufung.
+- Aufnahmen auf Branch `tts/unterricht` (nicht nach dev mergen).
+- Geprüft headless: 360×640 und 412×860, ganze Stunde, alle Kacheln, beide Einstiege, 0 JS-Fehler. **OFFEN:** Leos Urteil; Stimmen nicht angehört.
+
 Stand: 25.12.2026 (36) · KERN DES GESAMTKONZEPTS + PROTOTYP „DAS HAUS“ (**Leo, 25.12., 14:03: „Auf jeden Fall behalten wir diese Charaktere … Darauf müssen wir aufbauen.“; mündlich: „der User lernt, indem er eintaucht in diese Welt“; 14:09: „schon in Richtung gesamte App … überrasch mich mit einem Konzept visuell … nur eine Lektion, ein Teil in der Grammatik“**) · nur Prototyp auf dev, App unverändert
 - **Figuren sind die Grundlage** (Leo): Menschen mit Namen und Charakter aus der realen Welt. Die Formate sind das, was man mit ihnen tut.
 - **Immersion wie in einer Serie** (Leo): feste Mitbewohner; jede Geschichte bringt neue Situationen und Personen (Arzt, Polizist, Rechtsanwalt, Professor, Krankenpfleger), die ganze Palette des Lebens.
