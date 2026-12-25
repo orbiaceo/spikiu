@@ -29,15 +29,22 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
 > **FORMATE UND WERKZEUGE — NACHSCHLAGELISTE (Leo, 25.12.2026: „Nennen wir das Rezept, dann kann ich später darauf zugreifen … Dann sage ich dir, erstellen wir einen Abschnitt mit dem Format Rezept.“):**
+> **GRUNDSATZ (Leo, 25.12.2026): Lektionen dürfen verschieden gebaut sein.** Die Formate hier sind der Baukasten, aus dem man eine Lektion abwechslungsreich zusammensetzt.
 > Sagt Leo „mach das im Format …“, gilt der Name hier und die Datei als Vorlage. Farben und Details sind jedes Mal frei, das Konzept bleibt.
 > · **Serie** (`prototyp-serie.html`): führt als Form der ganzen App, noch nicht endgültig entschieden.
 > · **Stadtführer** (`prototyp-stadtfuehrer.html`): **WIRD VERWENDET** (Leo, 25.12.). Karte mit Orten; der Nutzer findet sofort, was er sucht, kleine Häppchen, Interaktion. Welche Rolle er neben der Serie bekommt, ist offen.
 > · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
+> · **Theater** (`prototyp-theater.html`): kleine Endaufgabe einer Lektion: „Jetzt bist du dran, du bist Schauspieler“, erst Probe, dann Vorstellung; Spikiu als Souffleur.
 > · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
 > · **Nachricht** (Vorlage `prototyp-brieffreund.html`; Name von Claude, Leo kann ihn ändern): Interaktion herausfordern. Eine Figur schreibt dir, du antwortest und schickst ab, in der nächsten Sitzung kommt ihre Reaktion darauf. Aussehen eher E-Mail oder WhatsApp als Brief. Nur Werkzeug innerhalb der App.
 > · **Navi** (`prototyp-navi.html`): Übungen zu Bewegung und Weg: gehen, fahren, links, rechts, geradeaus, weitergehen, anhalten. Idee für später: kleine Lektion „Sich in der Stadt zurechtfinden“, in der Spikiu auf Spanisch ansagt und man die Figur auf der Karte lenkt. Nicht als Form der App.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (32) · THEATER = ENDAUFGABE · LEKTIONEN VARIIEREN (**Leo, 25.12., 12:57: „Als kleines Format für bestimmte Übungen ist gut … Das könnte man als Endaufgabe von einer bestimmten Lektion. Also jetzt bist du dran, du bist Schauspieler und probst und dann gibt es eine Vorstellung … Du bringst mich auf diese Art und Weise zu einer Vielfalt von Gestaltungsmöglichkeiten innerhalb einer Lektion. Also man kann Lektionen variieren mit verschiedenen Formaten.“**) · nichts gebaut
+- Theater in der Formatliste; neuer Grundsatz darüber: Lektionen dürfen verschieden gebaut sein.
+- Beim Zusammensetzen beachten (Hinweis Claude): Vielfalt innen, Rahmen immer gleich (ein Knopf unten, gleicher Platz für Zurück, Spikiu hilft überall gleich), sonst sind ungeübte Nutzer wieder verloren.
+- **WARTELISTE:** Puzzle · Stammtisch.
 
 Stand: 25.12.2026 (31) · PROTOTYP „THEATER“, KURZ (**Leo, 25.12., 12:40: „Machen wir das nächste Konzept.“**) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-theater.html` (eine Datei, 100 KB; auch als Artifact): ein sehr kurzes Stück „Im Café“. Programmheft mit Rollen → Vorhang → **Probe** (deine zwei Sätze) → **Zuschauen** (Lukas spielt deine Rolle vor) → **Vorstellung** (der Kellner spricht, du legst deinen Satz) → Applaus.
