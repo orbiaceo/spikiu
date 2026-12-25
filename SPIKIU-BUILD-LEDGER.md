@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (44) · CAPY-WEGWEISER GEHÖRT IN DEN NEUEN KURS (**Leo, 25.12., 21:04: „Etwas, was wir nicht verlieren sollen, ist … die Funktion von der Capybara in der jetzigen App, die, wenn du sie draufklickst, dann tritt sie im Vordergrund und kann helfen, Erklärungen machen. Man kann in die Suchmaske etwas eingeben.“**) · wird besprochen, nichts gebaut
+- **Festgehalten:** `capy-wegweiser.js` + `capy-register.js` (Suche, Sätze verstehen, Rückfragen, ernste Antwort, keine KI) werden in den Kurs übernommen, nicht neu erfunden und nicht gelöscht.
+- **Vorschlag Claude (nicht entschieden):** drei Stufen Hilfe: Satz antippen = noch einmal hören · „Hilf mir“ = Lösung dieser Aufgabe · Spikiu selbst antippen = er tritt in den Vordergrund, kennt die Seite, bietet zwei oder drei passende Fragen an, darunter das Suchfeld; „Zurück zur Aufgabe“ führt genau an dieselbe Stelle. Beschriftet („Frag mich“), weil die Testerin Capy am 24.12. nicht von selbst verstand.
+- **Anpassen:** Heute wiederholt ein Tipp auf Spikiu im Kurs nur den Satz · Aussehen des Wegweisers an den Kurs · Ziele im Kurs: Reiter, Wörter und Seiten der Stunden statt der großen Gramática.
+
 Stand: 25.12.2026 (43) · ⭐ UMBAU BEGONNEN: ERSTE ECHTE STUNDE „IM CAFÉ“ UNTER /kurs.html (**Leo, 25.12., 19:09: „Ja, leg los.“**) · neue Seite auf dev, alte App unberührt
 - **Sicherung:** Zweig `sicherung/vor-kurs-2026-12-25` = Stand von dev vor dem Umbau.
 - **NEU, nur neue Dateien:** `kurs.html` (Seite) · `kurs.js` (Ablauf, Lesezeichen) · `kurs-daten.js` (Aufbau je Stunde) · `kurs-bilder.js` (alle Zeichnungen und Figuren an einem Ort) · `kurs.css` · `audio/kurs/spikiu/` und `audio/kurs/cafe/` (58 Aufnahmen). haus.html und alle Räume: keine Zeile geändert, noch kein Link dorthin.
