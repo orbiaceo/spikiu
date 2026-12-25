@@ -28,6 +28,22 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 
 > **ENTSCHIEDEN für die SPIELE (Leo, 11.10.: „Es passt so! Einverstanden!“):** 14 Tage alles frei → danach ohne Abo frei: das *Spiel des Tages* (täglich wechselnd, unbegrenzt) + das Spiel am Ende des Geführten Gesprächs; alle Spiele im Abo (1,50 €/Monat, Null-Token-Stufe). Keine Zähler/Limits/Herzen. Technisch `zugang.js`, Schalter `AKTIV = false` bis Phase 2 (Konten + Zahlung).
 
+> **FORMATE UND WERKZEUGE — NACHSCHLAGELISTE (Leo, 25.12.2026: „Nennen wir das Rezept, dann kann ich später darauf zugreifen … Dann sage ich dir, erstellen wir einen Abschnitt mit dem Format Rezept.“):**
+> Sagt Leo „mach das im Format …“, gilt der Name hier und die Datei als Vorlage. Farben und Details sind jedes Mal frei, das Konzept bleibt.
+> · **Serie** (`prototyp-serie.html`): führt als Form der ganzen App, noch nicht endgültig entschieden.
+> · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
+> · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
+> · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
+> · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (25) · FORMAT „REZEPT“ BEHALTEN + PROTOTYP „BRIEFFREUND“ (**Leo, 25.12., 12:07: „Lassen wir das als Format für bestimmte Übungen. Nennen wir das Rezept … Die Farben und die Details vom Design kann man später ändern … lass uns dann mit dem nächsten Konzept weitermachen.“**) · nur Prototyp auf dev, App unverändert
+- NEU oben im Ledger: **Nachschlageliste „Formate und Werkzeuge“**; wird bei jeder Entscheidung ergänzt.
+- NEU `prototyp-brieffreund.html` (eine Datei, 358 KB; auch als Artifact), klein: zwei Briefe von Lukas aus Madrid. Umschlag → Brief mit sprechendem Foto → Antwort als Kärtchen → Briefkasten → am nächsten Tag ein Brief, der die Antwort aufnimmt (Kaffee, Tee oder Saft ändern den zweiten Brief) → Schuhkarton zum Wiederlesen.
+- Ton: 16 neue Aufnahmen Supertonic 3 (Lukas M4, auch auf Deutsch), Branch `tts/brieffreund` (NICHT nach dev mergen).
+- „Einen Tag vorspulen“ gibt es nur im Prototyp. Vor einem echten Einbau zu klären: Was passiert, wenn jemand mehr als einen Brief am Tag will oder eine Woche fehlt.
+- Geprüft headless: 360×640 und 412×860, zwei Antwortwege, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Navi · Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (24) · PROTOTYP „REZEPT“, KURZ (**Leo, 25.12., 11:53: „Macht das Rezept kurz, nicht so viel Inhalt, nur um zu sehen, wie das funktioniert … Man muss nicht so viel aufbauen.“**) · nur Prototyp auf dev, App unverändert
 - **AB JETZT PROTOTYPEN KLEIN:** nur so viel Inhalt, dass man die Form versteht.
 - NEU `prototyp-rezept.html` (eine Datei, 116 KB; auch als Artifact): ein Rezept „Einen Kaffee bestellen“. Oben das Ergebnis („So sieht es am Ende aus“), vier Wörter als Zutaten, vier Schritte zum Abhaken mit je einer Übung: Wörter in die Tasse tippen · Frage des Kellners verstehen · einen Satz legen · Heft. Am Ende wird der Kaffee serviert.
