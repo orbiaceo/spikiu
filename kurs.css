@@ -56,3 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 @media(max-height:680px){#ruf{height:72px;width:74px}#ruf svg{width:49px;height:49px}#satz{grid-template-columns:74px minmax(0,1fr);gap:8px;font-size:18px}}
 @media(max-height:680px){.vier .karte b{font-size:21px}.vier .karte small{font-size:16px}.vier .karte{padding:4px}.tipps svg{height:92px}.tipps div{font-size:18px}.tipps{gap:8px}.roman.lang button{font-size:18px}.frage .oben.satzkarte{font-size:18px;padding:11px 13px}.hand.lang{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hand{clip-path:none}.redet .offen{opacity:1}}
+/* Handschrift mit mehr als vier Zeilen: engere Linien */
+.blatt.voll{background:#fff repeating-linear-gradient(#fff 0 46px,#a9cfe0 46px 48px);aspect-ratio:auto;height:100%;max-height:370px}.blatt.voll .hand{font-size:35px;line-height:48px}
+@media(max-height:680px){.blatt.voll .hand{font-size:33px}}
+.vier .karte.wort.eng b{font-size:19px}@media(max-height:680px){.vier .karte.wort.eng b{font-size:17px}}

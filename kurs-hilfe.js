@@ -15,14 +15,19 @@ const FUELL=new Set(T('was wie wer wo wann warum wieso weshalb heißt heißen be
 const fast=(a,b)=>{if(a===b)return true;if(a.slice(0,-1)===b.slice(0,-1))return false;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]<2};
 const folge=(lang,kurz)=>{for(let i=0;i+kurz.length<=lang.length;i++)if(kurz.every((x,j)=>x===lang[i+j]))return true;return false};
 
+/* Das Gespräch als sieben Zeilen: Gegenüber, du, … Gegenüber. Beginnt im Lernpfad der Lerner, steht die Eröffnung davor. */
+const zeilen=S=>S.dialog.zeilen[0].wer==='lerner'?[S.eroeffnung,...S.dialog.zeilen]:[...S.dialog.zeilen,S.abrundung];
+
 /* Alles, was in einer Stunde vorkommt, als Einträge {titel, de, a (Antwort), ton, ausdruck[], karte} */
 function stunde(D,L,thema){
- const S=L.station(D.stufe,thema),E=[],seiten=D.seiten[thema]||[],W=D.wort[thema]||{},G=(D.glossar||{})[thema]||{};
+ const S=L.station(D.stufe,thema),E=[],seiten=D.seiten[thema]||[],W=D.wort[thema]||{},g=(D.glossar||{})[thema]||{},G={...g,...(D.glossar||{}).immer,...g};
  const neu=(z,de,a,ton,art)=>E.push({titel:z,de,a:a||(art==='satz'?`${es(z)}<br>${de}`:`${es(z)} heißt „${de}“.`),ton,art,A:[T(z),T(ohne(z)),...(art==='klein'&&S.wortschatz.some(x=>norm(x.na.de)===norm(de))?'':de).split(/,|\/|\boder\b/).flatMap(x=>[T(x),T(ohne(x.trim()))])].filter(x=>x.length)});
- S.wortschatz.forEach(x=>neu(x.z,x.na.de,G[x.z]&&spanisch(G[x.z]),W[x.z]&&W[x.z][1],'wort'));
+ S.wortschatz.forEach(x=>neu(x.z,x.na.de,typeof G[x.z]==='string'&&spanisch(G[x.z]),W[x.z]&&W[x.z][1],'wort'));
  Object.keys(G).filter(z=>!S.wortschatz.some(x=>x.z===z)).forEach(z=>{const[de,a,ton]=G[z];neu(z,de,a&&spanisch(a),ton,'klein')});
- const ds=(seiten.find(s=>s[1]==='gespraech')||[,,{ton:[]}])[2].ton,Z=S.dialog.zeilen.concat(S.abrundung||[]);
+ const ds=(seiten.find(s=>s[1]==='gespraech')||[,,{ton:[]}])[2].ton,Z=zeilen(S);
  Z.forEach((z,i)=>neu(z.z,z.na.de,null,ds[i],'satz'));
+ /* Wörter der früheren Stunden kennt er auch noch */
+ const da=new Set(E.map(e=>norm(e.titel)));D.stunden.slice(0,Math.max(0,D.stunden.findIndex(x=>x[0]===thema))).forEach(([t])=>L.station(D.stufe,t).wortschatz.forEach(x=>{if(!da.has(norm(x.z))&&!da.has(norm(ohne(x.z)))){da.add(norm(x.z));neu(x.z,x.na.de,null,null,'klein')}}));
  const teile=t=>t.split(/(?<=[.!?])\s+/),A=teile(S.lesetext.z),B=teile(S.lesetext.na.de),lt=(seiten.find(s=>s[1]==='lesen')||[,,{ton:[]}])[2].ton;
  A.forEach((z,i)=>neu(z,B[i]||'',null,lt[i],'satz'));
  return E}
@@ -32,7 +37,7 @@ const fragen=(D,thema)=>{const da={};return(D.fragen[thema]||[]).flatMap((L,s)=>
 
 /* Text dieser Seite: Was hier vorkommt, hat Vorrang */
 function karte(D,L,thema,s){const p=(D.seiten[thema]||[])[s];if(!p)return[];const S=L.station(D.stufe,thema),o=p[2];
- if(o.woerter)return o.woerter;if(p[1]==='lesen'||p[1]==='lesefrage')return S.lesetext.z.split(/(?<=[.!?])\s+/);if(p[1]==='gespraech'||p[1]==='dialog')return S.dialog.zeilen.map(z=>z.z);
+ if(o.woerter)return o.woerter;if(p[1]==='lesen'||p[1]==='lesefrage')return S.lesetext.z.split(/(?<=[.!?])\s+/);if(p[1]==='gespraech'||p[1]==='dialog')return zeilen(S).map(z=>z.z);
  if(o.zeilen)return[o.zeilen.join(' ')];if(p[1]==='selbst')return[S.schreibaufgabe.muster];if(o.reiter)return o.reiter.map(r=>r[1].replace(/<br>/g,' '));if(o.oben)return[o.oben.replace(/<em>.*?<\/em>/,'')+' '+o.opt.map(x=>x[0]).join(' ')];return[]}
 
 /* Die Suche: gibt höchstens vier Treffer, der beste zuerst; leer = gehört nicht zu dieser Stunde */
@@ -49,7 +54,7 @@ function suche(D,L,thema,s,text){
    else if(e.art==='satz'&&q.length>1&&q.every(x=>a.includes(x)))p=Math.max(p,22);
    else if(a.length===1&&a[0].length>2&&q.includes(a[0]))p=Math.max(p,q.length===1?36:20);
    else if(q.length===1&&q[0].length>1&&a[0].startsWith(q[0])&&e.art!=='satz')p=Math.max(p,18)}
-  if(!p)continue;if(aufKarte(e))p+=8;if(e.art==='klein')p-=1;if(e.art==='satz'&&p<40)p-=6;aus.push({...e,p,neben:e.de})}
+  if(!p)continue;if(aufKarte(e))p+=8;if(e.art==='klein')p-=1;if(e.titel.toLowerCase()===text.trim().toLowerCase())p+=5;if(e.art==='satz'&&p<40)p-=6;aus.push({...e,p,neben:e.de})}
  for(const f of fragen(D,thema)){const k=f.K;if(!k.length)continue;const b=q.filter(x=>k.some(y=>fast(x,y)||x.length>4&&y.startsWith(x))).length,n=alle.filter(x=>k.includes(x)).length;
   if(q.length>1&&Math.max(b,n)>=2||/^(warum|wann|unterschied|muss|geht|wie sprich|wie sprech|aussprache)/.test(norm(text))&&Math.max(b,n)>=1&&Math.max(b,n)/k.length>=.5)aus.push({...f,p:28+Math.max(b,n)*4+(f.s===s?4:0)+(/^(warum|wann|unterschied|wie spr)/.test(norm(text))?6:0),neben:'Frage'})}
  aus.sort((a,b)=>b.p-a.p);
@@ -60,5 +65,5 @@ function suche(D,L,thema,s,text){
   return aus.filter(deckt).slice(0,4)}
  const top=aus.length?aus[0].p:0,da={};return aus.filter(e=>e.p>=top-14&&!da[e.titel]&&(da[e.titel]=1)).slice(0,4)}
 
-w.KursHilfe={suche,stunde,karte,spanisch,norm,T};
+w.KursHilfe={suche,zeilen,stunde,karte,spanisch,norm,T};
 })(typeof window==='undefined'?globalThis:window);

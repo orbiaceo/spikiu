@@ -1,9 +1,9 @@
 /* Prüft: Hat jedes spanische Wort jeder Kursstunde eine einfache Antwort? Kennt Spikiu jede Karte?  node scripts/kurs-hilfe-pruefen.js */
 const fs=require('fs'),vm=require('vm'),p=require('path').join(__dirname,'..');const w={};w.window=w;vm.createContext(w);
-for(const f of ['lernpfad-daten.js','kurs-daten.js','kurs-hilfe.js'])vm.runInContext(fs.readFileSync(p+'/'+f,'utf8'),w);
+for(const f of ['lernpfad-daten.js','kurs-daten.js','kurs-stunden.js','kurs-hilfe.js'])vm.runInContext(fs.readFileSync(p+'/'+f,'utf8'),w);
 const D=w.KursDaten,L=w.SpikiuLernpfad,H=w.KursHilfe;let fehler=0;
 for(const th of Object.keys(D.seiten)){const S=L.station(D.stufe,th),W=new Set();
- const texte=[...S.wortschatz.map(x=>x.z),...S.dialog.zeilen.map(z=>z.z),S.abrundung.z,S.lesetext.z,S.schreibaufgabe.muster,...D.seiten[th].flatMap((s,i)=>H.karte(D,L,th,i))];
+ const texte=[...S.wortschatz.map(x=>x.z),...H.zeilen(S).map(z=>z.z),...D.seiten[th].flatMap(s=>s[2].falsch||[]),S.lesetext.z,S.schreibaufgabe.muster,...D.seiten[th].flatMap((s,i)=>H.karte(D,L,th,i))];
  texte.forEach(t=>(t.match(/[\p{L}]+/gu)||[]).forEach(x=>W.add(x.toLowerCase())));
  for(const x of W){const r=H.suche(D,L,th,-1,x)[0];if(!r){fehler++;console.log(th,'KEINE ANTWORT:',x)}}
  D.seiten[th].forEach((s,i)=>H.karte(D,L,th,i).forEach(z=>{const r=H.suche(D,L,th,i,z)[0];if(!r){fehler++;console.log(th,'Seite',i,'KEINE ANTWORT:',z)}}));

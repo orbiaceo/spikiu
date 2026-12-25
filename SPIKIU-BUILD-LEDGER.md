@@ -42,6 +42,16 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (47) · ⭐ ALLE ZEHN STUNDEN DES KURSES STEHEN (Spanisch A1 für Deutschsprachige) · auf dev, /kurs.html
+- **Leos Entscheidung (Sprachgespräch, 25.12. abends):** Form und Design sind fertig und werden **nicht weiter getestet**, keine Testerin. Geprüft wird nur noch der **Inhalt** (Sätze, Wörter): Leo geht den ganzen Kurs selbst durch, dazu kleine Rückmeldungen der Nutzer. Dann „Ja, leg los“ für die Stunden 2 bis 10.
+- **NEU:** Restaurant · Einkaufen · Nach dem Weg fragen · Taxi · Familie · Hotel · Bahnhof · Arzt · Wetter. Je 15 Seiten nach dem Muster „Im Café“ (ohne die Seite „Hol dir ein Heft“, die kommt nur einmal), je drei eigene Grammatik-Reiter zum Thema.
+- **Inhalt unverändert aus `lernpfad-daten.js`** (Wörter, Gespräch, Text, Schreibaufgabe). Neu geschrieben: Spikius Sätze, Reiter, Lückenaufgaben, falsche Antworten im Gespräch, Fragen an Spikiu, Worterklärungen.
+- **Dateien:** `kurs-stunden.js` (die neun Stunden) · `kurs-bilder-stunden.js` (alle neuen Zeichnungen und sechs neue Orte, selbst gezeichnet) · `scripts/kurs-aufnahmen.js` (schreibt die Aufnahmeliste, `--fehlt` zeigt, was noch keinen Ton hat) · 380 Aufnahmen unter `audio/kurs/`, alle zehn Stimmen im Einsatz.
+- **Spikiu als Helfer** kennt jetzt auch die Wörter früherer Stunden. `kurs-hilfe-pruefen.js`: alle zehn Stunden „alles beantwortet“.
+- „Alles von vorn“ fragt jetzt einmal nach, bevor der Fortschritt gelöscht wird.
+- **ZUM ENTSCHEIDEN (Inhalt aus dem Lernpfad, nicht geändert):** Hotel: Auf „¿Qué planta?“ kommt keine Etage, nur „Aquí tiene la llave“. · Weg: „Está cerca“ und gleich danach „¿Está lejos?“.
+- **OFFEN:** Leo hört und liest gegen (Aussprache kann Claude nicht hören). Danach: Karten, Roman, Spiele in die Kacheln · weichere Stimme für Spikiu · Startseite erst auf Leos Wort.
+
 Stand: 25.12.2026 (46) · ⭐ REGEL FÜR SPIKIU ALS HELFER: ERST DIE KARTE, NIE GLEICH DAS BUCH (**Leo, 25.12., 21:59, Screenshots: Karte „por favor“, Suche „por favor“ → Erklärung zu por/para: „eine super überkomplizierte Erklärung, die sich nicht auf die Karte bezieht … Wir wollen so einfach wie möglich bleiben. So nah wie möglich an das, was gerade in der jeweiligen Karte oder Situation gelernt wird.“**) · auf dev, /kurs.html
 - **Verbindliche Reihenfolge, feste Regeln, keine KI:** 1. diese Karte · 2. diese Stunde (Wörter, Dialog, Text, Reiter, Fragen) · 3. Wörterbuch, nur die Übersetzung · 4. Grammatikbuch nie von selbst: „Das brauchst du in ‚Im Café‘ noch nicht. Es kommt später.“ mit „Trotzdem zeigen“.
 - **Behoben:** „por favor“, „favor“, „por“, „bitte“ → „Por favor heißt ‚bitte‘. Du sagst es, wenn du etwas bestellst: Un café, por favor.“ mit „Anhören“.

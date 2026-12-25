@@ -1,0 +1,16 @@
+/* Schreibt die Liste der Aufnahmen für den Kurs.   node scripts/kurs-aufnahmen.js [thema …] > scripts/tts-proben/serie.json
+   Eintrag: [id, Sprache, Stimme, Text] · id „<thema>-<ton>“ → /audio/kurs/<thema>/<ton>.mp3 · „spikiu-<id>“ → /audio/kurs/spikiu/<id>.mp3
+   Ablauf: Liste auf einen Branch tts/… pushen, die Aktion „TTS-Hörproben“ legt nv-<id>.mp3 ab. --fehlt = nur, was noch nicht da ist. */
+const fs=require('fs'),vm=require('vm'),P=require('path').join(__dirname,'..');const w={};w.window=w;vm.createContext(w);
+for(const f of ['lernpfad-daten.js','kurs-daten.js','kurs-stunden.js','kurs-hilfe.js'])vm.runInContext(fs.readFileSync(P+'/'+f,'utf8'),w);
+const D=w.KursDaten,L=w.SpikiuLernpfad,A=process.argv.slice(2),nurFehlt=A.includes('--fehlt'),T=A.filter(x=>x[0]!=='-'),aus=[];
+const gross=s=>s.replace(/^([¿¡]*)(.)/,(_,a,b)=>a+b.toUpperCase()),punkt=s=>/[.!?]$/.test(s)?s:s+'.';
+for(const t of T.length?T:Object.keys(D.stimmen)){const S=L.station(D.stufe,t),V=D.stimmen[t],s=(k,v,x)=>aus.push([t+'-'+k,'es',v,x]);
+ S.wortschatz.forEach(x=>s(D.wort[t][x.z][1],V.wort,x.z));
+ w.KursHilfe.zeilen(S).forEach((z,i)=>{const n=(i>>1)+1;if(i%2){s('du'+n,'M5',z.z);s('g'+n,V.gast,z.z)}else s('k'+n,V.er,z.z)});
+ S.lesetext.z.split(/(?<=[.!?])\s+/).forEach((x,i)=>s('t'+(i+1),V.lesen,x));
+ s('satz','M5',D.aufnahme[t].satz);s('muster','M5',S.schreibaufgabe.muster);['f1','f2'].forEach(k=>s(k,V.wort,D.aufnahme[t][k]));
+ D.seiten[t].find(p=>p[1]==='reiter')[2].reiter.forEach(r=>s(r[3],V.wort,r[1].split('<br>').map(x=>punkt(gross(x))).join(' ')));
+ Object.keys(D.spikiu).filter(k=>k.startsWith(t+'-')).forEach(k=>aus.push(['spikiu-'+k,'de','M2',D.spikiu[k]]))}
+const datei=id=>`${P}/audio/kurs/${id.replace('-','/')}.mp3`;
+console.log('['+aus.filter(x=>!nurFehlt||!fs.existsSync(datei(x[0]))).map(x=>JSON.stringify(x)).join(',\n')+']');
