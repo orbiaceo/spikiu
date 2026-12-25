@@ -39,6 +39,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (31) · PROTOTYP „THEATER“, KURZ (**Leo, 25.12., 12:40: „Machen wir das nächste Konzept.“**) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-theater.html` (eine Datei, 100 KB; auch als Artifact): ein sehr kurzes Stück „Im Café“. Programmheft mit Rollen → Vorhang → **Probe** (deine zwei Sätze) → **Zuschauen** (Lukas spielt deine Rolle vor) → **Vorstellung** (der Kellner spricht, du legst deinen Satz) → Applaus.
+- **Spikiu ist Souffleur:** sitzt im Kasten; „Flüster mir das nächste Wort“ zeigt es in einer Sprechblase und hebt den Stein hervor.
+- Der Lerner ist von hinten zu sehen, ohne Gesicht, damit sich jeder darin sehen kann.
+- Kein neuer Ton; Applaus künstlich erzeugt.
+- Geprüft headless: 360×640 und 412×860, ganzer Ablauf, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (30) · STADTFÜHRER WIRD VERWENDET (**Leo, 25.12., 12:40: „Es ist ein ausgezeichnetes Format. Man weiß sofort, das zu finden. Also der Nutzer ist nicht verloren. Es sind kleine Häppchen. Es ist Interaktion. Auf jeden Fall, das werden wir verwenden. Ich muss nur danach tief nachdenken, wie wir das alles zusammen komponieren, zusammensetzen. Machen wir das nächste Konzept.“**) · nichts gebaut
 - **NÄCHSTER GROSSER SCHRITT, wenn alle Prototypen da sind:** Leo denkt nach, wie Serie, Stadtführer und die Werkzeuge zusammengesetzt werden. Bis dahin nichts in die App einbauen.
 - Vorschlag Claude, NICHT entschieden: Karte als Startseite, an jedem Ort spielt eine Folge der Serie.
