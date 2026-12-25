@@ -38,6 +38,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (29) · PROTOTYP „STADTFÜHRER“, KURZ (nächster der Reihe nach, Leo 24./25.12.) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-stadtfuehrer.html` (eine Datei, 387 KB; auch als Artifact): Karte mit sechs Orten (Café, Markt, Nachbarin, Hotel, Bahnhof, Ärztin). Je Ort eine Seite: Das hörst du · Das sagst du · Gut zu wissen; dann ein Satz zum Ausprobieren und ein Stempel auf der Karte.
+- **Eine Karte für alle** (Leos Genehmigung 24.12.): „Was hast du in Spanien vor?“ (Ich verreise · Ich lebe dort · Meine Familie ist dort) bestimmt nur, welcher Ort zuerst leuchtet. Jeder Ort ist jederzeit offen.
+- Kein neuer Ton; Figuren, Bilder und Sätze aus `prototyp-kanaele.html`. Amt und Büro fehlen, weil es dazu auf A1 noch keine Lektion gibt.
+- Die sechs Tipps „Gut zu wissen“ sind von Claude, ohne Recherche → **Leo gegenlesen**.
+- Geprüft headless: 360×640 und 412×860, alle sechs Orte, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (28) · NAVI = WERKZEUG FÜR BEWEGUNGSVERBEN, FÜR SPÄTER (**Leo, 25.12., 12:29: „Das können wir nicht übernehmen, aber als Werkzeug, um eben Übungen zu machen, wo es um Bewegungsverben geht … fahren, gehen. Man könnte eine kleine Lektion, wie sich in der Stadt zurechtfinden … links, rechts und jetzt weitergehen. Da stoppst du und so weiter … Merken wir uns da in dem Ledger bitte für später.“**) · nichts gebaut
 - In die Formatliste oben aufgenommen. **MERKEN FÜR SPÄTER:** Lektion „Sich in der Stadt zurechtfinden“ im Format Navi.
 - **WARTELISTE:** Stadtführer · Theater · Puzzle · Stammtisch.
