@@ -37,6 +37,15 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (27) · PROTOTYP „NAVI“, KURZ (**Leo, 25.12., 12:17: „Nächstes Konzept !“**) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-navi.html` (eine Datei, 319 KB; auch als Artifact): Ziel wählen (Im Café bestellen · Nach dem Weg fragen · Sagen, was wehtut), dann zeigt das Schild immer nur den nächsten Schritt; Spikiu fährt auf einem erfundenen Stadtplan. Je Ziel ein Wort, einmal Hören, ein Satz.
+- **Pause ohne Vorwurf:** Nach einer Woche Pause heißt es „Route wird neu berechnet · Kein Problem“; die neue Strecke hat einen kurzen Halt zum Auffrischen. Falsche Antwort = „Kleiner Umweg“, noch einmal hören.
+- Die Minuten sind Platzhalter (eine je Halt), nicht gemessen.
+- Ton: 8 neue Ansagen Supertonic 3, Branch `tts/navi` (NICHT nach dev mergen); Lektionstöne vorhanden.
+- Passt inhaltlich zu „Dein Plan“ (Stand 24.12., 14 und 15), der schon rechnet, wie weit es noch ist.
+- Geprüft headless: 360×640 und 412×860, alle drei Ziele mit Pause, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Stadtführer · Theater · Puzzle · Stammtisch.
+
 Stand: 25.12.2026 (26) · FORMAT „NACHRICHT“ (**Leo, 25.12., 12:17 zum Brieffreund: „ein gutes Format, um Interaktion mit dem Benutzer, mit dem Lerner zu forcieren … Nicht genau vielleicht in diesem Briefformat, sondern eher wie E-Mail oder WhatsApp … du hast eine Nachricht bekommen und du sollst antworten und schicken und … bei der nächsten Sitzung bekommst du eine Antwort. Das ist ein sehr gutes Konzept. Aber nur als Werkzeug für innerhalb der App.“**) · nichts gebaut
 - In die Formatliste oben aufgenommen. Die Antwort kommt bei der **nächsten Sitzung**, nicht nach der Uhr: niemand muss warten, niemand verpasst etwas.
 - **WARTELISTE:** Navi · Stadtführer · Theater · Puzzle · Stammtisch.
