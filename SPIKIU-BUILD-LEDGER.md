@@ -41,6 +41,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (33) · PROTOTYP „PUZZLE“, KURZ (der Reihe nach) · nur Prototyp auf dev, App unverändert
+- NEU `prototyp-puzzle.html` (eine Datei, 77 KB; auch als Artifact): Man hört ein spanisches Wort und tippt das passende von drei Teilen an; sechs Teile ergeben einen erfundenen Platz in Madrid (el sol, el árbol, el taxi, la casa, el perro, la fuente).
+- **Wort und Bild direkt, ohne Deutsch dazwischen.** Deutsch kommt erst über „Hilf mir“ und am Ende beim Antippen.
+- Das fertige Bild wird lebendig (Hund wedelt, Brunnen läuft, Taxi fährt); Antippen spricht das Wort.
+- Kein neuer Ton (F3 aus `audio/es`). Fortschritt sieht man am Bild, keine Zahlen.
+- Geprüft headless: 360×640 und 412×860, alle Teile, Tippen im fertigen Bild, 0 JS-Fehler. **OFFEN:** Leos Urteil.
+- **WARTELISTE:** Stammtisch (der letzte).
+
 Stand: 25.12.2026 (32) · THEATER = ENDAUFGABE · LEKTIONEN VARIIEREN (**Leo, 25.12., 12:57: „Als kleines Format für bestimmte Übungen ist gut … Das könnte man als Endaufgabe von einer bestimmten Lektion. Also jetzt bist du dran, du bist Schauspieler und probst und dann gibt es eine Vorstellung … Du bringst mich auf diese Art und Weise zu einer Vielfalt von Gestaltungsmöglichkeiten innerhalb einer Lektion. Also man kann Lektionen variieren mit verschiedenen Formaten.“**) · nichts gebaut
 - Theater in der Formatliste; neuer Grundsatz darüber: Lektionen dürfen verschieden gebaut sein.
 - Beim Zusammensetzen beachten (Hinweis Claude): Vielfalt innen, Rahmen immer gleich (ein Knopf unten, gleicher Platz für Zurück, Spikiu hilft überall gleich), sonst sind ungeübte Nutzer wieder verloren.
