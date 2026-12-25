@@ -42,6 +42,16 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (36) · KERN DES GESAMTKONZEPTS + PROTOTYP „DAS HAUS“ (**Leo, 25.12., 14:03: „Auf jeden Fall behalten wir diese Charaktere … Darauf müssen wir aufbauen.“; mündlich: „der User lernt, indem er eintaucht in diese Welt“; 14:09: „schon in Richtung gesamte App … überrasch mich mit einem Konzept visuell … nur eine Lektion, ein Teil in der Grammatik“**) · nur Prototyp auf dev, App unverändert
+- **Figuren sind die Grundlage** (Leo): Menschen mit Namen und Charakter aus der realen Welt. Die Formate sind das, was man mit ihnen tut.
+- **Immersion wie in einer Serie** (Leo): feste Mitbewohner; jede Geschichte bringt neue Situationen und Personen (Arzt, Polizist, Rechtsanwalt, Professor, Krankenpfleger), die ganze Palette des Lebens.
+- **Spikiu eher auf der Metaebene** (Leo, noch nicht festgelegt): ein Sekretär, der hilft, die App zu verstehen, und sagt, was zu tun ist; keine Figur der Serie.
+- NEU `prototyp-haus.html` (eine Datei, 954 KB; auch als Artifact), Vorschlag von Claude: ein aufgeschnittenes Haus in Madrid ist die Startseite. María = Heute (die Folge) · Lukas = Geschichten · Lehrer = Regeln · Joker = Spiele · dein Zimmer = Mein Heft · Haustür = Madrid. **Wo Licht brennt, geht es weiter.** Die Kamera fährt ins Zimmer; was passiert ist, bleibt sichtbar.
+- **Zwei Ebenen:** oben die Welt, sie spricht nur Spanisch; unten Spikiu, er spricht Deutsch, immer gleicher Platz, gleiche Farbe, gleiche Höhe, „Zum Haus“ und „Hilf mir“ immer an derselben Stelle.
+- Inhalt: Folge „Der rote Koffer“ (Nachricht → Puzzle → Paco → Gespräch bei der Polizei → Überraschung), danach es/está beim Lehrer. Die übrigen Zimmer sagen nur, wozu sie da sind.
+- Neue Aufnahmen auf Branch `tts/welt` (nicht nach dev mergen).
+- Geprüft headless: 360×640 und 412×860, ganzer Ablauf, 0 JS-Fehler. **OFFEN:** Leos Urteil; Stimmen nicht angehört; Korrekturlesen der Texte.
+
 Stand: 25.12.2026 (35) · PROTOTYP „STAMMTISCH“, KURZ (der letzte der Reihe) · nur Prototyp auf dev, App unverändert
 - NEU `prototyp-stammtisch.html` (eine Datei, 367 KB; auch als Artifact): vier Gäste am runden Tisch statt eines Menüs. Spikiu = Lektion · Lukas = Geschichte · der Lehrer = Regeln · der Joker = Spiele.
 - **Jeder weiß, wo ihr wart:** je Gast zwei kurze Besuche; beim zweiten knüpft er an. Was man geschafft hat, bleibt auf dem Tisch liegen (Kaffee, Buch, Zettel, Brot, Milch, Wasser), keine Zahlen.
