@@ -33,8 +33,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Serie** (`prototyp-serie.html`): führt als Form der ganzen App, noch nicht endgültig entschieden.
 > · **Buchschnitt** (`prototyp-buchschnitt.html`): alles, was ein Buch ist (Grammatik, Lernroman, künftige Bücher).
 > · **Rezept** (`prototyp-rezept.html`): bestimmte Übungen. Ergebnis zuerst, dann Zutaten = Wörter, dann Schritte zum Abhaken.
+> · **Nachricht** (Vorlage `prototyp-brieffreund.html`; Name von Claude, Leo kann ihn ändern): Interaktion herausfordern. Eine Figur schreibt dir, du antwortest und schickst ab, in der nächsten Sitzung kommt ihre Reaktion darauf. Aussehen eher E-Mail oder WhatsApp als Brief. Nur Werkzeug innerhalb der App.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
+
+Stand: 25.12.2026 (26) · FORMAT „NACHRICHT“ (**Leo, 25.12., 12:17 zum Brieffreund: „ein gutes Format, um Interaktion mit dem Benutzer, mit dem Lerner zu forcieren … Nicht genau vielleicht in diesem Briefformat, sondern eher wie E-Mail oder WhatsApp … du hast eine Nachricht bekommen und du sollst antworten und schicken und … bei der nächsten Sitzung bekommst du eine Antwort. Das ist ein sehr gutes Konzept. Aber nur als Werkzeug für innerhalb der App.“**) · nichts gebaut
+- In die Formatliste oben aufgenommen. Die Antwort kommt bei der **nächsten Sitzung**, nicht nach der Uhr: niemand muss warten, niemand verpasst etwas.
+- **WARTELISTE:** Navi · Stadtführer · Theater · Puzzle · Stammtisch.
 
 Stand: 25.12.2026 (25) · FORMAT „REZEPT“ BEHALTEN + PROTOTYP „BRIEFFREUND“ (**Leo, 25.12., 12:07: „Lassen wir das als Format für bestimmte Übungen. Nennen wir das Rezept … Die Farben und die Details vom Design kann man später ändern … lass uns dann mit dem nächsten Konzept weitermachen.“**) · nur Prototyp auf dev, App unverändert
 - NEU oben im Ledger: **Nachschlageliste „Formate und Werkzeuge“**; wird bei jeder Entscheidung ergänzt.
