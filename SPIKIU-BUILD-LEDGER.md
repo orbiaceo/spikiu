@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 25.12.2026 (38) · „UNTERRICHT“ KOMMT SEHR GUT AN (**Leo, 25.12., 17:00: „Total super … das Layout, also die Farben, die du ausgewählt hast und auch die Zeichnungen, die Bilder sind zum Teil viel besser als das, was wir in der App momentan haben.“**) · nichts gebaut
+- `prototyp-unterricht.html` gilt ab jetzt als **Stilvorlage** (Vorschlag Claude): Farben, Zeichnungen, Rahmen. Ob der Stil in die App übernommen wird, ist noch nicht entschieden.
+- Rezept des Stils: heller Papiergrund, dunkles Tintenblau für alle Schrift, eine kräftige helle Farbe je Bereich, Gelb nur für den Knopf und die Hilfe · Zeichnungen als Vektoren im Code: flache Formen, eine Schattenfarbe, keine Verläufe · Figuren aus einem gemeinsamen Baukasten (gleicher Kopf, wechselnde Haare, Kleidung, Farben).
+- **OFFEN:** eigene Kachel für Aussprache/Alphabet?
+
 Stand: 25.12.2026 (37) · RICHTUNG „GEFÜHRTER UNTERRICHT“ + PROTOTYP „UNTERRICHT“ (**Leo, 25.12., mündlich nach dem Test von Serie und Haus**) · nur Prototyp auf dev, App unverändert
 - **Serie/Haus = die aktive Seite** (Leo): ideal als Konversationsübung, als Handeln, NACHDEM man sich Wortschatz, Aussprache und Alphabet woanders erarbeitet hat; eine Art Theaterprobe am Ende.
 - **Eine „disruptive Schule“** (Leo): getrennte, sehr kurze Tätigkeiten (2 bis 10 Minuten): Wörter mit Karten, Schreiben mit der Hand auf Papier, Grammatik, Bedeutungsfelder, dann die Probe. **Räume sind nur eine Metapher:** es geht um die klare Trennung der Tätigkeiten, jede mit einem Bild und einem Namen.
