@@ -42,6 +42,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (53) · ⭐ „MEIN SPANISCHBUCH“ IST ZUM NACHLESEN, NICHT ZUM ÜBEN (**Leo, 26.12., 17:50: „alles, was Übungen sind, die interaktiv sind, können nicht in dieses Heft gehen. Dieses Heft ist vor allem wichtig, der Wortschatz …, die Grammatik und die Dialoge.“**) · auf dev: /pdf/, Regal unter /prototyp-freistunde.html#regal
+- **Raus:** „Jetzt du“ mit Schreiblinien, „Dein Beispiel“, Lösungsseite. Übungen gehören in die App und später ins Übungsheft.
+- **Gespräch** steht linksbündig als Text mit Namen davor (Kellner, Gast …), keine Sprechblasen links/rechts mehr.
+- **Je Lektion 4 statt 5 Seiten:** Wörter · Gespräch · Kleine Helfer + Zum Lesen · Cartoon. Alle zehn Lektionen: 46 statt 57 Seiten.
+- **BEHOBEN + REGEL:** Die Schreiblinien erschienen auf Leos Handy als rosa Fläche (CSS-Verlauf im PDF). In `scripts/buch-pdf/vorlage.html` keine CSS-Verläufe verwenden; alle zehn PDFs geprüft: keine Muster, keine Verläufe.
+- **OFFEN:** Grammatikbuch-PDF: frei im Regal oder verkaufen, und neues Aussehen? · Übungsheft · Einbau in den echten Kurs.
+
 Stand: 26.12.2026 (52) · ⭐ KEIN HANDY-DRUCK: „MEIN SPANISCHBUCH“ GIBT ES FERTIG GESETZT ALS PDF IM REGAL (**Leo, 26.12., 17:03: „tue nicht da einen Link Buch drucken … dann erst muss das Buch erzeugt werden als PDF … von unserer App formatiert … und dann im Bücherregal zur Verfügung stehen. Es muss schon präformatiert sein.“**) · Prototyp auf dev: /prototyp-freistunde.html#regal
 - **REGEL:** Nie die Druckfunktion des Handys aufrufen. Was gedruckt werden kann, liegt als fertiges PDF bereit.
 - **Lösung:** Der Inhalt ist für alle gleich, darum gibt es zehn vorbereitete Dateien `pdf/mein-spanischbuch-01.pdf` bis `-10.pdf` (Lektion 1 bis n), A5, 10 bis 57 Seiten, zusammen 20 MB. Kein Server, keine KI, keine Kosten. Bauen: `python3 scripts/buch-pdf/bauen.py` (nach JEDER Änderung an Lektionen oder Zeichnungen).
