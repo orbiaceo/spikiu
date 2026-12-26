@@ -5,7 +5,7 @@
    Prüfen:    node scripts/kurs-hilfe-pruefen.js  (muss „alles beantwortet“ melden) */
 (function(D){
 'use strict';
-const ERKENNE=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],SOFORT=['Muss ich alles sofort können?','Nein. Die Wörter kommen in dieser Stunde immer wieder.'],ERKENNE2=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und die richtige Antwort leuchtet.'],
+const ERKENNE=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],SOFORT=['Muss ich alles sofort können?','Nein. Die Wörter kommen in dieser Lektion immer wieder.'],ERKENNE2=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und die richtige Antwort leuchtet.'],
  SCHNELL=['Das ging mir zu schnell','Tipp auf „Hilf mir“. Dann hörst du alles noch einmal und kannst mitlesen.'],AKZENT=['Muss ich den Akzent schreiben?','Ja, am besten von Anfang an. Er zeigt dir, welche Silbe laut ist.'],GENAU=['Muss es genau so heißen?','Nein. Es gibt oft mehrere gute Sätze. Wichtig ist, dass man dich versteht.'];
 /* Kleine Wörter, die in jeder Stunde vorkommen. Steht ein Wort auch bei der Stunde, gilt die Antwort der Stunde. */
 D.glossar.immer={

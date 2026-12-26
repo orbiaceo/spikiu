@@ -28,9 +28,9 @@ window.KursDaten={
   'p2':'Er fragt: mit Milch oder schwarz? Du magst Milch.',
   'p3':'Er fragt, ob du noch etwas möchtest. Du willst bezahlen.',
   'p4':'Geschafft! Das war ein ganzes Gespräch auf Spanisch.',
-  'ende':'Die Stunde ist fertig. Bis zum nächsten Mal!',
+  'ende':'Die Lektion ist fertig. Bis zum nächsten Mal!',
   'u1':'Tipp auf Weiter. Oder such dir selbst etwas aus.',
-  'toc':'Das sind deine zehn Stunden.',
+  'toc':'Das sind deine zehn Lektionen.',
   'kenn':'Das kennst du schon. Wir gehen gleich weiter.'
  },
  /* Seite = [Bereich, Art, Angaben] */
@@ -60,7 +60,7 @@ window.KursDaten={
  fragen:{
   cafe:[
    [['Warum mal el, mal la?','Im Spanischen ist jedes Hauptwort männlich oder weiblich. Lern den Begleiter gleich mit: *el café*, *la leche*.'],['Warum heißt es el agua?','*Agua* ist eigentlich weiblich. Es beginnt aber mit einem betonten a, darum steht *el* davor. So spricht es sich leichter.','agua']],
-   [['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],['Muss ich alles sofort können?','Nein. Die Wörter kommen in dieser Stunde immer wieder.']],
+   [['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],['Muss ich alles sofort können?','Nein. Die Wörter kommen in dieser Lektion immer wieder.']],
    [['Glas oder Tasse?','*Un vaso* ist ein Glas, zum Beispiel für Wasser. *Una taza* hat einen Henkel, zum Beispiel für Kaffee.'],['Warum steht beim Glas un?','*Un vaso* heißt „ein Glas“, *el vaso* heißt „das Glas“. Im Café bestellst du meistens irgendeins, also mit *un*.','vaso']],
    [['Wie spreche ich das z?','In Spanien wie das englische th, mit der Zunge zwischen den Zähnen. In Lateinamerika wie ein s. Beides ist richtig.','taza'],['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.']],
    [['Ist quiero nicht unhöflich?','Mit *por favor* und einem Lächeln ist es im Café völlig in Ordnung.','quiero'],['Wann frage ich ¿cuánto es?','Wenn du bezahlen willst. Es heißt: Was macht das zusammen?','cuanto']],

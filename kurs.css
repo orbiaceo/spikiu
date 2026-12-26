@@ -60,3 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .blatt.voll{background:#fff repeating-linear-gradient(#fff 0 46px,#a9cfe0 46px 48px);aspect-ratio:auto;height:100%;max-height:370px}.blatt.voll .hand{font-size:35px;line-height:48px}
 @media(max-height:680px){.blatt.voll .hand{font-size:33px}}
 .vier .karte.wort.eng b{font-size:19px}@media(max-height:680px){.vier .karte.wort.eng b{font-size:17px}}
+/* Blättern: Pfeile neben „Übersicht“, oder wischen */
+.fussreihe{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;margin-top:4px}.fussreihe .klein{margin:0 auto}.pfeil{height:44px;display:grid;place-items:center;color:#0f6079;border-radius:14px}.pfeil svg{width:28px;height:28px}.pfeil:active{background:#d9eef3}.pfeil:disabled{opacity:0;pointer-events:none}
+#mitte{touch-action:pan-y pinch-zoom}#mitte[data-weg=v]>*{animation:vonrechts .28s both!important}#mitte[data-weg=z]>*{animation:vonlinks .28s both!important}@keyframes vonrechts{from{opacity:0;transform:translateX(60px)}}@keyframes vonlinks{from{opacity:0;transform:translateX(-60px)}}
+@media(prefers-reduced-motion:reduce){#mitte[data-weg]>*{animation:none!important}}

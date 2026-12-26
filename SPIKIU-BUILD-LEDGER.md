@@ -42,6 +42,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (50) · ⭐ „LEKTION“ STATT „STUNDE“ + BLÄTTERN MIT PFEILEN UND WISCHEN (**Leo, 26.12., 13:14**) · auf dev, /kurs.html und /prototyp-freistunde.html
+- **Name:** Im Kurs heißt es überall **Lektion** (Leo: „Stunde“ klingt nach 60 Minuten Arbeit). Bilder, Texte und zwei Aufnahmen (`ende`, `toc`) angepasst. Im Code heißen die Daten weiter `stunden`.
+- **Blättern (Leo: „links und rechts ein Pfeil … eine Art Wischmöglichkeit“):** auf jeder Übungsseite links und rechts neben „Übersicht“ ein Pfeil, dazu Wischen. **Vor** = „Das kann ich schon“: Die Seite gilt als erledigt, das Lesezeichen geht mit. **Zurück** ändert nichts. In einer Kachel blättert man nur in diesem Bereich. Wischen am Bildschirmrand bleibt dem Handy (Zurück-Geste).
+- **Regal (Prototyp):** **Grammatik** steht jetzt neben Mein Buch und Mein Roman: die Reiter aller fertigen Lektionen, dahinter „Großes Buch“ = die bestehende Gramática. Leseverstehen hat Leo nicht markiert, es kommt nicht ins Regal.
+- **„Freistunde“ heißt im Prototyp jetzt „Frei üben“** (Vorschlag Claude: „Freistunde“ hat dasselbe Problem mit den 60 Minuten). Nicht entschieden.
+- **OFFEN:** Bleiben Piñata, Luftballons, Wortkette, Memory? · Frei üben und Regal in den echten Kurs einbauen.
+
 Stand: 26.12.2026 (49) · ⭐ NEBEN DEM KURS NUR NOCH ZWEI ORTE: „FREISTUNDE“ UND „MEIN REGAL“ (**Leo, 26.12., 12:32, sieben Punkte + 7 Screenshots der alten Räume**) · Prototyp auf dev: /prototyp-freistunde.html · Kurs und alte App unberührt
 - **Leos Vorgaben:** EIN freier Raum zum Aussteigen aus dem Kurs statt vieler Räume („Freestyle-Gym“, Name noch gesucht) · alles in der neuen Optik des Kurses · „Dummies-Niveau … Es muss alles wie Butter sich essen lassen“.
 - **1 · Spikius Garten + Akrostichon: KALT GELEGT, nicht gelöscht.** Eintippen, Suchmaske und Scrollen sind am Handy eine Geduldsprobe. Richtung: 90 % weniger Arbeit, *palabras/letras emergentes* zum Antippen statt Tippen. Später eigene Prototypen.
