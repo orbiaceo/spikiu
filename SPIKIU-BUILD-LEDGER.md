@@ -42,6 +42,15 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (52) · ⭐ KEIN HANDY-DRUCK: „MEIN SPANISCHBUCH“ GIBT ES FERTIG GESETZT ALS PDF IM REGAL (**Leo, 26.12., 17:03: „tue nicht da einen Link Buch drucken … dann erst muss das Buch erzeugt werden als PDF … von unserer App formatiert … und dann im Bücherregal zur Verfügung stehen. Es muss schon präformatiert sein.“**) · Prototyp auf dev: /prototyp-freistunde.html#regal
+- **REGEL:** Nie die Druckfunktion des Handys aufrufen. Was gedruckt werden kann, liegt als fertiges PDF bereit.
+- **Lösung:** Der Inhalt ist für alle gleich, darum gibt es zehn vorbereitete Dateien `pdf/mein-spanischbuch-01.pdf` bis `-10.pdf` (Lektion 1 bis n), A5, 10 bis 57 Seiten, zusammen 20 MB. Kein Server, keine KI, keine Kosten. Bauen: `python3 scripts/buch-pdf/bauen.py` (nach JEDER Änderung an Lektionen oder Zeichnungen).
+- **Aufbau je Lektion, 5 Seiten:** 12 Wörter mit Bild · Gespräch mit Szene · Kleine Helfer mit Zeile für eigene Beispiele · **ein Cartoon** · Lesen + Schreiben. Dazu Umschlag mit Namensfeld, Inhalt, Wörter A bis Z, Lösungen.
+- **Im Regal:** In „Mein Buch“ steht „Als PDF“ statt „Buch drucken“ → neue Kachel „Buch als PDF“ → „PDF öffnen“. Kommt eine Lektion dazu, steht dort „neu“ und Spikiu fragt, ob er das PDF erneuern soll.
+- **CARTOONS (Leo: „unbedingt einen Platz“):** alle 53 sicher in `buch/bilder/` und im PDF-Grammatikbuch (`buch/tools/build.py`, 140 Seiten). Zehn davon jetzt auch in „Mein Spanischbuch“, je Lektion der zur Grammatik passende: 2.3 · 8.2 · 2.2 · 6.2 · 2.4 · 4.2 · 7.3 · 7.1 · 3.5 · 3.3.
+- **ZUM ENTSCHEIDEN:** Kommt das große Grammatikbuch als PDF auch ins Regal (frei) oder wird es verkauft (Idee 5, Amazon/E-Book)? Bis dahin nicht verlinkt.
+- **OFFEN:** Übungsheft aus den 258 Übungen · Frei üben und Regal in den echten Kurs einbauen.
+
 Stand: 26.12.2026 (51) · ⭐ DAS GROSSE GRAMMATIKBUCH HAT DIE FORM DES KURSES (**Leo, 26.12., 15:48: „das Design, die Farbe, der Stil ist total anders … wie wenn es zu einem anderen Portal gehören würde … es muss einheitlich alles sein in diesem neuen Kurskonzept“**) · auf dev: /grammatikbuch.html
 - **REGEL:** Alles, was man aus dem Kurs erreicht, hat dieselbe Form. Kein Link vom Kurs in altes Design.
 - **Neu gebaut, Texte unverändert:** 13 Kapitel, 52 Themen, Quelle bleibt `buch/content/kap-*.json`. `node scripts/grammatikbuch-bauen.js` erzeugt `grammatikbuch-daten.js`. Rechts Reiter mit kurzen spanischen Wörtern, je Seite ein Gedanke, danach drei Fragen je Thema (156). Pfeile, Wischen, rotes Lesezeichen („Weiterlesen“), „Frag mich“ = Themensuche nach festen Regeln.
