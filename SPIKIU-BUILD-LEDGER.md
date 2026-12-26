@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (55) · „MEIN SPANISCHBUCH“: CARTOONS NICHT MEHR VERZERRT (**Leo, 26.12., 18:06: „Es müsste das Original bleiben. Also die Dimensionen nicht ändern … Ein bisschen so wie der Greco“**)
+- Ursache: Die Vorlage hatte das Seitenverhältnis von Cartoon 1.1 fest für alle; 22 der 53 Originale sind aber fast quadratisch (1199×1312) und wurden in die Höhe gezogen.
+- Jetzt bekommt jedes Bild sein eigenes Verhältnis (höchstens 120 mm breit, 146 mm hoch). `bauen.py` meldet „BILD VERZERRT“, falls es wieder passiert. Alle zehn PDFs neu gebaut und nachgemessen.
+- Das große Grammatikbuch-PDF hatte den Fehler nicht.
+
 Stand: 26.12.2026 (54) · CARTOONS IM GRAMMATIKBUCH-PDF: FÜNF LÖSUNGEN VORGESCHLAGEN, LEO ENTSCHEIDET (**Leo, 26.12., 17:51: „die Cartoons sind ganz weiß und der Hintergrund ist leicht grün … der Kontrast ist extrem … schlage ein paar Lösungen vor“**) · nur Bildproben, am Buch nichts geändert
 - **A** ohne Kasten (Zeichnung direkt auf dem grünen Papier) · **B** Buntstift auf Grün · **C** farbige Fläche · **D** Cremepapier wie im Kurs · **E** Cremepapier + Buntstift.
 - **Empfehlung Claude: E.** Creme ist die Papierfarbe des Kurses, die Farben sind die der Lektionen.

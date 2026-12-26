@@ -18,6 +18,7 @@ N=[int(x) for x in sys.argv[1:]] or range(1,11);os.makedirs(W+'/pdf',exist_ok=Tr
 with sync_playwright() as p:
     b=p.chromium.launch()
     for n in N:
-        g=b.new_page();g.on('pageerror',lambda e:print('FEHLER',e));g.goto(f'http://127.0.0.1:{S.server_port}/scripts/buch-pdf/vorlage.html?n={n}');g.wait_for_function('window.fertig');z=g.evaluate('window.fertig');e=g.evaluate('window.eng')
+        g=b.new_page();g.on('pageerror',lambda e:print('FEHLER',e));g.goto(f'http://127.0.0.1:{S.server_port}/scripts/buch-pdf/vorlage.html?n={n}');g.wait_for_function('window.fertig');z=g.evaluate('window.fertig');e=g.evaluate('window.eng');v=g.evaluate("[...document.querySelectorAll('.bild img')].filter(i=>Math.abs(i.clientWidth/i.clientHeight/(i.naturalWidth/i.naturalHeight)-1)>.005).map(i=>i.src)")
+        if v: print('BILD VERZERRT',v)
         f=f'{W}/pdf/mein-spanischbuch-{n:02d}.pdf';g.pdf(path=f,prefer_css_page_size=True,print_background=True);Z[str(n)]=z;print(n,z,'Seiten',os.path.getsize(f)//1024,'KB','ZU ENG' if e else '',e or '');g.close()
 json.dump(Z,open(J,'w'))
