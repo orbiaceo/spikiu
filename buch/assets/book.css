@@ -457,3 +457,6 @@ table.tb tr.hl td{background:var(--sun-l)}
 .bild .cgloss{flex:0 0 auto;text-align:center}
 .page.bildseite .pbody{gap:2.5mm}
 .page.vakat .runhead{border-bottom-color:transparent}
+
+/* Digital-PDF: Cremepapier wie im Kurs, dazu die Buntstift-Cartoons (Leo, 26.12.2026). Online-Buch und Karten bleiben Minz. */
+.ed-digital{--paper:#fffaf0;--minz:#fffaf0}

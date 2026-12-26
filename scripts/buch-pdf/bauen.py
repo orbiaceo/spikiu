@@ -3,14 +3,15 @@
    python3 scripts/buch-pdf/bauen.py [n …]      braucht playwright, pillow
    Der Inhalt ist für alle gleich, darum reichen zehn vorbereitete Dateien: kein Server, keine Kosten, kein Handy-Druck.
    Nach jeder Änderung an Lektionen, Zeichnungen oder Vorlage neu laufen lassen. Schreibt /pdf/seiten.json (Seitenzahlen)."""
-import sys,os,json,threading,functools,http.server,glob
+import sys,os,json,threading,functools,http.server,glob,subprocess
 from PIL import Image
 from playwright.sync_api import sync_playwright
 W=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));H=os.path.dirname(os.path.abspath(__file__))
 B=os.path.join(H,'bild');os.makedirs(B,exist_ok=True)   # JPEG statt PNG: sonst 60 MB (Ordner steht in .gitignore)
-for f in glob.glob(W+'/buch/bilder/*.png'):
-    z=os.path.join(B,os.path.basename(f)[:-3]+'jpg')
-    if not os.path.exists(z) or os.path.getmtime(z)<os.path.getmtime(f): Image.open(f).convert('L').point(lambda v:255 if v>240 else v).save(z,quality=82)
+if not os.path.exists(W+'/buch/farbe/weiss'): subprocess.run([sys.executable,W+'/buch/tools/buntstift/malen.py'],check=True)
+for f in glob.glob(W+'/buch/farbe/weiss/*.jpg'):   # Buntstift-Fassung (Leo, 26.12.2026)
+    z=os.path.join(B,os.path.basename(f))
+    if not os.path.exists(z) or os.path.getmtime(z)<os.path.getmtime(f): Image.open(f).save(z,quality=80)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 S=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=W));threading.Thread(target=S.serve_forever,daemon=True).start()

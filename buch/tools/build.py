@@ -543,6 +543,15 @@ def web_bilder(html_text):
         return f'src={q}"bilder/web/{n}.webp'
     return re.sub(r'src=(\\?)"bilder/(\d\d-\d\d)\.png', neu, html_text)
 
+def farb_bilder(html_text, papier):
+    """PDF-Ausgaben mit Buntstift (Leo, 26.12.2026): farbe/<papier>/NN-NN.jpg statt der Schwarz-Weiß-PNGs.
+    Fehlt der Ordner, malt tools/buntstift/malen.py ihn. Online-Buch und Karten bleiben schwarz-weiß."""
+    if not os.path.exists(os.path.join(ROOT, 'farbe', papier)):
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'buntstift', 'malen.py')], check=True)
+    return re.sub(r'src="bilder/(\d\d-\d\d)\.png', lambda m: f'src="farbe/{papier}/{m.group(1)}.jpg'
+                  if os.path.exists(os.path.join(ROOT, 'farbe', papier, m.group(1) + '.jpg')) else m.group(0), html_text)
+
 def verb_bild(ctx):
     """Bild für den Verb-Anhang aus content/verbos.json["bild"] (gleiches Schema wie cartoon.bild)."""
     try:
@@ -826,7 +835,7 @@ def stage(edition):
         if not os.path.lexists(dst):
             try: os.symlink(os.path.join(ROOT, name), dst)
             except FileExistsError: pass
-    for name in ('icons', 'bilder'):
+    for name in ('icons', 'bilder', 'farbe'):
         dst = os.path.join(od, name)
         src = os.path.join(ROOT, name)
         if os.path.exists(src) and not os.path.lexists(dst):
@@ -881,7 +890,7 @@ def main():
                     rp, nk, nu = build_reel(chapters)
                     print(f'karten: {rp} ({nk} Theorie-, {nu} Übungskarten)')
             else:
-                h = build_book(book, chapters, tests, ed, ctx)
+                h = farb_bilder(build_book(book, chapters, tests, ed, ctx), 'creme' if ed == 'digital' else 'weiss')
                 suffix = '' if not only else '-kap' + '-'.join(map(str, only))
                 htmlp = os.path.join(od, name + suffix + '.html')
                 open(htmlp, 'w', encoding='utf-8').write(h)

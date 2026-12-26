@@ -42,6 +42,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (56) · ALLE 53 CARTOONS MIT BUNTSTIFT AUSGEMALT, GRAMMATIKBUCH-PDF AUF CREMEPAPIER (**Leo, 26.12., 18:09: „finde ich am besten E (Creme und Buntstift) und B … jedes Bild … je nach Thematik die passende Farben“**)
+- **Grammatikbuch-PDF (digital):** Cremepapier #fffaf0 wie im Kurs, farbige Cartoons; 140 Seiten, kein Überlauf, rund 23 MB. **Druck-PDF:** weißes Papier, ebenfalls farbig.
+- **„Mein Spanischbuch“:** dieselben farbigen Cartoons, alle zehn PDFs neu.
+- **Werkzeug:** `buch/tools/buntstift/malen.py` (Farbtupfer je Bild in `tupfer.txt`, Farben in `farben.py`). Kein Bilddienst, keine KI-Bilder; Originale in `buch/bilder/` unberührt. Ausgabe `buch/farbe/` ist nicht im Repo, wird bei Bedarf neu gemalt.
+- **Schwarz-weiß geblieben:** das alte Online-Buch und die alten Karten (alte App, unangetastet).
+- 11.3 („Fui a la playa. Fue un error.“): Sonnenbrand rot, heller Fleck um die Augen von der Sonnenbrille.
+
 Stand: 26.12.2026 (55) · „MEIN SPANISCHBUCH“: CARTOONS NICHT MEHR VERZERRT (**Leo, 26.12., 18:06: „Es müsste das Original bleiben. Also die Dimensionen nicht ändern … Ein bisschen so wie der Greco“**)
 - Ursache: Die Vorlage hatte das Seitenverhältnis von Cartoon 1.1 fest für alle; 22 der 53 Originale sind aber fast quadratisch (1199×1312) und wurden in die Höhe gezogen.
 - Jetzt bekommt jedes Bild sein eigenes Verhältnis (höchstens 120 mm breit, 146 mm hoch). `bauen.py` meldet „BILD VERZERRT“, falls es wieder passiert. Alle zehn PDFs neu gebaut und nachgemessen.
