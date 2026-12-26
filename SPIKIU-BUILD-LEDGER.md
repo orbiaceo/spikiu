@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (54) · CARTOONS IM GRAMMATIKBUCH-PDF: FÜNF LÖSUNGEN VORGESCHLAGEN, LEO ENTSCHEIDET (**Leo, 26.12., 17:51: „die Cartoons sind ganz weiß und der Hintergrund ist leicht grün … der Kontrast ist extrem … schlage ein paar Lösungen vor“**) · nur Bildproben, am Buch nichts geändert
+- **A** ohne Kasten (Zeichnung direkt auf dem grünen Papier) · **B** Buntstift auf Grün · **C** farbige Fläche · **D** Cremepapier wie im Kurs · **E** Cremepapier + Buntstift.
+- **Empfehlung Claude: E.** Creme ist die Papierfarbe des Kurses, die Farben sind die der Lektionen.
+- Buntstift geht ohne Bilddatenbank und ohne KI: Farbflächen von Hand gesetzt, unter die Originallinien gelegt; Originale in `buch/bilder/` bleiben unberührt. Probe für 1.1 und 2.3: `buch/tools/buntstift-probe.py`.
+
 Stand: 26.12.2026 (53) · ⭐ „MEIN SPANISCHBUCH“ IST ZUM NACHLESEN, NICHT ZUM ÜBEN (**Leo, 26.12., 17:50: „alles, was Übungen sind, die interaktiv sind, können nicht in dieses Heft gehen. Dieses Heft ist vor allem wichtig, der Wortschatz …, die Grammatik und die Dialoge.“**) · auf dev: /pdf/, Regal unter /prototyp-freistunde.html#regal
 - **Raus:** „Jetzt du“ mit Schreiblinien, „Dein Beispiel“, Lösungsseite. Übungen gehören in die App und später ins Übungsheft.
 - **Gespräch** steht linksbündig als Text mit Namen davor (Kellner, Gast …), keine Sprechblasen links/rechts mehr.
