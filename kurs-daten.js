@@ -124,6 +124,6 @@ window.KursDaten={
  },
  /* Wort → Zeichnung (fehlt sie, zeigt die Karte nur das Wort) und Aufnahme */
  wort:{
-  cafe:{'el café':['cafe','cafe'],'el té':['te','te'],'la leche':['leche','leche'],'el agua':['agua','agua'],'un vaso':['vaso','vaso'],'la taza':['taza','taza'],'el azúcar':['azucar','azucar'],'la cuenta':['cuenta','cuenta'],'por favor':[null,'porfavor'],'gracias':[null,'gracias'],'quiero':[null,'quiero'],'¿cuánto es?':[null,'cuanto']}
+  cafe:{'el café':['cafe','cafe'],'el té':['te','te'],'la leche':['leche','leche'],'el agua':['agua','agua'],'un vaso':['vaso','vaso'],'la taza':['taza','taza'],'el azúcar':['azucar','azucar'],'la cuenta':['cuenta','cuenta'],'por favor':['bitte','porfavor'],'gracias':['danke','gracias'],'quiero':['moechte','quiero'],'¿cuánto es?':['kostet','cuanto']}
  }
 };

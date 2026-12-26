@@ -42,6 +42,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (48) · ⭐ REGEL: JEDE LERNKARTE IM KURS HAT EIN BILD (**Leo, 26.12., 11:48: „dass einige Karten keine Bilder haben … Warum hast du das nicht gemacht?“**) · auf dev, /kurs.html
+- **Lernkarten:** auch Wendungen und abstrakte Wörter bekommen eine Zeichnung (40 neue in allen zehn Stunden, `kurs-bilder-stunden.js`; Café: `bitte`, `danke`, `moechte`, `kostet`).
+- **Kalender (Leos Idee):** heute ist immer der 26., fett und gelb. Der Termin liegt bei *hoy* auf dem 26., bei *mañana* auf dem 27. Ebenso *desde ayer*: vom 25. bis heute.
+- **Übung „Tipp auf die richtige Bedeutung“ bleibt ohne Bilder**, nur deutsche Wörter (Leo, 11:49: „Das hier ist ok“).
+- ***el viento*:** Palme, die sich im Wind biegt, statt nur Windlinien (Leo, 11:51: nicht jeder versteht das Zeichen).
+- **OFFEN:** Leos Antwort zu Hotel („¿Qué planta?“) und Weg („¿Está lejos?“), siehe (47).
+
 Stand: 26.12.2026 (47) · ⭐ ALLE ZEHN STUNDEN DES KURSES STEHEN (Spanisch A1 für Deutschsprachige) · auf dev, /kurs.html
 - **Leos Entscheidung (Sprachgespräch, 25.12. abends):** Form und Design sind fertig und werden **nicht weiter getestet**, keine Testerin. Geprüft wird nur noch der **Inhalt** (Sätze, Wörter): Leo geht den ganzen Kurs selbst durch, dazu kleine Rückmeldungen der Nutzer. Dann „Ja, leg los“ für die Stunden 2 bis 10.
 - **NEU:** Restaurant · Einkaufen · Nach dem Weg fragen · Taxi · Familie · Hotel · Bahnhof · Arzt · Wetter. Je 15 Seiten nach dem Muster „Im Café“ (ohne die Seite „Hol dir ein Heft“, die kommt nur einmal), je drei eigene Grammatik-Reiter zum Thema.
