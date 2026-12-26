@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b5d98f">
+<title>Spikiu · Das große Grammatikbuch</title>
+<!-- Das große Grammatikbuch in der Form des Kurses (Leo, 26.12.2026, 15:48: „es muss einheitlich alles sein in diesem neuen Kurskonzept“).
+     Texte: buch/content → scripts/grammatikbuch-bauen.js → grammatikbuch-daten.js. Merkt sich nur die Lesestelle (spikiu_gramatik). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kurs.css">
+<style>
+.kap{width:100%;height:100%;display:flex;flex-direction:column;gap:11px}.kap .monate{grid-template-columns:1fr 1fr}.kap .monate button{min-height:48px}
+.kapitel{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,112px));gap:10px;align-content:start}.kapitel button{position:relative;background:#fff;border:3px solid var(--line);border-radius:20px;padding:4px 12px;display:grid;align-content:center;text-align:left;font-size:16px;line-height:1.15;font-weight:700;color:var(--muted);overflow:hidden}.kapitel b{font-size:23px;font-weight:900;color:var(--ink);white-space:nowrap}.kapitel svg{position:absolute;right:10px;top:-2px;width:16px;height:34px}.kapitel .hier{border-color:var(--gelb);background:#fff6d2}
+.gb{width:100%;height:100%;max-height:560px;display:grid;grid-template-columns:minmax(0,1fr) 68px}.gb .seite{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px 13px 24px;overflow:hidden;font-size:18px;line-height:1.34;min-height:0}.gb .reiter button{font-size:15.500px;overflow:hidden;padding:0 2px}.gb .reiter.viele{gap:4px}.gb .reiter.viele button{font-size:14.500px}
+.gb .seite>*{flex:none}.gb .nr{position:absolute;right:11px;bottom:5px;font-size:13px;font-weight:800;color:var(--muted)}
+.gb h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;color:var(--muted)}.gb .gross2{display:block;text-align:left;font-size:25px;line-height:1.17;font-weight:900}.gb .gross2 small{display:block;margin-top:6px;font-size:16px;line-height:1.25;color:var(--muted);font-weight:700}
+.gb h4{margin:0;font-size:20px;line-height:1.2;font-weight:900}.gb h4 small{display:block;font-size:16px;color:var(--muted);font-weight:700}
+.gb .seite b,.gb .seite div b{display:inline;font-size:inherit;font-weight:900}.gb es,.gb em{font-style:normal;font-weight:800}.gb de{color:var(--muted);font-size:.9em}.gb c1,.gb .c1{color:#2f7d32;font-weight:900}.gb c2,.gb .c2{color:#c23a2b;font-weight:900}
+.gb .z{display:block;width:100%;text-align:left;font-size:18px;line-height:1.24;font-weight:900;border-radius:10px}.gb .z small{display:block;font-size:15.500px;color:var(--muted);font-weight:700}.gb .z.an,.gb .tz.an,.gb .gross2.an{color:#0f6079}
+.gb .z .was{display:block;font-size:15px;color:var(--muted);font-weight:800;margin-bottom:1px}
+.gb .liste{display:grid;gap:9px}.gb .kasten{background:#fff6d2;border-radius:14px;padding:9px 12px}.gb .kasten.kgr{background:#e9f4de}.gb .kasten.bl{background:#e2f1f6}.gb .kasten i{display:block;font-style:normal;font-weight:900;font-size:15px;color:var(--muted)}
+.gb .tab{display:grid;gap:5px}.gb .tz{display:grid;width:100%;text-align:left;grid-template-columns:var(--sp);gap:8px;align-items:center;font-size:17px;line-height:1.2;font-weight:700;padding:4px 0;border-top:2px solid #f0e9d8;border-radius:0}.gb .tz.kopfz{border-top:0;font-size:14px;color:var(--muted);font-weight:800;padding:0}.gb .tz .s{font-weight:900}.gb .tz span{min-width:0;overflow-wrap:break-word;hyphens:auto}.gb .tz .s{hyphens:none}.gb .zellen{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}.gb .zellen button{background:#f3f8ec;border-radius:12px;padding:5px 2px;font-size:16px;line-height:1.15;font-weight:800}
+.gb .ref{color:#0f6079;font-weight:900;text-decoration:underline;font-size:inherit}.gb .enge{font-size:16px;line-height:1.28;gap:7px}.gb .enge .z,.gb .enge .tz{font-size:16px}.gb .enge .z small{font-size:14.500px}.gb .enge .liste{gap:6px}
+.fr{width:100%;height:100%;max-height:520px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}.fr .oben{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px;display:grid;place-content:center;text-align:center;font-size:25px;line-height:1.3;font-weight:900}.fr .oben em{font-style:normal;color:#2f7d32;border-bottom:5px solid #b5d98f;padding:0 8px}.fr .opt{display:grid;gap:9px;grid-template-columns:1fr}.fr .wahl{min-height:54px;font-size:20px;padding:6px 10px;line-height:1.15}
+.suche{width:100%;height:100%;display:flex;flex-direction:column;gap:11px}.suche input{width:100%;height:60px;border-radius:20px;border:3px solid var(--gelb);background:#fff;font:800 20px Nunito,sans-serif;color:var(--ink);padding:0 18px;outline:none}.suche .treffer{display:grid;gap:9px}.suche .treffer button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:9px 16px;text-align:left;font-size:19px;font-weight:900;line-height:1.2}.suche .treffer small{display:block;font-size:15.500px;color:var(--muted);font-weight:700}.suche p{margin:4px 6px;font-weight:700}
+@media(max-height:680px){.kapitel b{font-size:20px}.kapitel button{font-size:14.500px;padding:2px 10px}.gb .seite{font-size:16.500px;padding:10px 11px 21px;gap:9px}.gb .gross2{font-size:21px}.gb h4{font-size:18px}.gb .z{font-size:16.500px}.gb .z small{font-size:14.500px}.gb .tz{font-size:15.500px;padding:2px 0}.gb .enge{font-size:15px}.gb .enge .z,.gb .enge .tz{font-size:15px}.gb .enge .z small{font-size:13.500px}.fr .oben{font-size:21px;padding:12px}.fr .wahl{min-height:48px;font-size:18px}}
+</style>
+</head>
+<body>
+<div id="app"><header id="kopf"><div id="satz"><button id="ruf" type="button" aria-label="Frag Spikiu: Thema suchen"></button><button id="wort" type="button" aria-live="polite"></button></div></header><main id="mitte"></main><footer id="fuss"></footer></div>
+<script src="/kurs-bilder.js"></script>
+<script src="/grammatikbuch-ton.js"></script>
+<script src="/grammatikbuch-daten.js"></script>
+<script>
+(function(){
+'use strict';
+const K=window.GramBuch,T=window.GramTon,{SPIKIU,LAUTG}=window.KursBilder,ALLE=K.flatMap(k=>k.s.map(s=>({...s,c:k})));
+const $=i=>document.getElementById(i),mitte=$('mitte'),foot=$('fuss'),satz=$('satz'),wortfeld=$('wort'),kopf=$('kopf');
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ── Lesestelle ── */
+const KEY='spikiu_gramatik';let M={};try{M=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}const merke=(id,p)=>{M={id,p};try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+/* ── Ton ── */
+const audio=new Audio();let an=null;const still=()=>{audio.pause();satz.classList.remove('redet');an&&an.classList.remove('an');an=null};
+const spiel=(datei,b)=>{still();if(b){an=b;b.classList.add('an')}else satz.classList.add('redet');audio.onended=audio.onerror=still;audio.src='/audio/gram/'+datei+'.mp3';const p=audio.play();p&&p.catch(()=>{})};
+const ton=t=>t&&T.gut(t)?` data-ton="${T.key(t)}"`:'';
+mitte.addEventListener('click',e=>{const r=e.target.closest('.ref');if(r){e.stopPropagation();return thema(r.dataset.id)}const b=e.target.closest('[data-ton]');if(b)spiel(b.dataset.ton,b)});
+/* ── Rahmen ── */
+const SAGT={start:'Das große Grammatikbuch. Such dir ein Thema aus.',such:'Was suchst du? Schreib es hier hinein.',frage:'Jetzt du: Was passt?'};let wieder=()=>{},wisch=null,weg='';
+$('ruf').innerHTML=SPIKIU+'<b>Frag mich</b>';$('ruf').onclick=()=>suchen();wortfeld.onclick=()=>wieder();
+function seite(text,k,stumm){still();wisch=null;kopf.style.setProperty('--f','#b5d98f');mitte.style.setProperty('--f','#b5d98f');wortfeld.innerHTML=`<span>${text||SAGT[k]}</span>${k?' '+LAUTG:''}`;mitte.dataset.weg=weg;weg='';mitte.replaceChildren();foot.replaceChildren();wieder=k?()=>spiel('s-'+k):()=>{};if(k&&!stumm)wieder()}
+const PF=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const unten=(t,fn,k,kf,c='gross')=>{const b=el('button',c,t),u=el('button','klein',k);b.onclick=fn;u.onclick=kf;foot.replaceChildren(b,u);return b};
+function pfeile(zu,vo){const u=foot.querySelector('.klein'),r=el('div','fussreihe'),z=el('button','pfeil',PF('M15 4.500L7.500 12l7.500 7.500')),v=el('button','pfeil',PF('M9 4.500l7.500 7.500L9 19.500'));z.setAttribute('aria-label','Zurückblättern');v.setAttribute('aria-label','Vorblättern');z.disabled=!zu;v.disabled=!vo;const zz=()=>{weg='z';zu()},vv=()=>{weg='v';vo()};z.onclick=zz;v.onclick=vv;u.replaceWith(r);r.append(z,u,v);wisch=[zu&&zz,vo&&vv]}
+(()=>{let x=0,y=0,ok=false;mitte.addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24;x=t.clientX;y=t.clientY},{passive:true});mitte.addEventListener('touchend',e=>{if(!ok||!wisch)return;ok=false;const t=e.changedTouches[0],a=t.clientX-x,b=t.clientY-y;if(Math.abs(a)>70&&Math.abs(a)>2.2*Math.abs(b)){const f=wisch[a<0?1:0];f&&f()}},{passive:true})})();
+/* ═══ INHALT ═══ */
+const BAND='<svg viewBox="0 0 26 74" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0h24v72l-12 -13L1 72z" fill="#d8402f"/></svg>';let teil=null,war=false;
+function inhalt(t){const m=ALLE.find(s=>s.id===M.id);if(t!=null)teil=t;if(teil==null)teil=m&&m.c.n>7?1:0;seite('','start',war);war=true;const g=el('div','kap'),r=el('div','monate'),l=el('div','kapitel');['Kapitel 1–7','Kapitel 8–13'].forEach((n,i)=>{const b=el('button',i===teil?'jetzt':'',n);b.onclick=()=>i!==teil&&inhalt(i);r.append(b)});
+ K.filter(k=>teil?k.n>7:k.n<8).forEach(k=>{const h=m&&m.c===k,b=el('button',h?'hier':'',`<b lang="es">${k.es}</b>${k.t}${h?BAND:''}`);b.onclick=()=>h?thema(M.id,M.p):thema(k.s[0].id);l.append(b)});g.append(r,l);mitte.append(g);
+ m?unten('Weiterlesen',()=>thema(M.id,M.p),'Ins Regal',regal):unten('Von vorn anfangen',()=>thema('1.1'),'Ins Regal',regal)}
+const regal=()=>{location.href='/prototyp-freistunde.html#regal'};
+/* ═══ BAUSTEINE: jeder wird zu {kopf, teile, huelle}; was nicht auf eine Seite passt, läuft auf der nächsten weiter ═══ */
+const fein=h=>(h||'').replace(/<gb?>(.*?)<\/gb?>/g,(_,x)=>ALLE.some(s=>s.id===x)?`<span role="link" class="ref" data-id="${x}">${x}</span>`:x).replace(/<es>/g,'<es lang="es">');
+const saetze=t=>{const o=[];let a='';for(const x of t.split(/(?<=[.!?…”“](?:<\/\w+>)*) (?=[^a-zäöü])/)){a+=(a?' ':'')+x;if((a.match(/<\w[^>]*>/g)||[]).filter(y=>!/^<br/.test(y)).length===(a.match(/<\/\w+>/g)||[]).length){o.push(a);a=''}}if(a)o.push(a);return o.map(fein)};
+const text=(t,kl='',ti='')=>({teile:saetze(t),huelle:x=>`<div class="${kl}">${ti?`<i>${ti}</i>`:''}${x.join(' ')}</div>`});
+const liste=(kopf,teile)=>({kopf,teile,huelle:x=>`<div class="liste">${x.join('')}</div>`});
+const zeile=(sp,h,k='')=>`<button type="button" class="tz ${k}"${ton(sp)}>${h}</button>`;
+const tabelle=(sp,kopf,Z,t='')=>({kopf:t,teile:Z,huelle:x=>`<div class="tab" style="--sp:${sp}">${kopf?`<div class="tz kopfz">${kopf}</div>`:''}${x.join('')}</div>`});
+const DREH=new Set(['2.4a','9.1a','9.2a','10.1a','10.2a','12.1a']),PAAR=new Set(['4.1a','6.1b','7.3a']);
+function tab(id,b,titel){const E=b.es_cols||[],H=b.head,R=b.rows,sp=(c,i)=>E.includes(i)?T.nackt(c):T.es(c),Zl=(c,i)=>`<span class="${E.includes(i)?'s':''}"${E.includes(i)?' lang="es"':''}>${fein(c)}</span>`;
+ if(id==='1.1b'||id==='11.3a')return[{kopf:titel,teile:R.flat().filter(Boolean).map(c=>`<button type="button"${ton(id==='11.3a'?T.nackt(c):T.es(c))}>${fein(c).replace('</b> ','</b><br>').replace('→ ','<br>')}</button>`),huelle:x=>`<div class="zellen" style="--n:${id==='1.1b'?4:2}">${x.join('')}</div>`}];
+ if(DREH.has(id)){const von=H[0]&&E.includes(0)?0:1,K0=von?R.map(r=>r[0]):[];return[tabelle(`minmax(0,${R.length>1&&von?.9:id==='10.2a'?.8:1}fr) ${R.map(()=>'1fr').join(' ')}`,K0.length?`<span></span>${K0.map(x=>`<span>${fein(x)}</span>`).join('')}`:'',H.map((h,c)=>[h,c]).slice(von).map(([h,c])=>zeile(R.map(r=>sp(r[c],c)).filter(Boolean).join(', '),`<span>${fein(h)}</span>${R.map(r=>Zl(r[c],c)).join('')}`)),titel)]}
+ if(PAAR.has(id))return[0,2].map((a,j)=>tabelle('minmax(0,1.250fr) minmax(0,1fr)','',R.map(r=>zeile([a,a+1].map(i=>sp(r[i],i)).filter(Boolean).join(', '),Zl(r[a],a)+Zl(r[a+1],a+1))),(j?'':titel||'')+(H&&H[a]?`<h3>${fein(H[a])}</h3>`:'')));
+ if(id==='4.2a')return[liste(titel,R.map(r=>`<button type="button" class="z"${ton(T.zeile(b,r))}><span lang="es">${r[0]} · ${r[1]}</span> <de>${r[2]}</de><small lang="es">${r[3]}</small></button>`))];
+ if(id==='3.1a')return[liste(titel,R.map(r=>`<button type="button" class="z"${ton(T.zeile(b,r))}><span class="was">${r[0]}</span><span lang="es">${r.slice(1).map(fein).join(' · ')}</span></button>`))];
+ if(id==='13.3a')return[liste(titel,R.map(r=>`<button type="button" class="z"${ton(T.zeile(b,r))}><span lang="es">${fein(r[0])}</span><br><span lang="es" style="font-weight:700">– ${fein(r[1])} <de>oder</de> ${fein(r[2])}</span></button>`))];
+ if(id==='2.3a')return[liste(titel,R.map(r=>`<button type="button" class="z"${ton(T.zeile(b,r))}><span class="was">${fein(r[0])}</span><span lang="es">${fein(r[1])}</span><small>männlich</small><span lang="es">${fein(r[2])}</span><small>weiblich</small></button>`))];
+ if(id==='12.2a')return[liste(titel,R.map(r=>`<button type="button" class="z"${ton(T.zeile(b,r))}><span class="was" lang="es">${r[0]}</span><span lang="es">¡${fein(r[1])}! · ¡${fein(r[2])}!</span><small>zu usted: <span lang="es">¡${fein(r[3])}!</span></small></button>`))];
+ const n=R[0].length;/* drei Spalten sind am Handy zu eng: links das Wort, rechts Erklärung und Beispiel untereinander */
+ if(id==='1.1a'){b={...b,es_cols:[],rows:H.slice(1).map((h,i)=>[`<b>${h}</b>`,R[0][i+1],R[1][i+1]])};return[tabelle('34px minmax(0,1fr)','',b.rows.map(r=>zeile(T.es(r[2]),`<span class="s">${r[0]}</span><span>${fein(r[1])}<br>${fein(r[2])}</span>`)),titel)]}
+ if(n===3&&!['2.3a','5.5a'].includes(id))return[tabelle('minmax(0,1fr) minmax(0,1.250fr)','',R.map(r=>zeile(T.zeile(b,r),Zl(r[0],0)+`<span><de>${fein(r[1])}</de><br><span class="s"${E.includes(2)?' lang="es"':''}>${fein(r[2])}</span></span>`)),titel)];
+ return[tabelle(n===2?'minmax(0,1fr) minmax(0,1.300fr)':'minmax(0,1fr) minmax(0,1fr) minmax(0,1.200fr)',H?H.map(h=>`<span>${fein(h)}</span>`).join(''):'',R.map(r=>zeile(T.zeile(b,r),r.map(Zl).join(''))),titel)]}
+function bausteine(s){const A=[{fest:1,kopf:'',teile:[`<button type="button" class="gross2" lang="es"${ton(T.nackt(s.hes))}>${s.hes}<small lang="de">${esc(s.hde)}</small></button>`],huelle:x=>x.join('')}];let titel='',z={};
+ for(const b of s.b){const h=titel;if(b.type==='h'){titel=`<h4>${fein(b.text)}</h4>`;continue}titel='';const mit=x=>{x.kopf=h+(x.kopf||'');A.push(x)};
+  if(b.type==='oneline'||b.type==='p')mit(text(b.text));
+  else if(b.type==='ojo')mit(text(b.text,'kasten','Achtung'));else if(b.type==='trick')mit(text(b.text,'kasten kgr','Trick'));else if(b.type==='spikiu')mit(text(b.text,'kasten kgr',fein(b.title||'Merk dir')));else if(b.type==='variantes'||b.type==='region')mit(text(b.text,'kasten bl','Anderswo'));
+  else if(b.type==='examples')mit(liste('',b.items.map(([e,d])=>`<button type="button" class="z"${ton(T.nackt(e))}><span lang="es">${fein(e)}</span><small>${fein(d)}</small></button>`)));
+  else if(b.type==='columns')b.cols.forEach((c,i)=>A.push(liste((i?'':h)+`<h4><span class="c${c.tone===2?2:1}">${fein(c.title)}</span>${c.sub?`<small>${fein(c.sub)}</small>`:''}</h4>`,c.uses.map(u=>`<div class="z" role="button" tabindex="0"${ton(T.es(u.x))}><span class="was">${fein(u.t)}</span><span style="font-weight:700">${fein(u.x)}</span></div>`))));
+  else if(b.type==='conj')b.verbs.forEach((v,i)=>A.push({...tabelle('minmax(0,1fr) minmax(0,1.100fr)','',v.forms.map((f,j)=>`<div class="tz" role="button"${ton(v.forms.map(T.nackt).join(', '))}><span>${(b.pron||['yo','tú','él, ella, usted','nosotros, -as','vosotros, -as','ellos, ustedes'])[j]||''}</span><span class="s" lang="es">${f}</span></div>`),(i?'':h)+`<h4 lang="es">${v.inf}<small lang="de">${v.de}</small></h4>`)}));
+  else if(b.type==='story'){A.push(liste(h+`<h4>${fein(b.title)}</h4>`,b.es.split('<br>').map(t=>`<button type="button" class="z"${ton(T.nackt(t))} style="font-weight:700" lang="es">${fein(t)}</button>`)));A.push(text(b.de,'kasten bl','Auf Deutsch'));if(b.note)A.push(text(b.note,'kasten kgr'))}
+  else if(b.type==='signal'&&b.rows.some(r=>T.nackt(r[0]).length>8))mit(liste('',b.rows.map(r=>`<button type="button" class="z"${ton(T.nackt(r[1]))}><span class="was">${fein(r[0])}</span><span lang="es">${fein(r[1])}</span></button>`)));
+  else if(b.type==='signal')mit(tabelle('minmax(0,.55fr) minmax(0,1.500fr)','',b.rows.map(r=>zeile(T.nackt(r[1]),`<span>${fein(r[0])}</span><span class="s" lang="es">${fein(r[1])}</span>`))));
+  else if(b.type==='novela')mit({teile:[`<div class="kasten bl"><i>Aus „${esc(b.source)}“</i><button type="button" class="z" lang="es"${ton(T.nackt(b.quote))}>${fein(b.quote)}</button><div>${fein(b.note)}</div></div>`],huelle:x=>x.join('')});
+  else if(b.type==='question')mit(liste('',b.items.map(q=>`<div class="z"><span>${fein(q.q)}</span><small>${fein(q.small)}</small><span class="c${q.tone}">${fein(q.tag)}</span></div>`)));
+  else if(b.type==='table'){const n=z.t=(z.t||0)+1;tab(s.id+'ab'[n-1],b,h).forEach(x=>A.push(x))}}
+ return A}
+/* Seiten füllen: messen, was wirklich passt */
+let cache={};addEventListener('resize',()=>{cache={}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{cache={}});
+function seiten(s,mess){if(cache[s.id])return cache[s.id];const passt=h=>{mess.innerHTML=h+'<span class="nr">1</span>';const e=mess.lastChild;mess.style.justifyContent='flex-start';const u=[...mess.children].filter(c=>c!==e).reduce((m,c)=>Math.max(m,c.offsetTop+c.offsetHeight),0);return u<=mess.clientHeight-24};
+ const P=[];let akt='',n=0;const zu=()=>{if(akt)P.push(akt);akt='';n=0};
+ for(const b of bausteine(s)){const ganz=(b.kopf||'')+b.huelle(b.teile);if(n<2&&akt&&passt(akt+ganz)){akt+=ganz;n++;continue}if(akt)zu();if(passt(ganz)){akt=ganz;n=1;continue}
+  let r=b.teile.slice(),erst=true;while(r.length){const k=erst?b.kopf||'':(b.kopf||'').replace(/<small>.*?<\/small>/,'');let i=r.length;while(i>1&&!passt(k+b.huelle(r.slice(0,i))))i--;
+   /* nicht ein einzelnes Teil allein übrig lassen */ const lg=x=>x.join('').replace(/<[^>]+>/g,'').length;while(i<r.length&&i>1&&lg(r.slice(i))<.45*lg(r.slice(0,i)))i--;const h=k+b.huelle(r.slice(0,i));P.push(i===1&&!passt(h)?'<!--eng-->'+h:h);r=r.slice(i);erst=false}}
+ zu();mess.style.justifyContent='';return cache[s.id]=P}
+/* ═══ THEMA ═══ */
+function thema(id,p=0){const i=ALLE.findIndex(s=>s.id===id),s=ALLE[i];if(!s)return inhalt();seite(esc(s.t));const g=el('div','gb'),se=el('div','seite'),r=el('div','reiter'+(s.c.s.length>6?' viele':''));g.append(se,r);mitte.append(g);
+ s.c.s.forEach(x=>{const b=el('button',x===ALLE[i]||x.id===id?'jetzt':'',x.k);b.lang='es';b.setAttribute('aria-label',x.t);b.onclick=()=>thema(x.id);r.append(b)});
+ /* Knöpfe zuerst: Erst dann stimmt die Höhe zum Messen */ unten('Umblättern',()=>{},'Inhalt',()=>{});pfeile();const P=seiten(s,se),n=P.length;if(p==='ende')p=n+s.q.length-1;if(p==='u')p=n;if(p>=n+s.q.length)p=0;if(p>=n)return frage(s,i,p-n,n);
+ se.className='seite'+(P[p].startsWith('<!--eng-->')?' enge':'');se.innerHTML=P[p]+`<span class="nr">${p+1} / ${n}</span>`;merke(id,p);
+ const vor=()=>thema(id,p+1),zu=p?()=>thema(id,p-1):i?()=>thema(ALLE[i-1].id,'ende'):null;unten(p<n-1?'Umblättern':'Ausprobieren',()=>{weg='v';vor()},'Inhalt',()=>inhalt());pfeile(zu,vor)}
+let gefragt=false;
+function frage(s,i,q,n){const[f,O,ri]=s.q[q],id=s.id;seite('','frage',gefragt);gefragt=true;merke(id,n+q);const g=el('div','fr',`<div class="oben"><span>${fein(f).replace(/_{2,}/,'<em>…</em>')}</span></div>`),o=el('div','opt');let R;O.forEach((x,j)=>{const b=el('button','wahl',fein(x));if(j===ri)R=b;b.onclick=()=>{if(o.querySelector('.ja'))return;if(j!==ri){b.classList.remove('nein');void b.offsetWidth;b.classList.add('nein');return}b.classList.remove('licht');b.classList.add('ja');const l=g.querySelector('em');if(l)l.innerHTML=fein(x);const k=foot.firstChild;k.className='gross';k.textContent=q<s.q.length-1?'Weiter':i<ALLE.length-1?'Nächstes Thema':'Zum Inhalt';k.onclick=()=>{weg='v';vor()}};o.append(b)});g.append(o);mitte.append(g);
+ const vor=()=>q<s.q.length-1?thema(id,n+q+1):i<ALLE.length-1?thema(ALLE[i+1].id):inhalt();unten('Hilf mir',()=>{R.classList.remove('licht');void R.offsetWidth;R.classList.add('licht')},'Inhalt',()=>inhalt(),'gross hilfe');pfeile(()=>thema(id,n+q-1),vor)}
+/* ═══ FRAG MICH: sucht nur nach festen Regeln ═══ */
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/<[^>]+>/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const FUELL=new Set('was ist der die das und oder heisst bedeutet wann wie wo ich man sage sagt benutze nehme brauche ein eine im in den dem zu fur mit von bei nicht unterschied zwischen warum'.split(' '));
+function finde(q){const W=norm(q).split(' ').filter(w=>w&&!FUELL.has(w)),V=W.length?W:norm(q).split(' ').filter(Boolean);if(!V.length)return[];return ALLE.map(s=>{const a=norm(s.t+' '+s.k+' '+s.c.t),b=norm(s.i),c=norm(s.hes+' '+JSON.stringify(s.b));let p=0;for(const w of V){const im=(t,g)=>t.split(' ').includes(w)?g:w.length>3&&t.split(' ').some(x=>x.startsWith(w)||x.length>4&&w.startsWith(x))?g*.7:0;const k=norm(s.k).split(' ').includes(w)?4:0,x=Math.max(im(a,10)+k,im(b,8)+k,im(c,2));if(!x)return[0,s];p+=x}return[p,s]}).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]).filter((x,i,A)=>x[0]>=.45*A[0][0]).slice(0,4).map(x=>x[1])}
+function suchen(){seite('','such');const g=el('div','suche'),f=el('input'),t=el('div','treffer');f.type='search';f.placeholder='zum Beispiel: ser';f.autocomplete='off';f.setAttribute('aria-label','Thema suchen');const zeig=()=>{const q=f.value.trim(),A=finde(q);t.replaceChildren();if(!q)['ser oder estar','por oder para','Vergangenheit'].forEach(x=>{const b=el('button','',x);b.onclick=()=>{f.value=x;zeig()};t.append(b)});else if(!A.length)t.append(el('p','','Dazu finde ich hier nichts. Versuch es mit einem anderen Wort.'));else A.forEach(s=>{const b=el('button','',`${esc(s.t)}<small>${esc(s.c.t)}</small>`);b.onclick=()=>{f.blur();thema(s.id)};t.append(b)})};f.oninput=zeig;f.onkeydown=e=>{if(e.key==='Enter')f.blur()};g.append(f,t);mitte.append(g);zeig();unten('Zurück',()=>M.id?thema(M.id,M.p):inhalt(),'Inhalt',()=>inhalt())}
+const ausHash=()=>{const m=location.hash.match(/^#(\d+)-(\d+)(-u)?$/);if(m){thema(m[1]+'.'+m[2],m[3]?'u':0);return true}};
+addEventListener('hashchange',ausHash);const los=()=>ausHash()||inhalt();document.fonts&&document.fonts.ready?Promise.race([document.fonts.load('800 18px Nunito').catch(()=>{}),new Promise(r=>setTimeout(r,1200))]).then(los):los();
+window.__gb={ALLE,thema,finde,seiten:()=>cache};
+})();
+</script>
+<script src="/feedback-spikiu.js" defer></script>
+</body>
+</html>

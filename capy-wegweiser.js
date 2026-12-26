@@ -120,7 +120,7 @@ const gehZu=url=>{schliess();location.href='/'+url};
 const PLAN='spk_capy_plan';
 function raum(rr,lage){const [k,...rest]=rr;try{rest.length?sessionStorage.setItem(PLAN,JSON.stringify({r:rest,ts:Date.now()})):sessionStorage.removeItem(PLAN)}catch(e){}gehZu(Z[k][5]+(lage?'?thema='+encodeURIComponent(lage):''))}
 function plan(){try{const p=JSON.parse(sessionStorage.getItem(PLAN)||'null');return p&&Date.now()-p.ts<108e5&&p.r.every(k=>Z[k])?p.r:null}catch(e){return null}}
-function gram(id,ueb){if(window.spikiuGramGeh){schliess();window.spikiuGramGeh(id,!!ueb)}else gehZu('buch/Gramatica-Karten.html#s-'+id.replace('.','-')+(ueb?'-u':''))}
+function gram(id,ueb){if(window.spikiuGramGeh){schliess();window.spikiuGramGeh(id,!!ueb)}else if(KURS)gehZu('grammatikbuch.html#'+id.replace('.','-')+(ueb?'-u':''));else gehZu('buch/Gramatica-Karten.html#s-'+id.replace('.','-')+(ueb?'-u':''))}
 /* Zuletzt gewesen: liest nur, was die Räume selbst merken (sitzung.js) */
 function zuletzt(){const M={learnroman:'roman',regional:'regio',gefuehrt:'gef',gym:'karten','gramatica-karten':'gram',taller:'lese',schreibwerkstatt:'schreib'};let b=null;
  for(const r in M)try{const z=JSON.parse(localStorage.getItem('spikiu_sitzung:'+r)||'null');if(z&&z.ts>Date.now()-12096e5&&(!b||z.ts>b.ts))b={k:M[r],ts:z.ts}}catch(e){}return b&&b.k}

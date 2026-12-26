@@ -42,6 +42,15 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (51) · ⭐ DAS GROSSE GRAMMATIKBUCH HAT DIE FORM DES KURSES (**Leo, 26.12., 15:48: „das Design, die Farbe, der Stil ist total anders … wie wenn es zu einem anderen Portal gehören würde … es muss einheitlich alles sein in diesem neuen Kurskonzept“**) · auf dev: /grammatikbuch.html
+- **REGEL:** Alles, was man aus dem Kurs erreicht, hat dieselbe Form. Kein Link vom Kurs in altes Design.
+- **Neu gebaut, Texte unverändert:** 13 Kapitel, 52 Themen, Quelle bleibt `buch/content/kap-*.json`. `node scripts/grammatikbuch-bauen.js` erzeugt `grammatikbuch-daten.js`. Rechts Reiter mit kurzen spanischen Wörtern, je Seite ein Gedanke, danach drei Fragen je Thema (156). Pfeile, Wischen, rotes Lesezeichen („Weiterlesen“), „Frag mich“ = Themensuche nach festen Regeln.
+- **Ton:** Jede spanische Zeile ist antippbar (Beispiele, Tabellen, Konjugationen): rund 470 Aufnahmen in `audio/gram/`, Regeln in `grammatikbuch-ton.js`, fehlende listet `scripts/grammatikbuch-bauen.js --ton`.
+- **Weggelassen:** die alten Szenenbilder (anderer Zeichenstil) und die 258 Übungen (`cuaderno`). Vorschlag Claude: Die Übungen werden der Inhalt des **Übungshefts** im Regal. Nicht entschieden.
+- **Regal (Leo, 15:46: „zu massiv, zu dick, die Imitation von Brettern“):** jetzt weiße Kacheln wie „Frei üben“, kleine Bücher, viel Zwischenraum. „Wortschatzheft“ heißt auf der Kachel „Mein Wortschatz“ (passt sonst nicht).
+- Spikiu im Kurs öffnet bei „Trotzdem zeigen“ das neue Buch. Die alte App nutzt weiter `buch/Gramatica-Karten.html`, unverändert.
+- **OFFEN:** Frei üben und Regal in den echten Kurs einbauen · Piñata, Luftballons, Wortkette, Memory: bleiben?
+
 Stand: 26.12.2026 (50) · ⭐ „LEKTION“ STATT „STUNDE“ + BLÄTTERN MIT PFEILEN UND WISCHEN (**Leo, 26.12., 13:14**) · auf dev, /kurs.html und /prototyp-freistunde.html
 - **Name:** Im Kurs heißt es überall **Lektion** (Leo: „Stunde“ klingt nach 60 Minuten Arbeit). Bilder, Texte und zwei Aufnahmen (`ende`, `toc`) angepasst. Im Code heißen die Daten weiter `stunden`.
 - **Blättern (Leo: „links und rechts ein Pfeil … eine Art Wischmöglichkeit“):** auf jeder Übungsseite links und rechts neben „Übersicht“ ein Pfeil, dazu Wischen. **Vor** = „Das kann ich schon“: Die Seite gilt als erledigt, das Lesezeichen geht mit. **Zurück** ändert nichts. In einer Kachel blättert man nur in diesem Bereich. Wischen am Bildschirmrand bleibt dem Handy (Zurück-Geste).
