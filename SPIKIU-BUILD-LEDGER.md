@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (58) · ENTSCHIEDEN: GRAMMATIKBUCH MIT WEISSEN SEITEN; ALLE UMRANDETEN AUGEN WEISS (**Leo, 26.12., 21:46–21:49: „Alle Augen weiß, systematisch“ · „weißer Hintergrund ist definitiv die beste Lösung“ · „Grammatik Buch Weiss - entschieden“**)
+- **Weiß ist die einzige gültige Fassung** (Voreinstellung in `build.py`). Creme und Grün werden nicht mehr weitergeführt.
+- **Augenregel:** Jedes offene Auge mit Umriss und Pupille ist weiß. Punktaugen, geschlossene Augen und Augen ohne gezeichnete Pupille bleiben hautfarben, damit die Zeichnung unverändert bleibt.
+- Stirn, Haaransatz und einzelne Kleidungsstücke nachgebessert, u. a. 5.2, 5.5, 6.1, 7.1, 8.3, 9.1. Alle Köpfe der 53 Bilder vergrößert durchgesehen.
+- Korrekturen in `buch/tools/kolorieren/tupfer4.txt` (Farbe `auge` = weiß ohne Schatten).
+
 Stand: 26.12.2026 (57) · CARTOONS PROFESSIONELL KOLORIERT STATT BUNTSTIFT, GRAMMATIKBUCH IN DREI SEITENFARBEN (**Leo, 26.12., 21:26: „Nicht wie crayon, besser professionell coloriert … erstelle 3 Versionen … Mir kommt es zu beladen das cremige überall“**)
 - **Buntstift ist verworfen.** Alle 53 Cartoons neu: glatte Farben bis an die Linie, weicher Schatten; Originale in `buch/bilder/` unberührt.
 - **Drei Fassungen des Grammatikbuch-PDF:** weiß, creme (#fffaf0), leichtes Grün (#eef7f1): `python3 buch/tools/build.py --edition digital --book G --papier weiss|creme|gruen`. **Welche bleibt, entscheidet Leo;** Creme überall ist ihm zu beladen. Druck-PDF: weiß.

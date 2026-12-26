@@ -38,7 +38,7 @@ def flaechen(g,saat):
     for f,p in saat:
         if f=='L': cv2.polylines(g,[np.array([(int(x*w/100),int(y*h/100)) for x,y in p])],False,0,5)
     hand=[(f[1:],p) for f,p in saat if f[0]=='+'];voll=[(f[1:],p[0]) for f,p in saat if f[0]=='!'];saat=[t for t in saat if t[0]!='L' and t[0][0] not in '!+']+[('W',[(50,1)])];q=cv2.resize(g,(w//2,h//2),interpolation=cv2.INTER_AREA);H,W=q.shape
-    namen=['P','W']+[x for x in dict.fromkeys('boden' if f=='boden' else f.split('*')[0] for f,_ in saat+voll+hand) if x not in('W','P','boden')]
+    namen=['P','W','auge']+[x for x in dict.fromkeys('boden' if f=='boden' else f.split('*')[0] for f,_ in saat+voll+hand) if x not in('W','P','boden','auge')]
     nr=lambda f:0 if f in('P','boden') else namen.index(f.split('*')[0]);l=np.zeros((H,W),np.int32);sd=np.full((h,w),-1,np.int32)
     ex=[]                                       # ausdrücklich Papier
     for f,p in saat:
@@ -94,7 +94,14 @@ def flaechen(g,saat):
     for i in np.unique(cc[fest==2]): rand[i]=True
     for x,y in ex: rand[cc[max(0,y-3):y+4,max(0,x-3):x+4].max()]=True
     rand[0]=False;p=rand[cc];l=np.where(p,1,np.where(cc>0,2,0)).astype(np.int32);l=np.where((F!=1),3,l)
-    l=geo(np.ones((h,w))+50*ink,np.ones((h,w))+50*ink,l,[0]*4);return np.where((F==1)&(l==1),0,F),namen
+    l=geo(np.ones((h,w))+50*ink,np.ones((h,w))+50*ink,l,[0]*4);F=np.where((F==1)&(l==1),0,F)
+    n,cc,st,_=cv2.connectedComponentsWithStats((F==1).astype(np.uint8),connectivity=4);ha=[i for i,x in enumerate(namen) if x in('haut','fell','brand')]
+    for i in range(1,n):                        # kleine weiße Flächen mitten im Gesicht (Augen, Zähne) werfen keinen Schatten
+        x,y,b,hh,A=st[i]
+        if A>.012*h*w: continue
+        s=np.s_[max(0,y-9):y+hh+9,max(0,x-9):x+b+9];m=cc[s]==i;ri=(cv2.dilate(m.astype(np.uint8),np.ones((13,13),np.uint8))>0)&~m
+        if np.isin(F[s][ri],ha).mean()>.7: F[s][m]=2
+    return F,namen
 def mal(n,saat):
     """-> Farbbild (RGB 0..1, Papier weiß) und Papiermaske"""
     g=cv2.imread(B+n+'.png',0);h,w=g.shape;N,namen=flaechen(g,saat);ink=1-g.astype(np.float32)/255
@@ -103,13 +110,15 @@ def mal(n,saat):
     for i,x in enumerate(namen):
         m=(N==i).astype(np.uint8)*255;a=cv2.GaussianBlur(m,(0,0),.8)
         if i==0: Pm=a.astype(np.float32)/255;continue
-        f=np.array((255,255,255) if x=='W' else F[x],np.float32)/255;a_=a[...,None].astype(np.float32)/255;P+=a_*(f-1)
+        f=np.array((255,255,255) if x in('W','auge') else F[x],np.float32)/255;a_=a[...,None].astype(np.float32)/255;P+=a_*(f-1)
+        if x=='auge': continue
+        if x in('haut','fell','brand') and (N==2).any(): m=np.where(N==2,255,m).astype(np.uint8)   # Auge gehört beim Schatten zum Gesicht
         b=cv2.GaussianBlur(m,(0,0),e*.75);M=np.float32([[1,0,-e],[0,1,-e*1.1]]);s1=255-cv2.warpAffine(b,M,(w,h),borderMode=cv2.BORDER_REPLICATE);M=np.float32([[1,0,e],[0,1,e*1.1]]);s2=255-cv2.warpAffine(b,M,(w,h),borderMode=cv2.BORDER_REPLICATE)
         z=a.astype(np.float32)/255;S+=z*s1/255*(.5 if x=='W' else 1);Hl+=z*s2/255*(0 if x=='W' else 1)
     sch=np.array((.66,.62,.74),np.float32);S=np.clip(S*1.15,0,1)[...,None]*.62;P=P*(1-S*(1-sch));P=P+(1-P)*(np.clip(Hl,0,1)[...,None]*.20)
     # Linien: Umrisse tiefdunkel, feine Schraffur im dunklen Ton der Farbe
     t=np.clip((ink-.06)/.88,0,1);dick=cv2.dilate(cv2.morphologyEx((ink>.5).astype(np.uint8),cv2.MORPH_OPEN,k5),k5);dick=cv2.GaussianBlur(dick.astype(np.float32),(0,0),1.2)[...,None]
-    tief=np.array((22,20,38),np.float32)/255;ton=tief*.45+P*P*.42;ton=np.where(N[...,None]<2,tief+.12,ton);li=tief*dick+ton*(1-dick);t=t[...,None]
+    tief=np.array((22,20,38),np.float32)/255;ton=tief*.45+P*P*.42;ton=np.where(N[...,None]<3,tief+.12,ton);li=tief*dick+ton*(1-dick);t=t[...,None]
     return np.clip(P*(1-t)+li*t,0,1),Pm
 def auf(b,Pm,papier): 
     q=np.array(papier,np.float32)/255;return ((b*(1-Pm[...,None]*(1-q)))*255+.5).astype(np.uint8)
