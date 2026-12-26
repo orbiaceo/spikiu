@@ -544,11 +544,11 @@ def web_bilder(html_text):
     return re.sub(r'src=(\\?)"bilder/(\d\d-\d\d)\.png', neu, html_text)
 
 def farb_bilder(html_text, papier):
-    """PDF-Ausgaben mit Buntstift (Leo, 26.12.2026): farbe/<papier>/NN-NN.jpg statt der Schwarz-Weiß-PNGs.
-    Fehlt der Ordner, malt tools/buntstift/malen.py ihn. Online-Buch und Karten bleiben schwarz-weiß."""
+    """PDF-Ausgaben mit kolorierten Cartoons (Leo, 26.12.2026): farbe/<papier>/NN-NN.jpg statt der Schwarz-Weiß-PNGs.
+    Fehlt der Ordner, malt tools/kolorieren/malen.py ihn. Online-Buch und Karten bleiben schwarz-weiß."""
     if not os.path.exists(os.path.join(ROOT, 'farbe', papier)):
         import subprocess
-        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'buntstift', 'malen.py')], check=True)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'kolorieren', 'malen.py')], check=True)
     return re.sub(r'src="bilder/(\d\d-\d\d)\.png', lambda m: f'src="farbe/{papier}/{m.group(1)}.jpg'
                   if os.path.exists(os.path.join(ROOT, 'farbe', papier, m.group(1) + '.jpg')) else m.group(0), html_text)
 
@@ -850,6 +850,7 @@ def main():
     ap.add_argument('--book', default='GC', help='G, C oder GC')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--png', action='store_true')
+    ap.add_argument('--papier', default='weiss', choices=['weiss', 'creme', 'gruen'], help='Seitenfarbe der Digital-Ausgabe')
     ap.add_argument('--validate', action='store_true')
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -890,8 +891,11 @@ def main():
                     rp, nk, nu = build_reel(chapters)
                     print(f'karten: {rp} ({nk} Theorie-, {nu} Übungskarten)')
             else:
-                h = farb_bilder(build_book(book, chapters, tests, ed, ctx), 'creme' if ed == 'digital' else 'weiss')
-                suffix = '' if not only else '-kap' + '-'.join(map(str, only))
+                h = farb_bilder(build_book(book, chapters, tests, ed, ctx), a.papier if ed == 'digital' else 'weiss')
+                if ed == 'digital':
+                    farbe = {'weiss': '#ffffff', 'creme': '#fffaf0', 'gruen': '#eef7f1'}[a.papier]
+                    h = h.replace('</head>', f'<style>.ed-digital{{--paper:{farbe};--minz:{farbe}}}</style></head>', 1)
+                suffix = ('-' + a.papier if ed == 'digital' else '') + ('' if not only else '-kap' + '-'.join(map(str, only)))
                 htmlp = os.path.join(od, name + suffix + '.html')
                 open(htmlp, 'w', encoding='utf-8').write(h)
                 pdfp = os.path.join(od, name + suffix + '.pdf')

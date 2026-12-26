@@ -458,5 +458,4 @@ table.tb tr.hl td{background:var(--sun-l)}
 .page.bildseite .pbody{gap:2.5mm}
 .page.vakat .runhead{border-bottom-color:transparent}
 
-/* Digital-PDF: Cremepapier wie im Kurs, dazu die Buntstift-Cartoons (Leo, 26.12.2026). Online-Buch und Karten bleiben Minz. */
-.ed-digital{--paper:#fffaf0;--minz:#fffaf0}
+/* Seitenfarbe der Digital-PDFs (weiss, creme, gruen) setzt build.py --papier. */

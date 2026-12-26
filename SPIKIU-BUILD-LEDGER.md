@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (57) · CARTOONS PROFESSIONELL KOLORIERT STATT BUNTSTIFT, GRAMMATIKBUCH IN DREI SEITENFARBEN (**Leo, 26.12., 21:26: „Nicht wie crayon, besser professionell coloriert … erstelle 3 Versionen … Mir kommt es zu beladen das cremige überall“**)
+- **Buntstift ist verworfen.** Alle 53 Cartoons neu: glatte Farben bis an die Linie, weicher Schatten; Originale in `buch/bilder/` unberührt.
+- **Drei Fassungen des Grammatikbuch-PDF:** weiß, creme (#fffaf0), leichtes Grün (#eef7f1): `python3 buch/tools/build.py --edition digital --book G --papier weiss|creme|gruen`. **Welche bleibt, entscheidet Leo;** Creme überall ist ihm zu beladen. Druck-PDF: weiß.
+- **„Mein Spanischbuch“:** weißes Papier, dieselben kolorierten Cartoons, alle zehn PDFs neu.
+- **Werkzeug:** `buch/tools/kolorieren/malen.py` (vorher `buntstift/`), Korrekturen je Bild in `tupfer3.txt`.
+
 Stand: 26.12.2026 (56) · ALLE 53 CARTOONS MIT BUNTSTIFT AUSGEMALT, GRAMMATIKBUCH-PDF AUF CREMEPAPIER (**Leo, 26.12., 18:09: „finde ich am besten E (Creme und Buntstift) und B … jedes Bild … je nach Thematik die passende Farben“**)
 - **Grammatikbuch-PDF (digital):** Cremepapier #fffaf0 wie im Kurs, farbige Cartoons; 140 Seiten, kein Überlauf, rund 23 MB. **Druck-PDF:** weißes Papier, ebenfalls farbig.
 - **„Mein Spanischbuch“:** dieselben farbigen Cartoons, alle zehn PDFs neu.

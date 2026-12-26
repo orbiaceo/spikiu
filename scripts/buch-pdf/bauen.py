@@ -8,8 +8,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 W=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));H=os.path.dirname(os.path.abspath(__file__))
 B=os.path.join(H,'bild');os.makedirs(B,exist_ok=True)   # JPEG statt PNG: sonst 60 MB (Ordner steht in .gitignore)
-if not os.path.exists(W+'/buch/farbe/weiss'): subprocess.run([sys.executable,W+'/buch/tools/buntstift/malen.py'],check=True)
-for f in glob.glob(W+'/buch/farbe/weiss/*.jpg'):   # Buntstift-Fassung (Leo, 26.12.2026)
+if not os.path.exists(W+'/buch/farbe/weiss'): subprocess.run([sys.executable,W+'/buch/tools/kolorieren/malen.py'],check=True)
+for f in glob.glob(W+'/buch/farbe/weiss/*.jpg'):   # kolorierte Fassung (Leo, 26.12.2026)
     z=os.path.join(B,os.path.basename(f))
     if not os.path.exists(z) or os.path.getmtime(z)<os.path.getmtime(f): Image.open(f).save(z,quality=80)
 class Q(http.server.SimpleHTTPRequestHandler):
