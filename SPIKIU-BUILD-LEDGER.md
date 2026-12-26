@@ -42,6 +42,17 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 26.12.2026 (49) · ⭐ NEBEN DEM KURS NUR NOCH ZWEI ORTE: „FREISTUNDE“ UND „MEIN REGAL“ (**Leo, 26.12., 12:32, sieben Punkte + 7 Screenshots der alten Räume**) · Prototyp auf dev: /prototyp-freistunde.html · Kurs und alte App unberührt
+- **Leos Vorgaben:** EIN freier Raum zum Aussteigen aus dem Kurs statt vieler Räume („Freestyle-Gym“, Name noch gesucht) · alles in der neuen Optik des Kurses · „Dummies-Niveau … Es muss alles wie Butter sich essen lassen“.
+- **1 · Spikius Garten + Akrostichon: KALT GELEGT, nicht gelöscht.** Eintippen, Suchmaske und Scrollen sind am Handy eine Geduldsprobe. Richtung: 90 % weniger Arbeit, *palabras/letras emergentes* zum Antippen statt Tippen. Später eigene Prototypen.
+- **2 · Spielen:** Feines Ohr, Der Korb, Der Schlag kommen in die Spielecke. Piñata, Luftballons, Wortkette, Memory waren im Screenshot nicht durchgestrichen; im Prototyp stehen sie mit in der Spielecke. **Offen: Leo bestätigt das** (er schrieb auch „nur diese drei“).
+- **3 · Wörter:** Regionalismen + Wendungen.
+- **4 · Regal mit Heften:** Mein Wortschatz bleibt (Wort im Roman antippen → landet im Heft) als Wortschatzheft. **IDEE notiert: Übungsheft** im alten Stil (Lücken, Konjugationen); alles, was wie ein Heft aussieht, gehört ins Regal.
+- **5 + 6 · „Gespräche“ und „Lesen“ sind keine Kacheln mehr.** Leos Idee: Lesezeichen direkt im Buch bzw. in der Übung, „Du warst hier“.
+- **7 · „Mein Heft“ → EIN WACHSENDES BUCH:** jede fertige Stunde kommt als Kapitel dazu; drucken, später Buch auf Bestellung. Auch für Kunden, die nur 3 Monate A1 für eine Reise machen und dann kündigen.
+- **Vorschlag Claude im Prototyp (nicht entschieden):** Name „Freistunde“ (passt zu Stunde 1 bis 10) · zwei Ecken Spielen / Wörter, gelber Knopf „Überrasch mich“ · Regal: Mein Buch, Mein Roman, Wortschatzheft, Übungsheft (blass) · Buch wird mit jeder Stunde dicker, Reiter 1–10, Seiten Wörter/Gespräch/Grammatik/Lesen, Druck als A5 (alle zehn Stunden = 31 Seiten) · Roman geht am Lesezeichen auf und liest von dort weiter · rotes Band = überall „hier warst du“.
+- **Spielbar im Prototyp:** Memory, Feines Ohr, Der Korb, Der Schlag, Wendungen (3), Regional (3, ohne Ton: dort nur echte Sprecher), Memory mit den eigenen Wörtern. Roman = echte Sätze aus „El año de Lukas“, Station 2 (dasselbe Thema wie Stunde 1). Ton: `audio/kurs/frei/`. Speichert nur unter `spikiu_proto_frei`.
+
 Stand: 26.12.2026 (48) · ⭐ REGEL: JEDE LERNKARTE IM KURS HAT EIN BILD (**Leo, 26.12., 11:48: „dass einige Karten keine Bilder haben … Warum hast du das nicht gemacht?“**) · auf dev, /kurs.html
 - **Lernkarten:** auch Wendungen und abstrakte Wörter bekommen eine Zeichnung (40 neue in allen zehn Stunden, `kurs-bilder-stunden.js`; Café: `bitte`, `danke`, `moechte`, `kostet`).
 - **Kalender (Leos Idee):** heute ist immer der 26., fett und gelb. Der Termin liegt bei *hoy* auf dem 26., bei *mañana* auf dem 27. Ebenso *desde ayer*: vom 25. bis heute.
