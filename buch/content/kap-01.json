@@ -900,17 +900,17 @@
      "bubbles": [
       {
        "x": 2,
-       "y": 6,
-       "w": 38,
+       "y": 22,
+       "w": 42,
        "tail": "bc",
        "text": "Un bocadillo<br>de «yamón»,<br>por favor."
       },
       {
-       "x": 67,
-       "y": 5,
-       "w": 30,
-       "tail": "bl",
-       "text": "¿De… qué?"
+       "x": 42,
+       "y": 57.5,
+       "w": 21,
+       "tail": "r",
+       "text": "¿De…<br>qué?"
       }
      ],
      "gloss": "<es>jamón</es> Schinken – das j wie ch in „Bach“"

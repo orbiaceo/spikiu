@@ -42,6 +42,11 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 27.12.2026 (59) · BILD 1.4 ERSETZT: TOURIST UND SCHINKEN MIT JO-JO (**Leo, 27.12., 01:03: „sustituir la imagen de el turista y el jamón … en el libro de gramática y en todas partes … las actuales, el turista del jamón y el de la cerveza … son idénticas“**)
+- Neues Original von Leo in `buch/bilder/01-04.png`; alle Ausgaben: Grammatikbuch-PDF (koloriert, weiße Seiten), Online-Buch, Karten der alten App. „Mein Spanischbuch“ benutzt das Bild nicht.
+- Texte gleich, Blasen neu gesetzt. Witz jetzt: «yamón» → Kellner denkt an ein Jo-Jo. Tourist hat hier blaues Hemd und roten Rucksack, damit er sich auch farblich von 1.3 unterscheidet.
+- **Vorsicht:** `build.py` überschreibt `buch/Gramatica-Karten.html` ohne den Capy-Wegweiser (24.12.). Nach jedem vollen Bau die Karten zurückholen und nur die Änderung von Hand einsetzen, bis der Wegweiser in `build.py` steht.
+
 Stand: 26.12.2026 (58) · ENTSCHIEDEN: GRAMMATIKBUCH MIT WEISSEN SEITEN; ALLE UMRANDETEN AUGEN WEISS (**Leo, 26.12., 21:46–21:49: „Alle Augen weiß, systematisch“ · „weißer Hintergrund ist definitiv die beste Lösung“ · „Grammatik Buch Weiss - entschieden“**)
 - **Weiß ist die einzige gültige Fassung** (Voreinstellung in `build.py`). Creme und Grün werden nicht mehr weitergeführt.
 - **Augenregel:** Jedes offene Auge mit Umriss und Pupille ist weiß. Punktaugen, geschlossene Augen und Augen ohne gezeichnete Pupille bleiben hautfarben, damit die Zeichnung unverändert bleibt.
