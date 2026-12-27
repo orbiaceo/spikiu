@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 27.12.2026 (60) · ALLE 53 CARTOONS „PENIBEL GENAU“ NACHKOLORIERT (**Leo, 27.12., 11:06: „schau dir jedes Bild an und versuch mal so genau, penibel genau, wie du dieses Jamón-Bild gemacht hast“**)
+- **Maßstab ist Bild 1.4.** Regel: Eine Farbe endet an der Tuschelinie. Haare haben eine Farbe, Haut ist Haut, Kleidung ist Kleidung.
+- Jedes Bild vergrößert durchgesehen und von Hand umrissen (`buch/tools/kolorieren/tupfer6.txt`); Leos Beispiele 1.2, 1.3, 2.5, 3.1, 3.2, 3.4 behoben.
+- **Neu: `pruefen.py`** findet Farbkanten ohne Linie dazwischen. `malen.py` bereinigt kleine Reste selbst (`~` = Rand legt sich an die Linie, `K` = hier nichts bereinigen). Bei neuen Bildern immer beides laufen lassen und ansehen.
+- Neu gebaut: Grammatikbuch (weiß, Bildschirm und Druck) und „Mein Spanischbuch“ 01–10. Zeichnungen und Texte unverändert.
+
 Stand: 27.12.2026 (59) · BILD 1.4 ERSETZT: TOURIST UND SCHINKEN MIT JO-JO (**Leo, 27.12., 01:03: „sustituir la imagen de el turista y el jamón … en el libro de gramática y en todas partes … las actuales, el turista del jamón y el de la cerveza … son idénticas“**)
 - Neues Original von Leo in `buch/bilder/01-04.png`; alle Ausgaben: Grammatikbuch-PDF (koloriert, weiße Seiten), Online-Buch, Karten der alten App. „Mein Spanischbuch“ benutzt das Bild nicht.
 - Texte gleich, Blasen neu gesetzt. Witz jetzt: «yamón» → Kellner denkt an ein Jo-Jo. Tourist hat hier blaues Hemd und roten Rucksack, damit er sich auch farblich von 1.3 unterscheidet.

@@ -2,7 +2,7 @@
    python3 buch/tools/kolorieren/malen.py [NN-NN …]     braucht gcc, opencv-python, numpy
    Originale in buch/bilder/ bleiben unberührt. Ergebnis (nicht im Repo): buch/farbe/{weiss,creme,gruen}/
    tupfer*.txt, Angaben in Prozent des Bildes:  FARBE x,y | x,y  Tupfer, läuft bis zur Linie · W weißes Ding · P Papier
-   !FARBE x,y  ganze umrandete Fläche · +FARBE x,y x,y …  von Hand umrissen · L x,y x,y  unsichtbare Linie · X x,y  Tupfer weg · D FARBE  Farbe weg"""
+   !FARBE x,y  ganze umrandete Fläche · +FARBE x,y x,y …  von Hand umrissen · ~FARBE x,y x,y …  ebenso, Rand legt sich an die Linie · L x,y x,y  unsichtbare Linie · X x,y  Tupfer weg · D FARBE  Farbe weg"""
 import cv2,numpy as np,ctypes,sys,os,re,glob,subprocess,tempfile
 from farben import F
 H0=os.path.dirname(os.path.abspath(__file__));BU=os.path.dirname(os.path.dirname(H0));B=BU+'/bilder/';ZIEL=BU+'/farbe/'
@@ -31,14 +31,42 @@ def geo(cost,c2,l,schnell):
 def kosten(g):
     ink=1-g.astype(np.float32)/255;d=cv2.distanceTransform((ink<.55).astype(np.uint8),cv2.DIST_L2,5)
     c=1+500*np.clip(ink-.3,0,1)**1.5+14*np.exp(-d/3.0);return ink,c,np.where(d>9,c*.25,c)
+def reste(F,ink,namen,gewollt,halt):
+    """Kleine Farbreste ohne eigene Tuschelinie bekommen die Farbe der Fläche, in der sie liegen (Augen, Zähne, Manschetten bleiben)."""
+    h,w=F.shape;zu=cv2.dilate((ink>.3).astype(np.uint8),np.ones((5,5),np.uint8))>0;F=F.copy();mass=h*w/1572864;haut=[i for i,x in enumerate(namen) if x in('haut','fell','brand')]
+    for _ in range(3):
+        lab=np.zeros((h,w),np.int32);fa=[0];gr=[0];bx=[None];wo=[False]
+        for v in np.unique(F):
+            n,cc,st,_c=cv2.connectedComponentsWithStats(((F==v)&~zu).astype(np.uint8),connectivity=4);lab=np.where(cc>0,cc+len(fa)-1,lab);fa+=[int(v)]*(n-1);gr+=[int(x) for x in st[1:,4]];bx+=[tuple(x[:4]) for x in st[1:]]
+        paar={}
+        for p,q in((lab[:,1:],lab[:,:-1]),(lab[1:],lab[:-1])):
+            m=(p!=q)&(p>0)&(q>0);u,z=np.unique(np.stack([p[m],q[m]],1),axis=0,return_counts=True)
+            for (x,y),k in zip(u,z): x,y=int(x),int(y);paar[(x,y)]=paar.get((x,y),0)+k;paar[(y,x)]=paar.get((y,x),0)+k
+        beste={}
+        for (x,y),k in paar.items():
+            if gr[x]<gr[y] and k>beste.get(x,(0,0))[0]: beste[x]=(k,y)
+        neu=0
+        for x,(k,y) in beste.items():
+            A=gr[x]
+            if k<6 or A>4500*mass or A>.4*gr[y] or k<.55*A**.5: continue
+            X,Y,b,hh=bx[x];s=np.s_[max(0,Y-3):Y+hh+3,max(0,X-3):X+b+3];m=lab[s]==x
+            if fa[x]==1 and (fa[y] in haut or gewollt[s][m].any()): continue
+            if namen[fa[x]]=='auge' or namen[fa[y]]=='auge': continue
+            if halt:
+                yy,xx=np.where(m);yy=yy+s[0].start;xx=xx+s[1].start
+                if any(((xx-a*w/100)**2+(yy-c*h/100)**2).min()<(.022*w)**2 for a,c in halt): continue
+            r=(cv2.dilate(m.astype(np.uint8),np.ones((7,7),np.uint8))>0)&(F[s]==fa[x])&(m|zu[s]);F[s][r]=fa[y];neu+=1
+        if not neu: break
+    return F
 def flaechen(g,saat):
     """Bild -> Farbnummer je Pixel (volle Auflösung). namen[0]='P' Papier, [1]='W' weißes Ding."""
     h,w=g.shape;g=g.copy()                      # 'L' = unsichtbare Linie, schließt offene Umrisse
     saat=[({'rot':'tuch','tuerkis':'ttuch'}.get(f.split('*')[0],f) if '*' in f else f,p) for f,p in saat]
     for f,p in saat:
         if f=='L': cv2.polylines(g,[np.array([(int(x*w/100),int(y*h/100)) for x,y in p])],False,0,5)
-    hand=[(f[1:],p) for f,p in saat if f[0]=='+'];voll=[(f[1:],p[0]) for f,p in saat if f[0]=='!'];saat=[t for t in saat if t[0]!='L' and t[0][0] not in '!+']+[('W',[(50,1)])];q=cv2.resize(g,(w//2,h//2),interpolation=cv2.INTER_AREA);H,W=q.shape
-    namen=['P','W','auge']+[x for x in dict.fromkeys('boden' if f=='boden' else f.split('*')[0] for f,_ in saat+voll+hand) if x not in('W','P','boden','auge')]
+    halt=[q for f,p in saat if f=='K' for q in p];saat=[t for t in saat if t[0]!='K']   # 'K x,y' = Farbrest hier behalten
+    hand=[(f,p) for f,p in saat if f[0] in '+~'];voll=[(f[1:],p[0]) for f,p in saat if f[0]=='!'];saat=[t for t in saat if t[0]!='L' and t[0][0] not in '!+~']+[('W',[(50,1)])];q=cv2.resize(g,(w//2,h//2),interpolation=cv2.INTER_AREA);H,W=q.shape
+    namen=['P','W','auge']+[x for x in dict.fromkeys('boden' if f=='boden' else f.split('*')[0] for f,_ in saat+voll+[(f[1:],p) for f,p in hand]) if x not in('W','P','boden','auge')]
     nr=lambda f:0 if f in('P','boden') else namen.index(f.split('*')[0]);l=np.zeros((H,W),np.int32);sd=np.full((h,w),-1,np.int32)
     ex=[]                                       # ausdrücklich Papier
     for f,p in saat:
@@ -77,8 +105,13 @@ def flaechen(g,saat):
         i=np.bincount(t).argmax()
         if st[i,4]>.2*h*w: print('  ! offen',f,x,y);continue
         m=(cc==i).astype(np.uint8);v=1 if f=='P' else nr(f);nah=(cv2.dilate(m,np.ones((7,7),np.uint8))>0)&((m>0)|(kern==0));F[nah]=v;fest[m>0]=2 if f=='P' else 1
+    def anlegen(m):                             # '~FARBE x,y …': grob umrissen, der Rand legt sich an die nächste Linie
+        t=cv2.distanceTransform(cv2.copyMakeBorder(m,1,1,1,1,cv2.BORDER_REPLICATE),cv2.DIST_L2,5)[1:-1,1:-1];R=min(.011*w,t.max()*.55);innen=t>R
+        aus=cv2.distanceTransform(1-m,cv2.DIST_L2,5)>.011*w;ys,xs=np.where(~aus);s=np.s_[max(0,ys.min()-4):ys.max()+5,max(0,xs.min()-4):xs.max()+5]
+        l=np.where(innen,99,np.where(aus,F+1,0))[s];l=geo(c[s],c[s],l,[0]*100);m=np.zeros_like(m);m[s]=l==99;q=(~aus[s])&(l!=99);F[s][q]=l[q]-1;return m
     for f,p in hand:                            # '+FARBE x,y x,y …' = von Hand umrissene Fläche
-        m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[np.array([(int(x*w/100),int(y*h/100)) for x,y in p])],1);F[m>0]=1 if f=='P' else nr(f);fest[m>0]=2 if f=='P' else 1
+        m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[np.array([(int(x*w/100),int(y*h/100)) for x,y in p])],1);m=anlegen(m) if f[0]=='~' else m;f=f[1:];F[m>0]=1 if f=='P' else nr(f);fest[m>0]=2 if f=='P' else 1
+    F=reste(F,ink,namen,(sd==1)|(fest==1),halt)
     # Weiß: hängt es mit dem Bildrand oder einem Papier-Tupfer zusammen, ist es Papier, sonst ein weißes Ding (Hemd, Teller, Auge)
     wm=((F==1)&(d>1.6)&~((fest>0)&(cv2.morphologyEx(fest,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))>0))).astype(np.uint8);n,cc=cv2.connectedComponents(wm,connectivity=4);rand=np.zeros(n,bool)
     for e in(cc[3],cc[:,3],cc[:,-4]): 
