@@ -1,0 +1,488 @@
+[
+[
+"titel-1",
+"es",
+"F3",
+"El cuento."
+],
+[
+"titel-2",
+"es",
+"F3",
+"El cuento."
+],
+[
+"titel-3",
+"es",
+"F3",
+"El cuento."
+],
+[
+"j1-1",
+"es",
+"M1",
+"Nacho, ¿cómo se dice"
+],
+[
+"j1-2",
+"es",
+"M1",
+"Nacho, ¿cómo se dice"
+],
+[
+"j1-3",
+"es",
+"M1",
+"Nacho, ¿cómo se dice"
+],
+[
+"j1de-1",
+"de",
+"M1",
+"die Rechnung?"
+],
+[
+"j1de-2",
+"de",
+"M1",
+"die Rechnung?"
+],
+[
+"j1de-3",
+"de",
+"M1",
+"die Rechnung?"
+],
+[
+"n1-1",
+"es",
+"F2",
+"¡El cuento!"
+],
+[
+"n1-2",
+"es",
+"F2",
+"¡El cuento!"
+],
+[
+"n1-3",
+"es",
+"F2",
+"¡El cuento!"
+],
+[
+"j2-1",
+"es",
+"M1",
+"¡Paco! ¡El cuento, por favor!"
+],
+[
+"j2-2",
+"es",
+"M1",
+"¡Paco! ¡El cuento, por favor!"
+],
+[
+"j2-3",
+"es",
+"M1",
+"¡Paco! ¡El cuento, por favor!"
+],
+[
+"p1-1",
+"es",
+"M2",
+"¿El cuento?"
+],
+[
+"p1-2",
+"es",
+"M2",
+"¿El cuento?"
+],
+[
+"p1-3",
+"es",
+"M2",
+"¿El cuento?"
+],
+[
+"j3-1",
+"es",
+"M1",
+"Sí, gracias."
+],
+[
+"j3-2",
+"es",
+"M1",
+"Sí, gracias."
+],
+[
+"j3-3",
+"es",
+"M1",
+"Sí, gracias."
+],
+[
+"p2-1",
+"es",
+"M2",
+"Bueno."
+],
+[
+"p2-2",
+"es",
+"M2",
+"Bueno."
+],
+[
+"p2-3",
+"es",
+"M2",
+"Bueno."
+],
+[
+"p2s-1",
+"es",
+"M2",
+"<sigh> Bueno."
+],
+[
+"p2s-2",
+"es",
+"M2",
+"<sigh> Bueno."
+],
+[
+"p2s-3",
+"es",
+"M2",
+"<sigh> Bueno."
+],
+[
+"p3-1",
+"es",
+"M2",
+"Érase una vez... un hombre alto."
+],
+[
+"p3-2",
+"es",
+"M2",
+"Érase una vez... un hombre alto."
+],
+[
+"p3-3",
+"es",
+"M2",
+"Érase una vez... un hombre alto."
+],
+[
+"c1-1",
+"es",
+"F5",
+"¡Más alto!"
+],
+[
+"c1-2",
+"es",
+"F5",
+"¡Más alto!"
+],
+[
+"c1-3",
+"es",
+"F5",
+"¡Más alto!"
+],
+[
+"c1b-1",
+"es",
+"F1",
+"¡Más alto!"
+],
+[
+"c1b-2",
+"es",
+"F1",
+"¡Más alto!"
+],
+[
+"c1b-3",
+"es",
+"F1",
+"¡Más alto!"
+],
+[
+"p4-1",
+"es",
+"M2",
+"Un hombre muy alto."
+],
+[
+"p4-2",
+"es",
+"M2",
+"Un hombre muy alto."
+],
+[
+"p4-3",
+"es",
+"M2",
+"Un hombre muy alto."
+],
+[
+"oh1-1",
+"es",
+"F3",
+"¡Oh!"
+],
+[
+"oh1-2",
+"es",
+"F3",
+"¡Oh!"
+],
+[
+"oh1-3",
+"es",
+"F3",
+"¡Oh!"
+],
+[
+"oh2-1",
+"es",
+"F5",
+"¡Oh!"
+],
+[
+"oh2-2",
+"es",
+"F5",
+"¡Oh!"
+],
+[
+"oh2-3",
+"es",
+"F5",
+"¡Oh!"
+],
+[
+"p5-1",
+"es",
+"M2",
+"¡Y entonces!"
+],
+[
+"p5-2",
+"es",
+"M2",
+"¡Y entonces!"
+],
+[
+"p5-3",
+"es",
+"M2",
+"¡Y entonces!"
+],
+[
+"p6-1",
+"es",
+"M2",
+"Fin."
+],
+[
+"p6-2",
+"es",
+"M2",
+"Fin."
+],
+[
+"p6-3",
+"es",
+"M2",
+"Fin."
+],
+[
+"j4-1",
+"es",
+"M1",
+"¿La cuenta?"
+],
+[
+"j4-2",
+"es",
+"M1",
+"¿La cuenta?"
+],
+[
+"j4-3",
+"es",
+"M1",
+"¿La cuenta?"
+],
+[
+"j5-1",
+"es",
+"M1",
+"¡La cuenta!"
+],
+[
+"j5-2",
+"es",
+"M1",
+"¡La cuenta!"
+],
+[
+"j5-3",
+"es",
+"M1",
+"¡La cuenta!"
+],
+[
+"p7-1",
+"es",
+"M2",
+"Sí, gracias."
+],
+[
+"p7-2",
+"es",
+"M2",
+"Sí, gracias."
+],
+[
+"p7-3",
+"es",
+"M2",
+"Sí, gracias."
+],
+[
+"n2-1",
+"es",
+"F2",
+"¡Ja, ja, ja, ja!"
+],
+[
+"n2-2",
+"es",
+"F2",
+"¡Ja, ja, ja, ja!"
+],
+[
+"n2-3",
+"es",
+"F2",
+"¡Ja, ja, ja, ja!"
+],
+[
+"n2l-1",
+"es",
+"F2",
+"<laugh>"
+],
+[
+"n2l-2",
+"es",
+"F2",
+"<laugh>"
+],
+[
+"n2l-3",
+"es",
+"F2",
+"<laugh>"
+],
+[
+"v1-1",
+"es",
+"F3",
+"La cuenta."
+],
+[
+"v1-2",
+"es",
+"F3",
+"La cuenta."
+],
+[
+"v1-3",
+"es",
+"F3",
+"La cuenta."
+],
+[
+"v1d-1",
+"de",
+"F3",
+"Die Rechnung."
+],
+[
+"v1d-2",
+"de",
+"F3",
+"Die Rechnung."
+],
+[
+"v1d-3",
+"de",
+"F3",
+"Die Rechnung."
+],
+[
+"v2-1",
+"es",
+"F3",
+"El cuento."
+],
+[
+"v2-2",
+"es",
+"F3",
+"El cuento."
+],
+[
+"v2-3",
+"es",
+"F3",
+"El cuento."
+],
+[
+"v2d-1",
+"de",
+"F3",
+"Das Märchen."
+],
+[
+"v2d-2",
+"de",
+"F3",
+"Das Märchen."
+],
+[
+"v2d-3",
+"de",
+"F3",
+"Das Märchen."
+],
+[
+"v3-1",
+"es",
+"F3",
+"¡La cuenta, por favor!"
+],
+[
+"v3-2",
+"es",
+"F3",
+"¡La cuenta, por favor!"
+],
+[
+"v3-3",
+"es",
+"F3",
+"¡La cuenta, por favor!"
+]
+]
