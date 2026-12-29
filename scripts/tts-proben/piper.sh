@@ -3,14 +3,14 @@
 # und mit Whisper gegenlesen (Text + Wortzeiten), damit falsch gesprochene Takes auffallen.
 set -uo pipefail
 aus="$2"; ziel="$(dirname "$aus")/audio/proben-supertonic"; mkdir -p "$ziel"
-for f in "$aus"/gracia-*.wav; do ffmpeg -loglevel error -y -i "$f" "$ziel/$(basename "${f%.wav}").flac"; done
+for f in "$aus"/quienf-*.wav; do ffmpeg -loglevel error -y -i "$f" "$ziel/$(basename "${f%.wav}").flac"; done
 pip install -q faster-whisper
 python - "$aus" "$ziel" <<'PY'
 import sys,glob,os,json
 from faster_whisper import WhisperModel
 m=WhisperModel("small",device="cpu",compute_type="int8");serie={x[0]:x for x in json.load(open("scripts/tts-proben/serie.json"))};o={}
-for f in sorted(glob.glob(sys.argv[1]+"/gracia-*.wav")):
+for f in sorted(glob.glob(sys.argv[1]+"/quienf-*.wav")):
     i=os.path.basename(f)[7:-4];s,inf=m.transcribe(f,language=serie[i][1],word_timestamps=True);s=list(s)
     o[i]=dict(soll=serie[i][3],ist=" ".join(x.text.strip() for x in s),lp=round(sum(x.avg_logprob for x in s)/max(1,len(s)),2),w=[[w.word,round(w.start,2),round(w.end,2)] for x in s for w in (x.words or [])])
-json.dump(o,open(sys.argv[2]+"/gracia-whisper.json","w"),ensure_ascii=False,indent=1)
+json.dump(o,open(sys.argv[2]+"/quienf-whisper.json","w"),ensure_ascii=False,indent=1)
 PY

@@ -3,486 +3,432 @@
 "titel-1",
 "es",
 "F3",
-"Sí, gracias."
+"¿Quién fue?"
 ],
 [
 "titel-2",
 "es",
 "F3",
-"Sí, gracias."
+"¿Quién fue?"
 ],
 [
 "titel-3",
 "es",
 "F3",
-"Sí, gracias."
+"¿Quién fue?"
 ],
 [
-"p1a-1",
+"e1a-1",
+"es",
+"F3",
+"Eran las cuatro. Hacía calor."
+],
+[
+"e1a-2",
+"es",
+"F3",
+"Eran las cuatro. Hacía calor."
+],
+[
+"e1a-3",
+"es",
+"F3",
+"Eran las cuatro. Hacía calor."
+],
+[
+"e1b-1",
+"es",
+"F3",
+"Jürgen dormía."
+],
+[
+"e1b-2",
+"es",
+"F3",
+"Jürgen dormía."
+],
+[
+"e1b-3",
+"es",
+"F3",
+"Jürgen dormía."
+],
+[
+"e2-1",
+"es",
+"F3",
+"De repente..."
+],
+[
+"e2-2",
+"es",
+"F3",
+"De repente..."
+],
+[
+"e2-3",
+"es",
+"F3",
+"De repente..."
+],
+[
+"nam-1",
 "es",
 "M2",
-"¡Hola!"
+"¡Ñam, ñam, ñam!"
 ],
 [
-"p1a-2",
+"nam-2",
 "es",
 "M2",
-"¡Hola!"
+"¡Ñam, ñam, ñam!"
 ],
 [
-"p1a-3",
+"nam-3",
 "es",
 "M2",
-"¡Hola!"
+"¡Ñam, ñam, ñam!"
 ],
 [
-"p1b-1",
+"e3-1",
 "es",
-"M2",
-"¿Qué quieres tomar?"
+"F3",
+"Jürgen se despertó."
 ],
 [
-"p1b-2",
+"e3-2",
 "es",
-"M2",
-"¿Qué quieres tomar?"
+"F3",
+"Jürgen se despertó."
 ],
 [
-"p1b-3",
+"e3-3",
 "es",
-"M2",
-"¿Qué quieres tomar?"
+"F3",
+"Jürgen se despertó."
 ],
 [
-"j1-1",
+"j3a-1",
 "es",
 "M1",
-"Eh..."
+"¡Mi jamón!"
 ],
 [
-"j1-2",
+"j3a-2",
 "es",
 "M1",
-"Eh..."
+"¡Mi jamón!"
 ],
 [
-"j1-3",
+"j3a-3",
 "es",
 "M1",
-"Eh..."
-],
-[
-"p2-1",
-"es",
-"M2",
-"¿Eres alemán?"
-],
-[
-"p2-2",
-"es",
-"M2",
-"¿Eres alemán?"
-],
-[
-"p2-3",
-"es",
-"M2",
-"¿Eres alemán?"
-],
-[
-"j2-1",
-"es",
-"M1",
-"¡Sí!"
-],
-[
-"j2-2",
-"es",
-"M1",
-"¡Sí!"
-],
-[
-"j2-3",
-"es",
-"M1",
-"¡Sí!"
-],
-[
-"p3-1",
-"es",
-"M2",
-"¿Quieres una cerveza?"
-],
-[
-"p3-2",
-"es",
-"M2",
-"¿Quieres una cerveza?"
-],
-[
-"p3-3",
-"es",
-"M2",
-"¿Quieres una cerveza?"
+"¡Mi jamón!"
 ],
 [
 "j3-1",
 "es",
 "M1",
-"Sí, gracias."
+"¿Quién se comió mi jamón?"
 ],
 [
 "j3-2",
 "es",
 "M1",
-"Sí, gracias."
+"¿Quién se comió mi jamón?"
 ],
 [
 "j3-3",
 "es",
 "M1",
-"Sí, gracias."
-],
-[
-"p4a-1",
-"es",
-"M2",
-"¿Quieres jamón?"
-],
-[
-"p4a-2",
-"es",
-"M2",
-"¿Quieres jamón?"
-],
-[
-"p4a-3",
-"es",
-"M2",
-"¿Quieres jamón?"
-],
-[
-"p4b-1",
-"es",
-"M2",
-"¿Quieres tortilla?"
-],
-[
-"p4b-2",
-"es",
-"M2",
-"¿Quieres tortilla?"
-],
-[
-"p4b-3",
-"es",
-"M2",
-"¿Quieres tortilla?"
+"¿Quién se comió mi jamón?"
 ],
 [
 "j4-1",
 "es",
 "M1",
-"¡Sí, gracias!"
+"¿Qué hacías tú a las cuatro?"
 ],
 [
 "j4-2",
 "es",
 "M1",
-"¡Sí, gracias!"
+"¿Qué hacías tú a las cuatro?"
 ],
 [
 "j4-3",
 "es",
 "M1",
-"¡Sí, gracias!"
+"¿Qué hacías tú a las cuatro?"
 ],
 [
-"p5-1",
+"p4-1",
 "es",
 "M2",
-"¿Quieres más?"
+"Yo... trabajaba."
 ],
 [
-"p5-2",
+"p4-2",
 "es",
 "M2",
-"¿Quieres más?"
+"Yo... trabajaba."
 ],
 [
-"p5-3",
+"p4-3",
 "es",
 "M2",
-"¿Quieres más?"
+"Yo... trabajaba."
 ],
 [
-"j5-1",
+"e5-1",
 "es",
-"M1",
-"Sí... gracias."
+"F3",
+"A las cuatro, Paco..."
 ],
 [
-"j5-2",
+"e5-2",
 "es",
-"M1",
-"Sí... gracias."
+"F3",
+"A las cuatro, Paco..."
 ],
 [
-"j5-3",
+"e5-3",
 "es",
-"M1",
-"Sí... gracias."
+"F3",
+"A las cuatro, Paco..."
 ],
 [
-"p6a-1",
-"es",
-"M2",
-"¡Uf!"
-],
-[
-"p6a-2",
-"es",
-"M2",
-"¡Uf!"
-],
-[
-"p6a-3",
-"es",
-"M2",
-"¡Uf!"
-],
-[
-"p6b-1",
-"es",
-"M2",
-"¿Quieres trabajar aquí?"
-],
-[
-"p6b-2",
-"es",
-"M2",
-"¿Quieres trabajar aquí?"
-],
-[
-"p6b-3",
-"es",
-"M2",
-"¿Quieres trabajar aquí?"
-],
-[
-"j8-1",
-"es",
-"M1",
-"¿Eres alemana?"
-],
-[
-"j8-2",
-"es",
-"M1",
-"¿Eres alemana?"
-],
-[
-"j8-3",
-"es",
-"M1",
-"¿Eres alemana?"
-],
-[
-"h8-1",
-"es",
-"F1",
-"Sí, gracias."
-],
-[
-"h8-2",
-"es",
-"F1",
-"Sí, gracias."
-],
-[
-"h8-3",
-"es",
-"F1",
-"Sí, gracias."
-],
-[
-"h8b-1",
-"es",
-"F4",
-"Sí, gracias."
-],
-[
-"h8b-2",
-"es",
-"F4",
-"Sí, gracias."
-],
-[
-"h8b-3",
-"es",
-"F4",
-"Sí, gracias."
-],
-[
-"ole-1",
-"es",
-"M4",
-"¡Olé!"
-],
-[
-"ole-2",
-"es",
-"M4",
-"¡Olé!"
-],
-[
-"ole-3",
-"es",
-"M4",
-"¡Olé!"
-],
-[
-"ole2-1",
+"n6-1",
 "es",
 "F2",
-"¡Olé!"
+"Yo hacía los deberes."
 ],
 [
-"ole2-2",
+"n6-2",
 "es",
 "F2",
-"¡Olé!"
+"Yo hacía los deberes."
 ],
 [
-"ole2-3",
+"n6-3",
 "es",
 "F2",
-"¡Olé!"
+"Yo hacía los deberes."
 ],
 [
-"j9-1",
+"c7-1",
 "es",
-"M1",
-"¡Hablo español muy bien!"
+"F5",
+"¡Yo no escuchaba nada!"
 ],
 [
-"j9-2",
+"c7-2",
 "es",
-"M1",
-"¡Hablo español muy bien!"
+"F5",
+"¡Yo no escuchaba nada!"
 ],
 [
-"j9-3",
+"c7-3",
+"es",
+"F5",
+"¡Yo no escuchaba nada!"
+],
+[
+"l7-1",
+"es",
+"F3",
+"Yo lo vi todo."
+],
+[
+"l7-2",
+"es",
+"F3",
+"Yo lo vi todo."
+],
+[
+"l7-3",
+"es",
+"F3",
+"Yo lo vi todo."
+],
+[
+"e8-1",
+"es",
+"F3",
+"Mientras tú dormías..."
+],
+[
+"e8-2",
+"es",
+"F3",
+"Mientras tú dormías..."
+],
+[
+"e8-3",
+"es",
+"F3",
+"Mientras tú dormías..."
+],
+[
+"p8-1",
+"es",
+"M2",
+"¡Chis!"
+],
+[
+"p8-2",
+"es",
+"M2",
+"¡Chis!"
+],
+[
+"p8-3",
+"es",
+"M2",
+"¡Chis!"
+],
+[
+"e9-1",
+"es",
+"F3",
+"Churro se comió el jamón."
+],
+[
+"e9-2",
+"es",
+"F3",
+"Churro se comió el jamón."
+],
+[
+"e9-3",
+"es",
+"F3",
+"Churro se comió el jamón."
+],
+[
+"j10-1",
 "es",
 "M1",
-"¡Hablo español muy bien!"
+"¿Por qué lo hizo?"
+],
+[
+"j10-2",
+"es",
+"M1",
+"¿Por qué lo hizo?"
+],
+[
+"j10-3",
+"es",
+"M1",
+"¿Por qué lo hizo?"
+],
+[
+"h10-1",
+"es",
+"M3",
+"Tenía hambre."
+],
+[
+"h10-2",
+"es",
+"M3",
+"Tenía hambre."
+],
+[
+"h10-3",
+"es",
+"M3",
+"Tenía hambre."
+],
+[
+"j11-1",
+"es",
+"M1",
+"¡Pero yo dormía!"
+],
+[
+"j11-2",
+"es",
+"M1",
+"¡Pero yo dormía!"
+],
+[
+"j11-3",
+"es",
+"M1",
+"¡Pero yo dormía!"
+],
+[
+"p11-1",
+"es",
+"M2",
+"Exacto."
+],
+[
+"p11-2",
+"es",
+"M2",
+"Exacto."
+],
+[
+"p11-3",
+"es",
+"M2",
+"Exacto."
 ],
 [
 "v1-1",
 "es",
 "F3",
-"¿Quieres una cerveza?"
+"¿Qué hacías?"
 ],
 [
 "v1-2",
 "es",
 "F3",
-"¿Quieres una cerveza?"
+"¿Qué hacías?"
 ],
 [
 "v1-3",
 "es",
 "F3",
-"¿Quieres una cerveza?"
-],
-[
-"v1d-1",
-"de",
-"F3",
-"Möchtest du ein Bier?"
-],
-[
-"v1d-2",
-"de",
-"F3",
-"Möchtest du ein Bier?"
-],
-[
-"v1d-3",
-"de",
-"F3",
-"Möchtest du ein Bier?"
+"¿Qué hacías?"
 ],
 [
 "v2-1",
 "es",
 "F3",
-"Sí, gracias."
+"¿Qué pasó?"
 ],
 [
 "v2-2",
 "es",
 "F3",
-"Sí, gracias."
+"¿Qué pasó?"
 ],
 [
 "v2-3",
 "es",
 "F3",
-"Sí, gracias."
-],
-[
-"v2d-1",
-"de",
-"F3",
-"Ja, danke."
-],
-[
-"v2d-2",
-"de",
-"F3",
-"Ja, danke."
-],
-[
-"v2d-3",
-"de",
-"F3",
-"Ja, danke."
+"¿Qué pasó?"
 ],
 [
 "v3-1",
 "es",
 "F3",
-"No, gracias."
+"Mientras tú dormías, Churro se comió el jamón."
 ],
 [
 "v3-2",
 "es",
 "F3",
-"No, gracias."
+"Mientras tú dormías, Churro se comió el jamón."
 ],
 [
 "v3-3",
 "es",
 "F3",
-"No, gracias."
-],
-[
-"v3d-1",
-"de",
-"F3",
-"Nein, danke."
-],
-[
-"v3d-2",
-"de",
-"F3",
-"Nein, danke."
-],
-[
-"v3d-3",
-"de",
-"F3",
-"Nein, danke."
+"Mientras tú dormías, Churro se comió el jamón."
 ]
 ]
