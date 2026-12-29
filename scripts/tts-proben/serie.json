@@ -3,109 +3,127 @@
 "titel-1",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
 ],
 [
 "titel-2",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
 ],
 [
 "titel-3",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
+],
+[
+"p1a-1",
+"es",
+"M2",
+"¡Hola!"
+],
+[
+"p1a-2",
+"es",
+"M2",
+"¡Hola!"
+],
+[
+"p1a-3",
+"es",
+"M2",
+"¡Hola!"
+],
+[
+"p1b-1",
+"es",
+"M2",
+"¿Qué quieres tomar?"
+],
+[
+"p1b-2",
+"es",
+"M2",
+"¿Qué quieres tomar?"
+],
+[
+"p1b-3",
+"es",
+"M2",
+"¿Qué quieres tomar?"
 ],
 [
 "j1-1",
 "es",
 "M1",
-"Nacho, ¿cómo se dice"
+"Eh..."
 ],
 [
 "j1-2",
 "es",
 "M1",
-"Nacho, ¿cómo se dice"
+"Eh..."
 ],
 [
 "j1-3",
 "es",
 "M1",
-"Nacho, ¿cómo se dice"
+"Eh..."
 ],
 [
-"j1de-1",
-"de",
-"M1",
-"die Rechnung?"
-],
-[
-"j1de-2",
-"de",
-"M1",
-"die Rechnung?"
-],
-[
-"j1de-3",
-"de",
-"M1",
-"die Rechnung?"
-],
-[
-"n1-1",
+"p2-1",
 "es",
-"F2",
-"¡El cuento!"
+"M2",
+"¿Eres alemán?"
 ],
 [
-"n1-2",
+"p2-2",
 "es",
-"F2",
-"¡El cuento!"
+"M2",
+"¿Eres alemán?"
 ],
 [
-"n1-3",
+"p2-3",
 "es",
-"F2",
-"¡El cuento!"
+"M2",
+"¿Eres alemán?"
 ],
 [
 "j2-1",
 "es",
 "M1",
-"¡Paco! ¡El cuento, por favor!"
+"¡Sí!"
 ],
 [
 "j2-2",
 "es",
 "M1",
-"¡Paco! ¡El cuento, por favor!"
+"¡Sí!"
 ],
 [
 "j2-3",
 "es",
 "M1",
-"¡Paco! ¡El cuento, por favor!"
+"¡Sí!"
 ],
 [
-"p1-1",
+"p3-1",
 "es",
 "M2",
-"¿El cuento?"
+"¿Quieres una cerveza?"
 ],
 [
-"p1-2",
+"p3-2",
 "es",
 "M2",
-"¿El cuento?"
+"¿Quieres una cerveza?"
 ],
 [
-"p1-3",
+"p3-3",
 "es",
 "M2",
-"¿El cuento?"
+"¿Quieres una cerveza?"
 ],
 [
 "j3-1",
@@ -126,363 +144,345 @@
 "Sí, gracias."
 ],
 [
-"p2-1",
+"p4a-1",
 "es",
 "M2",
-"Bueno."
+"¿Quieres jamón?"
 ],
 [
-"p2-2",
+"p4a-2",
 "es",
 "M2",
-"Bueno."
+"¿Quieres jamón?"
 ],
 [
-"p2-3",
+"p4a-3",
 "es",
 "M2",
-"Bueno."
+"¿Quieres jamón?"
 ],
 [
-"p2s-1",
+"p4b-1",
 "es",
 "M2",
-"<sigh> Bueno."
+"¿Quieres tortilla?"
 ],
 [
-"p2s-2",
+"p4b-2",
 "es",
 "M2",
-"<sigh> Bueno."
+"¿Quieres tortilla?"
 ],
 [
-"p2s-3",
+"p4b-3",
 "es",
 "M2",
-"<sigh> Bueno."
-],
-[
-"p3-1",
-"es",
-"M2",
-"Érase una vez... un hombre alto."
-],
-[
-"p3-2",
-"es",
-"M2",
-"Érase una vez... un hombre alto."
-],
-[
-"p3-3",
-"es",
-"M2",
-"Érase una vez... un hombre alto."
-],
-[
-"c1-1",
-"es",
-"F5",
-"¡Más alto!"
-],
-[
-"c1-2",
-"es",
-"F5",
-"¡Más alto!"
-],
-[
-"c1-3",
-"es",
-"F5",
-"¡Más alto!"
-],
-[
-"c1b-1",
-"es",
-"F1",
-"¡Más alto!"
-],
-[
-"c1b-2",
-"es",
-"F1",
-"¡Más alto!"
-],
-[
-"c1b-3",
-"es",
-"F1",
-"¡Más alto!"
-],
-[
-"p4-1",
-"es",
-"M2",
-"Un hombre muy alto."
-],
-[
-"p4-2",
-"es",
-"M2",
-"Un hombre muy alto."
-],
-[
-"p4-3",
-"es",
-"M2",
-"Un hombre muy alto."
-],
-[
-"oh1-1",
-"es",
-"F3",
-"¡Oh!"
-],
-[
-"oh1-2",
-"es",
-"F3",
-"¡Oh!"
-],
-[
-"oh1-3",
-"es",
-"F3",
-"¡Oh!"
-],
-[
-"oh2-1",
-"es",
-"F5",
-"¡Oh!"
-],
-[
-"oh2-2",
-"es",
-"F5",
-"¡Oh!"
-],
-[
-"oh2-3",
-"es",
-"F5",
-"¡Oh!"
-],
-[
-"p5-1",
-"es",
-"M2",
-"¡Y entonces!"
-],
-[
-"p5-2",
-"es",
-"M2",
-"¡Y entonces!"
-],
-[
-"p5-3",
-"es",
-"M2",
-"¡Y entonces!"
-],
-[
-"p6-1",
-"es",
-"M2",
-"Fin."
-],
-[
-"p6-2",
-"es",
-"M2",
-"Fin."
-],
-[
-"p6-3",
-"es",
-"M2",
-"Fin."
+"¿Quieres tortilla?"
 ],
 [
 "j4-1",
 "es",
 "M1",
-"¿La cuenta?"
+"¡Sí, gracias!"
 ],
 [
 "j4-2",
 "es",
 "M1",
-"¿La cuenta?"
+"¡Sí, gracias!"
 ],
 [
 "j4-3",
 "es",
 "M1",
-"¿La cuenta?"
+"¡Sí, gracias!"
+],
+[
+"p5-1",
+"es",
+"M2",
+"¿Quieres más?"
+],
+[
+"p5-2",
+"es",
+"M2",
+"¿Quieres más?"
+],
+[
+"p5-3",
+"es",
+"M2",
+"¿Quieres más?"
 ],
 [
 "j5-1",
 "es",
 "M1",
-"¡La cuenta!"
+"Sí... gracias."
 ],
 [
 "j5-2",
 "es",
 "M1",
-"¡La cuenta!"
+"Sí... gracias."
 ],
 [
 "j5-3",
 "es",
 "M1",
-"¡La cuenta!"
+"Sí... gracias."
 ],
 [
-"p7-1",
+"p6a-1",
 "es",
 "M2",
+"¡Uf!"
+],
+[
+"p6a-2",
+"es",
+"M2",
+"¡Uf!"
+],
+[
+"p6a-3",
+"es",
+"M2",
+"¡Uf!"
+],
+[
+"p6b-1",
+"es",
+"M2",
+"¿Quieres trabajar aquí?"
+],
+[
+"p6b-2",
+"es",
+"M2",
+"¿Quieres trabajar aquí?"
+],
+[
+"p6b-3",
+"es",
+"M2",
+"¿Quieres trabajar aquí?"
+],
+[
+"j8-1",
+"es",
+"M1",
+"¿Eres alemana?"
+],
+[
+"j8-2",
+"es",
+"M1",
+"¿Eres alemana?"
+],
+[
+"j8-3",
+"es",
+"M1",
+"¿Eres alemana?"
+],
+[
+"h8-1",
+"es",
+"F1",
 "Sí, gracias."
 ],
 [
-"p7-2",
+"h8-2",
 "es",
-"M2",
+"F1",
 "Sí, gracias."
 ],
 [
-"p7-3",
+"h8-3",
 "es",
-"M2",
+"F1",
 "Sí, gracias."
 ],
 [
-"n2-1",
+"h8b-1",
 "es",
-"F2",
-"¡Ja, ja, ja, ja!"
+"F4",
+"Sí, gracias."
 ],
 [
-"n2-2",
+"h8b-2",
 "es",
-"F2",
-"¡Ja, ja, ja, ja!"
+"F4",
+"Sí, gracias."
 ],
 [
-"n2-3",
+"h8b-3",
 "es",
-"F2",
-"¡Ja, ja, ja, ja!"
+"F4",
+"Sí, gracias."
 ],
 [
-"n2l-1",
+"ole-1",
 "es",
-"F2",
-"<laugh>"
+"M4",
+"¡Olé!"
 ],
 [
-"n2l-2",
+"ole-2",
 "es",
-"F2",
-"<laugh>"
+"M4",
+"¡Olé!"
 ],
 [
-"n2l-3",
+"ole-3",
+"es",
+"M4",
+"¡Olé!"
+],
+[
+"ole2-1",
 "es",
 "F2",
-"<laugh>"
+"¡Olé!"
+],
+[
+"ole2-2",
+"es",
+"F2",
+"¡Olé!"
+],
+[
+"ole2-3",
+"es",
+"F2",
+"¡Olé!"
+],
+[
+"j9-1",
+"es",
+"M1",
+"¡Hablo español muy bien!"
+],
+[
+"j9-2",
+"es",
+"M1",
+"¡Hablo español muy bien!"
+],
+[
+"j9-3",
+"es",
+"M1",
+"¡Hablo español muy bien!"
 ],
 [
 "v1-1",
 "es",
 "F3",
-"La cuenta."
+"¿Quieres una cerveza?"
 ],
 [
 "v1-2",
 "es",
 "F3",
-"La cuenta."
+"¿Quieres una cerveza?"
 ],
 [
 "v1-3",
 "es",
 "F3",
-"La cuenta."
+"¿Quieres una cerveza?"
 ],
 [
 "v1d-1",
 "de",
 "F3",
-"Die Rechnung."
+"Möchtest du ein Bier?"
 ],
 [
 "v1d-2",
 "de",
 "F3",
-"Die Rechnung."
+"Möchtest du ein Bier?"
 ],
 [
 "v1d-3",
 "de",
 "F3",
-"Die Rechnung."
+"Möchtest du ein Bier?"
 ],
 [
 "v2-1",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
 ],
 [
 "v2-2",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
 ],
 [
 "v2-3",
 "es",
 "F3",
-"El cuento."
+"Sí, gracias."
 ],
 [
 "v2d-1",
 "de",
 "F3",
-"Das Märchen."
+"Ja, danke."
 ],
 [
 "v2d-2",
 "de",
 "F3",
-"Das Märchen."
+"Ja, danke."
 ],
 [
 "v2d-3",
 "de",
 "F3",
-"Das Märchen."
+"Ja, danke."
 ],
 [
 "v3-1",
 "es",
 "F3",
-"¡La cuenta, por favor!"
+"No, gracias."
 ],
 [
 "v3-2",
 "es",
 "F3",
-"¡La cuenta, por favor!"
+"No, gracias."
 ],
 [
 "v3-3",
 "es",
 "F3",
-"¡La cuenta, por favor!"
+"No, gracias."
+],
+[
+"v3d-1",
+"de",
+"F3",
+"Nein, danke."
+],
+[
+"v3d-2",
+"de",
+"F3",
+"Nein, danke."
+],
+[
+"v3d-3",
+"de",
+"F3",
+"Nein, danke."
 ]
 ]
