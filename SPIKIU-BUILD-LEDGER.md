@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (EN-2) · ZUHÖREN: DIALOG ALLEIN WIEDERHOLEN, ALLE SPRACHEN (**Leo, 30.12., 22:13: „für alle Sprachen bitte gleich lösen … dann hört er nur den Dialog und nicht mehr die Anweisungen“**)
+- **Motor geändert, auf Leos Wunsch aus dem Englisch-Chat** (`kurs.js` Seite `dialog`, `kurs.css` `.nochmal`): neues Kreis-Zeichen im Bild. Zeichen oder Figuren antippen = nur der Dialog, beliebig oft. Lautsprecher oben = nur Spikius Satz. Nach „Hilf mir“ kommt der Text beim Wiederholen mit.
+- Geprüft in Spanisch, Englisch und Griechisch auf 390×780 und 360×640, keine JS-Fehler. Lektion 1 Englisch wartet weiter auf Leos Urteil.
+
 Stand: 30.12.2026 (EL-1) · GRIECHISCH-KURS: „DIE BUCHSTABEN“ UND „IM CAFÉ“ LIEGEN ZUR ANSICHT BEREIT, `/kurs-el.html` (**Leo, 30.12., 15:31: „Ja, loslegen und sofort zum Testen zur Verfügung stellen“**)
 - Zuerst das Alphabet über die Verwandtschaft mit unseren Buchstaben, dann das Café. Mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil**, die weiteren Lektionen erst danach. Einzelheiten und zwei Wünsche an den Motor: `KURS-EL.md`.
 - Motor, Spanisch und `lernpfad-daten-el.js` unverändert.
