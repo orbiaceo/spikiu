@@ -6,6 +6,8 @@ const Z=i=>`<svg viewBox="-70 -100 140 122" aria-hidden="true">${i}</svg>`;
 const T=(x,y,g,f,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:900 ${g}px Nunito,Roboto,'Noto Sans',Arial,sans-serif" fill="${f}">${t}</text>`;
 const zucker=(x,y)=>`<path d="M${x} ${y+5}l7 -6h19v17l-7 6z" fill="#8fb4d3"/><rect x="${x}" y="${y+4}" width="20" height="18" rx="3" fill="#e4f0f9" stroke="#6f9cc2" stroke-width="3"/>`;
 const tasse=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${B1.cafe.replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+const kanne=`<g transform="translate(44 2) scale(.55)">${B1.leche.replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+const muenze=(x,y,g,t)=>`<circle cx="${x}" cy="${y}" r="${g}" fill="#ffd24a" stroke="#dba91c" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${g*.72}" fill="#fff1b8"/>${T(x,y+g*.36,g,'#15163a',t||'€')}`;
 /* Frappé: hohes Glas, Schaum, Strohhalm */
 const frappe=f=>Z(`<path d="M8 -58L26 -98" stroke="#d8402f" stroke-width="6" stroke-linecap="round"/><path d="M-30 -74h60l-8 90h-44z" fill="#f4fafc" stroke="#9fcbdc" stroke-width="3" stroke-linejoin="round"/><path d="M-25 -48h50l-5.500 60h-39z" fill="${f}"/><path d="M-27 -66h54l-1.800 20h-50.400z" fill="#e9cfa8"/><g fill="#fff" opacity=".6"><rect x="-15" y="-36" width="15" height="14" rx="3" transform="rotate(-9 -8 -29)"/><rect x="2" y="-24" width="14" height="13" rx="3" transform="rotate(12 9 -18)"/></g>`);
 const becher=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-27 -66h54l-8 74h-38z" fill="#fff" stroke="#cfd6e2" stroke-width="3" stroke-linejoin="round"/><path d="M-24.500 -44h49l-3.700 34h-41.600z" fill="#c98549"/><path d="M-31 -72h62v10h-62z" fill="#5b3323"/><path d="M-25 -82h50l4 11h-58z" fill="#7a4a35"/></g>`;
@@ -22,6 +24,14 @@ Object.assign(B1,{
  landkarte:Z('<path d="M-60 -78l38 -12l42 12l40 -12v88l-40 12l-42 -12l-38 12z" fill="#e6f4cf" stroke="#8fbf55" stroke-width="3" stroke-linejoin="round"/><path d="M-22 -90v88M20 -78v88" stroke="#8fbf55" stroke-width="3"/><path d="M-60 -34q20 -14 38 0t42 -4t40 -12v22q-22 10 -40 14t-42 -2t-38 4z" fill="#8fd0e6"/><path d="M-46 -62q20 -6 32 6t30 2" fill="none" stroke="#b98149" stroke-width="5" stroke-dasharray="7 7"/><path d="M36 -40q-17 -20 -17 -31a17 17 0 0 1 34 0q0 11 -17 31z" fill="#d8402f"/><circle cx="36" cy="-71" r="6" fill="#fff"/>'),
  pyramide:Z('<circle cx="44" cy="-80" r="14" fill="#ffd24a"/><path d="M-66 8h132" stroke="#dcb878" stroke-width="12" stroke-linecap="round"/><path d="M-58 4L-6 -82L16 4z" fill="#f0cf8e"/><path d="M-6 -82L16 4H50z" fill="#c99a52"/><path d="M-20 -58h21M-33 -37h39M-46 -16h57" stroke="#d6ad66" stroke-width="3"/>'),
  frappe:frappe('#5b3323'),frappemilch:frappe('#c99a6b'),
+ gruss:Z('<path d="M-60 -92h120v66h-74l-22 24v-24h-24z" fill="#f7b4ae" stroke="#f7b4ae" stroke-width="6" stroke-linejoin="round"/>'+T(0,-47,36,'#15163a','Γεια!')),
+ hinstellen:Z('<path d="M-70 -2Q-52 -22 -30 -14L10 -8Q22 -4 12 4L-24 8Q-46 18 -70 18z" fill="#efc39f"/><path d="M-70 -6h16v28h-16z" fill="#24406b"/><path d="M-34 -16h92" stroke="#8b90a6" stroke-width="7" stroke-linecap="round"/>'+tasse(14,-24,.8)),
+ ja:Z('<circle cx="0" cy="-38" r="46" fill="#6fa644"/><path d="M-22 -38l16 17l29 -34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'),
+ nein:Z('<circle cx="0" cy="-38" r="46" fill="#d8402f"/><path d="M-17 -55l34 34M17 -55l-34 34" stroke="#fff" stroke-width="12" stroke-linecap="round"/>'),
+ mitmilch:Z(tasse(-24,8,.8)+'<path d="M8 -68v18M-1 -59h18" stroke="#4f9a45" stroke-width="7" stroke-linecap="round"/>'+kanne),
+ ohnemilch:Z(tasse(-24,8,.8)+kanne+'<path d="M22 -40L66 6M66 -40L22 6" stroke="#d8402f" stroke-width="7" stroke-linecap="round"/>'),
+ zahlen:Z('<path d="M-52 -92h54v84l-9 -7l-9 7l-9 -7l-9 7l-9 -7l-9 7z" fill="#fff" stroke="#cfd6e2" stroke-width="3" stroke-linejoin="round"/><path d="M-42 -76h34M-42 -62h34M-42 -48h22" stroke="#8b90a6" stroke-width="5" stroke-linecap="round"/><path d="M-42 -30h34" stroke="#d8402f" stroke-width="6" stroke-linecap="round"/>'+muenze(36,-20,24,'2')+muenze(30,-60,17,'')),
+ zweieinhalb:Z(muenze(-32,-38,31,'2')+muenze(35,-32,25,'½')),
  /* Griechischer Kaffee: kleines Kännchen und kleine Tasse */
  mokka:Z('<ellipse cx="28" cy="8" rx="36" ry="9" fill="#dfe5ee"/><path d="M6 -28h44q0 32 -13 35h-18q-13 -3 -13 -35z" fill="#fff" stroke="#cfd6e2" stroke-width="3"/><path d="M50 -22q15 0 10 13q-4 7 -13 6" fill="none" stroke="#cfd6e2" stroke-width="5"/><ellipse cx="28" cy="-28" rx="22" ry="7" fill="#5b3323" stroke="#cfd6e2" stroke-width="3"/><path d="M-22 -72L20 -92" stroke="#7a4a35" stroke-width="8" stroke-linecap="round"/><path d="M-52 -74h32l-4 14q12 16 6 38q-3 12 -18 12t-18 -12q-6 -22 6 -38z" fill="#d79a3c" stroke="#a87b2e" stroke-width="3" stroke-linejoin="round"/><path d="M-51 -74h30l-2 7h-26z" fill="#5b3323"/>'),
  sketo:Z(tasse(-20,6,.82)+zucker(32,-54)+'<path d="M24 -26L62 -64M24 -64L62 -26" stroke="#d8402f" stroke-width="7" stroke-linecap="round"/>'),
@@ -33,7 +43,7 @@ Object.assign(B1,{
 /* Buchstaben: grün = gleich geblieben, weiß = daraus wurde unserer, gelb = täuscht, blau = neu */
 const F={gleich:['#e6f4cf','#8fbf55'],alt:['#fff','#cfd6e2'],falsch:['#fff1b8','#ffd24a'],neu:['#d9eef3','#7fbdd0']};
 for(const[k,[gr,art,unser]]of Object.entries(D.schrift.buchstaben)){const[f,r]=F[art];
- B1['b_'+k]=Z(`<rect x="-64" y="-92" width="128" height="106" rx="20" fill="${f}" stroke="${r}" stroke-width="4"/>`+(unser?T(-32,-14,62,'#15163a',gr)+'<path d="M-6 -36h13M2 -44l8 8l-8 8" fill="none" stroke="#5c5a66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+T(36,-14,62,'#4b7f22',unser):T(0,-10,78,'#15163a',gr)))}
+ B1['b_'+k]=Z(`<rect x="-64" y="-92" width="128" height="106" rx="20" fill="${f}" stroke="${r}" stroke-width="4"/>`+(unser?T(-32,-14,62,'#15163a',gr)+'<path d="M-6 -36h13M2 -44l8 8l-8 8" fill="none" stroke="#5c5a66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+T(36,-14,62,'#4b7f22',unser):T(0,gr.length>1?-18:-10,gr.length>1?56:78,'#15163a',gr)))}
 for(const[k,w]of Object.entries(D.schrift.schilder))
  B1['s_'+k]=Z(`<path d="M0 -10v32" stroke="#8b90a6" stroke-width="8"/><rect x="-68" y="-76" width="136" height="64" rx="11" fill="#1f5f9e" stroke="#fff" stroke-width="3"/><rect x="-62" y="-70" width="124" height="52" rx="7" fill="none" stroke="#fff" stroke-width="2"/>`+T(0,w.length>6?-35:-32,w.length>6?21:w.length>5?25:32,'#fff',w));
 })(window.KursBilder.B1,window.KursDaten);

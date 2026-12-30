@@ -3,9 +3,16 @@
 Regeln: `KURS-SPRACHEN.md`. Vorschau: `/kurs-el.html` auf dev.
 
 ## Stand 30.12.2026 (EL-1)
-- **„Die Buchstaben“ (17 Seiten) und „Im Café“ (15 Seiten) gebaut**, mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil.** Die weiteren neun Lektionen erst nach seinem Ja.
+- **„Die Buchstaben“ und „Im Café“ gebaut**, mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil.** Die weiteren neun Lektionen erst nach seinem Ja.
 - Geprüft: jedes Wort beantwortet · keine Aufnahme fehlt · alle Seiten auf 390×780 und 360×640 durchgeklickt, keine JS-Fehler. Stimmen nur gemessen (Länge, Lautstärke), nicht von einem Menschen angehört. Kein muttersprachliches Lektorat.
 - Stimmen: Kellner M3 · Kundin F1 · Wörter F2 · Lesetext F4 · Lerner M5 · Spikiu M2. Aufnahmen: Branch `tts/kurs-el`.
+
+## Nachtrag 30.12.2026, abends (EL-2)
+- Leo zum Schreibblatt: „Es ist wunderbar“, aber *θέλω να πληρώσω* wurde verlangt, ohne auf einer Karte gewesen zu sein. **Regel 0 in `KURS-SPRACHEN.md`.**
+- „Im Café“ jetzt 19 Seiten: neu die Karten „So bestellst du“ (*έναν καφέ, έναν ελληνικό, με γάλα, χωρίς γάλα*) und „Und so bezahlst du“ (*θέλω, θέλω να πληρώσω, πόσο κάνει;, δυόμισι ευρώ*), je mit „aus dem Kopf“.
+- „Die Buchstaben“ jetzt 21 Seiten: neu *ου αι ει μπ ντ γκ*, vier Alltagswörter (*γεια σας, ναι, όχι, ορίστε*) mit „aus dem Kopf“, und Tipps für h, sch, j, ü, ö vor dem eigenen Namen.
+- Lesefrage: zwei statt drei Antworten, sonst war der Text auf 360×720 abgeschnitten.
+- Prüfer: `kurs-el-pruefen.js` (eigene Datei, `scripts/` gehört dem Hauptchat).
 
 ## Entschieden (Leo, 30.12.)
 - Das Alphabet kommt zuerst. Am Anfang wird deutlich, dass unsere Buchstaben von den griechischen kommen („viele Übereinstimmungen“).
@@ -30,3 +37,4 @@ Keine eindeutigen Fehler gefunden, nichts geändert. Für die weiteren Lektionen
 1. **Elf Lektionen:** „Alle Lektionen“ zeigt nur zehn, die elfte („Über das Wetter“, noch in Arbeit) fehlt in der Liste. Vorschlag: „Die Buchstaben“ als Lektion 0 zählen.
 2. **Umschrift** als eigenes Feld der Karte (heute über den deutschen Text gelöst).
 3. `l1` „Hör zu und lies mit …“ braucht auf 360×720 vier Zeilen und berührt die Leiste oben. Kürzen oder Schrift bei schmalen Handys kleiner.
+4. **Leseseite mit Frage auf 360×720:** Die Schrift ist dort größer als auf 390×780, darum passt ein Text mit drei Antworten nicht. Bei allen Sprachen prüfen.

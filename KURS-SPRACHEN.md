@@ -33,6 +33,8 @@ Bildnamen stehen in `D.wort[thema][wort]=[bild, ton]`; `ton` ist ein kurzer Date
 0–5 Wörter (dreimal vier neue Wörter, danach jeweils „aus dem Kopf“) · 6 Zuhören · 7–8 Schreiben mit der Hand · 9–11 Grammatik (drei Reiter, zwei Fragen) · 12–13 Lesen · 14 Gespräch. Lektion 1 hat zusätzlich „Hol dir ein Heft“.
 
 ## 5 · Leos Regeln (verbindlich)
+0. **⭐ Die richtige Reihenfolge, für alle Sprachen (Leo, 30.12.2026, 22:08 und 22:14):** Nie etwas verlangen, was nicht vorher auf einer Karte eingeführt wurde. Schreiben, Sprechen, „aus dem Kopf“ und Grammatik-Fragen benutzen nur Wörter **und Formen** (*θέλω να πληρώσω*, nicht nur *πληρώνω*), die auf einer früheren Karten-Seite standen, auch aus früheren Lektionen. Dass etwas beim Hören oder in der Grammatik vorkam, reicht nicht. Der Lernende darf nie eine andere App, Google Übersetzer oder ein Buch brauchen: „Der Kunde ist König.“
+   Prüfen: `node kurs-el-pruefen.js` (Griechisch), `… es`, `… en`. Muss „alles vorher auf Karten“ melden. Nur Verstehen (Hören, Lesen mit Übersetzung) darf Neues enthalten.
 1. **Alles muss sich essen lassen wie Butter:** eine Sache pro Seite, ein Satz von Spikiu, ein Knopf, kein Scrollen, große Schrift. Prüfen auf 390×780 und 360×640.
 2. **Lektion**, nie „Stunde“ (in sichtbaren Texten).
 3. **Jede Lernkarte hat ein Bild,** auch Wendungen und abstrakte Wörter.

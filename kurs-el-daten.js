@@ -36,6 +36,22 @@ const ABC={
  'ω':['omega','Ω','neu',null,'wie o','*ω* klingt genau wie *ο*. Es ist ein zweites o. Klein sieht es aus wie ein w.'],
  'ά':['akzent','ά','neu',null,'hier laut','Der kleine Strich zeigt dir, welcher Teil des Wortes laut ist: *καφές*.']
 };
+/* Zwei Buchstaben, ein Klang: [Ton, groß, Beispielwort (das hört man), Karte, Antwort] */
+const PAARE={
+ 'ου':['ou','ΟΥ','ούζο','u: ούζο','*ου* klingt wie u. Du hörst *ούζο*, das ist ein griechischer Schnaps.'],
+ 'αι':['ai','ΑΙ','ναι','e: ναι','*αι* klingt wie ein kurzes e. Du hörst *ναι*, das heißt „ja“.'],
+ 'ει':['ei','ΕΙ','είναι','i: είναι','*ει* klingt wie i. Du hörst *είναι*, das heißt „ist“.'],
+ 'μπ':['mp','ΜΠ','μπάλα','b: μπάλα','*μπ* klingt am Anfang wie b. Du hörst *μπάλα*, das heißt „Ball“.'],
+ 'ντ':['nt','ΝΤ','ντομάτα','d: ντομάτα','*ντ* klingt am Anfang wie d. Du hörst *ντομάτα*, das heißt „Tomate“.'],
+ 'γκ':['gk','ΓΚ','γκολ','g: γκολ','*γκ* klingt am Anfang wie ein normales g. Du hörst *γκολ*, das heißt „Tor“ beim Fußball.']
+};
+/* Vier Wörter für jeden Tag: [Ton, Umschrift, Deutsch, Zeichnung, gesprochen, Antwort] */
+const ALLTAG={
+ 'γεια σας':['jasas','ja sas','guten Tag','gruss','Γεια σας!','*Γεια σας* (ja sas) heißt „guten Tag“. Du sagst es auch beim Gehen.'],
+ 'ναι':['ne','ne','ja','ja','Ναι!','*Ναι* (ne) heißt „ja“, auch wenn es fast wie „nein“ klingt.'],
+ 'όχι':['ochi','óchi','nein','nein','Όχι.','*Όχι* (óchi) heißt „nein“.'],
+ 'ορίστε':['oriste','oríste','bitte schön','hinstellen','Ορίστε.','*Ορίστε* (oríste) sagst du, wenn du jemandem etwas gibst: „bitte schön“.']
+};
 /* Wort klein: [Ton, groß, Deutsch, Zeichnung, Antwort] */
 const LESEN={
  'κακάο':['kakao','ΚΑΚΑΟ','Kakao','kakao'],'νότα':['nota','ΝΟΤΑ','Note','nota'],'μάτι':['mati','ΜΑΤΙ','Auge','auge'],'κανό':['kano','ΚΑΝΟ','Kanu','kanu'],
@@ -46,34 +62,40 @@ const LESEN={
 const NAMEN={alfa:'άλφα',epsilon:'έψιλον',omikron:'όμικρον',jota:'γιώτα',kapa:'κάπα',mi:'μι',ni:'νι',taf:'ταυ',gama:'γάμα',delta:'δέλτα',lamda:'λάμδα',pi:'πι',sigma:'σίγμα',sigmaende:'τελικό σίγμα',vita:'βήτα',zita:'ζήτα',ita:'ήτα',ro:'ρο',ypsilon:'ύψιλον',chi:'χι',thita:'θήτα',fi:'φι',xi:'ξι',psi:'ψι',omega:'ωμέγα',akzent:'καφές'};
 const zeile=(wer,z,de)=>({wer,z,na:{de}});
 const BUCHSTABEN={
- wortschatz:[...Object.entries(ABC).map(([z,x])=>({z,na:{de:x[4]}})),...Object.entries(LESEN).map(([z,x])=>({z,na:{de:x[2]}}))],
+ wortschatz:[...Object.entries(ABC).map(([z,x])=>({z,na:{de:x[4]}})),...Object.entries(PAARE).map(([z,x])=>({z,na:{de:x[3]}})),...Object.entries(LESEN).map(([z,x])=>({z,na:{de:x[2]}})),...Object.entries(ALLTAG).map(([z,x])=>({z,na:{de:x[2]}}))],
  dialog:{zeilen:[zeile('spikiu','Γεια σας!','Guten Tag!'),zeile('lerner','Γεια σας!','Guten Tag!'),zeile('spikiu','Καφέ;','Kaffee?'),zeile('lerner','Ναι!','Ja!')]},abrundung:zeile('spikiu','Ορίστε, ο καφές.','Bitte schön, der Kaffee.'),
  lesetext:{z:'',na:{de:''},optionen:[]},schreibaufgabe:{muster:'Άννα, Μαρία, Πέτερ, Τόμας'}};
 
 /* ═══ IM CAFÉ · Umschrift und kurzes Deutsch für die Karten mit neuen Wörtern ═══ */
 const KARTE={'ο καφές':['o kafés','der Kaffee'],'ο φραπές':['o frapés','der Eiskaffee'],'το γάλα':['to gála','die Milch'],'το νερό':['to neró','das Wasser'],
  'σκέτο':['skéto','ohne Zucker'],'μέτριο':['métrio','mittelsüß'],'γλυκό':['glikó','süß'],'ο ελληνικός καφές':['o elinikós kafés','griechischer Kaffee'],
- 'παρακαλώ':['parakaló','bitte'],'ευχαριστώ':['efcharistó','danke'],'για εδώ':['ja edó','zum Hiertrinken'],'πακέτο':['pakéto','zum Mitnehmen']};
+ 'παρακαλώ':['parakaló','bitte'],'ευχαριστώ':['efcharistó','danke'],'για εδώ':['ja edó','zum Hiertrinken'],'πακέτο':['pakéto','zum Mitnehmen'],
+ 'έναν καφέ':['énan kafé','einen Kaffee'],'έναν ελληνικό':['énan elinikó','einen griechischen'],'με γάλα':['me gála','mit Milch'],'χωρίς γάλα':['chorís gála','ohne Milch'],
+ 'θέλω':['thélo','ich möchte'],'θέλω να πληρώσω':['thélo na pliróso','ich möchte zahlen'],'πόσο κάνει;':['pósso káni','Was kostet das?'],'δυόμισι ευρώ':['diómissi ewró','zweieinhalb Euro']};
+/* Stehen nicht unter den zwölf Wörtern im Lernpfad, werden aber beim Schreiben und Sprechen verlangt. Regel (Leo, 30.12., 22:08): Nichts verlangen, was nicht vorher auf einer Karte war. */
+const DAZU={cafe:['έναν καφέ','έναν ελληνικό','με γάλα','χωρίς γάλα','θέλω','θέλω να πληρώσω','πόσο κάνει;','δυόμισι ευρώ'].map(z=>({z,na:{de:z==='έναν ελληνικό'?'einen griechischen Kaffee':KARTE[z][1]}}))};
 
 /* Karten zeigen etwas anderes als die Übung danach (großes Wort statt Schild, Umschrift statt nur Deutsch), ohne dass „Frag mich“ etwas doppelt kennt:
    Ein Kartenname, der nicht zum Wortschatz gehört, wird nur beim Nachschlagen gefunden. NEU(z) = Wort mit unsichtbarem Zeichen am Ende. */
 const NEU=z=>z+'\u200b',L=w.SpikiuLernpfadEL,vorher=L.station.bind(L);
-const NUR={buchstaben:Object.fromEntries(Object.values(LESEN).map(x=>[x[1],x[2]])),cafe:Object.fromEntries(Object.entries(KARTE).map(([z,[tr,de]])=>[NEU(z),`<span style="color:#0f6079;font-weight:800">${tr}</span><br>${de}`]))};
+const mitUmschrift=(tr,de)=>`<span style="color:#0f6079;font-weight:800">${tr}</span><br>${de}`;
+const NUR={buchstaben:Object.fromEntries(Object.values(LESEN).map(x=>[x[1],x[2]])),cafe:Object.fromEntries(Object.entries(KARTE).map(([z,[tr,de]])=>[NEU(z),mitUmschrift(tr,de)]))};
+for(const[z,x]of Object.entries(ALLTAG))NUR.buchstaben[NEU(z)]=mitUmschrift(x[1],x[2]);
 L.station=(stufe,thema)=>{const S=thema==='buchstaben'?BUCHSTABEN:vorher(stufe,thema),N=NUR[thema];if(!S||!N)return S;
- const W=S.wortschatz.slice();Object.defineProperty(W,'find',{value:f=>Array.prototype.find.call(W,f)||Object.entries(N).map(([z,de])=>({z,na:{de}})).find(f)});
- /* Lesetext: leicht gekürzt, sonst passt er auf kleinen Handys nicht ganz auf die Seite mit der Frage */
- const kurz=(t,x,neu='')=>t.replace(x,neu),T=S.lesetext,lesetext=thema==='cafe'?{...T,z:kurz(kurz(T.z,', για εδώ'),/φέρνει .*? νερό\./,'φέρνει καφέ και νερό.'),na:{...T.na,de:kurz(kurz(T.na.de,', zum Hiertrinken'),/bringt .*? Wasser\./,'bringt Kaffee und Wasser.')}}:T;
+ const W=[...S.wortschatz,...(DAZU[thema]||[])];Object.defineProperty(W,'find',{value:f=>Array.prototype.find.call(W,f)||Object.entries(N).map(([z,de])=>({z,na:{de}})).find(f)});
+ /* Lesetext: leicht gekürzt, und zwei Antworten statt drei, sonst passt er auf 360×720 nicht auf die Seite mit der Frage */
+ const kurz=(t,x,neu='')=>t.replace(x,neu),T=S.lesetext,lesetext=thema==='cafe'?{...T,z:kurz(kurz(T.z,', για εδώ'),/φέρνει .*? νερό\./,'φέρνει καφέ και νερό.'),na:{...T.na,de:kurz(kurz(T.na.de,', zum Hiertrinken'),/bringt .*? Wasser\./,'bringt Kaffee und Wasser.')},optionen:T.optionen.filter(o=>!JSON.stringify(o).includes('Einen Euro'))}:T;
  /* Mustersatz: die unsichtbaren Zeichen brechen die Zeile auf dem Schreibblatt um, sonst läuft sie über den Rand */
  return{...S,wortschatz:W,lesetext,schreibaufgabe:{...S.schreibaufgabe,muster:S.schreibaufgabe.muster.replace('Θέλω να ','Θέλω να\u200b\u200b\u200b\u200b ')}}};
 if(!L.themen.some(t=>t.id==='buchstaben'))L.themen.unshift({id:'buchstaben',na:{de:'Die Buchstaben'}});
 
 const G4=(a,b,c,d)=>[a,b,c,d],gross=W=>W.map(z=>LESEN[z][1]);
 const A1=G4('κακάο','νότα','μάτι','κανό'),A2=G4('λεμόνι','γάλα','σανδάλι','πιλότος'),A3=G4('μετρό','βάζο','χάρτης','πυραμίδα'),A4=G4('ταξί','θέατρο','ψωμί','καφές');
-const C1=G4('ο καφές','ο φραπές','το γάλα','το νερό'),C2=G4('σκέτο','μέτριο','γλυκό','ο ελληνικός καφές'),C3=G4('παρακαλώ','ευχαριστώ','για εδώ','πακέτο');
+const C1=G4('ο καφές','ο φραπές','το γάλα','το νερό'),C2=G4('σκέτο','μέτριο','γλυκό','ο ελληνικός καφές'),C3=G4('παρακαλώ','ευχαριστώ','για εδώ','πακέτο'),C4=G4('έναν καφέ','έναν ελληνικό','με γάλα','χωρίς γάλα'),C5=G4('θέλω','θέλω να πληρώσω','πόσο κάνει;','δυόμισι ευρώ');
 
 w.KursDaten={
  stufe:'a1',sprache:'el',gruss:'Ich bringe dir Griechisch bei.',
- schrift:{buchstaben:Object.fromEntries(Object.values(ABC).map(x=>[x[0],[x[1],x[2],x[3]]])),schilder:Object.fromEntries(Object.values(LESEN).map(x=>[x[0],x[1]]))},
+ schrift:{buchstaben:Object.fromEntries([...Object.values(ABC).map(x=>[x[0],[x[1],x[2],x[3]]]),...Object.values(PAARE).map(x=>[x[0],[x[1],'neu',null]])]),schilder:Object.fromEntries(Object.values(LESEN).map(x=>[x[0],x[1]]))},
  stunden:[['buchstaben','abc'],['cafe','cafe'],['restaurant','pescado'],['einkaufen','korb'],['wegbeschreibung','weg'],['taxi','taxi'],['familie','familia'],['hotel','cama'],['bahnhof','tren'],['arzt','medico'],['wetter','sol']],
  /* Spikius Sätze. Ohne „buchstaben-“ oder „cafe-“ davor: dieselbe Aufnahme wie im spanischen Kurs (kopiert), außer „toc“. Keine griechischen Wörter hinein. */
  spikiu:{
@@ -86,6 +108,11 @@ w.KursDaten={
   'buchstaben-b4':'Vorsicht, diese täuschen dich. Sie klingen anders, als du denkst.',
   'buchstaben-b5':'Nur diese sind wirklich neu. Und der Strich sagt: Hier ist es laut.',
   'buchstaben-w3':'Jetzt kannst du alle Buchstaben. Lies zuerst selbst, dann hör zu.',
+  'buchstaben-b6':'Zwei Buchstaben, ein Klang. Hör zu und sprich nach.',
+  'buchstaben-w4':'Vier Wörter für jeden Tag. Hör zu und sprich nach.',
+  'buchstaben-tipp':'Nicht jeden Klang gibt es auf Griechisch. So hilfst du dir.',
+  'cafe-w7':'So bestellst du. Hör zu und sprich nach.',
+  'cafe-w8':'Und so bezahlst du. Hör zu und sprich nach.',
   'buchstaben-g1':'Auch Griechisch hat der, die, das. Tipp auf die Reiter.',
   'buchstaben-heft':'Hol dir ein Heft und einen Stift. Das ist dein Griechischheft.',
   'buchstaben-s1':'Schreib deinen Namen mit griechischen Buchstaben.',
@@ -100,7 +127,7 @@ w.KursDaten={
   'w6':'Jetzt aus dem Kopf: Hör zu und tipp auf die richtige Bedeutung.',
   'h1':'Eine Frau ist im Café. Hör gut zu. Was bekommt sie?',
   's1':'Schreib diesen Satz in dein Heft und sprich ihn laut mit.',
-  'cafe-s2':'Bestell griechischen Kaffee ohne Zucker. Dann möchtest du zahlen.',
+  'cafe-s2':'Bestell griechischen Kaffee ohne Zucker. Dann bitte zahlen.',
   's3':'Vergleich mit deinem Heft. Stimmt alles?',
   'g1':'Drei kleine Helfer aus dem Café. Blättere mit den Reitern.',
   'cafe-g2':'Du bestellst einen Kaffee. Welches Wort passt?',
@@ -131,13 +158,17 @@ w.KursDaten={
    ['l','karten',{sagt:'buchstaben-b5',woerter:['θ','φ','ξ','ψ','ω','ά']}],
    ['w','karten',{sagt:'buchstaben-w3',woerter:gross(A4)}],
    ['h','kopf',{sagt:'buchstaben-h1',woerter:A4,fragt:['θέατρο','καφές','ταξί','ψωμί']}],
+   ['l','karten',{sagt:'buchstaben-b6',woerter:Object.keys(PAARE)}],
+   ['w','karten',{sagt:'buchstaben-w4',woerter:Object.keys(ALLTAG).map(NEU)}],
+   ['w','kopf',{sagt:'w6',bedeutung:true,woerter:Object.keys(ALLTAG),fragt:['ναι','ορίστε','γεια σας','όχι']}],
    ['g','reiter',{sagt:'buchstaben-g1',reiter:[
      ['ο','ο καφές<br>ο πιλότος','<b>ο</b> heißt „der“. Diese Wörter enden oft auf <b>ς</b>.','r1'],
      ['η','η νότα<br>η πυραμίδα','<b>η</b> heißt „die“ und klingt wie i. Diese Wörter enden oft auf <b>α</b> oder <b>η</b>.','r2'],
      ['το','το ταξί<br>το θέατρο','<b>το</b> heißt „das“. Diese Wörter enden oft auf <b>ο</b> oder <b>ι</b>.','r3']]}],
    ['s','heft',{sagt:'buchstaben-heft',tipps:['Ein Heft nur für Griechisch.','Oben auf die Seite: Datum und „Die Buchstaben“.','Leg es immer an denselben Platz.']}],
-   ['s','selbst',{sagt:'buchstaben-s1',danach:'buchstaben-s2',bild:'heftbuch',ton:'muster'}],
-   ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['buchstaben-p1','buchstaben-p2','buchstaben-p3'],ton:['k1','du1','k2','du2','k3'],falsch:['Ναι!','Γεια σας!'],tisch:[null,null,'cafe']}]
+   ['s','heft',{sagt:'buchstaben-tipp',tipps:['Kein h? Nimm χ: Aus Hanna wird Χάνα.','Kein sch? Nimm σ: Aus Sascha wird Σάσα.','Kein j? Nimm γι: Aus Jonas wird Γιόνας.','Kein ü und kein ö? Nimm ι und ε.']}],
+   ['s','selbst',{nurBuchstaben:true,sagt:'buchstaben-s1',danach:'buchstaben-s2',bild:'heftbuch',ton:'muster'}],
+   ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['buchstaben-p1','buchstaben-p2','buchstaben-p3'],ton:['k1','du1','k2','du2','k3'],falsch:['Ναι!','Όχι!'],tisch:[null,null,'cafe']}]
   ],
   cafe:[
    ['w','karten',{sagt:'w1',woerter:C1.map(NEU)}],
@@ -146,6 +177,10 @@ w.KursDaten={
    ['w','kopf',{sagt:'w2',woerter:C2,fragt:['γλυκό','ο ελληνικός καφές','σκέτο','μέτριο']}],
    ['w','karten',{sagt:'w5',woerter:C3.map(NEU)}],
    ['w','kopf',{sagt:'w6',bedeutung:true,woerter:C3,fragt:['ευχαριστώ','πακέτο','παρακαλώ','για εδώ']}],
+   ['w','karten',{sagt:'cafe-w7',woerter:C4.map(NEU)}],
+   ['w','kopf',{sagt:'w2',woerter:C4,fragt:['με γάλα','έναν ελληνικό','χωρίς γάλα','έναν καφέ']}],
+   ['w','karten',{sagt:'cafe-w8',woerter:C5.map(NEU)}],
+   ['w','kopf',{sagt:'w6',bedeutung:true,woerter:C5,fragt:['πόσο κάνει;','θέλω','δυόμισι ευρώ','θέλω να πληρώσω']}],
    ['h','dialog',{sagt:'h1',ort:'cafe',er:'kellner',gast:'passantin',ton:['k1','g1','k2','g2','k3','g3'],bilder:[['mokka',0,'Griechischer Kaffee'],['frappemilch',1,'Eiskaffee mit Milch'],['frappe',0,'Eiskaffee ohne Milch']]}],
    ['s','blatt',{sagt:'s1',zeilen:['Έναν καφέ','με γάλα,','παρακαλώ.'],ton:'satz'}],
    ['s','selbst',{sagt:'cafe-s2',danach:'s3',bild:'mokka',ton:'muster'}],
@@ -157,12 +192,12 @@ w.KursDaten={
    ['g','wahl',{sagt:'cafe-g3',oben:'Έναν καφέ <em>…</em> γάλα.',opt:[['με',1],['χωρίς',0]],ton:'f2'}],
    ['l','lesen',{sagt:'l1',ton:['t1','t2','t3','t4','t5']}],
    ['l','lesefrage',{sagt:'cafe-l2'}],
-   ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['cafe-p1','cafe-p2','cafe-p3','cafe-p4'],ton:['k1','du1','k2','du2','k3','du3','k4'],falsch:['Καλή σας μέρα!','Πακέτο, παρακαλώ.','Σκέτο, ευχαριστώ.'],tisch:[null,null,null,'frappemilch']}]
+   ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['cafe-p1','cafe-p2','cafe-p3','cafe-p4'],ton:['k1','du1','k2','du2','k3','du3','k4'],falsch:['Πόσο κάνει;','Πακέτο, παρακαλώ.','Σκέτο, ευχαριστώ.'],tisch:[null,null,null,'frappemilch']}]
   ]},
  /* Für scripts/kurs-aufnahmen.js. „buchstaben“ steht absichtlich nicht in stimmen (andere Form); seine Liste ist aufnahmeSchrift. */
  stimmen:{cafe:{er:'M3',gast:'F1',wort:'F2',lesen:'F4'}},
  aufnahme:{cafe:{satz:'Έναν καφέ με γάλα, παρακαλώ.',f1:'Έναν καφέ, παρακαλώ.',f2:'Έναν καφέ με γάλα.'}},
- aufnahmeSchrift:[...Object.entries(NAMEN).map(([k,t])=>[k,'F2',t]),...Object.entries(LESEN).map(([z,x])=>[x[0],'F2',z]),['k1','M3','Γεια σας!'],['du1','M5','Γεια σας!'],['k2','M3','Καφέ;'],['du2','M5','Ναι!'],['k3','M3','Ορίστε, ο καφές.'],['muster','F2','Άννα. Μαρία. Πέτερ. Τόμας.'],['r1','F2','Ο καφές. Ο πιλότος.'],['r2','F2','Η νότα. Η πυραμίδα.'],['r3','F2','Το ταξί. Το θέατρο.'],['ochi','F2','Όχι.']],
+ aufnahmeSchrift:[...Object.entries(NAMEN).map(([k,t])=>[k,'F2',t]),...Object.entries(LESEN).map(([z,x])=>[x[0],'F2',z]),['k1','M3','Γεια σας!'],['du1','M5','Γεια σας!'],['k2','M3','Καφέ;'],['du2','M5','Ναι!'],['k3','M3','Ορίστε, ο καφές.'],['muster','F2','Άννα. Μαρία. Πέτερ. Τόμας.'],['r1','F2','Ο καφές. Ο πιλότος.'],['r2','F2','Η νότα. Η πυραμίδα.'],['r3','F2','Το ταξί. Το θέατρο.'],...Object.values(PAARE).map(x=>[x[0],'F2',x[2]]),...Object.values(ALLTAG).map(x=>[x[0],'F2',x[4]])],
  /* „Frag mich“ je Seite: [Frage, Antwort, Aufnahme?] · *Wort* = Griechisch */
  fragen:{
   buchstaben:[
@@ -179,8 +214,12 @@ w.KursDaten={
    [['Wofür ist der Strich?','Er zeigt dir, welcher Teil des Wortes laut ist. Du musst also nie raten: *καφές*.','akzent'],['Warum gibt es zwei o?','Früher klangen *ο* und *ω* verschieden, heute genau gleich.','omega'],['Wie spreche ich θ?','Zungenspitze zwischen die Zähne und pusten.','thita']],
    [['Was heißt ΨΩΜΙ?','„Brot“. Am Anfang hörst du ps.','psomi'],['Kann ich jetzt alles lesen?','Fast. Manche Buchstaben bilden zusammen einen neuen Klang. Die zeige ich dir, wenn du sie brauchst.']],
    [HILF,SOFORT],
+   [['Was höre ich da?','Ein ganzes Wort, in dem der Klang vorkommt. Es steht unten auf der Karte.'],['Warum zwei Buchstaben für b?','*β* klingt heute wie w. Für unser b schreiben die Griechen darum *μπ*.','mp']],
+   [['Heißt ναι wirklich ja?','Ja! Es klingt fast wie „nein“, heißt aber „ja“. „Nein“ heißt *όχι*.','ne'],['Wie spreche ich γεια?','Zusammen wie „ja“: *γεια σας*.','jasas'],['Sage ich das auch zu Freunden?','Zu einem Freund sagst du *γεια σου*.']],
+   [HILFW,SOFORT],
    [['Woran erkenne ich das?','Oft am Ende des Wortes. Lern das kleine Wort davor aber immer gleich mit.'],['Ist η immer „die“?','Mit *η* davor ist das Wort weiblich. Auf Deutsch kann es trotzdem „der“ oder „das“ heißen.','r2']],
    [['Geht auch ein Tablet?','Ja, wenn du mit einem Stift darauf schreibst. Leg dir dort ein eigenes Heft für Griechisch an.'],['Warum mit der Hand?','Weil du dabei auf jeden Buchstaben achtest. Vielen Menschen hilft das, sich Wörter zu merken.']],
+   [['Klingt mein Name dann anders?','Ein bisschen. Griechen sprechen ihn so, wie es für sie am leichtesten ist.'],['Und b, d und u?','Die kennst du schon: *μπ* für b, *ντ* für d und *ου* für u.']],
    [['Mein Name hat ein H','Ein h gibt es nicht. Nimm *χ*: Aus Hanna wird *Χάνα*.'],['Mein Name hat ein B oder D','Für b schreibst du *μπ*, für d schreibst du *ντ*: Aus Ben wird *Μπεν*.'],['Mein Name hat ein U','Für u schreibst du *ου*: Aus Uli wird *Ούλι*.'],['Mein Name hat ein sch','Nimm *σ*. Ein sch gibt es im Griechischen nicht.']],
    [['Heißt ναι wirklich ja?','Ja! Es klingt fast wie „nein“, heißt aber „ja“. „Nein“ heißt *όχι*.','du2'],['Wie spreche ich αι?','Zusammen wie ein kurzes e: *ναι*.','du2'],['Was ist das ; am Ende?','Das griechische Fragezeichen. *Καφέ;* heißt „Kaffee?“.','k2']]
   ],
@@ -191,6 +230,10 @@ w.KursDaten={
    [HILFB,['Wie spreche ich γλυκό?','Das *υ* klingt wie i, und die letzte Silbe ist laut.','gliko']],
    [['Heißt παρακαλώ nur bitte?','Es heißt „bitte“ und auch „gern geschehen“, wenn sich jemand bedankt.','parakalo'],['Wie spreche ich ευ?','Hier wie „ef“: *ευχαριστώ*.','efcharisto']],
    [HILFW,['Wie spreche ich για?','Zusammen wie „ja“: *για εδώ*.','jaedo']],
+   [['Warum ελληνικό ohne καφέ?','Im Café reicht *έναν ελληνικό*. Jeder weiß, dass du Kaffee meinst.','enanelliniko'],['Warum καφέ ohne ς?','Du bestellst „einen Kaffee“. Dann fällt das *ς* am Ende weg.','enankafe']],
+   [HILFB,['Mit oder ohne?','*Με* heißt „mit“, *χωρίς* heißt „ohne“.','chorisgala']],
+   [['Was heißt να?','*Να* verbindet zwei Tunwörter: *θέλω να πληρώσω*, ich möchte zahlen. Lern den Satz als ein Stück.','plirosso'],['Ist θέλω unhöflich?','Mit *παρακαλώ* ist es im Café in Ordnung.','thelo']],
+   [HILFW,['Wie viel ist δυόμισι?','Zweieinhalb. *Δυόμισι ευρώ* sind zwei Euro fünfzig.','diomisi']],
    [['Das ging mir zu schnell','Tipp auf „Hilf mir“. Dann hörst du alles noch einmal und kannst mitlesen.'],['Was heißt Πόσο κάνει;','„Was kostet das?“','g3']],
    [['Muss ich den Strich schreiben?','Ja, am besten von Anfang an. Er zeigt dir, welche Silbe laut ist: *καφέ*.'],['Warum καφέ ohne ς?','Du bestellst „einen Kaffee“. Dann fällt das *ς* am Ende weg.','satz']],
    [['Welche Wörter brauche ich?','*Έναν ελληνικό*, *σκέτο*, *παρακαλώ* und *θέλω να πληρώσω*.'],['Muss es genau so heißen?','Nein. Wichtig ist, dass man dich versteht.'],['Was heißt zahlen?','*Πληρώνω* heißt „ich bezahle“. *Θέλω να πληρώσω* heißt „Ich möchte bezahlen“.','r3']],
@@ -207,10 +250,10 @@ w.KursDaten={
   buchstaben:{
    ...Object.fromEntries(Object.entries(ABC).map(([z,x])=>[z,x[5]])),
    'γάλα':'*Γάλα* heißt „Milch“. Das Wort steckt auch in „Galaxie“.',
-   'γεια σας':['guten Tag','*Γεια σας* (ja sas) heißt „guten Tag“. Du sagst es auch beim Gehen.','k1'],'γεια':['hallo','*Γεια* (ja) ist ein Gruß. *Γεια σας* heißt „guten Tag“.','k1'],'σας':['Ihnen','*Γεια σας* heißt „guten Tag“. Merk es dir als ein Stück.','k1'],
+   'γεια':['hallo','*Γεια* (ja) ist ein Gruß. *Γεια σας* heißt „guten Tag“.','k1'],'σας':['Ihnen','*Γεια σας* heißt „guten Tag“. Merk es dir als ein Stück.','k1'],
    'καφέ':['Kaffee','*Καφέ;* heißt hier „Kaffee?“. Wenn du etwas bestellst, fällt das *ς* am Ende weg.','k2'],
-   'ναι':['ja','*Ναι* (ne) heißt „ja“, auch wenn es fast wie „nein“ klingt.','du2'],'όχι':['nein','*Όχι* (óchi) heißt „nein“.','ochi'],
-   'ορίστε':['bitte schön','*Ορίστε* (oríste) sagst du, wenn du jemandem etwas gibst: „bitte schön“.','k3'],
+   ...Object.fromEntries(Object.entries(PAARE).map(([z,x])=>[z,x[4]])),...Object.fromEntries(Object.entries(ALLTAG).map(([z,x])=>[z,x[5]])),
+   'ούζο':['Ouzo','*Ούζο* (úso) ist ein griechischer Schnaps mit Anis.','ou'],'είναι':['ist','*Είναι* (íne) heißt „ist“.','ei'],'μπάλα':['Ball','*Μπάλα* (bála) heißt „Ball“.','mp'],'ντομάτα':['Tomate','*Ντομάτα* (domáta) heißt „Tomate“.','nt'],'γκολ':['Tor','*Γκολ* (gol) heißt „Tor“ beim Fußball.','gk'],
    'η':['die','*η* klingt wie i. Vor einem Wort heißt es „die“: *η νότα*.','r2'],'το':['das','*Το* heißt „das“: *το ταξί*.','r3'],
    'Άννα':['Anna',null],'Μαρία':['Maria',null],'Πέτερ':['Peter','So schreibt man Peter mit griechischen Buchstaben. Der griechische Peter heißt *Πέτρος*.'],'Τόμας':['Thomas','So schreibt man Thomas mit griechischen Buchstaben. Der griechische Thomas heißt *Θωμάς*.']
   },
@@ -226,7 +269,9 @@ w.KursDaten={
    'καφέ':['Kaffee','*Έναν καφέ* heißt „einen Kaffee“. Beim Bestellen fällt das *ς* weg. *Ένα καφέ* kann auch „ein Café“ heißen.','r1'],'φραπέ':['Eiskaffee','*Έναν φραπέ* heißt „einen Eiskaffee“. Beim Bestellen fällt das *ς* weg.','du1'],
    'ελληνικός':['griechischer','*Ελληνικός* (elinikós) heißt „griechisch“.','elinikos'],'ελληνικό':['griechischen','*Έναν ελληνικό* ist kurz für „einen griechischen Kaffee“.','muster'],
    'με':['mit','*Με* (me) heißt „mit“: *με γάλα*, mit Milch.','r2'],'χωρίς':['ohne','*Χωρίς* (chorís) heißt „ohne“: *χωρίς γάλα*, ohne Milch.','r2'],
-   'θέλω':['ich möchte','*Θέλω* (thélo) heißt „ich möchte“.','r3'],'να':['zu','*Να* verbindet zwei Tunwörter: *θέλω να πληρώσω*, ich möchte bezahlen.','r3'],'πληρώσω':['bezahlen','*Θέλω να πληρώσω* (thélo na pliróso) heißt „Ich möchte bezahlen“.','r3'],'πληρώνω':['ich bezahle','*Πληρώνω* (pliróno) heißt „ich bezahle“.'],'πληρώνει':['sie bezahlt','*Πληρώνει* (pliróni) heißt „sie bezahlt“.','t4'],
+   'θέλω':'*Θέλω* (thélo) heißt „ich möchte“.','θέλω να πληρώσω':'*Θέλω να πληρώσω* (thélo na pliróso) heißt „Ich möchte zahlen“.','πόσο κάνει;':'*Πόσο κάνει;* (pósso káni) heißt „Was kostet das?“.','δυόμισι ευρώ':'*Δυόμισι ευρώ* (diómissi ewró) sind zweieinhalb Euro, also zwei Euro fünfzig.',
+   'έναν καφέ':'*Έναν καφέ* (énan kafé) heißt „einen Kaffee“. Beim Bestellen fällt das *ς* weg.','έναν ελληνικό':'*Έναν ελληνικό* (énan elinikó) heißt „einen griechischen Kaffee“. Das Wort *καφέ* kannst du weglassen.','με γάλα':'*Με γάλα* (me gála) heißt „mit Milch“.','χωρίς γάλα':'*Χωρίς γάλα* (chorís gála) heißt „ohne Milch“.',
+   'να':['zu','*Να* verbindet zwei Tunwörter: *θέλω να πληρώσω*, ich möchte bezahlen.','r3'],'πληρώσω':['bezahlen','*Θέλω να πληρώσω* (thélo na pliróso) heißt „Ich möchte bezahlen“.','r3'],'πληρώνω':['ich bezahle','*Πληρώνω* (pliróno) heißt „ich bezahle“.'],'πληρώνει':['sie bezahlt','*Πληρώνει* (pliróni) heißt „sie bezahlt“.','t4'],
    'καλημέρα':['guten Morgen','*Καλημέρα* (kaliméra) heißt „guten Morgen“ oder „guten Tag“.','k1'],
    'τι':['was','*Τι* (ti) heißt „was“. *Τι θα πάρετε;*: Was nehmen Sie?','k1'],'θα':['werden','*Θα* (tha) zeigt, dass etwas gleich oder später passiert. *Τι θα πάρετε;*: Was nehmen Sie?','k1'],'πάρετε':['Sie nehmen','*Τι θα πάρετε;* (ti tha párete) heißt „Was nehmen Sie?“.','k1'],
    'ή':['oder','*Ή* (i) heißt „oder“.','k2'],'για':['für','*Για* (ja) heißt „für“. *Για εδώ*: zum Hiertrinken.','jaedo'],'εδώ':['hier','*Εδώ* (edó) heißt „hier“. *Για εδώ*: zum Hiertrinken.','jaedo'],
@@ -240,8 +285,8 @@ w.KursDaten={
   }
  },
  wort:{
-  buchstaben:{...Object.fromEntries(Object.entries(ABC).map(([z,x])=>[z,['b_'+x[0],x[0]]])),...Object.fromEntries(Object.entries(LESEN).flatMap(([z,x])=>[[z,['s_'+x[0],x[0]]],[x[1],[x[3],x[0]]]]))},
-  cafe:Object.fromEntries(Object.entries({'ο καφές':['cafe','kafes'],'ο φραπές':['frappe','frapes'],'το γάλα':['leche','gala'],'το νερό':['agua','nero'],'σκέτο':['sketo','sketo'],'μέτριο':['metrio','metrio'],'γλυκό':['gliko','gliko'],'ο ελληνικός καφές':['mokka','elinikos'],'παρακαλώ':['bitte','parakalo'],'ευχαριστώ':['danke','efcharisto'],'για εδώ':['hiertrinken','jaedo'],'πακέτο':['mitnehmen','paketo']}).flatMap(([z,x])=>[[z,x],[NEU(z),x]]))
+  buchstaben:{...Object.fromEntries(Object.entries(ABC).map(([z,x])=>[z,['b_'+x[0],x[0]]])),...Object.fromEntries(Object.entries(LESEN).flatMap(([z,x])=>[[z,['s_'+x[0],x[0]]],[x[1],[x[3],x[0]]]])),...Object.fromEntries(Object.entries(PAARE).map(([z,x])=>[z,['b_'+x[0],x[0]]])),...Object.fromEntries(Object.entries(ALLTAG).flatMap(([z,x])=>[[z,[x[3],x[0]]],[NEU(z),[x[3],x[0]]]]))},
+  cafe:Object.fromEntries(Object.entries({'ο καφές':['cafe','kafes'],'ο φραπές':['frappe','frapes'],'το γάλα':['leche','gala'],'το νερό':['agua','nero'],'σκέτο':['sketo','sketo'],'μέτριο':['metrio','metrio'],'γλυκό':['gliko','gliko'],'ο ελληνικός καφές':['mokka','elinikos'],'παρακαλώ':['bitte','parakalo'],'ευχαριστώ':['danke','efcharisto'],'για εδώ':['hiertrinken','jaedo'],'πακέτο':['mitnehmen','paketo'],'έναν καφέ':['cafe','enankafe'],'έναν ελληνικό':['mokka','enanelliniko'],'με γάλα':['mitmilch','megala'],'χωρίς γάλα':['ohnemilch','chorisgala'],'θέλω':['moechte','thelo'],'θέλω να πληρώσω':['zahlen','plirosso'],'πόσο κάνει;':['kostet','poso'],'δυόμισι ευρώ':['zweieinhalb','diomisi']}).flatMap(([z,x])=>[[z,x],[NEU(z),x]]))
  }
 };
 })(window);
