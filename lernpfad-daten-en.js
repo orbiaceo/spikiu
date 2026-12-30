@@ -338,7 +338,7 @@
         { z:'sugar', na:{ de:'der Zucker', es:'el azúcar', el:'η ζάχαρη' } },
         { z:'a cup', na:{ de:'eine Tasse', es:'una taza', el:'ένα φλιτζάνι' } },
         { z:'to go', na:{ de:'zum Mitnehmen', es:'para llevar', el:'για πακέτο' } },
-        { z:'regular', na:{ de:'mittelgroß, mit Milch', es:'mediano, con leche', el:'κανονικός, με γάλα' } },
+        { z:'regular', na:{ de:'normal', es:'normal', el:'κανονικός' } },
         { z:'please', na:{ de:'bitte', es:'por favor', el:'παρακαλώ' } },
         { z:'thanks', na:{ de:'danke', es:'gracias', el:'ευχαριστώ' } },
         { z:'the check', na:{ de:'die Rechnung', es:'la cuenta', el:'ο λογαριασμός' } },

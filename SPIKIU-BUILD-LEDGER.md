@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (EN-1) · ENGLISCH-KURS: LEKTION 1 „IM CAFÉ“ LIEGT ZUR ANSICHT BEREIT, `/kurs-en.html` (Auftrag Leo, 30.12., 14:38)
+- Vollständig mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil**, Lektion 2–10 erst danach. Einzelheiten und Vorschläge zum A1-Inhalt: `KURS-EN.md`.
+- Motor und Spanisch unverändert. In `lernpfad-daten-en.js` ein Fehler behoben (*regular*).
+
 Stand: 30.12.2026 (62) · ⭐ „FREI ÜBEN“ UND „MEIN REGAL“ SIND IM ECHTEN KURS, DIE FARBIGEN CARTOONS IM GRAMMATIKBUCH (**Leo, 30.12., 13:12: „Estoy de acuerdo en todo lo que estás proponiendo, dale … los dibujos de la gramática los puedes usar“**) · auf dev, /kurs.html
 - **Neu:** `kurs-frei.js` + `kurs-frei.css`, eingehängt in `kurs.js` (`window.KursFrei`). Zwei Türen unter der Übersicht und auf „Die Lektion ist fertig“. Speichert unter `spikiu_kurs_frei`. Der Prototyp bleibt als Vorlage liegen, wird nicht mehr verlinkt.
 - **Mein Regal:** Mein Buch (wächst mit jeder fertigen Lektion, letzte Seite je Lektion = Cartoon) · Grammatik · Mein Roman · Mein Wortschatz · Großes Buch · Buch als PDF (reicht so weit, wie die Lektionen ohne Lücke fertig sind). Nach jeder Lektion fliegt sie einmal ins Buch.
