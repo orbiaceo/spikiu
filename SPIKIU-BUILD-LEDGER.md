@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (61) · ⭐ KURS FÜR ENGLISCH UND GRIECHISCH: JE EIN EIGENER CHAT, ANLEITUNG IN `KURS-SPRACHEN.md` (**Leo, 30.12., 13:19: „Pon al equipo de agentes para el curso de griego y el de inglés para adaptar todo el contenido nuevo según el modelo … Un chat nuevo para cada uno? Dann ins Ledger klare Anweisungen“**)
+- **Zuerst lesen: `KURS-SPRACHEN.md`** (Zuständigkeiten, Aufbau, Regeln, Stimmen, Abnahme). Der Motor gehört dem Hauptchat, die Inhalte den Sprach-Chats.
+- **Motor vorbereitet:** `kurs.js`, `kurs-hilfe.js`, `capy-wegweiser.js` und die zwei Prüfskripte kennen `sprache` (en, el). Neue Seiten `/kurs-en.html` und `/kurs-el.html` warten auf ihre Inhaltsdateien. Spanisch unverändert geprüft.
+- **BEHOBEN dabei:** Die Suche im Kurs hätte griechische Buchstaben gelöscht.
+- **ENTSCHIEDEN (Leo, 13:14): Die 53 vorhandenen farbigen Cartoons sind endgültig.** Keine neuen „minimalistischen“ Zeichnungen.
+
 Stand: 27.12.2026 (60) · ALLE 53 CARTOONS „PENIBEL GENAU“ NACHKOLORIERT (**Leo, 27.12., 11:06: „schau dir jedes Bild an und versuch mal so genau, penibel genau, wie du dieses Jamón-Bild gemacht hast“**)
 - **Maßstab ist Bild 1.4.** Regel: Eine Farbe endet an der Tuschelinie. Haare haben eine Farbe, Haut ist Haut, Kleidung ist Kleidung.
 - Jedes Bild vergrößert durchgesehen und von Hand umrissen (`buch/tools/kolorieren/tupfer6.txt`); Leos Beispiele 1.2, 1.3, 2.5, 3.1, 3.2, 3.4 behoben.

@@ -228,18 +228,18 @@ const ZAUCH={roman:'roman geschichte buch lesen',oido:'hören hörverstehen ohr'
 const HILFE=KURS?[['Kein Ton','ton hören höre lautsprecher stumm leise audio nichts','Schau, ob dein Handy stumm ist. Dann tipp oben auf meinen Satz, und ich sage ihn noch einmal.'],
  ['Wie geht es weiter?','weiter nächste lesezeichen fortsetzen stunde lektion aufhören pause','Du kannst jederzeit aufhören. Das rote Lesezeichen merkt sich, wo du warst. „Weiter“ bringt dich genau dorthin.'],
  ['Kann ich etwas überspringen?','überspringen vorblättern zurückblättern auswählen springen pfeil wischen kenne ich schon zurück','Ja. Tipp unten auf den Pfeil nach rechts, oder wisch mit dem Finger nach links. Mit dem Pfeil nach links gehst du zurück.'],
- ['Wozu brauche ich ein Heft?','heft papier stift schreiben tablet notizen','Zum Schreiben mit der Hand. Es gehört nur dem Spanischen, und oben steht immer der Name der Lektion.']]:[['Kein Ton','ton hören höre lautsprecher stumm leise audio nichts','Tipp einmal auf die Seite, dann auf den Lautsprecher. Und schau, ob dein Handy stumm ist.'],
+ ['Wozu brauche ich ein Heft?','heft papier stift schreiben tablet notizen','Zum Schreiben mit der Hand. Es gehört nur diesem Kurs, und oben steht immer der Name der Lektion.']]:[['Kein Ton','ton hören höre lautsprecher stumm leise audio nichts','Tipp einmal auf die Seite, dann auf den Lautsprecher. Und schau, ob dein Handy stumm ist.'],
  ['Was kostet Spikiu?','kosten kostet preis preise abo gratis frei premium bezahlen','Der ganze A1-Kurs ist frei, für immer. Und während der Beta ist alles frei.'],
  ['Andere Stimme','stimme männerstimme frauenstimme einstellung einstellungen','Unter „Mein“ stellst du ein, ob ich mit Frauen- oder Männerstimme spreche.'],
  ['Wo sind meine Wörter?','gesammelt sammeln gespeichert regal heft wörter','Im Regal. Da liegen dein Wortschatz und dein Heft. Nichts geht verloren.'],
  ['Wie ist Spikiu aufgebaut?','aufbau kapitel lektion lektionen kurs inhaltsverzeichnis anfangen','Unter „Mein Kurs“ liegen die Lektionen. Die gelbe ist die nächste.']];
 const WER=['yo','tú','él, ella, usted','nosotros','vosotros','ellos, ustedes'],ZF={Presente:'Präsens',Perfecto:'Perfekt',Indefinido:'Indefinido',Imperfecto:'Imperfecto',Futuro:'Futur'};
 const ohneArt=s=>s.replace(/^(el|la|los|las|un|una|der|die|das|ein|eine) /i,'');
-const REG=[],neu=(typ,titel,neben,terme,auf,plus=0)=>REG.push({typ,titel,neben,plus,auf,terme:[...new Set(terme.map(norm).filter(Boolean))].map(t=>t.split(' '))});
+const EINTRAEGE=[],neu=(typ,titel,neben,terme,auf,plus=0)=>EINTRAEGE.push({typ,titel,neben,plus,auf,terme:[...new Set(terme.map(norm).filter(Boolean))].map(t=>t.split(' '))});
 VERB.forEach(v=>v.de=v.de.replace(/ \(.*?\)/g,''));
 const teile=s=>[s,...s.split(/,|\/|–|→|\boder\b|[()]/)];
 GRAM.forEach(g=>neu('gram',g.n,'Gramática '+g.id,[...teile(g.n),...g.x.flatMap(teile),...(AUCH[g.id]||'').split(' ')],()=>thema(g.id),1));
-const FORM={};VERB.forEach(v=>{neu('verb',`${v.inf}, ${v.de}`,'Verb',[v.inf,...v.de.split(',')],()=>verb(v),.5);
+const FORMEN={},FORM=FORMEN;VERB.forEach(v=>{neu('verb',`${v.inf}, ${v.de}`,'Verb',[v.inf,...v.de.split(',')],()=>verb(v),.5);
  for(const z in v.f)v.f[z].forEach((f,i)=>{const k=norm(f);(FORM[k]=FORM[k]||{f,l:[]}).l.push([v,z,i])})});
 const wg={};WORT.forEach(([s,d,t])=>{const k=s+'|'+d;if(wg[k])return;wg[k]=1;neu('wort',s,d,[ohneArt(s),...d.split(',').map(x=>ohneArt(x.trim()))],()=>wort(s,d,t))});
 REGIO.forEach(r=>neu('regio',r.d,'je nach Land',[r.d,...r.v.flatMap(x=>[x[0],...x[1].split('/')])],()=>regio(r)));
@@ -248,9 +248,12 @@ if(!KURS)Object.keys(Z).forEach(k=>neu('raum',Z[k][0],'Raum',[Z[k][0],...ZAUCH[k
 function hilfeZu(h){if(KURS)return frage(h[2],[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');frage(h[2],[{t:'Danke!',c:'hier',f:schliess},{t:'Alle Hilfe-Fragen',f:()=>gehZu('faq.html')},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')}
 HILFE.forEach(h=>neu('hilfe',h[0],'Hilfe',[h[0],...h[1].split(' ')],()=>hilfeZu(h),.5));
 
+const ANDERE=KURS&&((window.KursDaten||{}).sprache||'es')!=='es';
 function abstand(a,b){if(Math.abs(a.length-b.length)>1)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
 const nah=(q,t)=>q===t?10:q.length>2&&t.startsWith(q)?6:t.length>3&&q.startsWith(t)&&q.length-t.length<3?6:q.length>4&&t.length>4&&abstand(q,t)<2?4:0;
 function suche(text){const roh=norm(text).split(' ').filter(Boolean);if(!roh.length)return[];
+ /* Kurs für Englisch oder Griechisch: Verben, Wörter und Grammatik hier sind spanisch, darum nur die Hilfe-Fragen */
+ const REG=ANDERE?EINTRAEGE.filter(e=>e.typ==='hilfe'):EINTRAEGE,FORM=ANDERE?{}:FORMEN;
  const ganz=roh.join(' ');let q=roh.filter(w=>!STOPP.has(w));if(!q.length)q=roh;const o=q.filter(w=>!ARTIKEL.has(w));if(o.length)q=o;
  const wortfrage=/heisst|sagt|bedeutet|spanisch/.test(ganz),regel=/unterschied|wann|regel|benutz|verwend/.test(ganz),aus=[];
  for(const k of [ganz,q.join(' ')])if(FORM[k]&&!aus.length)aus.push({typ:'form',titel:FORM[k].f,neben:'Verbform',p:26,auf:()=>form(k)});
@@ -294,7 +297,7 @@ const SIGNAL=[['me lo|te lo|se lo|nos lo|os lo|me la|te la|se la|nos la|me los|t
  ['conmigo|contigo','8.1'],['mi|mis|tu|tus|su|sus|nuestro|nuestra|vuestro|vuestra','4.2'],['yo|tú|usted|ustedes|vosotros|nosotros|ellos|ellas','4.1'],['en|de|con|a','8.1']].map(([s,id])=>[rx(s),id]);
 const DEUTSCH=new Set(norm('ich du er sie wir ihr der die das den dem und oder ist wie was wann warum wo nicht kein ein eine gibt sagt sagen heißt man im auf für mit zum zur von mein').split(' ')),KURZ=new Set(['es','da','das','van','he','ha','has','han','come','sale','den','dan','era']);
 function verbAbschnitt(v,z){return {Perfecto:'11.1',Indefinido:/^(hablar|comer|vivir|volver|conocer|salir|empezar|jugar|llegar|buscar|ver)$/.test(v.inf)?'11.2':'11.3',Imperfecto:'11.4',Futuro:'10.2'}[z]||(/^(ser|estar)$/.test(v.inf)?'6.1':/^(hablar|comer|vivir|buscar|llegar|leer)$/.test(v.inf)?'5.1':/^(querer|poder|pedir|jugar|dormir|volver|empezar)$/.test(v.inf)?'5.2':'5.3')}
-function satz(text){const t=text.trim().replace(/\s+/g,' '),w=norm(t).split(' ');if(w.length<2)return[];
+function satz(text){if(ANDERE)return[];const t=text.trim().replace(/\s+/g,' '),w=norm(t).split(' ');if(w.length<2)return[];
  const aus=[],da={},de=w.some(x=>DEUTSCH.has(x))||/[äöüß]/i.test(t),dazu=(id,p,sagt,sig)=>{if(!da[id]){da[id]=1;aus.push({typ:'gram',id,titel:T[id].n,neben:'Gramática '+id,p,auf:sagt?()=>muster(id,sagt,aus):()=>thema(id,sig&&`Ich sehe „${es(esc(sig))}“.`)})}};
  if(!de)for(const [re,id,f] of MUSTER)if(re.test(t)){dazu(id,aus.length?22:32,aus.length?null:f(t),t.match(re)[0])}
  /* Namen mitten im Satz (Leo) und das fragende cómo sind keine Verbformen */
@@ -331,7 +334,7 @@ function istLang(t){const n=norm(t).split(' ').length;return deutsch(t)&&!UEBERS
 const inhalt=t=>[...new Set(norm(t).split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOPP.has(w)&&!EGAL.has(w)&&!ARTIKEL.has(w)))];
 /* Umschreibungen, die kein einzelnes Wort verrät */
 const UMSCHREIBT=[[/klein\S* w[öo]rt\S*.*verb/i,['9.1','9.2','9.3']],[/(beiden|zwei|verschiedenen) vergangenheit/i,['11.5','11.6']],[/verb\S*.*(endung|form)|endung\S*.*verb/i,['5.1','5.2','5.3']],[/(mir|mich) (ist )?(kalt|warm|hei(ß|ss))|(kalt|warm|hei(ß|ss)) ist|hunger|durst|jahre alt|wie alt/i,['5.3']],[/w[öo]rter.*reihenfolge|reihenfolge.*w[öo]rter|satzbau|wortstellung/i,['9.3','3.2']]];
-function themen(t){const P={},sig={},dazu=(e,p,w)=>{const k=e.typ+e.titel;(P[k]=P[k]||{e,p:0}).p+=p;sig[k]=sig[k]||w},W=inhalt(t),gr=id=>REG.find(e=>e.typ==='gram'&&e.neben==='Gramática '+id),roh=w=>(t.match(/[\p{L}]+/gu)||[]).find(x=>norm(x)===w)||w;
+function themen(t){const REG=EINTRAEGE;if(ANDERE)return[];const P={},sig={},dazu=(e,p,w)=>{const k=e.typ+e.titel;(P[k]=P[k]||{e,p:0}).p+=p;sig[k]=sig[k]||w},W=inhalt(t),gr=id=>REG.find(e=>e.typ==='gram'&&e.neben==='Gramática '+id),roh=w=>(t.match(/[\p{L}]+/gu)||[]).find(x=>norm(x)===w)||w;
  for(const [re,ids] of UMSCHREIBT)if(re.test(t))ids.forEach(id=>gr(id)&&dazu(gr(id),22,''));
  const uebersetzen=/wie (sag|heiß|heiss|nenn)|wort für|übersetz/i.test(t);
  for(const w of W){const H=[];for(const e of REG){if(!/gram|lage|hilfe/.test(e.typ)&&!(uebersetzen&&e.typ==='wort'))continue;let b=0;

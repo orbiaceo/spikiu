@@ -5,18 +5,21 @@
    Jedes spanische Wort einer Stunde muss hier eine Antwort haben:  node scripts/kurs-hilfe-pruefen.js */
 (function(w){
 'use strict';
-const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ').replace(/[^a-z0-9α-ω]+/g,' ').trim();
 const T=s=>norm(s).split(' ').filter(Boolean);
-const es=t=>`<span lang="es">${t}</span>`,spanisch=t=>t.replace(/\*([^*]+)\*/g,(_,x)=>es(x));
-const ARTIKEL=/^(el|la|los|las|un|una|der|die|das|ein|eine|einen) /i,ohne=s=>s.replace(ARTIKEL,'');
+const SP=(w.KursDaten||{}).sprache||'es',es=t=>`<span lang="${SP}">${t}</span>`,spanisch=t=>t.replace(/\*([^*]+)\*/g,(_,x)=>es(x));
+const ARTIKEL={es:/^(el|la|los|las|un|una|der|die|das|ein|eine|einen) /i,en:/^(the|an?|der|die|das|ein|eine|einen) /i,el:/^(ο|η|το|οι|τα|τον|την|τη|τους|τις|ένας|μια|μία|ένα|έναν|der|die|das|ein|eine|einen) /i}[SP],ohne=s=>s.replace(ARTIKEL,'');
 /* Wörter, die zur Frage gehören und nicht zum Gesuchten */
-const FUELL=new Set(T('was wie wer wo wann warum wieso weshalb heißt heißen bedeutet bedeuten sagt sagen sage sag man auf spanisch deutsch und oder ist sind das der die den dem ein eine einen ich du mir mich bitte nochmal erkläre erklär erklären wort wörter satz unterschied zwischen verstehe versteh nicht hier in im mit von zu für eigentlich genau denn noch mal kannst kann soll muss es'));
+const FUELL=new Set(T('was wie wer wo wann warum wieso weshalb heißt heißen bedeutet bedeuten sagt sagen sage sag man auf spanisch englisch griechisch deutsch und oder ist sind das der die den dem ein eine einen ich du mir mich bitte nochmal erkläre erklär erklären wort wörter satz unterschied zwischen verstehe versteh nicht hier in im mit von zu für eigentlich genau denn noch mal kannst kann soll muss es'));
 /* Tippfehler ja, andere Endung nein: tengo ist nicht tenga */
 const fast=(a,b)=>{if(a===b)return true;if(a.slice(0,-1)===b.slice(0,-1))return false;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]<2};
 const folge=(lang,kurz)=>{for(let i=0;i+kurz.length<=lang.length;i++)if(kurz.every((x,j)=>x===lang[i+j]))return true;return false};
 
 /* Das Gespräch als sieben Zeilen: Gegenüber, du, … Gegenüber. Beginnt im Lernpfad der Lerner, steht die Eröffnung davor. */
 const zeilen=S=>S.dialog.zeilen[0].wer==='lerner'?[S.eroeffnung,...S.dialog.zeilen]:[...S.dialog.zeilen,S.abrundung];
+
+/* Sätze trennen. Im Griechischen ist ; das Fragezeichen. */
+const teile=t=>t.split(SP==='el'?/(?<=[.!?;;])\s+/:/(?<=[.!?])\s+/);
 
 /* Alles, was in einer Stunde vorkommt, als Einträge {titel, de, a (Antwort), ton, ausdruck[], karte} */
 function stunde(D,L,thema){
@@ -28,7 +31,7 @@ function stunde(D,L,thema){
  Z.forEach((z,i)=>neu(z.z,z.na.de,null,ds[i],'satz'));
  /* Wörter der früheren Stunden kennt er auch noch */
  const da=new Set(E.map(e=>norm(e.titel)));D.stunden.slice(0,Math.max(0,D.stunden.findIndex(x=>x[0]===thema))).forEach(([t])=>L.station(D.stufe,t).wortschatz.forEach(x=>{if(!da.has(norm(x.z))&&!da.has(norm(ohne(x.z)))){da.add(norm(x.z));neu(x.z,x.na.de,null,null,'klein')}}));
- const teile=t=>t.split(/(?<=[.!?])\s+/),A=teile(S.lesetext.z),B=teile(S.lesetext.na.de),lt=(seiten.find(s=>s[1]==='lesen')||[,,{ton:[]}])[2].ton;
+ const A=teile(S.lesetext.z),B=teile(S.lesetext.na.de),lt=(seiten.find(s=>s[1]==='lesen')||[,,{ton:[]}])[2].ton;
  A.forEach((z,i)=>neu(z,B[i]||'',null,lt[i],'satz'));
  return E}
 
@@ -65,5 +68,5 @@ function suche(D,L,thema,s,text){
   return aus.filter(deckt).slice(0,4)}
  const top=aus.length?aus[0].p:0,da={};return aus.filter(e=>e.p>=top-14&&!da[e.titel]&&(da[e.titel]=1)).slice(0,4)}
 
-w.KursHilfe={suche,zeilen,stunde,karte,spanisch,norm,T};
+w.KursHilfe={suche,zeilen,teile,stunde,karte,spanisch,norm,T};
 })(typeof window==='undefined'?globalThis:window);
