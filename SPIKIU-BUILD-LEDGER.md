@@ -42,6 +42,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (62) · ⭐ „FREI ÜBEN“ UND „MEIN REGAL“ SIND IM ECHTEN KURS, DIE FARBIGEN CARTOONS IM GRAMMATIKBUCH (**Leo, 30.12., 13:12: „Estoy de acuerdo en todo lo que estás proponiendo, dale … los dibujos de la gramática los puedes usar“**) · auf dev, /kurs.html
+- **Neu:** `kurs-frei.js` + `kurs-frei.css`, eingehängt in `kurs.js` (`window.KursFrei`). Zwei Türen unter der Übersicht und auf „Die Lektion ist fertig“. Speichert unter `spikiu_kurs_frei`. Der Prototyp bleibt als Vorlage liegen, wird nicht mehr verlinkt.
+- **Mein Regal:** Mein Buch (wächst mit jeder fertigen Lektion, letzte Seite je Lektion = Cartoon) · Grammatik · Mein Roman · Mein Wortschatz · Großes Buch · Buch als PDF (reicht so weit, wie die Lektionen ohne Lücke fertig sind). Nach jeder Lektion fliegt sie einmal ins Buch.
+- **Frei üben:** Memory, Feines Ohr, Der Korb, Der Schlag · Wendungen, Regional, Meine Wörter. Es kommen zuerst Wörter aus Lektionen, die man kennt.
+- **Weggelassen, weil noch nicht in der neuen Form gebaut:** Piñata, Luftballons, Wortkette, Übungsheft. Keine Kachel ohne Inhalt.
+- **Grammatikbuch:** Jedes der 52 Themen beginnt mit seinem Cartoon in voller Breite, `bilder/gram/NN-NN.webp` (`scripts/gram-bilder.py`, Blasen größer als im Druck). Antippen = die Figuren sprechen, 110 Aufnahmen `audio/gram/b-NN-NN-i.mp3` (`scripts/gram-bilder-ton.py`: wer welche Stimme hat). Der Cartoon 14.1 (Verbtabellen) hat dort keinen Platz.
+- **OFFEN:** Stimmen anhören (Leo) · mehr Wendungen und Regionales (je drei) · Roman geht bisher nur über eine Szene · Übungsheft aus den 258 Übungen · Englisch und Griechisch bekommen Regal und Frei üben später.
+
 Stand: 30.12.2026 (61) · ⭐ KURS FÜR ENGLISCH UND GRIECHISCH: JE EIN EIGENER CHAT, ANLEITUNG IN `KURS-SPRACHEN.md` (**Leo, 30.12., 13:19: „Pon al equipo de agentes para el curso de griego y el de inglés para adaptar todo el contenido nuevo según el modelo … Un chat nuevo para cada uno? Dann ins Ledger klare Anweisungen“**)
 - **Zuerst lesen: `KURS-SPRACHEN.md`** (Zuständigkeiten, Aufbau, Regeln, Stimmen, Abnahme). Der Motor gehört dem Hauptchat, die Inhalte den Sprach-Chats.
 - **Motor vorbereitet:** `kurs.js`, `kurs-hilfe.js`, `capy-wegweiser.js` und die zwei Prüfskripte kennen `sprache` (en, el). Neue Seiten `/kurs-en.html` und `/kurs-el.html` warten auf ihre Inhaltsdateien. Spanisch unverändert geprüft.
