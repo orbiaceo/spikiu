@@ -2,17 +2,18 @@
 
 Regeln: `KURS-SPRACHEN.md`. Vorschau: `/kurs-el.html` auf dev.
 
-## Stand 30.12.2026 (EL-1)
-- **„Die Buchstaben“ und „Im Café“ gebaut**, mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil.** Die weiteren neun Lektionen erst nach seinem Ja.
-- Geprüft: jedes Wort beantwortet · keine Aufnahme fehlt · alle Seiten auf 390×780 und 360×640 durchgeklickt, keine JS-Fehler. Stimmen nur gemessen (Länge, Lautstärke), nicht von einem Menschen angehört. Kein muttersprachliches Lektorat.
-- Stimmen: Kellner M3 · Kundin F1 · Wörter F2 · Lesetext F4 · Lerner M5 · Spikiu M2. Aufnahmen: Branch `tts/kurs-el`.
+## Stand 31.12.2026 (EL-3)
+- **Alle elf Lektionen gebaut** (Leo, 30.12., 23:12: „Ja!“): Die Buchstaben · Im Café · In der Taverne · Einkaufen · Nach dem Weg fragen · Taxi · Die Familie · Im Hotel · Am Bahnhof · Beim Arzt · Über das Wetter. Zusammen 203 Seiten. **Wartet auf Leos Test.**
+- **Zwei Lektoren** (eigene Agenten, haben nichts geschrieben): kritischer Lektor nach `KURS-LEKTOR.md`, zwei Runden (erste 5 A, 10 B, 15 C; zweite 0 A, 3 B, 2 C, alles bearbeitet); griechischer Sprachlektor, eine Runde (2 A, 15 B, 15 C, bearbeitet). **Kein Mensch mit Muttersprache Griechisch hat gelesen, niemand hat die Aufnahmen angehört.**
+- **Prüfprogramm** `kurs-el-pruefen.js`: „alles vorher auf Karten, Aufbau stimmt“ · Worthilfe „alles beantwortet“ · 588 Aufnahmen vorhanden, nur gemessen.
+- **Handy:** alle elf auf 360×720 (Leos Format) ganz durchgeklickt, dazu je drei auf 360×640 und 390×780. Keine JS-Fehler.
+- Die neun Lektionen haben eigene, vereinfachte Gespräche und Texte in `kurs-el-stunden.js`. `lernpfad-daten-el.js` und die alte App sind unberührt.
+- „Hör zu und lies mit“ (`l1`) hat im Griechischen einen eigenen, kürzeren Satz.
 
-## Nachtrag 30.12.2026, abends (EL-2)
-- Leo zum Schreibblatt: „Es ist wunderbar“, aber *θέλω να πληρώσω* wurde verlangt, ohne auf einer Karte gewesen zu sein. **Regel 0 in `KURS-SPRACHEN.md`.**
-- „Im Café“ jetzt 19 Seiten: neu die Karten „So bestellst du“ (*έναν καφέ, έναν ελληνικό, με γάλα, χωρίς γάλα*) und „Und so bezahlst du“ (*θέλω, θέλω να πληρώσω, πόσο κάνει;, δυόμισι ευρώ*), je mit „aus dem Kopf“.
-- „Die Buchstaben“ jetzt 21 Seiten: neu *ου αι ει μπ ντ γκ*, vier Alltagswörter (*γεια σας, ναι, όχι, ορίστε*) mit „aus dem Kopf“, und Tipps für h, sch, j, ü, ö vor dem eigenen Namen.
-- Lesefrage: zwei statt drei Antworten, sonst war der Text auf 360×720 abgeschnitten.
-- Prüfer: `kurs-el-pruefen.js` (eigene Datei, `scripts/` gehört dem Hauptchat).
+### Frühere Schritte
+- EL-2 (30.12., abends): Regel 0 „nichts verlangen, was nicht vorher auf einer Karte war“ (Leo zu *θέλω να πληρώσω*). Karten „bestellen“ und „bezahlen“ im Café, Buchstabenpaare, Alltagswörter und Namens-Tipps in „Die Buchstaben“.
+- EL-1 (30.12.): „Die Buchstaben“ und „Im Café“. Leo zum Schreibblatt: „Es ist wunderbar.“
+- Aufnahmen: Branch `tts/kurs-el`.
 
 ## Entschieden (Leo, 30.12.)
 - Das Alphabet kommt zuerst. Am Anfang wird deutlich, dass unsere Buchstaben von den griechischen kommen („viele Übereinstimmungen“).
@@ -34,7 +35,7 @@ Keine eindeutigen Fehler gefunden, nichts geändert. Für die weiteren Lektionen
 4. *γλυκό* heißt im Café „süß“, in der Taverne „Dessert“. Kurz erklären.
 
 ## Wünsche an den Motor
-1. **Elf Lektionen:** „Alle Lektionen“ zeigt nur zehn, die elfte („Über das Wetter“, noch in Arbeit) fehlt in der Liste. Vorschlag: „Die Buchstaben“ als Lektion 0 zählen.
+1. **⚠️ Elf Lektionen:** „Alle Lektionen“ zeigt nur zehn. „Über das Wetter“ ist fertig, aber nur erreichbar, wenn man „Beim Arzt“ beendet hat. Vorschlag: „Die Buchstaben“ als Lektion 0 zählen, oder ein dritter Reiter.
 2. **Umschrift** als eigenes Feld der Karte (heute über den deutschen Text gelöst).
-3. `l1` „Hör zu und lies mit …“ braucht auf 360×720 vier Zeilen und berührt die Leiste oben. Kürzen oder Schrift bei schmalen Handys kleiner.
-4. **Leseseite mit Frage auf 360×720:** Die Schrift ist dort größer als auf 390×780, darum passt ein Text mit drei Antworten nicht. Bei allen Sprachen prüfen.
+3. **Lange Wörter auf Karten mit Bild** etwas kleiner setzen (*Θεσσαλονίκη* ist heute von Hand getrennt).
+4. **Spanisch auf 360×720:** `l1` „Hör zu und lies mit …“ braucht vier Zeilen; Leseseite mit drei Antworten prüfen.

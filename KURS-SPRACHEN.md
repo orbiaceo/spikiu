@@ -58,6 +58,7 @@ Nicht aus dem Spanischen übertragen, sondern für die Sprache neu denken: die G
 Die gemeinsamen Spikiu-Sätze, die sich nicht ändern, aus `audio/kurs/spikiu/` kopieren statt neu aufnehmen.
 
 ## 8 · Ablauf
+0. **Vor jeder Vorschau für Leo:** Prüfprogramm grün, dann der kritische Lektor nach `KURS-LEKTOR.md` (eigener Agent, schreibt nichts selbst), Funde beheben, noch einmal prüfen.
 1. Lektion 1 „Im Café“ vollständig bauen, Leo die Vorschau geben, **auf sein Urteil warten.**
 2. Danach Lektion 2–10 am Stück. Hier lohnt sich ein Team: je ein Agent für zwei bis drei Lektionen, einer für die Zeichnungen, einer als strenger muttersprachlicher Lektor, einer als Tester am Handyformat. Nur der leitende Chat schreibt in die gemeinsamen Dateien und pusht.
 3. Fertig heißt: `node scripts/kurs-hilfe-pruefen.js --sprache=en` meldet „alles beantwortet“ · `kurs-aufnahmen.js --sprache=en --fehlt` ist leer · alle Seiten durchgeklickt, keine JS-Fehler, nichts abgeschnitten · Lektor hat jeden Satz gelesen · Vorschau „success“.
