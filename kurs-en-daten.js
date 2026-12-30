@@ -122,7 +122,7 @@ window.KursDaten={
    'how much':['wie viel','*How much* heißt „wie viel“. *How much do I owe you?*: Was macht das?','du3'],
    'how':['wie','*How* heißt „wie“. *How much* heißt „wie viel“.','du3'],
    'much':['viel','*Much* heißt „viel“. *How much* heißt „wie viel“.','du3'],
-   'do':['tun','Hier ist *do* ein Helfer für die Frage. Auf Deutsch fällt es weg: *How much do I owe you?*','du3'],
+   'do':['Helfer für die Frage','Hier ist *do* ein Helfer für die Frage. Auf Deutsch fällt es weg: *How much do I owe you?*','du3'],
    'owe':['schulden','*Owe* heißt „schulden“. *How much do I owe you?*: Was macht das?','du3'],
    'that’ll be':['das macht','*That’ll be* sagt man beim Bezahlen: Das macht …','k4'],
    'that':['das','*That* heißt „das“. *That’ll be three fifty*: Das macht drei fünfzig.','k4'],

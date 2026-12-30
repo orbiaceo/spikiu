@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Spikiu · Prototyp Zuhören · A, B, C</title>
+<!-- Prototyp (Leo, 30.12.2026, 23:21): Drei Lösungen für die Hörseite. Liest nur die Daten des Englischkurses, ändert nichts am Kurs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kurs.css">
+<style>
+#abc{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#15163a;padding:max(6px,env(safe-area-inset-top)) 8px 6px}
+#abc button{min-height:44px;border-radius:12px;color:#c9cbe6;font-size:15px;line-height:1.1;font-weight:800}#abc button.jetzt{background:#fff;color:var(--ink)}
+#kopf{padding-top:8px}
+.rund{position:absolute;bottom:calc(100% + 12px);width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(21,22,58,.18);display:grid;place-items:center}.rund svg{width:38px;height:38px}.rund.an{background:var(--gelb)}
+.rund.re{right:14px}.rund.li{right:88px}
+.blase small{display:block;font-size:.76em;font-weight:700;color:var(--muted);margin-top:3px}
+.blase.geh{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:6px 4px}.blase.geh>button{min-height:48px}.blase.geh .pf{display:grid;place-items:center;color:#0f6079}.blase.geh .pf svg{width:24px;height:24px}.blase.geh .pf:disabled{opacity:.25}
+.klein2 svg.s{min-height:74px}
+.saetze{flex:none;display:grid;gap:5px;padding:10px 12px 2px;position:relative}
+.saetze button.z{justify-self:start;max-width:88%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:5px 12px;font-size:18px;line-height:1.2;font-weight:800;min-height:38px}
+.saetze button.z.du{justify-self:end;border-radius:16px 16px 4px 16px;background:#f3ecfb;border-color:#dccdf0}
+.saetze button.z.jetzt{border-color:#1f7fa0;box-shadow:0 0 0 2px #8fd0e8}.saetze small{display:block;font-size:15px;font-weight:700;color:var(--muted)}
+#decke{position:fixed;inset:0;background:rgba(21,22,58,.45);display:grid;align-items:end;justify-items:center;z-index:9}
+.blattu{width:100%;max-width:480px;background:var(--papier);border-radius:26px 26px 0 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:9px;animation:auf .25s both}
+.blattu .wer{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;font-size:20px;font-weight:900;line-height:1.2}.blattu .wer svg{width:58px;height:58px}
+.blattu .opt2{min-height:56px;border-radius:18px;background:#fff;border:3px solid var(--line);font-size:19px;font-weight:900;text-align:left;padding:4px 16px}
+.paare{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 16px;font-size:19px}.paare b{font-weight:900}.paare span{color:var(--muted)}
+.schluss{display:grid;gap:12px;width:100%;text-align:center;font-size:21px;font-weight:800}
+.ruft #ruf svg{animation:nick .4s ease-in-out infinite alternate}
+@media(max-height:680px){.saetze{gap:4px;padding-top:7px}.saetze button.z{font-size:16px;min-height:32px;padding:3px 11px}.saetze small{font-size:14px}#abc button{min-height:38px}}
+</style>
+</head>
+<body>
+<div id="app"><nav id="abc"></nav><header id="kopf"><div id="plan" aria-hidden="true"></div><div id="satz"><button id="ruf" type="button" aria-label="Spikiu fragen"></button><button id="wort" type="button"></button></div></header><main id="mitte"></main><footer id="fuss"></footer></div>
+<script src="/lernpfad-daten-en.js"></script><script src="/kurs-en-daten.js"></script><script src="/kurs-bilder.js"></script><script src="/kurs-bilder-stunden.js"></script><script src="/kurs-en-bilder.js"></script><script src="/kurs-hilfe.js"></script>
+<script>
+(function(){
+'use strict';
+const D=KursDaten,L=SpikiuLernpfadEN,H=KursHilfe,{FACH,FOLGE,SPIKIU,fig,B1,ORT,LAUTG}=KursBilder,$=i=>document.getElementById(i),mitte=$('mitte'),fuss=$('fuss'),satz=$('satz');
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e};
+const S=L.station('a1','cafe'),O=D.seiten.cafe.find(p=>p[1]==='dialog')[2],Z=H.zeilen(S).slice(0,6),T=O.ton.map((k,i)=>[k,i%2?O.gast:O.er]),WICHTIG=[1,3];
+const TEXT={h1:D.spikiu.h1,'hv-satz':'Auf diese zwei Sätze kommt es an. Hör noch einmal hin.','hv-zeig':'Das ist die richtige Antwort. Tipp darauf.','hv-a':'Richtig! Das haben die beiden gesagt. Tipp auf einen Satz.','hv-b':'Richtig! Hör noch einmal zu und lies mit.','hv-c':'Wie soll ich dir helfen?','hv-c2':'Richtig! Willst du jeden Satz verstehen? Dann tipp auf mich.','hv-wort':'Schau, so ist der Satz gebaut.'};
+const NOCH='<svg viewBox="0 0 32 32" fill="none" stroke="#15163a" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26.500 11A12 12 0 1 0 28 16"/><path d="M27.500 4.500V11H21"/><path d="M13 11.500v9l7.500-4.500z" fill="#15163a"/></svg>',
+ TXT='<svg viewBox="0 0 32 32" fill="none" stroke="#15163a" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h24v16H15l-6 5v-5H4z"/><path d="M9.500 11.500h13M9.500 16.500h8"/></svg>',
+ PF=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+/* Ton */
+const audio=new Audio();let lauf=0;
+const still=()=>{lauf++;audio.pause();document.querySelectorAll('.redet').forEach(e=>e.classList.remove('redet'))};
+const eins=(k,wer,tempo=1)=>new Promise(r=>{const f=wer==='sp'?satz:mitte.querySelector(`[data-fig="${wer}"]`);let um;const aus=()=>{clearTimeout(um);if(audio.onended===aus)audio.onended=audio.onerror=null;f&&f.classList.remove('redet');r()};f&&f.classList.add('redet');audio.onended=audio.onerror=aus;audio.src=wer==='sp'?(k==='h1'?'/audio/kurs-en/spikiu/h1.mp3':`/audio/proben-hoeren/${k}.mp3`):`/audio/kurs-en/cafe/${k}.mp3`;audio.preservesPitch=true;audio.playbackRate=audio.defaultPlaybackRate=tempo;um=setTimeout(aus,20000);const p=audio.play();p&&p.catch(()=>{clearTimeout(um);um=setTimeout(aus,600)})});
+const sagt=k=>{$('wort').innerHTML=`<span>${TEXT[k]}</span> ${LAUTG}`;$('wort').onclick=()=>{still();eins(k,'sp')}};
+const spikiu=async k=>{still();const t=lauf;sagt(k);await eins(k,'sp');return t===lauf};
+/* spielt Sätze; je(i) wird vor jedem Satz gerufen */
+const spiel=async(I,je,tempo)=>{still();const t=lauf;for(const i of I){if(t!==lauf)return false;je&&je(i);await eins(...T[i],tempo);if(tempo&&t===lauf)await new Promise(r=>setTimeout(r,450))}return t===lauf},ALLE=[0,1,2,3,4,5];
+/* Rahmen */
+$('ruf').innerHTML=SPIKIU+'<b>Frag mich</b>';$('kopf').style.setProperty('--f',FACH.h[1]);mitte.style.setProperty('--f',FACH.h[1]);
+$('plan').innerHTML=FOLGE.map(x=>`<i class="${x==='h'?'jetzt':''}">${FACH[x][2]}${x==='h'?FACH[x][0]:''}</i>`).join('');
+const knopf=(t,fn,hilfe)=>{const b=el('button','gross'+(hilfe?' hilfe':''),t);b.onclick=fn;fuss.replaceChildren(b);return b};
+const szene=()=>{const w=el('div','buehne',`<svg class="s" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zwei Menschen sprechen miteinander">${ORT[O.ort](fig(O.er,128,172,.78,'froh')+fig(O.gast,272,172,.78,'froh'))}</svg>`);mitte.replaceChildren(w);return w};
+let richtig,offen=true;
+function bilder(w,geloest){const a=el('div','antw'),k=el('div','karten');k.style.cssText='grid-template-columns:repeat(3,1fr);height:112px';O.bilder.forEach(([b,ok,n])=>{const x=el('button','karte bild',B1[b]);x.setAttribute('aria-label',n);if(ok)richtig=x;x.onclick=()=>{if(!offen)return;if(!ok){x.classList.remove('nein');void x.offsetWidth;x.classList.add('nein');return}offen=false;still();x.classList.remove('licht');x.classList.add('ja');geloest()};k.append(x)});a.append(k);w.append(a);return a}
+const rund=(a,c,i,n,fn)=>{const b=el('button','rund '+c,i);b.setAttribute('aria-label',n);b.onclick=fn;a.append(b);return b};
+const leuchte=()=>{richtig.classList.remove('licht');void richtig.offsetWidth;richtig.classList.add('licht')};
+const blase=(w,i,de)=>{w.querySelector('.blase')?.remove();if(i==null)return;w.append(el('div','blase',`<span lang="en">${Z[i].z}</span>${de?`<small>${Z[i].na.de}</small>`:''}`))};
+/* Wort für Wort: längste bekannte Stücke zuerst, alles aus dem vorhandenen Glossar der Lektion */
+const E=H.stunde(D,L,'cafe').filter(e=>e.art!=='satz');
+function stuecke(i){const w=H.T(Z[i].z),P=[];for(let j=0;j<w.length;){let b=null,n=0;for(const e of E){for(const t of[H.T(e.titel)])if(t.length>n&&t.every((x,q)=>x===w[j+q])){b=e;n=t.length}}if(b){P.push(b);j+=n}else j++}return P}
+/* Blatt von unten */
+function decke(kopftext,inhalt){const d=el('div');d.id='decke';const b=el('div','blattu',`<div class="wer">${SPIKIU}<div>${kopftext}</div></div>`);inhalt(b,()=>{d.remove();still()});d.append(b);d.onclick=e=>{if(e.target===d){d.remove();still()}};document.body.append(d)}
+function woerter(i,weiter){spikiu('hv-wort');sagt(zuletzt);decke(TEXT['hv-wort'],(b,zu)=>{const g=el('button','opt2',`<span lang="en">${Z[i].z}</span><br><small style="color:var(--muted);font-weight:700">${Z[i].na.de}</small>`);g.onclick=()=>spiel([i]);b.append(g,el('div','paare',stuecke(i).map(e=>`<b lang="en">${e.titel}</b><span>${e.de}</span>`).join('')));const v=el('button','gross',weiter&&i<5?'Nächster Satz':'Zurück');v.onclick=()=>{zu();if(weiter&&i<5)woerter(i+1,true)};b.append(v)})}
+let zuletzt='h1';const melde=k=>{zuletzt=k;return spikiu(k)};
+const fertig=()=>{still();const n={A:'B',B:'C',C:'A'}[v];mitte.replaceChildren(el('div','schluss',`<div>Das war Lösung ${v}.</div>`));knopf(`Lösung ${n} ansehen`,()=>los(n));const u=el('button','klein',`${v} noch einmal`);u.onclick=()=>los(v);fuss.append(u)};
+const anfang=async()=>{if(await melde('h1'))spiel(ALLE)};
+/* ── A · Erst lösen, dann der ganze Text ── */
+function A(){const w=szene(),a=bilder(w,()=>{setTimeout(()=>v==='A'&&!offen&&text(),800)});rund(a,'re',NOCH,'Dialog noch einmal hören',()=>{blase(w);spiel(ALLE)});let stufe=0;
+ const hilf=async()=>{if(!offen)return;if(!stufe){stufe=1;knopf('Zeig mir die Lösung',hilf,1);if(await melde('hv-satz'))spiel(WICHTIG,i=>blase(w,i))}else{melde('hv-zeig');leuchte()}};
+ knopf('Hilf mir',hilf,1);$('ruf').onclick=hilf;anfang();
+ function text(){let da=0;const w=szene();w.classList.add('klein2');const s=el('div','saetze'),B=Z.map((z,i)=>{const b=el('button','z'+(i%2?' du':''),`<span lang="en">${z.z}</span>`);b.onclick=()=>{zeige(i);spiel([i])};s.append(b);return b});
+  const marke=i=>{B.forEach((b,j)=>{b.classList.toggle('jetzt',i===j);b.querySelector('small')?.remove()})},zeige=i=>{da=i;marke(i);B[i].append(el('small','',Z[i].na.de))};
+  rund(s,'re',NOCH,'Dialog noch einmal hören',()=>spiel(ALLE,marke));w.append(s);$('ruf').onclick=()=>woerter(da);knopf('Weiter',fertig);melde('hv-a')}}
+/* ── B · Text-Knopf, jederzeit an und aus ── */
+function B(){let an=false,da=0;const w=szene(),a=bilder(w,async()=>{an=true;t.classList.add('an');knopf('Weiter',fertig);if(await melde('hv-b'))spiel(ALLE,zeige)});
+ const zeige=(i,de)=>{da=i;w.querySelector('.blase')?.remove();if(!an)return;const b=el('div','blase geh'),z=el('button','pf',PF('M15 4.500L7.500 12l7.500 7.500')),n=el('button','pf',PF('M9 4.500l7.500 7.500L9 19.500')),m=el('button','',`<span lang="en">${Z[i].z}</span>${de===true?`<small>${Z[i].na.de}</small>`:''}`);z.setAttribute('aria-label','Satz zurück');n.setAttribute('aria-label','Nächster Satz');z.disabled=!i;n.disabled=i>4;z.onclick=()=>{zeige(i-1);spiel([i-1])};n.onclick=()=>{zeige(i+1);spiel([i+1])};m.onclick=()=>{zeige(i,true);spiel([i])};b.append(z,m,n);w.append(b)};
+ rund(a,'re',NOCH,'Dialog noch einmal hören',()=>spiel(ALLE,zeige));const t=rund(a,'li',TXT,'Text zeigen',()=>{an=!an;t.classList.toggle('an',an);if(an)spiel(ALLE,zeige);else zeige(da)});
+ knopf('Hilf mir',()=>{melde('hv-zeig');leuchte()},1);$('ruf').onclick=()=>woerter(da);anfang()}
+/* ── C · Alle Hilfe an einem Ort: Spikiu ── */
+function C(){const w=szene(),a=bilder(w,()=>{blase(w);knopf('Weiter',fertig);satz.classList.add('ruft');melde('hv-c2')});rund(a,'re',NOCH,'Dialog noch einmal hören',()=>{blase(w);spiel(ALLE)});
+ const hilf=()=>{satz.classList.remove('ruft');spikiu('hv-c');sagt(zuletzt);decke(TEXT['hv-c'],(b,zu)=>{const o=(t,fn)=>{const x=el('button','opt2',t);x.onclick=()=>{zu();fn()};b.append(x)};o('Langsamer hören',()=>{blase(w);spiel(ALLE,null,.75)});o('Mitlesen',()=>spiel(ALLE,i=>blase(w,i)));o('Mitlesen mit Deutsch',()=>spiel(ALLE,i=>blase(w,i,1),.9));offen?o('Zeig mir die Lösung',()=>{melde('hv-zeig');leuchte()}):o('Satz für Satz erklären',()=>woerter(0,true))})};
+ knopf('Hilf mir',hilf,1);$('ruf').onclick=hilf;anfang()}
+/* Start */
+let v='';const NAME={A:'A<br>Text danach',B:'B<br>Text-Knopf',C:'C<br>Spikiu hilft'},ART={A,B,C};
+function los(n){v=n;still();$('decke')?.remove();satz.classList.remove('ruft');offen=true;[...$('abc').children].forEach(b=>b.classList.toggle('jetzt',b.dataset.v===n));ART[n]()}
+Object.keys(NAME).forEach(n=>{const b=el('button','',NAME[n]);b.dataset.v=n;b.onclick=()=>los(n);$('abc').append(b)});
+sagt('h1');mitte.replaceChildren(el('div','schluss','<div>Drei Lösungen für das Zuhören.</div><div style="color:var(--muted);font-size:18px">Oben kannst du jederzeit wechseln.</div>'));knopf('Mit A anfangen',()=>los('A'));
+})();
+</script>
+</body>
+</html>

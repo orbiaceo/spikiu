@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (EN-3) · ZUHÖREN: PROTOTYP MIT DREI LÖSUNGEN, `/prototyp-hoeren.html` (**Leo, 30.12., 23:21: „die Logik ist nicht korrekt … du musst mir eine Lösung vorschlagen und ich entscheide dann“**)
+- **Befund:** Nach dem Lösen fehlt der zweite Schritt (jeden Satz verstehen); „Hilf mir“ verrät Text und Lösung zugleich und wiederholt sonst nur.
+- **A** Text danach: „Hilf mir“ in zwei Stufen (die entscheidenden Sätze, dann die Lösung), nach dem Lösen der ganze Dialog zum Antippen. **B** Text-Knopf, jederzeit. **C** alle Hilfe bei Spikiu. In allen dreien erklärt „Frag mich“ Sätze Wort für Wort aus dem vorhandenen `glossar`. Empfehlung: A.
+- **WARTET AUF LEOS WAHL.** Danach gilt sie für alle Sprachen und Lektionen (Motor `kurs.js`). A braucht je Lektion die Angabe, welche Sätze entscheidend sind. Am Kurs selbst noch nichts geändert.
+- **OFFEN Englisch:** Regel 0 (nichts verlangen, was nicht auf einer Karte war) in Lektion 1 noch erfüllen: with, without, for here, apple juice, how much do I owe you.
+
 Stand: 30.12.2026 (EL-2) · ⭐ NEUE REGEL FÜR ALLE KURSE: NICHTS VERLANGEN, WAS NICHT VORHER AUF EINER KARTE WAR (**Leo, 30.12., 22:14: „Das soll gelten für alle Kurse, auch Spanisch, Englisch, Griechisch, Russisch, was auch immer.“**)
 - Regel 0 in `KURS-SPRACHEN.md` §5. Prüfer: `node kurs-el-pruefen.js` (`es`, `en` für die anderen).
 - **Griechisch erfüllt sie** („Die Buchstaben“, „Im Café“), Einzelheiten in `KURS-EL.md`.
