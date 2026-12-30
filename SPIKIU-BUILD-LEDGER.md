@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (EL-1) · GRIECHISCH-KURS: „DIE BUCHSTABEN“ UND „IM CAFÉ“ LIEGEN ZUR ANSICHT BEREIT, `/kurs-el.html` (**Leo, 30.12., 15:31: „Ja, loslegen und sofort zum Testen zur Verfügung stellen“**)
+- Zuerst das Alphabet über die Verwandtschaft mit unseren Buchstaben, dann das Café. Mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil**, die weiteren Lektionen erst danach. Einzelheiten und zwei Wünsche an den Motor: `KURS-EL.md`.
+- Motor, Spanisch und `lernpfad-daten-el.js` unverändert.
+
 Stand: 30.12.2026 (63) — **Kurs: der ganze Roman, zehn Kapitel** (Leo, 14:39: „Sigue con la novela, exactamente.“).
 - „El año de Lukas“, Teil I, steht **ungekürzt** in „Mein Roman“ (vorher 13 gekürzte Absätze aus Kapitel 2). Quelle bleibt `learnroman-lukas.js`; `scripts/kurs-roman-bauen.js` baut daraus `kurs-roman.js` (nicht von Hand ändern). Text dort ändern, Wortbedeutungen in `WORT` und Wendungen in `WENDUNG` im Skript.
 - **Reihenfolge:** Die Geschichte behält ihre eigene, sie folgt nicht den Lektionsthemen. Kapitel 1 liegt von Anfang an da, mit jeder fertigen Lektion kommt eines dazu (Schild „neu“ am Regal). Spätere sind blass, aber mit „Trotzdem lesen“ nie verschlossen.
