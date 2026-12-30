@@ -42,6 +42,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 30.12.2026 (63) — **Kurs: der ganze Roman, zehn Kapitel** (Leo, 14:39: „Sigue con la novela, exactamente.“).
+- „El año de Lukas“, Teil I, steht **ungekürzt** in „Mein Roman“ (vorher 13 gekürzte Absätze aus Kapitel 2). Quelle bleibt `learnroman-lukas.js`; `scripts/kurs-roman-bauen.js` baut daraus `kurs-roman.js` (nicht von Hand ändern). Text dort ändern, Wortbedeutungen in `WORT` und Wendungen in `WENDUNG` im Skript.
+- **Reihenfolge:** Die Geschichte behält ihre eigene, sie folgt nicht den Lektionsthemen. Kapitel 1 liegt von Anfang an da, mit jeder fertigen Lektion kommt eines dazu (Schild „neu“ am Regal). Spätere sind blass, aber mit „Trotzdem lesen“ nie verschlossen.
+- **Lesen:** Titelseite, dann Seiten, die sich nach dem Handy umbrechen (höchstens fünf Absätze), Lesezeichen, automatisches Vorlesen. Antippen zeigt das Wort oder die ganze Wendung („por favor“, „ida y vuelta“) und den Satz auf Deutsch. Im Wortschatzheft spielt ein Wort ohne eigene Aufnahme den Satz aus dem Roman.
+- **Ton:** 423 Aufnahmen in `audio/kurs/roman/K-I.mp3` (gut 30 Minuten), 14 Figuren mit fester Besetzung (`WER`/`STIMME` im Skript), fünf neue Spikiu-Sätze. Alte `audio/kurs/frei/r0–r12.mp3` gelöscht. **Noch von niemandem angehört.**
+- Geprüft: alle zehn Kapitel auf 390×780 und 360×640, jedes Wort angetippt, nichts läuft über, keine Fehler. Speicher: `spikiu_kurs_frei` mit `rk, rs, ro, rf`; alte Stände laufen weiter.
+- Offen: Teil II bis IV (Kapitel 11–31) gehören zu den Stufen Aufbau und Anwendung und warten auf deren Lektionen.
+
 Stand: 30.12.2026 (EN-1) · ENGLISCH-KURS: LEKTION 1 „IM CAFÉ“ LIEGT ZUR ANSICHT BEREIT, `/kurs-en.html` (Auftrag Leo, 30.12., 14:38)
 - Vollständig mit Bildern, Stimmen und „Frag mich“. **Wartet auf Leos Urteil**, Lektion 2–10 erst danach. Einzelheiten und Vorschläge zum A1-Inhalt: `KURS-EN.md`.
 - Motor und Spanisch unverändert. In `lernpfad-daten-en.js` ein Fehler behoben (*regular*).
