@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 31.12.2026 (EL-6) · PROTOTYP „SPIKIU SUCHT SEINE STIMME“ (**Leo, 31.12., 17:32: die Stimme ist „zu ernst, zu tief, fast robotisch und zu bestimmend, wie ein böser Lehrer“; gewünscht: nett, weiblich oder hohe männliche Stimme**) · nur Prototyp, im Kurs noch nichts geändert
+· `prototyp-stimme-spikiu.html`: alle zehn Supertonic-Stimmen, vier Sätze, drei Höhen (normal, +2, +4 Halbtöne, `rubberband` mit Formanten). Ton: `audio/proben-spikiu/`. Gemessen: M2 (heute) 95 Hz; am höchsten F2 239 Hz, bei den Männern M1 158 Hz. Nicht angehört.
+· **OFFEN: Leos Wahl.** Danach alle Spikiu-Aufnahmen in allen Kursen neu (Besetzung prüfen: F2 liest im Kurs die Wörter vor, F1/F4 usw. spielen Figuren).
+
 Stand: 31.12.2026 (EL-5) · „FRAG MICH“ VERSTEHT DEUTSCH, IN ALLEN KURSEN (**Leo, 31.12.: ein Anfänger tippt „Ärztin“, nicht Griechisch; für alle Sprachen. „Du darfst es hier machen.“** — die Erlaubnis, den gemeinsamen Motor im Griechisch-Chat zu ändern, galt für diese Suche)
 · Neu: `kurs-woerterbuch.js` (Suche in beide Richtungen, Umschrift, Tippen wie man es hört: „jatros“), `kurs-woerterbuch-mehr.js` (von Hand: Alltagswörter, die in `lexikon-<sp>.js` fehlen, steht vor dem Lexikon). Lexikon selbst unverändert. Lädt erst beim Antippen von Spikiu. Fester Abgleich, keine laufenden Kosten.
 · Reihenfolge: Lektion (mit Bild) → Wörterbuch → Hilfe. Ähnliche Wörter nur als „Meinst du eins davon?“, unbekannte: „Dieses Wort kenne ich noch nicht.“ Die Notfallhilfe behält Vorrang.

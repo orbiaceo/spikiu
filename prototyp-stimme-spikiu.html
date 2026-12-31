@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Spikiu sucht seine Stimme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!-- Prototyp (Leo, 31.12.2026): Spikius Stimme M2 ist zu tief und zu bestimmend. Zehn Supertonic-Stimmen, je normal, +2 und +4 Halbtöne. Ton: audio/proben-spikiu/<Stimme>-<Satz>-<Halbtöne>.mp3 -->
+<style>
+:root{color-scheme:light;--ink:#15163a;--muted:#5c5a66;--papier:#fffaf0;--gelb:#ffd24a;--line:#e6dcc6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--papier);color:var(--ink);font:700 17px/1.3 Nunito,system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px 28px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #1c7c9c;outline-offset:2px}
+.oben{position:sticky;top:0;z-index:2;background:var(--papier);display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:6px 0 10px}
+.oben svg{width:112px;height:112px}
+.blase{background:#fff;border:3px solid var(--line);border-radius:20px;padding:11px 14px;font-size:18px;min-height:98px;display:grid;align-content:center}
+.blase small{color:var(--muted);font-size:14px;margin-top:3px}
+.reihe{display:grid;gap:8px;margin:0 0 12px}
+.saetze{grid-template-columns:repeat(4,1fr)}.hoehe{grid-template-columns:repeat(3,1fr)}
+.reihe button{min-height:46px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:15px;padding:4px}
+.reihe button[aria-pressed=true]{background:var(--gelb);border-color:var(--gelb);font-weight:900}
+h2{font-size:15px;margin:0 0 6px;color:var(--muted)}
+.stimmen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{display:grid;grid-template-columns:1fr 46px;background:#fff;border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.st.an{border-color:var(--gelb);background:#fff6d2}
+.st button{min-height:54px}.st .hoer{text-align:left;padding:0 0 0 14px;font-size:18px;font-weight:900}
+.st small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.herz svg{width:26px;height:26px;fill:none;stroke:#b9ad93;stroke-width:2.2;vertical-align:middle}.herz[aria-pressed=true] svg{fill:#e5484d;stroke:#e5484d}
+.wahl{margin-top:14px;background:#fff;border-radius:18px;border:3px solid var(--line);padding:11px 14px}
+.wahl ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.wahl li button{width:100%;padding:0;text-align:left;min-height:44px;font-size:17px;font-weight:900}
+.wahl p{margin:0;color:var(--muted);font-size:15px}
+</style></head><body><main>
+<div class="oben"><svg id="capy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><ellipse cx="40" cy="50" rx="28" ry="20" fill="#c9956a"/><ellipse cx="40" cy="28" rx="18" ry="15" fill="#c9956a"/><ellipse cx="40" cy="36" rx="10" ry="7" fill="#b8845a"/><ellipse cx="40" cy="33" rx="4" ry="2.500" fill="#8b5e3c"/><circle cx="38" cy="33" r="1" fill="#6b4226"/><circle cx="42" cy="33" r="1" fill="#6b4226"/><g class="spk-capy-eyes"><circle cx="33" cy="24" r="3.500" fill="#3d2b1f"/><circle cx="47" cy="24" r="3.500" fill="#3d2b1f"/><circle cx="34" cy="23" r="1.200" fill="#fff"/><circle cx="48" cy="23" r="1.200" fill="#fff"/></g><ellipse cx="26" cy="17" rx="6" ry="5" fill="#b8845a"/><ellipse cx="54" cy="17" rx="6" ry="5" fill="#b8845a"/><path class="spk-capy-mouth" d="M36 38 Q40 41 44 38" stroke="#6b4226" stroke-width="1.700" stroke-linecap="round" fill="#6b4226"/><ellipse cx="22" cy="66" rx="7" ry="5" fill="#b8845a"/><ellipse cx="34" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="46" cy="68" rx="7" ry="5" fill="#b8845a"/><ellipse cx="58" cy="66" rx="7" ry="5" fill="#b8845a"/></svg>
+<div class="blase" aria-live="polite"><span id="text"></span><small id="wer">Tipp auf eine Stimme.</small></div></div>
+<h2>Was soll Spikiu sagen?</h2><div class="reihe saetze" id="saetze"></div>
+<h2>Wie hoch?</h2><div class="reihe hoehe" id="hoehe"></div>
+<h2>Welche Stimme?</h2><div class="stimmen" id="stimmen"></div>
+<div class="wahl"><h2>Deine Favoriten</h2><div id="wahl"></div></div>
+</main><script src="/capy-vivo.js"></script><script>
+const $=i=>document.getElementById(i),TEXTE=['Hallo, ich bin Spikiu. Schön, dass du da bist!','Tipp auf jedes Bild. Hör zu und sprich nach.','Fast! Das macht gar nichts. Wir probieren es einfach noch einmal.','Wunderbar! Das hast du richtig toll gemacht.'],KURZ=['Hallo','Aufgabe','Trost','Lob'],HOCH=[[0,'Normal'],[2,'Höher'],[4,'Noch höher']],ALLE=[1,2,3,4,5].flatMap(i=>['F'+i,'M'+i]);
+let satz=0,hoch=0,jetzt='',liebe=[];try{liebe=JSON.parse(localStorage.getItem('spikiu_stimmwahl'))||[]}catch(e){}
+const ton=new Audio(),capy=window.spkCapyAlive($('capy'),{});
+const heisst=v=>(v[0]==='F'?'Frau ':'Mann ')+v[1],voll=(v,h)=>heisst(v)+(h?', '+HOCH.find(x=>x[0]===h)[1].toLowerCase():'');
+const HERZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4.200 4.200 0 0 1 8-2 4.200 4.200 0 0 1 8 2c0 6-8 11-8 11z"/></svg>';
+function sprich(){if(!jetzt)return;ton.src=`/audio/proben-spikiu/${jetzt}-${satz+1}-${hoch}.mp3`;ton.play().catch(()=>{$('wer').textContent='Der Ton lädt gerade nicht. Tipp noch einmal.'})}
+ton.onplaying=()=>capy.speak(true);ton.onended=ton.onpause=ton.onerror=()=>capy.speak(false);
+function male(){
+ $('text').textContent=TEXTE[satz];$('wer').textContent=jetzt?voll(jetzt,hoch):'Tipp auf eine Stimme.';
+ $('saetze').innerHTML=KURZ.map((k,i)=>`<button aria-pressed="${i===satz}" data-s="${i}">${k}</button>`).join('');
+ $('hoehe').innerHTML=HOCH.map(([h,n])=>`<button aria-pressed="${h===hoch}" data-h="${h}">${n}</button>`).join('');
+ $('stimmen').innerHTML=ALLE.map(v=>`<div class="st${v===jetzt?' an':''}"><button class="hoer" data-v="${v}">${heisst(v)}${v==='M2'?'<small>spricht heute</small>':''}</button><button class="herz" data-l="${v}" aria-pressed="${liebe.includes(v+'-'+hoch)}" aria-label="${voll(v,hoch)} merken">${HERZ}</button></div>`).join('');
+ $('wahl').innerHTML=liebe.length?'<ul>'+liebe.map(x=>{const[v,h]=x.split('-');return`<li><button data-w="${x}">${voll(v,+h)}</button></li>`}).join('')+'</ul>':'<p>Tipp auf das Herz, wenn dir eine Stimme gefällt.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l){const x=d.l+'-'+hoch;liebe=liebe.includes(x)?liebe.filter(y=>y!==x):[...liebe,x];try{localStorage.setItem('spikiu_stimmwahl',JSON.stringify(liebe))}catch(f){}male();return}
+ if(d.s)satz=+d.s;if(d.h)hoch=+d.h;if(d.v)jetzt=d.v;if(d.w){const[v,h]=d.w.split('-');jetzt=v;hoch=+h}male();sprich()});
+male();
+</script></body></html>
