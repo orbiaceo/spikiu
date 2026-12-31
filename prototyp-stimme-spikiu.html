@@ -46,7 +46,7 @@ function male(){
  $('text').textContent=TEXTE[satz];$('wer').textContent=jetzt?voll(jetzt,hoch):'Tipp auf eine Stimme.';
  $('saetze').innerHTML=KURZ.map((k,i)=>`<button aria-pressed="${i===satz}" data-s="${i}">${k}</button>`).join('');
  $('hoehe').innerHTML=HOCH.map(([h,n])=>`<button aria-pressed="${h===hoch}" data-h="${h}">${n}</button>`).join('');
- $('stimmen').innerHTML=ALLE.map(v=>`<div class="st${v===jetzt?' an':''}"><button class="hoer" data-v="${v}">${heisst(v)}${v==='M2'?'<small>spricht heute</small>':''}</button><button class="herz" data-l="${v}" aria-pressed="${liebe.includes(v+'-'+hoch)}" aria-label="${voll(v,hoch)} merken">${HERZ}</button></div>`).join('');
+ $('stimmen').innerHTML=ALLE.map(v=>`<div class="st${v===jetzt?' an':''}"><button class="hoer" data-v="${v}">${heisst(v)}${v==='F5'?'<small>Spikius Stimme</small>':v==='M2'?'<small>bisher</small>':''}</button><button class="herz" data-l="${v}" aria-pressed="${liebe.includes(v+'-'+hoch)}" aria-label="${voll(v,hoch)} merken">${HERZ}</button></div>`).join('');
  $('wahl').innerHTML=liebe.length?'<ul>'+liebe.map(x=>{const[v,h]=x.split('-');return`<li><button data-w="${x}">${voll(v,+h)}</button></li>`}).join('')+'</ul>':'<p>Tipp auf das Herz, wenn dir eine Stimme gefällt.</p>'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.l){const x=d.l+'-'+hoch;liebe=liebe.includes(x)?liebe.filter(y=>y!==x):[...liebe,x];try{localStorage.setItem('spikiu_stimmwahl',JSON.stringify(liebe))}catch(f){}male();return}

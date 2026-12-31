@@ -56,7 +56,7 @@ Nicht aus dem Spanischen übertragen, sondern für die Sprache neu denken: die G
 - Nunito und Caveat haben keine griechischen Buchstaben: Für die Handschrift ist Mynerve eingestellt; prüfen, ob die übrige Schrift am Handy gut aussieht.
 
 ## 7 · Stimmen
-`node scripts/kurs-aufnahmen.js --sprache=en > scripts/tts-proben/serie.json` schreibt die Liste. Auf einen Branch `tts/kurs-en` bzw. `tts/kurs-el` pushen, **abgezweigt von `origin/tts/pdf`** (dort liegt die passende Fassung von `supertonic.mjs`); die Aktion legt `audio/proben-supertonic/nv-<id>.mp3` ab. Von dort nach `audio/kurs-xx/<thema>/<ton>.mp3` und `audio/kurs-xx/spikiu/<id>.mp3` auf `dev` kopieren. Spikiu: `de`, `M2`. `--fehlt` zeigt, was noch fehlt.
+`node scripts/kurs-aufnahmen.js --sprache=en > scripts/tts-proben/serie.json` schreibt die Liste. Auf einen Branch `tts/kurs-en` bzw. `tts/kurs-el` pushen, **abgezweigt von `origin/tts/pdf`** (dort liegt die passende Fassung von `supertonic.mjs`); die Aktion legt `audio/proben-supertonic/nv-<id>.mp3` ab. Von dort nach `audio/kurs-xx/<thema>/<ton>.mp3` und `audio/kurs-xx/spikiu/<id>.mp3` auf `dev` kopieren. Spikiu: `de`, `F5`, normale Höhe (Leo, 31.12.2026: „Die ist genau der Capy!“). Neue Figuren und Wörter deshalb nicht mehr mit `F5` besetzen. `--fehlt` zeigt, was noch fehlt.
 Die gemeinsamen Spikiu-Sätze, die sich nicht ändern, aus `audio/kurs/spikiu/` kopieren statt neu aufnehmen.
 
 ## 8 · Ablauf

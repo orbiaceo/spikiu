@@ -10,7 +10,7 @@ WER='''1.1 km 1.2 km 1.3 mn 1.4 mn 1.5 wk 1.6 mo 1.7 ww 1.8 km 1.9 omw 2.1 wm 2.
 WER=dict(zip(WER[::2],WER[1::2]))
 # So wird der Witz auch gesprochen verständlich
 ANDERS={'1.1-1':'¡Hola! Tengo a, e, i, o, u.','1.1-2':'¡Un murciélago!','1.3-1':'Una tservetsa, por favor.','1.4-1':'Un bocadillo de yamón, por favor.','1.5-2':'¡No pero! ¡Perro!'}
-A=[['fr-leer','de','M2','Dein Buch beginnt mit deiner ersten Lektion.'],['fr-heftleer','de','M2','Dein Heft ist noch leer. Tipp im Roman auf ein Wort.']]
+A=[['fr-leer','de','F5','Dein Buch beginnt mit deiner ersten Lektion.'],['fr-heftleer','de','F5','Dein Heft ist noch leer. Tipp im Roman auf ein Wort.']]
 for f in sorted(glob.glob(W+'/buch/content/kap-*.json')):
     for s in json.load(open(f))['sections']:
         B=s['cartoon']['bild']['bubbles'];n='%02d-%02d'%tuple(map(int,s['id'].split('.')));assert len(B)==len(WER[s['id']]),s['id']

@@ -12,6 +12,6 @@ for(const t of T.length?T:Object.keys(D.stimmen)){const S=L.station(D.stufe,t),V
  w.KursHilfe.teile(S.lesetext.z).forEach((x,i)=>s('t'+(i+1),V.lesen,x));
  s('satz','M5',D.aufnahme[t].satz);s('muster','M5',S.schreibaufgabe.muster);['f1','f2'].forEach(k=>s(k,V.wort,D.aufnahme[t][k]));
  D.seiten[t].find(p=>p[1]==='reiter')[2].reiter.forEach(r=>s(r[3],V.wort,r[1].split('<br>').map(x=>punkt(gross(x))).join(' ')));
- Object.keys(D.spikiu).filter(k=>k.startsWith(t+'-')).forEach(k=>aus.push(['spikiu-'+k,'de','M2',D.spikiu[k]]))}
+ Object.keys(D.spikiu).filter(k=>k.startsWith(t+'-')).forEach(k=>aus.push(['spikiu-'+k,'de','F5',D.spikiu[k]]))}
 const datei=id=>`${P}/audio/kurs${SP==='es'?'':'-'+SP}/${id.replace('-','/')}.mp3`;
 console.log('['+aus.filter(x=>!nurFehlt||!fs.existsSync(datei(x[0]))).map(x=>JSON.stringify(x)).join(',\n')+']');
