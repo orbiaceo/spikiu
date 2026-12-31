@@ -42,6 +42,14 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 31.12.2026 (EL-5) · „FRAG MICH“ VERSTEHT DEUTSCH, IN ALLEN KURSEN (**Leo, 31.12.: ein Anfänger tippt „Ärztin“, nicht Griechisch; für alle Sprachen. „Du darfst es hier machen.“** — die Erlaubnis, den gemeinsamen Motor im Griechisch-Chat zu ändern, galt für diese Suche)
+· Neu: `kurs-woerterbuch.js` (Suche in beide Richtungen, Umschrift, Tippen wie man es hört: „jatros“), `kurs-woerterbuch-mehr.js` (von Hand: Alltagswörter, die in `lexikon-<sp>.js` fehlen, steht vor dem Lexikon). Lexikon selbst unverändert. Lädt erst beim Antippen von Spikiu. Fester Abgleich, keine laufenden Kosten.
+· Reihenfolge: Lektion (mit Bild) → Wörterbuch → Hilfe. Ähnliche Wörter nur als „Meinst du eins davon?“, unbekannte: „Dieses Wort kenne ich noch nicht.“ Die Notfallhilfe behält Vorrang.
+· Geändert: `kurs.js` (Anbindung, Bilder, deutsche Beispiele), `capy-wegweiser.js` (nur Kurs), `kurs.html`, `kurs-en.html`, `kurs-el.html`. Behoben: „Bier“ → *εδώ (hier)*; im Griechisch- und Englischkurs bot Spikiu an, spanische Sätze zu prüfen.
+· Ton: 740 neue Wortaufnahmen in `audio/kurs-<sp>/woerterbuch/`, alles übrige aus `audio/<sp>/F3`. Beispielsätze ohne Ton. Aufnahmen gemessen, nicht angehört.
+· Prüfen nach jeder Änderung: `node scripts/kurs-woerterbuch-pruefen.js` (1008 Alltagswörter je Sprache, Aufnahmen). Lektorat der Ergänzungen: eine Runde, alle Funde eingearbeitet; kein menschlicher Muttersprachler.
+· **Russisch:** `lexikon-ru.js`, eine Spalte/ein Block in `kurs-woerterbuch-mehr.js` und eine Umschrift in `UMSCHRIFT` (kurs-woerterbuch.js).
+
 Stand: 31.12.2026 (EL-4) · REGEL 0 VERSCHÄRFT, ALLE SPRACHEN: AUCH WAS IM GESPRÄCH GEHÖRT WIRD, MUSS VORHER AUF KARTEN GEWESEN SEIN (**Leo, 31.12., 00:58, zu *Ορίστε***)
 - Griechisch erfüllt es in allen elf Lektionen (`KURS-EL.md`). **OFFEN, Hauptchat und Englisch-Chat:** `node kurs-el-pruefen.js es` nennt jetzt 45 Seiten, `… en` 6. Die Listen in EL-2 sind damit überholt.
 

@@ -44,3 +44,6 @@ Keine eindeutigen Fehler gefunden, nichts geändert. Für die weiteren Lektionen
 2. **Umschrift** als eigenes Feld der Karte (heute über den deutschen Text gelöst).
 3. **Lange Wörter auf Karten mit Bild** etwas kleiner setzen (*Θεσσαλονίκη* ist heute von Hand getrennt).
 4. **Spanisch auf 360×720:** `l1` „Hör zu und lies mit …“ braucht vier Zeilen; Leseseite mit drei Antworten prüfen.
+
+### Nachtrag 31.12.2026 (EL-5)
+„Frag mich“ findet griechische Wörter auf Deutsch und nach Gehör. Die Umschrift dafür rechnet `KursWoerterbuch.griechisch()` nach den Regeln der Karten aus (nicht das Feld `lt` im Lexikon, das schreibt anders).

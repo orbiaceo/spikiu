@@ -14,7 +14,7 @@ let thema='cafe';const station=()=>L.station(D.stufe,thema);
 const lg=t=>/[^ ]{13}/.test(t)?' eng':'';
 const wort=z=>{const w=station().wortschatz.find(x=>x.z===z),[b,t]=(D.wort[thema]||{})[z]||[null,null];return{z,de:w?w.na.de:'',bild:b&&B1[b],ton:t}};
 /* ── Ton: ein Abspieler, Dateien unter /audio/kurs/ ── */
-const audio=new Audio();let lauf=0;const pfad=(k,sp)=>`${ORDNER}/${sp?'spikiu':thema}/${k}.mp3`,geladen=new Set();
+const audio=new Audio();let lauf=0;const pfad=(k,sp)=>k[0]==='/'?k:`${ORDNER}/${sp?'spikiu':thema}/${k}.mp3`,geladen=new Set();
 const vorab=(...U)=>U.forEach(u=>{if(!geladen.has(u)){geladen.add(u);fetch(u).catch(()=>geladen.delete(u))}});
 const still=()=>{lauf++;audio.pause();document.querySelectorAll('.redet').forEach(e=>e.classList.remove('redet'))};
 const eins=(k,wer)=>new Promise(r=>{const sp=wer==='sp',f=sp?satz:wer?mitte.querySelector(`[data-fig="${wer}"]`):null;let um;const aus=()=>{clearTimeout(um);if(audio.onended===aus)audio.onended=audio.onerror=null;f&&f.classList.remove('redet');r()};f&&f.classList.add('redet');audio.onended=audio.onerror=aus;audio.src=pfad(k,sp);um=setTimeout(aus,20000);const p=audio.play();p&&p.catch(()=>{clearTimeout(um);um=setTimeout(aus,600)})});
@@ -28,12 +28,18 @@ function seite(fach,k,...nach){FREI&&FREI.raus();wortfeld.onclick=()=>wieder();s
 wortfeld.onclick=()=>wieder();
 ruf.onclick=()=>{still();window.spikiuCapy?window.spikiuCapy.oeffne():wieder()};
 const spanisch=window.KursHilfe.spanisch,H=window.KursHilfe;
+const WB=window.KursWoerterbuch;
+const bildZu=z=>{for(const t of [thema,...STUNDEN.map(x=>x.id)]){const w=(D.wort[t]||{})[z];if(w&&w[0]&&B1[w[0]])return B1[w[0]]}return''};
+/* Zwei Wörter dieser Karte, auf Deutsch: So sieht man sofort, dass man Deutsch tippen darf (Leo, 31.12.) */
+const deutscheBeispiele=K=>{const W=station().wortschatz,o=t=>t.replace(/^(der|die|das|ein|eine|einen) /,'').split(/,|\//)[0].trim(),n=s=>s.replace(/\u200b/g,'');return[...new Set([...K.map(z=>W.find(x=>n(x.z)===n(z))),...W].filter(x=>x&&x.na&&!/<|^wie /.test(x.na.de)).map(x=>o(x.na.de)).filter(t=>/^[A-ZÄÖÜ]\p{L}{2,12}$/u.test(t)))].slice(0,2)};
 window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
  const name=STUNDEN.find(x=>x.id===thema).n,R=(D.seiten[thema].find(p=>p[1]==='reiter')||[,,{reiter:[]}])[2].reiter;
  return{name,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
   regeln:R.map(([k,b,a,ton])=>mach({t:k.replace('<br>',' · '),a:`${es(b)}<br>${a}`,ton})),
-  beispiele:[...H.karte(D,L,thema,da?jetzt.s:0).filter(z=>z.length<16).slice(0,3),'kein Ton'],
-  suche:t=>H.suche(D,L,thema,da?jetzt.s:-1,t).map(e=>({titel:e.titel,neben:e.neben,p:e.p,art:e.art,...mach({a:e.a,ton:e.ton})}))}};
+  beispiele:[...deutscheBeispiele(H.karte(D,L,thema,da?jetzt.s:0)),'Ärztin','Hilfe','kein Ton'],
+  /* Erst die Lektion, dann das Wörterbuch (kurs-woerterbuch.js). Wörter aus dem Kurs bringen ihr Bild mit. */
+  laden:()=>WB?WB.laden():Promise.resolve(),bereit:()=>!WB||WB.bereit(),sprache:SP,
+  suche:t=>{const S=H.suche(D,L,thema,da?jetzt.s:-1,t);return(WB?WB.suche(S,t):S).map(e=>({titel:e.titel,neben:e.neben,p:e.p,art:e.art,ahnlich:e.ahnlich,schwach:e.schwach,bild:e.art==='wort'||e.art==='klein'?bildZu(e.titel):'',...mach({a:e.a,ton:e.ton})}))}}};
 const unten=(t,fn,k='Übersicht',kf=()=>uebersicht(),c='gross')=>{const b=el('button',c,t),u=el('button','klein',k);b.onclick=fn;u.onclick=kf;foot.replaceChildren(b,u)};
 /* Ein Knopf, zwei Zustände. Gibt die Funktion zurück, die auf „gelöst“ schaltet. */
 const knopf=(hilf,text='Weiter')=>{unten('Hilf mir',hilf,undefined,undefined,'gross hilfe');const b=foot.firstChild;return()=>{b.className='gross';b.textContent=text;b.onclick=weiter}};

@@ -43,6 +43,8 @@ Bildnamen stehen in `D.wort[thema][wort]=[bild, ton]`; `ton` ist ein kurzer Date
 6. Klar und ohne Ironie, Du-Form, kurze Sätze. Keine Drucktaste, keine Punkte, keine Serien.
 7. Zur Laufzeit keine KI und keine Kosten: Alles liegt fertig bereit.
 
+**„Frag mich“ versteht Deutsch (Leo, 31.12.2026).** Fehlt ein Alltagswort oder ist eine Antwort schief: in `kurs-woerterbuch-mehr.js` ergänzen (Format steht oben in der Datei), dann `node scripts/kurs-woerterbuch-pruefen.js`. Einträge ohne Aufnahme nennt `--fehlt`. Nie raten lassen: Ähnliches nur als Rückfrage.
+
 ## 6 · Was nicht übersetzt werden darf
 Nicht aus dem Spanischen übertragen, sondern für die Sprache neu denken: die Grammatik-Reiter, die Fragen unter `fragen`, die falschen Antworten im Gespräch, die kulturellen Hinweise.
 
