@@ -42,6 +42,9 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 31.12.2026 (EL-4) · REGEL 0 VERSCHÄRFT, ALLE SPRACHEN: AUCH WAS IM GESPRÄCH GEHÖRT WIRD, MUSS VORHER AUF KARTEN GEWESEN SEIN (**Leo, 31.12., 00:58, zu *Ορίστε***)
+- Griechisch erfüllt es in allen elf Lektionen (`KURS-EL.md`). **OFFEN, Hauptchat und Englisch-Chat:** `node kurs-el-pruefen.js es` nennt jetzt 45 Seiten, `… en` 6. Die Listen in EL-2 sind damit überholt.
+
 Stand: 31.12.2026 (EL-3) · ⭐ GRIECHISCH-KURS: ALLE ELF LEKTIONEN LIEGEN ZUM TESTEN BEREIT, `/kurs-el.html` (**Leo, 30.12., 23:12: „Ja!“**) · NEU: DER KRITISCHE LEKTOR FÜR ALLE SPRACHEN, `KURS-LEKTOR.md`
 - **Leos Frage: „hast du immer da ein kritischer Lektor, der alles das prüft?“** Bisher nein. Jetzt ja: `KURS-LEKTOR.md` ist der Auftrag für einen eigenen Agenten, der jede Lektion wie ein Anfänger Seite für Seite prüft (Wörter, Formen, Klänge, Grammatik, Eindeutigkeit, Logik, Aufbau) und nichts selbst schreibt. **Gilt für alle Sprachen, vor jeder Vorschau für Leo.** Dazu das Prüfprogramm `kurs-el-pruefen.js`.
 - **Hauptchat, bitte:** „Alle Lektionen“ zeigt nur zehn, die elfte (Wetter) ist fertig, aber dort nicht zu sehen. Wünsche und Einzelheiten: `KURS-EL.md`.

@@ -34,7 +34,7 @@ Bildnamen stehen in `D.wort[thema][wort]=[bild, ton]`; `ton` ist ein kurzer Date
 
 ## 5 · Leos Regeln (verbindlich)
 0. **⭐ Die richtige Reihenfolge, für alle Sprachen (Leo, 30.12.2026, 22:08 und 22:14):** Nie etwas verlangen, was nicht vorher auf einer Karte eingeführt wurde. Schreiben, Sprechen, „aus dem Kopf“ und Grammatik-Fragen benutzen nur Wörter **und Formen** (*θέλω να πληρώσω*, nicht nur *πληρώνω*), die auf einer früheren Karten-Seite standen, auch aus früheren Lektionen. Dass etwas beim Hören oder in der Grammatik vorkam, reicht nicht. Der Lernende darf nie eine andere App, Google Übersetzer oder ein Buch brauchen: „Der Kunde ist König.“
-   Prüfen: `node kurs-el-pruefen.js` (Griechisch), `… es`, `… en`. Muss „alles vorher auf Karten“ melden. Nur Verstehen (Hören, Lesen mit Übersetzung) darf Neues enthalten.
+   Prüfen: `node kurs-el-pruefen.js` (Griechisch), `… es`, `… en`. Muss „alles vorher auf Karten“ melden. **Verschärft (Leo, 31.12., 00:58, zu *ορίστε*): Auch was die anderen im Gespräch sagen, muss vorher auf Karten gewesen sein.** Nur der Lesetext darf einzelne neue Wörter haben, weil Antippen dort die Übersetzung zeigt.
 1. **Alles muss sich essen lassen wie Butter:** eine Sache pro Seite, ein Satz von Spikiu, ein Knopf, kein Scrollen, große Schrift. Prüfen auf 390×780 und 360×640.
 2. **Lektion**, nie „Stunde“ (in sichtbaren Texten).
 3. **Jede Lernkarte hat ein Bild,** auch Wendungen und abstrakte Wörter.

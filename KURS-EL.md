@@ -5,10 +5,15 @@ Regeln: `KURS-SPRACHEN.md`. Vorschau: `/kurs-el.html` auf dev.
 ## Stand 31.12.2026 (EL-3)
 - **Alle elf Lektionen gebaut** (Leo, 30.12., 23:12: „Ja!“): Die Buchstaben · Im Café · In der Taverne · Einkaufen · Nach dem Weg fragen · Taxi · Die Familie · Im Hotel · Am Bahnhof · Beim Arzt · Über das Wetter. Zusammen 203 Seiten. **Wartet auf Leos Test.**
 - **Zwei Lektoren** (eigene Agenten, haben nichts geschrieben): kritischer Lektor nach `KURS-LEKTOR.md`, zwei Runden (erste 5 A, 10 B, 15 C; zweite 0 A, 3 B, 2 C, alles bearbeitet); griechischer Sprachlektor, eine Runde (2 A, 15 B, 15 C, bearbeitet). **Kein Mensch mit Muttersprache Griechisch hat gelesen, niemand hat die Aufnahmen angehört.**
-- **Prüfprogramm** `kurs-el-pruefen.js`: „alles vorher auf Karten, Aufbau stimmt“ · Worthilfe „alles beantwortet“ · 588 Aufnahmen vorhanden, nur gemessen.
+- **Prüfprogramm** `kurs-el-pruefen.js`: „alles vorher auf Karten, Aufbau stimmt“ · Worthilfe „alles beantwortet“ · 590 Aufnahmen vorhanden, nur gemessen.
 - **Handy:** alle elf auf 360×720 (Leos Format) ganz durchgeklickt, dazu je drei auf 360×640 und 390×780. Keine JS-Fehler.
 - Die neun Lektionen haben eigene, vereinfachte Gespräche und Texte in `kurs-el-stunden.js`. `lernpfad-daten-el.js` und die alte App sind unberührt.
 - „Hör zu und lies mit“ (`l1`) hat im Griechischen einen eigenen, kürzeren Satz.
+
+### Nachtrag 31.12.2026, nachts (EL-4)
+- Leo: *Ορίστε* kam im ersten Gespräch vor, war aber auf keiner Karte. Es ist zurück in „Die Buchstaben“ (jetzt sechs Alltagswörter: *γεια σας, γεια σου, ναι, ορίστε, όχι, καλημέρα*).
+- Alle Gespräche in allen Lektionen bestehen jetzt nur noch aus Wörtern, die vorher auf Karten waren. Das Prüfprogramm meldet es als Fehler, nicht mehr nur als Hinweis. 20 Sätze neu aufgenommen.
+- Diese Änderung haben die Lektoren noch nicht gelesen.
 
 ### Frühere Schritte
 - EL-2 (30.12., abends): Regel 0 „nichts verlangen, was nicht vorher auf einer Karte war“ (Leo zu *θέλω να πληρώσω*). Karten „bestellen“ und „bezahlen“ im Café, Buchstabenpaare, Alltagswörter und Namens-Tipps in „Die Buchstaben“.

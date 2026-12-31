@@ -1,13 +1,13 @@
 /* SPIKIU · PRÜFER: NICHTS VERLANGEN, WAS NICHT VORHER AUF EINER KARTE WAR (Leo, 30.12.2026, 22:08)
    node kurs-el-pruefen.js            → Griechisch      node kurs-el-pruefen.js es|en → andere Sprachen, nur ansehen
    Schreiben, Sprechen, „aus dem Kopf“ und die Grammatik-Fragen dürfen nur Wörter verlangen, die auf einer früheren Karten-Seite standen (auch in früheren Lektionen).
-   Nur Verstehen (Hören, Lesen mit Übersetzung) darf Neues enthalten. Liest nur, ändert nichts.
+   Seit 31.12. gilt das auch für alles, was im Gespräch gehört wird. Nur der Lesetext darf einzelne neue Wörter haben: Antippen zeigt dort die Übersetzung. Liest nur, ändert nichts.
    Für Griechisch zusätzlich (31.12.): Buchstabenpaare vor dem ersten Wort erklärt · Grammatik-Beispiele nur mit bekannten Wörtern · Längen für 360×720 · genau eine richtige Antwort · Bilder und Aufnahmen vorhanden.
    Was das Programm nicht kann (Logik, Eindeutigkeit, Natürlichkeit), prüft der kritische Lektor: Auftrag in KURS-LEKTOR.md. */
 if(typeof require!=='undefined'&&typeof window==='undefined'){
 const fs=require('fs'),vm=require('vm'),path=require('path'),sp=process.argv[2]||'el',x=sp==='es'?'':'-'+sp;
 const w={};w.window=w;vm.createContext(w);for(const f of [`lernpfad-daten${x}.js`,`kurs${x}-daten.js`,`kurs${x}-stunden.js`,'kurs-hilfe.js'])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);
-const D=w.KursDaten,L=w['SpikiuLernpfad'+(x?sp.toUpperCase():'')],norm=t=>t.replace(/<[^>]*>/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u200b\u00ad]/g,'').replace(/[^\p{L}\d' ]+/gu,' ').trim(),T=t=>norm(t).split(/\s+/).filter(Boolean);
+const D=w.KursDaten,L=w['SpikiuLernpfad'+(x?sp.toUpperCase():'')],norm=t=>t.replace(/<[^>]*>/g,' ').toLowerCase().replace(/(^|\s)ή(?=\s|$)/g,'$1ηoder') /* ή „oder“ ist nicht η „die“ */.normalize('NFD').replace(/[\u0300-\u036f\u200b\u00ad]/g,'').replace(/[^\p{L}\d' ]+/gu,' ').trim(),T=t=>norm(t).split(/\s+/).filter(Boolean);
 const regel={};const kennt=new Set(),stuecke=new Set(),klang=new Set();let n=0;const melde=x=>{n++;console.log(x)},hinweis=x=>{if(sp==='el')console.log('  (Hinweis) '+x)};
 const bekannt=k=>/^\d+$/.test(k)||kennt.has(k); /* nur genau diese Form zählt: φραπέ ist nicht φραπές */
 const PAAR=/ου|αι|ει|οι|υι|ευ|αυ|μπ|ντ|γκ|γγ|γχ|τσ|τζ/g,ohneTrema=z=>z.toLowerCase().normalize('NFC').replace(/[άέόύ](?=[ιυ])/g,' ').replace(/[ϊϋΐΰ]/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -31,7 +31,6 @@ for(const[t]of D.stunden){const P=D.seiten[t];if(!P)continue;const S=L.station(D
    if(p[1]==='lesefrage'){if(S.lesetext.z.length>168)sag(i,`Lesetext zu lang (${S.lesetext.z.length}, höchstens 168)`);if(S.lesetext.optionen.length!==2||S.lesetext.optionen.filter(a=>a.richtig).length!==1)sag(i,'braucht genau zwei Antworten, eine richtig')}
    if(p[1]==='lesen'&&(w.KursHilfe.teile(S.lesetext.z).length!==o.ton.length||w.KursHilfe.teile(S.lesetext.na.de).length!==o.ton.length))sag(i,'Sätze auf Griechisch, auf Deutsch und Aufnahmen sind nicht gleich viele');
    if(p[1]==='gespraech'){Z.forEach(z=>{if(z.z.length>62)sag(i,`Sprechblase zu lang (höchstens 62): ${z.z}`)});if(o.falsch.length!==(Z.length-1)/2)sag(i,'zu wenige falsche Antworten');o.falsch.forEach((f,k)=>{if(norm(f)===norm(Z[2*k+1].z))sag(i,'falsche Antwort ist gleich der richtigen')})}
-   if(p[1]==='gespraech'||p[1]==='dialog'){const u=[...new Set(Z.flatMap(z=>T(z.z)))].filter(k=>!bekannt(k));if(u.length)hinweis(`${t} ${i} ${p[1]}: nur zum Verstehen, noch auf keiner Karte: ${u.join(' · ')}`)}
    if(p[1]==='lesen'){const u=[...new Set(T(S.lesetext.z))].filter(k=>!bekannt(k));if(u.length)hinweis(`${t} ${i} lesen: nur zum Verstehen, noch auf keiner Karte: ${u.join(' · ')}`)}
    if(o.reiter){if(o.reiter.length!==3)sag(i,'braucht drei Reiter');o.reiter.forEach(r=>{const u=T(r[1]).filter(k=>!bekannt(k)&&!T(r[0]).includes(k)&&!T(r[2]).includes(k));if(u.length)sag(i,`Grammatik-Beispiel mit unbekanntem Wort: ${u.join(' · ')} („${r[1]}“)`)});o.reiter.forEach(r=>T(r[1]).forEach(k=>kennt.has(k)||(regel[k]=1)))}
   }
@@ -42,8 +41,10 @@ for(const[t]of D.stunden){const P=D.seiten[t];if(!P)continue;const S=L.station(D
   if(p[1]==='kopf'){o.woerter.filter(z=>!stuecke.has(norm(z))).forEach(z=>melde(`${t} ${i} aus dem Kopf: „${z}“ stand auf keiner Karte`));return}
   if(p[1]==='blatt')soll=[o.zeilen.join(' ')];
   if(p[1]==='selbst'&&!o.nurBuchstaben)soll=[S.schreibaufgabe.muster];
+  /* Auch was die anderen sagen, muss vorher auf einer Karte gewesen sein (Leo, 31.12., 00:58, zu ορίστε) */
+  if(p[1]==='dialog')soll=Z.map(z=>z.z);
   if(p[1]==='wahl')soll=[o.oben.replace(/<em>.*?<\/em>/,' '),...o.opt.map(a=>a[0])];
-  if(p[1]==='gespraech')soll=[...Z.filter((_,k)=>k%2===1&&k<o.ton.length).map(z=>z.z),...o.falsch.flat()];
+  if(p[1]==='gespraech')soll=[...Z.map(z=>z.z),...o.falsch.flat()];
   const neu=[...new Set(soll.flatMap(T))].filter(k=>!bekannt(k));
   if(neu.length)melde(`${t} ${i} ${p[1]}: ${neu.join(' · ')}`)});
  if(sp==='el'&&D.stimmen[t]){const da=new Set([...Object.values(W).map(a=>a[1]),...Z.flatMap((_,k)=>k%2?['du'+((k>>1)+1),'g'+((k>>1)+1)]:['k'+((k>>1)+1)]),...w.KursHilfe.teile(S.lesetext.z).map((_,k)=>'t'+(k+1)),'satz','muster','f1','f2','r1','r2','r3']);

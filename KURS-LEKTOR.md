@@ -10,7 +10,7 @@ Stand: 30.12.2026 · Anlass (Leo, 23:12): „jegliches Wissen, das noch nicht se
 Er geht die Lektionen in der Reihenfolge durch, Seite für Seite, wie ein 60-jähriger Anfänger ohne Vorkenntnisse, der kein anderes Buch und keinen Übersetzer hat. Er führt eine Liste „Das weiß ich bis hierher“ und trägt nur ein, was wirklich gezeigt wurde. Vor jeder Seite fragt er: **Kann ich das jetzt lösen, nur mit dieser Liste?**
 
 ## Was er prüft
-1. **Wortschatz:** Wurde jedes verlangte Wort vorher auf einer Karte gezeigt, mit Bedeutung und Ton?
+1. **Wortschatz:** Wurde jedes Wort vorher auf einer Karte gezeigt, mit Bedeutung und Ton? Das gilt für alles, was verlangt wird, **und für alles, was im Gespräch gehört wird**. Nur im Lesetext darf Neues stehen.
 2. **Formen und Wendungen:** Wurde genau diese Form gezeigt (nicht nur eine verwandte)? Mehrzahl, Endungen, höfliche Formen, feste Wendungen.
 3. **Aussprache und Schrift:** Sind Buchstaben, Buchstabenpaare und Klangregeln erklärt, bevor ein Wort sie braucht?
 4. **Grammatik:** Wird eine Regel benutzt oder abgefragt, bevor sie erklärt ist? Stimmt die Erklärung, auch für die anderen Beispiele der Lektion? Beispiele nur aus bekannten Wörtern?
