@@ -2,7 +2,8 @@ import json,sys,subprocess,numpy as np,torch
 from faster_whisper import WhisperModel
 from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
 liste,wurzel,aus,teil,von=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
-L=json.load(open(liste))[teil::von]
+import os
+V=json.load(open(liste));L=[x for x in V if x['id'].startswith('alt-')][teil::von]+[x for x in V if not x['id'].startswith('alt-') and os.path.exists(wurzel+'/'+x['f'])]
 m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8')
 n='facebook/wav2vec2-xlsr-53-espeak-cv-ft';pr=Wav2Vec2Processor.from_pretrained(n);ph=Wav2Vec2ForCTC.from_pretrained(n).eval()
 R=[]

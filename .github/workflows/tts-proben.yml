@@ -2,7 +2,7 @@
 name: TTS-Hörproben
 on:
   push:
-    branches: ["tts/hoerprobe"]
+    branches: ["tts/erzaehler"]
 permissions:
   contents: write
 jobs:
@@ -23,9 +23,10 @@ jobs:
           cp scripts/tts-proben/supertonic.mjs /tmp/st/
           node /tmp/st/supertonic.mjs "$PWD/scripts/tts-proben/saetze.json" "$PWD/wav"
           mkdir -p audio/proben-supertonic
+          if [ "$TEIL" = 0 ]; then pip install -q piper-tts && curl -sSLf https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx -o /tmp/th.onnx && curl -sSLf https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json -o /tmp/th.onnx.json && jq -r '.[]|@tsv' scripts/tts-proben/piper.json | while IFS=$'\t' read -r i t; do echo "$t" | python -m piper -m /tmp/th.onnx -f "wav/nv-$i.wav"; done || echo "Piper fehlt"; fi
           for f in wav/*.wav; do ffmpeg -loglevel error -y -i "$f" -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=24000" -ac 1 -codec:a libmp3lame -b:a 40k "audio/proben-supertonic/$(basename "${f%.wav}").mp3"; done
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install faster-whisper transformers phonemizer
-      - run: mkdir -p pruefung && python scripts/tts-proben/pruef.py scripts/tts-proben/varianten.json . pruefung/zahlen-${{ matrix.teil }}.json ${{ matrix.teil }} 6
+      - run: mkdir -p pruefung && python scripts/tts-proben/pruef.py scripts/tts-proben/varianten.json . pruefung/ez-${{ matrix.teil }}.json ${{ matrix.teil }} 6
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/proben-supertonic pruefung; git commit -m "Hörprobe: Varianten"; for i in 1 2 3 4 5 6; do git pull --rebase && git push && break; sleep $((RANDOM%9+2)); done
+          git add audio/proben-supertonic pruefung; git commit -m "Hoerprobe: Erzaehler"; for i in 1 2 3 4 5 6; do git pull --rebase && git push && break; sleep $((RANDOM%9+2)); done
