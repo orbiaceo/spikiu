@@ -1,0 +1,15 @@
+import json,sys,subprocess,numpy as np,torch
+from faster_whisper import WhisperModel
+from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
+liste,wurzel,aus,teil,von=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
+L=json.load(open(liste))[teil::von]
+m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8')
+n='facebook/wav2vec2-xlsr-53-espeak-cv-ft';pr=Wav2Vec2Processor.from_pretrained(n);ph=Wav2Vec2ForCTC.from_pretrained(n).eval()
+R=[]
+for x in L:
+    pcm=subprocess.run(['ffmpeg','-loglevel','error','-i',wurzel+'/'+x['f'],'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout
+    a=np.frombuffer(pcm,np.float32)
+    s,_=m.transcribe(a,language=x['sp'],beam_size=5,condition_on_previous_text=False)
+    with torch.no_grad():g=ph(pr(a,sampling_rate=16000,return_tensors='pt').input_values).logits.argmax(-1)
+    R.append({**x,'asr':' '.join(q.text.strip() for q in s),'laut':pr.batch_decode(g)[0]});print(R[-1]['id'],'|',x['t'],'|',R[-1]['asr'],'|',R[-1]['laut'],flush=True)
+json.dump(R,open(aus,'w'),ensure_ascii=False,indent=0)
