@@ -20,13 +20,13 @@ const still=()=>{lauf++;audio.pause();document.querySelectorAll('.redet').forEac
 const eins=(k,wer)=>new Promise(r=>{const sp=wer==='sp',f=sp?satz:wer?mitte.querySelector(`[data-fig="${wer}"]`):null;let um;const aus=()=>{clearTimeout(um);if(audio.onended===aus)audio.onended=audio.onerror=null;f&&f.classList.remove('redet');r()};f&&f.classList.add('redet');audio.onended=audio.onerror=aus;audio.src=pfad(k,sp);um=setTimeout(aus,20000);const p=audio.play();p&&p.catch(()=>{clearTimeout(um);um=setTimeout(aus,600)})});
 const sag=async(...S)=>{still();const t=lauf;for(const[k,w]of S){if(t!==lauf)return false;await eins(k,w)}return t===lauf};
 /* ── Rahmen ── */
-let wieder=()=>{};ruf.innerHTML=SPIKIU+'<b>Frag mich</b>';
+let wieder=()=>{},hoeren=null;ruf.innerHTML=SPIKIU+'<b>Frag mich</b>';
 const NOCHMAL='<svg viewBox="0 0 32 32" fill="none" stroke="#15163a" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26.500 11A12 12 0 1 0 28 16"/><path d="M27.500 4.500V11H21"/><path d="M13 11.500v9l7.500-4.500z" fill="#15163a"/></svg>';
 const spricht=k=>{wortfeld.innerHTML=`<span>${D.spikiu[k]||k}</span> ${LAUTG}`};
-function seite(fach,k,...nach){FREI&&FREI.raus();wortfeld.onclick=()=>wieder();still();seiteOffen=false;mitte.dataset.weg='';kopf.hidden=false;const f=fach?FACH[fach][1]:'#d9eef3';kopf.style.setProperty('--f',f);mitte.style.setProperty('--f',fach?f:'#ffd24a');plan.hidden=!fach;plan.innerHTML=FOLGE.map(x=>`<i class="${x===fach?'jetzt':''}">${FACH[x][2]}${x===fach?FACH[x][0]:''}</i>`).join('');spricht(k);if(D.spikiu[k])vorab(pfad(k,1));wieder=()=>sag([k,'sp'],...nach);mitte.replaceChildren();foot.replaceChildren()}
+function seite(fach,k,...nach){FREI&&FREI.raus();wortfeld.onclick=()=>wieder();still();hoeren=null;seiteOffen=false;mitte.dataset.weg='';kopf.hidden=false;const f=fach?FACH[fach][1]:'#d9eef3';kopf.style.setProperty('--f',f);mitte.style.setProperty('--f',fach?f:'#ffd24a');plan.hidden=!fach;plan.innerHTML=FOLGE.map(x=>`<i class="${x===fach?'jetzt':''}">${FACH[x][2]}${x===fach?FACH[x][0]:''}</i>`).join('');spricht(k);if(D.spikiu[k])vorab(pfad(k,1));wieder=()=>sag([k,'sp'],...nach);mitte.replaceChildren();foot.replaceChildren()}
 /* Satz antippen = noch einmal hören · Spikiu antippen = er kommt nach vorne (capy-wegweiser.js) und kennt die Seite */
 wortfeld.onclick=()=>wieder();
-ruf.onclick=()=>{still();window.spikiuCapy?window.spikiuCapy.oeffne():wieder()};
+ruf.onclick=()=>{if(seiteOffen&&hoeren&&hoeren.hilf&&hoeren.hilf())return;still();window.spikiuCapy?window.spikiuCapy.oeffne():wieder()};
 const spanisch=window.KursHilfe.spanisch,H=window.KursHilfe;
 const WB=window.KursWoerterbuch;
 const bildZu=z=>{for(const t of [thema,...STUNDEN.map(x=>x.id)]){const w=(D.wort[t]||{})[z];if(w&&w[0]&&B1[w[0]])return B1[w[0]]}return''};
@@ -34,7 +34,7 @@ const bildZu=z=>{for(const t of [thema,...STUNDEN.map(x=>x.id)]){const w=(D.wort
 const deutscheBeispiele=K=>{const W=station().wortschatz,o=t=>t.replace(/^(der|die|das|ein|eine|einen) /,'').split(/,|\//)[0].trim(),n=s=>s.replace(/\u200b/g,'');return[...new Set([...K.map(z=>W.find(x=>n(x.z)===n(z))),...W].filter(x=>x&&x.na&&!/<|^wie /.test(x.na.de)).map(x=>o(x.na.de)).filter(t=>/^[A-ZÄÖÜ]\p{L}{2,12}$/u.test(t)))].slice(0,2)};
 window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
  const name=STUNDEN.find(x=>x.id===thema).n,R=(D.seiten[thema].find(p=>p[1]==='reiter')||[,,{reiter:[]}])[2].reiter;
- return{name,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
+ return{name,satz:da&&hoeren&&hoeren.satz?hoeren.satz():null,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
   regeln:R.map(([k,b,a,ton])=>mach({t:k.replace('<br>',' · '),a:`${es(b)}<br>${a}`,ton})),
   beispiele:[...deutscheBeispiele(H.karte(D,L,thema,da?jetzt.s:0)),'Ärztin','Hilfe','kein Ton'],
   /* Erst die Lektion, dann das Wörterbuch (kurs-woerterbuch.js). Wörter aus dem Kurs bringen ihr Bild mit. */
@@ -50,9 +50,29 @@ const ART={
  karten(f,o){seite(f,o.sagt);const W=o.woerter.map(wort),g=el('div','karten vier'),los=knopf(()=>zeig(g.querySelector('.karte:not(.da)')));vorab(...W.map(w=>pfad(w.ton)));W.forEach(w=>{const b=el('button','karte'+(w.bild?'':' wort'+lg(w.z)),`${w.bild||''}<b>${es(w.z)}</b><small>${w.de}</small>`);b.onclick=()=>{b.classList.remove('licht');b.classList.add('da');sag([w.ton]);if(g.querySelectorAll('.da').length===W.length)los()};g.append(b)});mitte.append(g);wieder()},
  /* Ton stellt die Frage, Farbe und Schrift geben die Antwort: nach dem richtigen Tippen still, das Wort erscheint */
  kopf(f,o){const R=o.fragt.map(wort);let n=0;seite(f,o.sagt);const g=el('div','karten vier'),B={},ruf=()=>sag([R[n].ton]);const los=knopf(()=>{zeig(B[R[n].z]);ruf()});wieder=()=>n<R.length?sag([o.sagt,'sp'],[R[n].ton]):sag([o.sagt,'sp']);o.woerter.map(wort).sort((a,b)=>a.de<b.de?-1:1).forEach(w=>{const b=B[w.z]=el('button','karte'+(o.bedeutung?' wort'+lg(w.de):''),o.bedeutung?`<b>${w.de}</b>`:w.bild);b.setAttribute('aria-label',o.bedeutung?w.de:'Bild');b.onclick=()=>{if(b.classList.contains('ja'))return sag([w.ton]);if(w.z!==R[n].z){falsch(b);return ruf()}b.classList.remove('licht');b.classList.add('ja');b.append(o.bedeutung?el('small','',es(w.z)):el('b','',es(w.z)));still();const m=++n;if(n===R.length)los();else setTimeout(()=>{if(b.isConnected&&n===m)ruf()},900)};g.append(b)});mitte.append(g);wieder()},
- /* Zuhören: beide sprechen, kein Text. „Hilf mir“ spielt noch einmal und zeigt das Gesprochene.
-    Kreis-Zeichen oder Figuren antippen = nur der Dialog, ohne Anweisung; der Lautsprecher oben = nur Spikius Satz (Leo, 30.12.). */
- dialog(f,o){const Z=H.zeilen(station()),T=o.ton.map((k,i)=>[k,i%2?o.gast:o.er]);let text=false;seite(f,o.sagt,...T);vorab(...o.ton.map(k=>pfad(k)));const w=el('div','buehne',`<svg class="s" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zwei Menschen sprechen miteinander">${ORT[o.ort](fig(o.er,128,172,.78,'froh')+fig(o.gast,272,172,.78,'froh'))}</svg>`),a=el('div','antw');const k=el('div','karten');k.style.cssText='grid-template-columns:repeat(3,1fr);height:112px';let r;const mit=async()=>{still();const t=lauf;for(let i=0;i<T.length&&t===lauf;i++){w.querySelector('.blase')?.remove();w.append(el('div','blase',es(Z[i].z)));await eins(...T[i])}};const los=knopf(()=>{text=true;zeig(r);mit()}),nur=()=>text?mit():sag(...T),noch=el('button','nochmal',NOCHMAL);noch.setAttribute('aria-label','Dialog noch einmal hören');noch.onclick=nur;w.querySelector('.s').onclick=nur;a.append(noch);o.bilder.forEach(([b,ok,name])=>{const x=el('button','karte bild',B1[b]);x.setAttribute('aria-label',name);if(ok)r=x;x.onclick=()=>{if(!ok)return falsch(x);still();x.classList.remove('licht');x.classList.add('ja');los()};k.append(x)});a.append(k);w.append(a);mitte.append(w);wieder();wieder=()=>sag([o.sagt,'sp'])},
+ /* Zuhören, Lösung A (Leo, 01.01.2027): erst die Aufgabe, dann jeden Satz verstehen.
+    Offen: kein Text. „Hilf mir“ oder Spikiu spielt zuerst nur die Sätze, auf die es ankommt (o.wichtig), mit Text; beim zweiten Mal leuchtet die Lösung.
+    Gelöst: das ganze Gespräch zum Antippen (hören + Deutsch). Spikiu erklärt den Satz Wort für Wort.
+    Kreis-Zeichen oder Figuren = nur der Dialog, ohne Anweisung; der Lautsprecher oben = nur Spikius Satz (Leo, 30.12.). */
+ dialog(f,o){const T=o.ton.map((k,i)=>[k,i%2?o.gast:o.er]),Z=H.zeilen(station()).slice(0,T.length);seite(f,o.sagt,...T);vorab(...o.ton.map(k=>pfad(k)),...['h2','h3','h4','h5'].map(k=>pfad(k,1)));
+  const buehne=()=>{const w=el('div','buehne',`<svg class="s" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zwei Menschen sprechen miteinander">${ORT[o.ort](fig(o.er,128,172,.78,'froh')+fig(o.gast,272,172,.78,'froh'))}</svg>`);mitte.replaceChildren(w);return w};
+  const nochmal=(w,a,fn)=>{const b=el('button','nochmal',NOCHMAL);b.setAttribute('aria-label','Dialog noch einmal hören');b.onclick=fn;w.querySelector('.s').onclick=fn;a.append(b)};
+  const sagt=k=>{spricht(k);wieder=()=>sag([k,'sp']);return wieder()};
+  /* spielt Sätze der Reihe nach; je(i) kommt vor jedem Satz */
+  const spiel=async(I,je)=>{still();const t=lauf;for(const i of I){if(t!==lauf)return;je(i);await eins(...T[i])}},alle=T.map((_,i)=>i);
+  const w=buehne(),a=el('div','antw'),k=el('div','karten');k.style.cssText='grid-template-columns:repeat(3,1fr);height:112px';let r,stufe=0,offen=true;
+  const blase=i=>{const b=w.querySelector('.blase');b&&b.remove();i!=null&&w.append(el('div','blase',es(Z[i].z)))};
+  const hilf=async()=>{if(!offen)return;if(stufe++){sagt('h4');return zeig(r)}foot.querySelector('.gross').textContent='Zeig mir die Lösung';if(await sagt(o.wichtig.length>1?'h3':'h2'))spiel(o.wichtig,blase)};
+  const los=knopf(hilf);nochmal(w,a,()=>{blase();sag(...T)});
+  o.bilder.forEach(([b,ok,name])=>{const x=el('button','karte bild',B1[b]);x.setAttribute('aria-label',name);if(ok)r=x;x.onclick=()=>{if(!offen)return;if(!ok)return falsch(x);offen=false;still();x.classList.remove('licht');x.classList.add('ja');los();setTimeout(()=>{if(w.isConnected)text()},800)};k.append(x)});
+  a.append(k);w.append(a);wieder();wieder=()=>sag([o.sagt,'sp']);hoeren={hilf:()=>offen&&!stufe&&(hilf(),true)};
+  function text(){let da=0;const w=buehne(),s=el('div','saetze'),B=Z.map((z,i)=>{const b=el('button',i%2?'du':'',es(z.z));b.onclick=()=>{zeige(i);sag(T[i])};s.append(b);return b});
+   const marke=i=>B.forEach((b,j)=>{b.classList.toggle('jetzt',i===j);const d=b.querySelector('small');d&&d.remove()}),zeige=i=>{da=i;marke(i);B[i].append(el('small','',Z[i].na.de))};
+   nochmal(w,s,()=>spiel(alle,i=>{da=i;marke(i)}));w.append(s);
+   /* Ausschnitt: unten bündig, aber nie Köpfe abschneiden; wird es enger, fällt unten etwas weg */
+   const v=w.querySelector('.s'),m=v.getScreenCTM(),q=v.getBoundingClientRect(),kopf=Math.min(...[...v.querySelectorAll('[data-fig]')].map(e=>(e.getBoundingClientRect().top-m.f)/m.d))-6,y=Math.max(0,Math.min(300-400*(q.height+14)/q.width,kopf));if(q.height<q.width*.75){v.setAttribute('viewBox',`0 ${y} 400 ${300-y}`);v.setAttribute('preserveAspectRatio','xMidYMin slice')}
+   sagt('h5');
+   hoeren={satz:()=>({z:es(Z[da].z),de:Z[da].na.de,stuecke:H.stuecke(D,L,thema,Z[da].z).map(e=>[es(e.z),e.de]),ton:()=>sag(T[da]),naechster:da<Z.length-1?()=>zeige(da+1):null})}}},
  heft(f,o){seite(f,o.sagt);mitte.append(el('div','tipps',B1.heftbuch+o.tipps.map((t,i)=>`<div><i>${i+1}</i>${t}</div>`).join('')));knopf(()=>{},'Ich bin bereit')();wieder()},
  blatt(f,o){seite(f,o.sagt,[o.ton]);mitte.append(blattpapier(o.zeilen));knopf(()=>{},'Ich habe es geschrieben')();wieder()},
  selbst(f,o){seite(f,o.sagt);const g=el('div','frage',`<div class="oben">${B1[o.bild||'te']}</div>`);mitte.append(g);unten('Zeig mir die Lösung',()=>{const S=station().schreibaufgabe.muster;mitte.replaceChildren(blattpapier(H.teile(S).flatMap(s=>s.split(/(?<=,)\s+/)).flatMap(umbruch)));spricht(o.danach);wieder=()=>sag([o.danach,'sp'],[o.ton]);knopf(()=>{},'Weiter')();pfeile();wieder()});wieder()},

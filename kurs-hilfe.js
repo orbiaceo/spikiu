@@ -68,5 +68,14 @@ function suche(D,L,thema,s,text){
   return aus.filter(deckt).slice(0,4)}
  const top=aus.length?aus[0].p:0,da={};return aus.filter(e=>e.p>=top-14&&!da[e.titel]&&(da[e.titel]=1)).slice(0,4)}
 
-w.KursHilfe={suche,zeilen,teile,stunde,karte,spanisch,norm,T};
+/* Ein Satz, Wort für Wort: immer das längste Stück zuerst, das diese Lektion erklärt („Hören“, Leo, 01.01.2027) */
+function stuecke(D,L,thema,satz){
+ const R=x=>x.toLowerCase().normalize('NFC').split(/[^\p{L}\d]+/u).filter(Boolean),W=T(satz),roh=R(satz),P=[];
+ /* auch ohne Begleiter: „el café“ erklärt „un café“ */
+ const E=stunde(D,L,thema).filter(e=>e.art!=='satz').flatMap(e=>{const o=ohne(e.titel),a={z:e.titel,de:e.de,t:T(e.titel),r:R(e.titel)};return o!==e.titel?[a,{z:o,de:ohne(e.de),t:T(o),r:R(o)}]:[a]}).filter(e=>e.t.length);
+ for(let j=0;j<W.length;){let b=null,g=0;for(const e of E)if(e.t.every((x,q)=>x===W[j+q])){const p=e.t.length*2+(e.r.every((x,q)=>x===roh[j+q])?1:0);if(p>g){b=e;g=p}} /* gleich lang: der richtige Akzent gewinnt, qué ist nicht que */
+  if(b){if(!P.some(x=>x.z===b.z))P.push(b);j+=b.t.length}else j++}
+ return P}
+
+w.KursHilfe={stuecke,suche,zeilen,teile,stunde,karte,spanisch,norm,T};
 })(typeof window==='undefined'?globalThis:window);

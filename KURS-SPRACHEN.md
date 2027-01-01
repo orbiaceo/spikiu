@@ -45,6 +45,8 @@ Bildnamen stehen in `D.wort[thema][wort]=[bild, ton]`; `ton` ist ein kurzer Date
 
 **„Frag mich“ versteht Deutsch (Leo, 31.12.2026).** Fehlt ein Alltagswort oder ist eine Antwort schief: in `kurs-woerterbuch-mehr.js` ergänzen (Format steht oben in der Datei), dann `node scripts/kurs-woerterbuch-pruefen.js`. Einträge ohne Aufnahme nennt `--fehlt`. Nie raten lassen: Ähnliches nur als Rückfrage.
 
+**Zuhören (Leo, 01.01.2027, Lösung A):** Erst die Aufgabe, dann jeden Satz verstehen. Jede Lektion gibt bei `dialog` mit `wichtig:[…]` an, welche ein oder zwei Sätze die Antwort enthalten (Nummern ab 0, wie in `ton`). Dazu die Spikiu-Sätze `h2`–`h5`, aus `audio/kurs/spikiu/` kopieren. Den Rest macht der Motor. Jeder Satz wird Wort für Wort aus dem `glossar` erklärt: dort feste Wendungen als ganzes Stück eintragen, nicht nur die einzelnen Wörter.
+
 ## 6 · Was nicht übersetzt werden darf
 Nicht aus dem Spanischen übertragen, sondern für die Sprache neu denken: die Grammatik-Reiter, die Fragen unter `fragen`, die falschen Antworten im Gespräch, die kulturellen Hinweise.
 

@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 01.01.2027 (EN-4) · ⭐ ZUHÖREN NACH LÖSUNG A, ALLE SPRACHEN, ALLE LEKTIONEN (**Leo, 01.01., 15:33: „A“**, aus EN-3)
+· Motor geändert auf Leos Auftrag (30.12., 23:21: „Alle Sprachen müssen diese Struktur dann haben“): `kurs.js` (Seite `dialog`), `kurs.css` (`.saetze`), `kurs-hilfe.js` (`stuecke`: ein Satz Wort für Wort aus dem `glossar`), `capy-wegweiser.js` (`kursSatz`, nur Kurs).
+· Ablauf: „Hilf mir“ oder „Frag mich“ spielt zuerst nur die entscheidenden Sätze mit Text, beim zweiten Mal leuchtet die Lösung. Nach der richtigen Antwort steht das ganze Gespräch da: antippen = hören und Deutsch. „Frag mich“ erklärt dann den Satz Wort für Wort, mit „Nächster Satz“; dahinter Fragen und Suche wie bisher.
+· **Neu in den Daten, Pflicht je Lektion: `wichtig:[…]`** = Nummern der entscheidenden Sätze (ab 0, ein oder zwei). Eingetragen für 10 spanische, 1 englische, 10 griechische Lektionen. Neue Spikiu-Sätze `h2`–`h5` (F5) in allen drei Tonordnern.
+· Geprüft: alle 21 Hörseiten auf 390×780 und 360×640 durchgeklickt, jeder Satz angetippt, keine JS-Fehler, nichts abgeschnitten. Stimmen gemessen, nicht angehört.
+
 Stand: 31.12.2026 (EL-7) · SPIKIU HAT SEINE STIMME: F5 (**Leo, 31.12., 18:49: „Frau 5! Die ist genau der Capy!“**)
 · Alle Spikiu-Sätze neu mit F5, normale Höhe: `audio/kurs/spikiu` (105), `audio/kurs-en/spikiu` (23), `audio/kurs-el/spikiu` (145), `audio/kurs/frei` (25). M2 ist für Spikiu abgelöst; Skripte und `KURS-SPRACHEN.md` §7 angepasst. Tempo, Pausen, Höhe, Pegel gemessen, keine Ausreißer; nicht angehört.
 · **OFFEN (Leo gefragt):** F5 spricht im Kurs auch andere: Marktfrau und Ärztin (Spanisch, Griechisch), einzelne Wörter in Wegbeschreibung, Familie, Hotel, Wetter (Spanisch), Figuren im Roman und in den Cartoons. Vorschlag: umbesetzen, damit F5 nur Spikiu gehört.

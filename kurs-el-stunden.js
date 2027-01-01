@@ -20,7 +20,7 @@ const IMMER={
 const D=w.KursDaten,L=w.SpikiuLernpfadEL,vorher=L.station.bind(L),LEKTION={},NEU=z=>z+'\u200b',UMSCHRIFT=new Set(['restaurant','einkaufen']);
 L.station=(stufe,t)=>LEKTION[t]||vorher(stufe,t);
 const E_BILD=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und das richtige Bild leuchtet.'],E_WORT=['Ich erkenne das Wort nicht','Tipp auf „Hilf mir“. Dann hörst du es noch einmal, und die richtige Antwort leuchtet.'],
- SCHNELL=['Das ging mir zu schnell','Tipp auf „Hilf mir“. Dann hörst du alles noch einmal und kannst mitlesen.'],GENAU=['Muss es genau so heißen?','Nein. Es gibt oft mehrere gute Sätze. Wichtig ist, dass man dich versteht.'],KLANG=['Was höre ich da?','Ein ganzes Wort, in dem der Klang vorkommt. Es steht unten auf der Karte.'];
+ SCHNELL=['Das ging mir zu schnell','Tipp auf den Kreis im Bild. Dann hörst du alles noch einmal. Nach der richtigen Antwort kannst du jeden Satz lesen.'],GENAU=['Muss es genau so heißen?','Nein. Es gibt oft mehrere gute Sätze. Wichtig ist, dass man dich versteht.'],KLANG=['Was höre ich da?','Ein ganzes Wort, in dem der Klang vorkommt. Es steht unten auf der Karte.'];
 const auf19=Z=>Z.map((z,i)=>i<Z.length-1?z+'\u200b'.repeat(Math.max(0,19-z.length)):z).join(' '); /* so bricht der Motor die Handschrift genau an diesen Stellen um */
 const klein=t=>t.length>15?';font-size:15px':'',mitUmschrift=(tr,de)=>`<span style="color:#0f6079;font-weight:800${klein(tr)}">${tr}</span><br><span style="${klein(de).slice(1)}">${de}</span>`;
 function stunde(t,o){
@@ -39,7 +39,7 @@ function stunde(t,o){
  o.karten.forEach((k,i)=>{const z=k.w.map(x=>x[0]);if(k.sagt)D.spikiu[T('k'+(i+1))]=k.sagt;
   neu('k'+(i+1),'w','karten',{sagt:k.sagt?T('k'+(i+1)):i?'w3':'w1',woerter:mitU?z.map(NEU):z.map(y=>TR[y]||y)});
   neu('a'+(i+1),'w','kopf',{sagt:k.kopf==='bedeutung'?'w6':'w2',...(k.kopf==='bedeutung'?{bedeutung:true}:{}),woerter:z,fragt:MISCH[(i+t.length)%3].map(j=>z[j])})});
- neu('h','h','dialog',{sagt:T('h1'),ort:o.ort,er:o.er,gast:o.gast,ton:['k1','g1','k2','g2','k3','g3','k4'],bilder:o.hoeren});
+ neu('h','h','dialog',{sagt:T('h1'),ort:o.ort,er:o.er,gast:o.gast,ton:['k1','g1','k2','g2','k3','g3','k4'],wichtig:o.wichtig,bilder:o.hoeren});
  neu('blatt','s','blatt',{sagt:'s1',zeilen:o.satz,ton:'satz'});neu('selbst','s','selbst',{sagt:T('s2'),danach:'s3',bild:o.bild,ton:'muster'});
  neu('reiter','g','reiter',{sagt:T('g1'),reiter:o.reiter.map((r,i)=>[...r,'r'+(i+1)])});
  o.wahl.forEach(([oben,opt],i)=>neu('wahl'+(i+1),'g','wahl',{sagt:T('g'+(i+2)),oben,opt,ton:'f'+(i+1)}));
@@ -68,7 +68,7 @@ stunde('restaurant',{ort:'rest',er:'kellnerin',gast:'lukas',stimmen:{er:'F1',gas
   ['Ευχαριστώ! Ορίστε, ψωμί και νερό.','Danke! Bitte schön, Brot und Wasser.']],
  text:[['Δύο φίλοι πάνε σε μία ταβέρνα.','Zwei Freunde gehen in eine Taverne.'],['Θέλουν ένα τραπέζι για δύο.','Sie möchten einen Tisch für zwei.'],['Ο Νίκος παίρνει έναν μουσακά.','Nikos nimmt ein Moussaka.'],['Η Ελένη παίρνει ψάρι και μία σαλάτα.','Eleni nimmt Fisch und einen Salat.']],
  antworten:[['Nikos',0],['Eleni',1]],
- hoeren:[['elfischwein',0,'Fisch und Wein'],['elmusakassalat',0,'Moussaka und Salat'],['elmusakaswein',1,'Moussaka und Wein']],
+ wichtig:[5],hoeren:[['elfischwein',0,'Fisch und Wein'],['elmusakassalat',0,'Moussaka und Salat'],['elmusakaswein',1,'Moussaka und Wein']],
  satz:['Ένα','τραπέζι','για δύο,','παρακαλώ.'],
  muster:['Έναν μουσακά','και ένα κρασί,','παρακαλώ.','Τον λογαριασμό,','παρακαλώ.'],
  reiter:[['ένα<br>μία','ένα κρασί<br>μία σαλάτα','<b>ένα</b> steht bei Wörtern mit <b>το</b>, <b>μία</b> bei Wörtern mit <b>η</b>. Beides heißt „ein“ oder „eine“.'],
@@ -121,7 +121,7 @@ stunde('einkaufen',{ort:'markt',er:'markt',gast:'maria',stimmen:{er:'F5',gast:'F
   ['Και εφτά ευρώ ρέστα. Γεια σας!','Und sieben Euro zurück. Auf Wiedersehen!']],
  text:[['Η Άννα πάει στη λαϊκή.','Anna geht auf den Wochenmarkt.'],['Θέλει ένα κιλό μήλα και μισό κιλό ντομάτες.','Sie möchte ein Kilo Äpfel und ein halbes Kilo Tomaten.'],['Όλα μαζί κάνουν τρία ευρώ.','Alles zusammen kostet drei Euro.'],['Η Άννα δίνει δέκα ευρώ.','Anna gibt zehn Euro.'],['Παίρνει εφτά ευρώ ρέστα.','Sie bekommt sieben Euro zurück.']],
  antworten:[['Sieben Euro',1],['Zehn Euro',0]],
- hoeren:[['aepfelkaese',0,'Äpfel und Käse'],['sonstnichts',1,'Äpfel und Tomaten'],['tomatenkaese',0,'Tomaten und Käse']],
+ wichtig:[1,3],hoeren:[['aepfelkaese',0,'Äpfel und Käse'],['sonstnichts',1,'Äpfel und Tomaten'],['tomatenkaese',0,'Tomaten und Käse']],
  satz:['Ένα κιλό','μήλα,','παρακαλώ.'],
  muster:['Ένα κιλό','πατάτες,','παρακαλώ.','Πόσο κάνει;'],
  reiter:[['-ο<br>-α','το μήλο<br>ένα κιλό μήλα','Ein Apfel, viele Äpfel: Aus <b>ο</b> am Ende wird <b>α</b>.'],
@@ -173,7 +173,7 @@ stunde('wegbeschreibung',{ort:'strasse',er:'passantin',gast:'lukas',stimmen:{er:
   ['Παρακαλώ! Γεια σας!','Gern geschehen! Auf Wiedersehen!']],
  text:[['Ο Πέτρος είναι στην πλατεία.','Petros ist auf dem Platz.'],['Θέλει να πάει στο φαρμακείο.','Er möchte zur Apotheke gehen.'],['Πάει ευθεία και στο φανάρι αριστερά.','Er geht geradeaus und an der Ampel nach links.'],['Δεν είναι μακριά, πέντε λεπτά με τα πόδια.','Es ist nicht weit, fünf Minuten zu Fuß.']],
  antworten:[['Nach rechts',0],['Nach links',1]],
- hoeren:[['rechtsweg',1,'Geradeaus und dann rechts'],['linksweg',0,'Geradeaus und dann links'],['geradeweg',0,'Nur geradeaus']],
+ wichtig:[2],hoeren:[['rechtsweg',1,'Geradeaus und dann rechts'],['linksweg',0,'Geradeaus und dann links'],['geradeweg',0,'Nur geradeaus']],
  satz:['Συγγνώμη,','πού είναι','η πλατεία;'],
  muster:['Συγγνώμη,','πού είναι','το φαρμακείο;','Είναι μακριά;'],
  reiter:[['πού είναι','πού είναι η πλατεία;<br>πού είναι η εκκλησία;','So fragst du nach jedem Ort: erst <b>πού είναι</b>, dann der Ort.'],
@@ -218,7 +218,7 @@ stunde('taxi',{ort:'taxi',er:'paco',gast:'maria',stimmen:{er:'M1',gast:'F3',wort
  dialog:[['Καλησπέρα σας!','Guten Abend!'],['Καλησπέρα! Είναι ελεύθερο;','Guten Abend! Ist es frei?'],['Ναι. Πού πάμε;','Ja. Wohin fahren wir?'],['Στο αεροδρόμιο, παρακαλώ.','Zum Flughafen, bitte.'],['Εντάξει. Έχετε βαλίτσα;','In Ordnung. Haben Sie einen Koffer?'],['Ναι, μία βαλίτσα.','Ja, einen Koffer.'],['Φτάσαμε! Τριάντα ευρώ, παρακαλώ. Καλό ταξίδι!','Wir sind da! Dreißig Euro, bitte. Gute Reise!']],
  text:[['Είναι βράδυ.','Es ist Abend.'],['Η Άννα έχει δύο βαλίτσες.','Anna hat zwei Koffer.'],['Ένα ταξί είναι ελεύθερο.','Ein Taxi ist frei.'],['Η Άννα πάει στο λιμάνι.','Anna fährt zum Hafen.'],['Πληρώνει τριάντα ευρώ.','Sie bezahlt dreißig Euro.']],
  antworten:[['Zum Flughafen',0],['Zum Hafen',1]],
- hoeren:[['elhafen',0,'Zum Hafen'],['avion',1,'Zum Flughafen'],['centro',0,'Ins Zentrum']],
+ wichtig:[3],hoeren:[['elhafen',0,'Zum Hafen'],['avion',1,'Zum Flughafen'],['centro',0,'Ins Zentrum']],
  satz:['Στο λιμάνι,','παρακαλώ.'],
  muster:['Είναι ελεύθερο;','Στο κέντρο,','παρακαλώ.'],
  reiter:[['στο','το κέντρο<br>στο κέντρο','Du kennst <b>στο φανάρι</b>, an der Ampel. <b>στο</b> heißt auch „zum“ oder „ins“.'],
@@ -265,7 +265,7 @@ stunde('familie',{ort:'heim',er:'passantin',gast:'lukas',stimmen:{er:'F4',gast:'
  dialog:[['Γεια σου! Έχεις αδέρφια;','Hallo! Hast du Geschwister?'],['Ναι, έχω μία αδερφή.','Ja, ich habe eine Schwester.'],['Ωραία! Πώς τη λένε;','Schön! Wie heißt sie?'],['Τη λένε Κλάρα.','Sie heißt Klara.'],['Α, Κλάρα! Πόσων χρονών είναι;','Ah, Klara! Wie alt ist sie?'],['Είναι δέκα χρονών.','Sie ist zehn.'],['Δέκα χρονών! Ωραία!','Zehn Jahre! Schön!']],
  text:[['Με λένε Ελένη.','Ich heiße Eleni.'],['Έχω έναν αδερφό.','Ich habe einen Bruder.'],['Τον λένε Νίκο.','Er heißt Nikos.'],['Ο Νίκος είναι εφτά χρονών.','Nikos ist sieben.'],['Η οικογένειά μου είναι από την Αθήνα.','Meine Familie ist aus Athen.']],
  antworten:[['Zehn Jahre',0],['Sieben Jahre',1]],
- hoeren:[['bruder',0,'Ein Bruder'],['elgrossmutter',0,'Eine Großmutter'],['schwester',1,'Eine Schwester']],
+ wichtig:[1],hoeren:[['bruder',0,'Ein Bruder'],['elgrossmutter',0,'Eine Großmutter'],['schwester',1,'Eine Schwester']],
  satz:['Με λένε','Φέλιξ.','Έχω','μία αδερφή.'],
  muster:['Έχω','έναν αδερφό.','Τον λένε Φέλιξ.'],
  reiter:[['έχω','έχω έναν αδερφό<br>έχω μία αδερφή','<b>έχω</b> heißt „ich habe“. Bei <b>ο αδερφός</b> fällt das <b>ς</b> weg, wie bei <b>έναν καφέ</b>.'],
@@ -310,7 +310,7 @@ stunde('hotel',{ort:'hotel',er:'rezeption',gast:'lukas',stimmen:{er:'F1',gast:'M
  dialog:[['Καλησπέρα! Έχετε κράτηση;','Guten Abend! Haben Sie reserviert?'],['Ναι, στο όνομα Βέμπερ.','Ja, auf den Namen Weber.'],['Ωραία. Ένα δωμάτιο για δύο νύχτες;','Schön. Ein Zimmer für zwei Nächte?'],['Ναι. Με πρωινό, παρακαλώ.','Ja. Mit Frühstück, bitte.'],['Εντάξει. Ορίστε, το κλειδί.','In Ordnung. Bitte schön, der Schlüssel.'],['Ευχαριστώ. Πού είναι το δωμάτιο;','Danke. Wo ist das Zimmer?'],['Στον δεύτερο όροφο. Το ασανσέρ είναι εδώ.','Im zweiten Stock. Der Aufzug ist hier.']],
  text:[['Η Σοφία είναι στο ξενοδοχείο.','Sofia ist im Hotel.'],['Έχει κράτηση για τρεις νύχτες.','Sie hat für drei Nächte reserviert.'],['Το δωμάτιο είναι στον πρώτο όροφο.','Das Zimmer ist im ersten Stock.'],['Το πρωινό είναι στον δεύτερο όροφο.','Das Frühstück ist im zweiten Stock.']],
  antworten:[['Im ersten Stock',1],['Im zweiten Stock',0]],
- hoeren:[['noche1',0,'Eine Nacht'],['noche2',1,'Zwei Nächte'],['noche3',0,'Drei Nächte']],
+ wichtig:[2],hoeren:[['noche1',0,'Eine Nacht'],['noche2',1,'Zwei Nächte'],['noche3',0,'Drei Nächte']],
  satz:['Έχω κράτηση','για δύο νύχτες.'],
  muster:['Έχω κράτηση','στο όνομα','Βέμπερ.','Πού είναι','το δωμάτιο;'],
  reiter:[['μία<br>δύο','μία νύχτα<br>δύο νύχτες','Bei mehreren Nächten ändert sich das Ende: Aus <b>α</b> wird <b>ες</b>.'],
@@ -357,7 +357,7 @@ stunde('bahnhof',{ort:'bahnhof',er:'schalter',gast:'passantin',stimmen:{er:'M4',
   ['Από την αποβάθρα πέντε. Τριάντα ευρώ, παρακαλώ.','Von Bahnsteig fünf. Dreißig Euro, bitte.']],
  text:[['Η Σοφία είναι στον σταθμό.','Sofia ist am Bahnhof.'],['Έχει ένα εισιτήριο για Αθήνα.','Sie hat eine Fahrkarte nach Athen.'],['Το τρένο φεύγει στις εφτά.','Der Zug fährt um sieben ab.'],['Φτάνει στις δέκα.','Er kommt um zehn an.'],['Καλό ταξίδι, Σοφία!','Gute Reise, Sofia!']],
  antworten:[['Um sieben Uhr',0],['Um zehn Uhr',1]],
- hoeren:[['elsiebenuhr',0,'Um sieben'],['elzehnuhr',1,'Um zehn'],['zwoelf',0,'Um zwölf']],
+ wichtig:[4],hoeren:[['elsiebenuhr',0,'Um sieben'],['elzehnuhr',1,'Um zehn'],['zwoelf',0,'Um zwölf']],
  satz:['Με','επιστροφή,','παρακαλώ.'],
  muster:['Ένα εισιτήριο','για Αθήνα,','απλό.','Τι ώρα φεύγει','το τρένο;'],
  reiter:[['τι ώρα<br>στις','τι ώρα φεύγει;<br>στις δέκα','Mit <b>τι ώρα</b> fragst du nach der Uhrzeit. Die Antwort beginnt mit <b>στις</b>, das heißt „um“.'],
@@ -410,7 +410,7 @@ stunde('arzt',{ort:'praxis',er:'aerztin',gast:'maria',stimmen:{er:'F5',gast:'F3'
   ['Ορίστε, η συνταγή. Περαστικά!','Bitte schön, das Rezept. Gute Besserung!']],
  text:[['Ο Νίκος είναι στον γιατρό.','Nikos ist beim Arzt.'],['Τον πονάει η κοιλιά από χθες.','Ihm tut seit gestern der Bauch weh.'],['Ο γιατρός λέει: «Πάρτε ένα χάπι».','Der Arzt sagt: „Nehmen Sie eine Tablette“.'],['Ο Νίκος πάει στο φαρμακείο.','Nikos geht in die Apotheke.'],['Περαστικά, Νίκο!','Gute Besserung, Nikos!']],
  antworten:[['Der Bauch',1],['Der Hals',0]],
- hoeren:[['espalda',0,'Der Rücken'],['elbauch',0,'Der Bauch'],['cabeza',1,'Der Kopf']],
+ wichtig:[1],hoeren:[['espalda',0,'Der Rücken'],['elbauch',0,'Der Bauch'],['cabeza',1,'Der Kopf']],
  satz:['Με πονάει','το κεφάλι','από χθες.'],
  muster:['Με πονάει','ο λαιμός','από χθες.','Έχω πυρετό.'],
  reiter:[['με<br>πονάει','με πονάει το κεφάλι<br>με πονάει η πλάτη','Das heißt: mir tut weh. Dahinter kommt der Körperteil, immer mit <b>ο</b>, <b>η</b> oder <b>το</b>.'],
@@ -463,7 +463,7 @@ stunde('wetter',{ort:'garten',er:'nachbar',gast:'maria',stimmen:{er:'M3',gast:'F
   ['Τα λέμε αύριο. Γεια!','Bis morgen. Tschüss!']],
  text:[['Σήμερα κάνει κρύο στην Αθήνα.','Heute ist es kalt in Athen.'],['Βρέχει και έχει αέρα.','Es regnet und ist windig.'],['Η Ελένη έχει ομπρέλα.','Eleni hat einen Schirm.'],['Αύριο θα έχει ήλιο.','Morgen wird die Sonne scheinen.'],['Τα λέμε αύριο, Ελένη!','Bis morgen, Eleni!']],
  antworten:[['Es regnet',0],['Die Sonne scheint',1]],
- hoeren:[['llueve',1,'Regen'],['hsol',0,'Sonne'],['hfrio',0,'Kälte']],
+ wichtig:[3],hoeren:[['llueve',1,'Regen'],['hsol',0,'Sonne'],['hfrio',0,'Kälte']],
  satz:['Σήμερα','έχει ήλιο','και κάνει','ζέστη.'],
  muster:['Σήμερα','κάνει κρύο.','Αύριο','θα βρέξει.'],
  reiter:[['κάνει<br>έχει','κάνει ζέστη<br>έχει ήλιο','Bei warm und kalt sagst du <b>κάνει</b>, wörtlich „es macht“. Bei Sonne sagst du <b>έχει</b>, wörtlich „es hat“.'],

@@ -99,9 +99,9 @@ const hol=src=>new Promise((ok,nein)=>{const s=document.createElement('script');
 const belebe=()=>{spkCapyAlive(klein,{tapTarget:$('rufer')});spkCapyAlive(gross,{tapTarget:$('gross')});const v=document.getElementById('spk-capy-vivo-style');if(v)W.append(v.cloneNode(true))};
 let G=null,laeuft=null;
 const laden=()=>laeuft=laeuft||(window.SPK_CAPY_REGISTER?Promise.resolve():hol('/capy-register.js')).then(()=>{G=motor(window.SPK_CAPY_REGISTER)}).catch(e=>{laeuft=null;throw e});
-let offen=false;
+let offen=false,satzDa=false;
 const KENNT='spk_capy_kennt',kennt=()=>{try{return !!localStorage.getItem(KENNT)}catch(e){return true}};
-function oeffne(){if(offen)return;offen=true;try{localStorage.setItem(KENNT,'1')}catch(e){}const t=document.querySelector('.spk-cw-tipp');if(t)t.remove();laden().then(()=>{document.documentElement.classList.add('spk-cw-offen');$('huelle').hidden=false;$('rufer').style.visibility='hidden';G.los();$('zu').focus({preventScroll:true})}).catch(()=>{offen=false;if(!KURS)location.href='/faq.html'})}
+function oeffne(){if(offen)return;offen=true;satzDa=false;try{localStorage.setItem(KENNT,'1')}catch(e){}const t=document.querySelector('.spk-cw-tipp');if(t)t.remove();laden().then(()=>{document.documentElement.classList.add('spk-cw-offen');$('huelle').hidden=false;$('rufer').style.visibility='hidden';G.los();$('zu').focus({preventScroll:true})}).catch(()=>{offen=false;if(!KURS)location.href='/faq.html'})}
 function winke(){const r=$('rufer');r.classList.remove('winkt');void r.offsetWidth;r.classList.add('winkt')}
 
 /* ══ DER MOTOR ══ */
@@ -164,7 +164,7 @@ let mT;function mimik(m,ms=1500){gross.classList.remove('nickt','gruebelt','gaeh
 let tT,i1,i2;
 function leer(){clearTimeout(i1);clearTimeout(i2);$('neben').textContent='';
  i1=setTimeout(()=>{mimik('gaehnt',1900);$('neben').textContent=sag('wach')},12000);i2=setTimeout(()=>mimik('schlaeft',0),32000)}
-function sprich(html,m){clearInterval(tT);mimik(m);const b=$('blase');b.innerHTML=html;if(ruhig)return;
+function sprich(html,m){clearInterval(tT);mimik(m);const b=$('blase');b.innerHTML=html;if(ruhig||html.includes('data-sofort'))return;
  const w=[];(function f(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const p=document.createDocumentFragment();c.data.split(/(\s+)/).forEach(s=>{if(s.trim()){const e=document.createElement('span');e.textContent=s;e.style.opacity=0;w.push(e);p.append(e)}else p.append(s)});c.replaceWith(p)}else f(c)})})(b);
  let i=0;spkCapySpeak(gross,true);tT=setInterval(()=>{if(i<w.length)w[i++].style.opacity=1;else{clearInterval(tT);spkCapySpeak(gross,false)}},75)}
 function frage(html,opts,m){$('blatt').classList.remove('sucht','fragt');$('q').placeholder='Ein Wort oder ein Thema';$('treffer').innerHTML='';const alt=$('karte');if(alt)alt.remove();sprich(html,m);leer();$('opt').innerHTML=opts.map((o,i)=>`<button class="${o.c||''}" style="animation-delay:${i*45}ms"><span>${o.t}</span>${o.k?`<small>${o.k}</small>`:o.e?es(o.e):''}</button>`).join('');
@@ -186,8 +186,12 @@ const nochNicht=(t,L)=>{const k=kurs();frage(`Das brauchst du in „${k?k.name:'
 const einfach=(t,L)=>{const g=L.filter(e=>e.typ==='gram'),satz=g.filter(e=>e.p>=32).map(e=>({...e,typ:'satz',titel:esc(t),neben:'dein Satz'}));if(satz.length)return satz.slice(0,1);
  const rest=L.filter(e=>e.typ!=='gram'&&e.typ!=='lage'),ids=[...new Set(g.map(e=>e.id||e.neben.replace('Gramática ','')).filter(id=>T[id]))];return ids.length&&!rest.some(e=>e.p>=16)?[{typ:'spaeter',titel:esc(t),neben:'kommt später',p:30,auf:()=>nochNicht(t,ids)}]:rest};
 const spaeter=id=>{const k=kurs();frage(`„${T[id].n}“ brauchst du in „${k?k.name:'dieser Lektion'}“ noch nicht.`,[zurueck,{t:'Trotzdem kurz erklären',f:()=>geh(()=>frage(T[id].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')};
+/* Kurs, Hören: Ist die Aufgabe gelöst, erklärt Spikiu zuerst den Satz, der gerade dran ist, Wort für Wort (Leo, 01.01.2027) */
+function kursSatz(){const k=kurs(),s=k&&k.satz;if(!s)return kursStart();
+ frage(`<b style="font-weight:900">${s.z}</b><br><span style="color:var(--mut)">${s.de}</span><span data-sofort style="display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin-top:10px;padding-top:10px;border-top:3px solid var(--line)">${s.stuecke.map(([z,d])=>`<span style="font-weight:900">${z}</span><span>${d}</span>`).join('')}</span>`,
+  [...(s.naechster?[{t:'Nächster Satz',c:'hier',f:()=>{s.naechster();geh(kursSatz)}}]:[]),{t:'Anhören',f:s.ton},{t:k.zurueck,f:()=>schliess()},{t:'Etwas anderes fragen',c:'leise',f:()=>geh(kursStart)}],'nickt')}
 /* Kurs: erst zwei, drei Fragen zu genau dieser Seite, dann das Suchfeld */
-function kursStart(){let k=null;try{k=window.spikiuCapyKurs&&window.spikiuCapyKurs()}catch(e){}k=k||{fragen:[]};$('q').value='';
+function kursStart(){let k=null;try{k=window.spikiuCapyKurs&&window.spikiuCapyKurs()}catch(e){}k=k||{fragen:[]};$('q').value='';if(k.satz&&!satzDa){satzDa=true;return kursSatz()}
  frage(k.sagt||'Da bin ich. Was möchtest du wissen?',[...k.fragen.map(x=>({t:x.t,f:()=>geh(()=>frage(x.a,[{...zurueck,t:k.zurueck||zurueck.t},...(x.ton?[{t:'Anhören',f:x.ton}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))})),{t:k.zurueck||zurueck.t,c:'leise',f:()=>schliess()}],'nickt');
  $('blatt').classList.add('fragt');$('q').placeholder='Tipp ein Wort auf Deutsch';
  /* Wörterbuch erst jetzt laden; wer schon tippt, bekommt seine Treffer nachgereicht */
