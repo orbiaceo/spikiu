@@ -1,0 +1,974 @@
+[
+{
+"id": "cafe-elinikos",
+"sp": "el",
+"v": "F2",
+"t": "ο ελληνικός καφές",
+"f": "audio/kurs-el/cafe/elinikos.mp3",
+"asr": "Ο ελληνικός καφές.",
+"laut": "o j e l i n i k o ʃ k a f ɛ s"
+},
+{
+"id": "cafe-gala",
+"sp": "el",
+"v": "F2",
+"t": "το γάλα",
+"f": "audio/kurs-el/cafe/gala.mp3",
+"asr": "Το γάλα.",
+"laut": "t o ɡ a l a"
+},
+{
+"id": "cafe-parakalo",
+"sp": "el",
+"v": "F2",
+"t": "παρακαλώ",
+"f": "audio/kurs-el/cafe/parakalo.mp3",
+"asr": "Παρακαλώ.",
+"laut": "p a ɾ a k a l o"
+},
+{
+"id": "cafe-megala",
+"sp": "el",
+"v": "F2",
+"t": "με γάλα",
+"f": "audio/kurs-el/cafe/megala.mp3",
+"asr": "Μεγάλα.",
+"laut": "m e ɡ a l a"
+},
+{
+"id": "cafe-poso",
+"sp": "el",
+"v": "F2",
+"t": "πόσο κάνει;",
+"f": "audio/kurs-el/cafe/poso.mp3",
+"asr": "Πόσο κάνει?",
+"laut": "p o ʃ o k a n i"
+},
+{
+"id": "cafe-g1",
+"sp": "el",
+"v": "F1",
+"t": "Έναν φραπέ, παρακαλώ.",
+"f": "audio/kurs-el/cafe/g1.mp3",
+"asr": "Έναν φραπέ παρακαλώ.",
+"laut": "ɛ n a n f r a p ɛ p ɾ a k a l o"
+},
+{
+"id": "cafe-k3",
+"sp": "el",
+"v": "M3",
+"t": "Για εδώ; Πακέτο;",
+"f": "audio/kurs-el/cafe/k3.mp3",
+"asr": "Για εδώ πακέτο.",
+"laut": "j e ð o p a k eː t o"
+},
+{
+"id": "cafe-t1",
+"sp": "el",
+"v": "F4",
+"t": "Η Μάρτα κάθεται σε ένα καφέ στην Αθήνα.",
+"f": "audio/kurs-el/cafe/t1.mp3",
+"asr": "Η Μάρτα κάθεται σε ένα καφέ στην Αθήνα.",
+"laut": "iː m a r t a ɡ a θ ə t e s e n a k a f ɛ s t i n a θ iː n a"
+},
+{
+"id": "cafe-t5",
+"sp": "el",
+"v": "F4",
+"t": "Ο φραπές κάνει δυόμισι ευρώ.",
+"f": "audio/kurs-el/cafe/t5.mp3",
+"asr": "Ο φραπέζ κάνει 2,5 ευρώ.",
+"laut": "o f r a p e s k a n i ð j o m i s e v r o"
+},
+{
+"id": "cafe-f2",
+"sp": "el",
+"v": "F2",
+"t": "Έναν καφέ με γάλα.",
+"f": "audio/kurs-el/cafe/f2.mp3",
+"asr": "Έναν καφέ με γάλα.",
+"laut": "e n a n k a f eː m e ɡ a l a"
+},
+{
+"id": "restaurant-trapesi",
+"sp": "el",
+"v": "F2",
+"t": "ένα τραπέζι",
+"f": "audio/kurs-el/restaurant/trapesi.mp3",
+"asr": "Ένα τραπέζι.",
+"laut": "ɛ n a t ɾ a p ɛ z i"
+},
+{
+"id": "restaurant-musakas",
+"sp": "el",
+"v": "F2",
+"t": "ο μουσακάς",
+"f": "audio/kurs-el/restaurant/musakas.mp3",
+"asr": "Ο μουσάκας.",
+"laut": "h o m u ʃ a k a s"
+},
+{
+"id": "restaurant-kalispera",
+"sp": "el",
+"v": "F2",
+"t": "καλησπέρα",
+"f": "audio/kurs-el/restaurant/kalispera.mp3",
+"asr": "Καλησπέρα.",
+"laut": "k ɛ l i s p ɛ ɾ a"
+},
+{
+"id": "restaurant-enanmusaka",
+"sp": "el",
+"v": "F2",
+"t": "έναν μουσακά",
+"f": "audio/kurs-el/restaurant/enanmusaka.mp3",
+"asr": "Έναν μου σακά.",
+"laut": "ɛ n a n m u ʃ a k a"
+},
+{
+"id": "restaurant-k1",
+"sp": "el",
+"v": "F1",
+"t": "Καλησπέρα σας!",
+"f": "audio/kurs-el/restaurant/k1.mp3",
+"asr": "Καλησπέρα σας.",
+"laut": "k ɛ l i s p ɛ r a s a s"
+},
+{
+"id": "restaurant-du2",
+"sp": "el",
+"v": "M5",
+"t": "Ευχαριστώ. Έχετε μουσακά;",
+"f": "audio/kurs-el/restaurant/du2.mp3",
+"asr": "Ευχαριστώ. Έχετε μουσακά.",
+"laut": "e f x a r i s t o e ç e t e m u s a k a"
+},
+{
+"id": "restaurant-g3",
+"sp": "el",
+"v": "M4",
+"t": "Έναν μουσακά και ένα κρασί, παρακαλώ.",
+"f": "audio/kurs-el/restaurant/g3.mp3",
+"asr": "Έναν μουσακά και ένα κρασί παρακαλώ.",
+"laut": "ɛ n a n m u s a k a k a n a k ɾ a s i p a ɾ a k a l o"
+},
+{
+"id": "restaurant-t3",
+"sp": "el",
+"v": "M3",
+"t": "Ο Νίκος παίρνει έναν μουσακά.",
+"f": "audio/kurs-el/restaurant/t3.mp3",
+"asr": "Ο νίκος πέρνει ένα μουσακά.",
+"laut": "o n iː k o s p e r n e n a m u s a k a"
+},
+{
+"id": "restaurant-f1",
+"sp": "el",
+"v": "F2",
+"t": "Θέλω μία σαλάτα.",
+"f": "audio/kurs-el/restaurant/f1.mp3",
+"asr": "Θέλω μια σαλάτα.",
+"laut": "f e l o m i a s a l a t a"
+},
+{
+"id": "restaurant-r3",
+"sp": "el",
+"v": "F2",
+"t": "Έχετε κρασί; Έχετε ψωμί;",
+"f": "audio/kurs-el/restaurant/r3.mp3",
+"asr": "Έχετε κραση, έχετε ψωμί.",
+"laut": "ɛ ç t ɛ k r a s j eː ç e t e p s o m i θ"
+},
+{
+"id": "einkaufen-tiri",
+"sp": "el",
+"v": "F2",
+"t": "το τυρί",
+"f": "audio/kurs-el/einkaufen/tiri.mp3",
+"asr": "Το τυρί",
+"laut": "t o t i r i"
+},
+{
+"id": "einkaufen-misotiri",
+"sp": "el",
+"v": "F2",
+"t": "μισό κιλό τυρί",
+"f": "audio/kurs-el/einkaufen/misotiri.mp3",
+"asr": "Μισό κιλό τυρί.",
+"laut": "m i ʃ o k i l o t i ɾ i"
+},
+{
+"id": "einkaufen-deka",
+"sp": "el",
+"v": "F2",
+"t": "δέκα",
+"f": "audio/kurs-el/einkaufen/deka.mp3",
+"asr": "10.",
+"laut": "v ɛ k a"
+},
+{
+"id": "einkaufen-resta",
+"sp": "el",
+"v": "F2",
+"t": "τα ρέστα",
+"f": "audio/kurs-el/einkaufen/resta.mp3",
+"asr": "Τα ρέστα.",
+"laut": "t a r ɛ s t a"
+},
+{
+"id": "einkaufen-k2",
+"sp": "el",
+"v": "F5",
+"t": "Ορίστε. Τι άλλο;",
+"f": "audio/kurs-el/einkaufen/k2.mp3",
+"asr": "Ορίστε. Τι άλλο?",
+"laut": "o r i s t e t i a l o"
+},
+{
+"id": "einkaufen-du3",
+"sp": "el",
+"v": "M5",
+"t": "Ναι, ευχαριστώ. Ορίστε, δέκα ευρώ.",
+"f": "audio/kurs-el/einkaufen/du3.mp3",
+"asr": "Ναι, ευχαριστώ. Ορίστε. 10 ευρώ.",
+"laut": "n e e f x a r i s t o o r i s t e ð ɛ k aɪ j v r o"
+},
+{
+"id": "einkaufen-t2",
+"sp": "el",
+"v": "F4",
+"t": "Θέλει ένα κιλό μήλα και μισό κιλό ντομάτες.",
+"f": "audio/kurs-el/einkaufen/t2.mp3",
+"asr": "Θέλει ένα κιλό μήλα και μισό κιλό ντομάτες.",
+"laut": "s eː l i e n a k i l o m i l a k e m i s o k i l o d o m aː t e s"
+},
+{
+"id": "einkaufen-satz",
+"sp": "el",
+"v": "M5",
+"t": "Ένα κιλό μήλα, παρακαλώ.",
+"f": "audio/kurs-el/einkaufen/satz.mp3",
+"asr": "Ένα κιλό μήλα παρακαλώ.",
+"laut": "e n a k i l o m i l a p a ɾ a k a l o"
+},
+{
+"id": "einkaufen-r1",
+"sp": "el",
+"v": "F2",
+"t": "Το μήλο. Ένα κιλό μήλα.",
+"f": "audio/kurs-el/einkaufen/r1.mp3",
+"asr": "Το μήλο. 1 κιλό μήλα.",
+"laut": "t o m i l o e n a k i l o m i l a"
+},
+{
+"id": "wegbeschreibung-farmakio",
+"sp": "el",
+"v": "F2",
+"t": "το φαρμακείο",
+"f": "audio/kurs-el/wegbeschreibung/farmakio.mp3",
+"asr": "Το φαρμακείο.",
+"laut": "t o f a r m a k i o"
+},
+{
+"id": "wegbeschreibung-dexia",
+"sp": "el",
+"v": "F2",
+"t": "δεξιά",
+"f": "audio/kurs-el/wegbeschreibung/dexia.mp3",
+"asr": "Δεξιά.",
+"laut": "ð ɪ k s j a"
+},
+{
+"id": "wegbeschreibung-puine",
+"sp": "el",
+"v": "F2",
+"t": "πού είναι;",
+"f": "audio/kurs-el/wegbeschreibung/puine.mp3",
+"asr": "Πουίνε.",
+"laut": "p u j n e"
+},
+{
+"id": "wegbeschreibung-stinplatia",
+"sp": "el",
+"v": "F2",
+"t": "στην πλατεία",
+"f": "audio/kurs-el/wegbeschreibung/stinplatia.mp3",
+"asr": "Στην πλατεία.",
+"laut": "s t i b l a t i a"
+},
+{
+"id": "wegbeschreibung-du1",
+"sp": "el",
+"v": "M5",
+"t": "Γεια σας! Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/kurs-el/wegbeschreibung/du1.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j a s a s s i ɡ n o m i p oː i n aɪ p l a t i a"
+},
+{
+"id": "wegbeschreibung-g2",
+"sp": "el",
+"v": "M4",
+"t": "Είναι μακριά;",
+"f": "audio/kurs-el/wegbeschreibung/g2.mp3",
+"asr": "Είναι μακριά.",
+"laut": "i n e m a k r i a"
+},
+{
+"id": "wegbeschreibung-k4",
+"sp": "el",
+"v": "F1",
+"t": "Παρακαλώ! Γεια σας!",
+"f": "audio/kurs-el/wegbeschreibung/k4.mp3",
+"asr": "Παρακαλώ, γεια σας.",
+"laut": "p a ɾ a k a l o j a s a s"
+},
+{
+"id": "wegbeschreibung-t4",
+"sp": "el",
+"v": "F4",
+"t": "Δεν είναι μακριά, πέντε λεπτά με τα πόδια.",
+"f": "audio/kurs-el/wegbeschreibung/t4.mp3",
+"asr": "Δεν είναι μακριά 5 λεπτά με τα πόδια.",
+"laut": "v e n i n e m a k r i aː p e d e l e p t a m e t a p ɔ ð i a"
+},
+{
+"id": "wegbeschreibung-f2",
+"sp": "el",
+"v": "F2",
+"t": "Δεξιά στο φανάρι.",
+"f": "audio/kurs-el/wegbeschreibung/f2.mp3",
+"asr": "Δεξιά στο φανάρι.",
+"laut": "v i k s j a s t o f a n a ɾ i"
+},
+{
+"id": "taxi-aerodromio",
+"sp": "el",
+"v": "F2",
+"t": "το αεροδρόμιο",
+"f": "audio/kurs-el/taxi/aerodromio.mp3",
+"asr": "Το αεροδρόμιο.",
+"laut": "d ɔ j eː r ɔ ð r ɔ m j ɔ"
+},
+{
+"id": "taxi-stoaerodromio",
+"sp": "el",
+"v": "F2",
+"t": "στο αεροδρόμιο",
+"f": "audio/kurs-el/taxi/stoaerodromio.mp3",
+"asr": "Στο αεροδρόμιο.",
+"laut": "ʃ s t o j e r o ð r o m j o"
+},
+{
+"id": "taxi-miavalitsa",
+"sp": "el",
+"v": "F2",
+"t": "μία βαλίτσα",
+"f": "audio/kurs-el/taxi/miavalitsa.mp3",
+"asr": "Μία βαλίτσα.",
+"laut": "m i a v a l i ts a"
+},
+{
+"id": "taxi-elefthero",
+"sp": "el",
+"v": "F2",
+"t": "είναι ελεύθερο;",
+"f": "audio/kurs-el/taxi/elefthero.mp3",
+"asr": "Είναι ελεύθερο.",
+"laut": "i n e l e f e r o"
+},
+{
+"id": "taxi-triantaevro",
+"sp": "el",
+"v": "F2",
+"t": "τριάντα ευρώ",
+"f": "audio/kurs-el/taxi/triantaevro.mp3",
+"asr": "Τριάντο ευρώ.",
+"laut": "t r i a n d eː v r o"
+},
+{
+"id": "taxi-k1",
+"sp": "el",
+"v": "M1",
+"t": "Καλησπέρα σας!",
+"f": "audio/kurs-el/taxi/k1.mp3",
+"asr": "Καλησπέρα σας.",
+"laut": "k ɛ l i s p e r a s a s"
+},
+{
+"id": "taxi-du2",
+"sp": "el",
+"v": "M5",
+"t": "Στο αεροδρόμιο, παρακαλώ.",
+"f": "audio/kurs-el/taxi/du2.mp3",
+"asr": "Στο αεροδρόμιο παρακαλώ.",
+"laut": "s t o e r o ð r o m j o p a r a k a l o"
+},
+{
+"id": "taxi-g3",
+"sp": "el",
+"v": "F3",
+"t": "Ναι, μία βαλίτσα.",
+"f": "audio/kurs-el/taxi/g3.mp3",
+"asr": "Ναι μία βαλίτσα.",
+"laut": "n eː m i a v a l i ts a"
+},
+{
+"id": "taxi-t3",
+"sp": "el",
+"v": "M3",
+"t": "Ένα ταξί είναι ελεύθερο.",
+"f": "audio/kurs-el/taxi/t3.mp3",
+"asr": "Ένα ταξί είναι ελεύθερο.",
+"laut": "e n a t a k s iː n e e l ɛ f e r o"
+},
+{
+"id": "taxi-muster",
+"sp": "el",
+"v": "M5",
+"t": "Είναι ελεύθερο;​​​​ Στο κέντρο,​​​​​​​​ παρακαλώ.",
+"f": "audio/kurs-el/taxi/muster.mp3",
+"asr": "Είναι ελεύθερο, στο κέντρο παρακαλώ.",
+"laut": "i n a l e f θ e r o s t o k j e d r o p a ɾ a k a l o"
+},
+{
+"id": "taxi-r2",
+"sp": "el",
+"v": "F2",
+"t": "Η παραλία. Στην παραλία.",
+"f": "audio/kurs-el/taxi/r2.mp3",
+"asr": "Η παρελία. Στην παρελία.",
+"laut": "i p a r a l i a s t i b a r e l i a"
+},
+{
+"id": "familie-gios",
+"sp": "el",
+"v": "F2",
+"t": "ο γιος",
+"f": "audio/kurs-el/familie/gios.mp3",
+"asr": "Ο γιος.",
+"laut": "o j o ʃ"
+},
+{
+"id": "familie-papous",
+"sp": "el",
+"v": "F2",
+"t": "ο παππούς",
+"f": "audio/kurs-el/familie/papous.mp3",
+"asr": "Ο παππούς.",
+"laut": "h o p a p u ʃ"
+},
+{
+"id": "familie-echoadelfi",
+"sp": "el",
+"v": "F2",
+"t": "έχω μία αδερφή",
+"f": "audio/kurs-el/familie/echoadelfi.mp3",
+"asr": "Έχω μία αδερφή.",
+"laut": "e x o m i a ð e r f iː θ"
+},
+{
+"id": "familie-tilene",
+"sp": "el",
+"v": "F2",
+"t": "τη λένε Κλάρα",
+"f": "audio/kurs-el/familie/tilene.mp3",
+"asr": "Τη λένε Κλάρα.",
+"laut": "d i l ɛ n ə k l a r ɐ"
+},
+{
+"id": "familie-ikogenia",
+"sp": "el",
+"v": "F2",
+"t": "η οικογένεια",
+"f": "audio/kurs-el/familie/ikogenia.mp3",
+"asr": "Η οικογένεια.",
+"laut": "iː k o j ɛ n i a s"
+},
+{
+"id": "familie-g1",
+"sp": "el",
+"v": "M4",
+"t": "Ναι, έχω μία αδερφή.",
+"f": "audio/kurs-el/familie/g1.mp3",
+"asr": "Ναι, έχω μία αδερφή.",
+"laut": "n e e x o m i a ð e r f i"
+},
+{
+"id": "familie-k3",
+"sp": "el",
+"v": "F4",
+"t": "Α, Κλάρα! Πόσων χρονών είναι;",
+"f": "audio/kurs-el/familie/k3.mp3",
+"asr": "Α, Κλάρα, πόσων χρονών είναι?",
+"laut": "a k l aː r a p o s u n x r o n o n i n e"
+},
+{
+"id": "familie-t1",
+"sp": "el",
+"v": "F1",
+"t": "Με λένε Ελένη.",
+"f": "audio/kurs-el/familie/t1.mp3",
+"asr": "Με λένε Ελένη",
+"laut": "m e l e n e l e n i"
+},
+{
+"id": "familie-t5",
+"sp": "el",
+"v": "F1",
+"t": "Η οικογένειά μου είναι από την Αθήνα.",
+"f": "audio/kurs-el/familie/t5.mp3",
+"asr": "Η οικογένειά μου είναι από την Αθήνα.",
+"laut": "i k o j e n i a m u i n a p o t i n a θ i n a"
+},
+{
+"id": "familie-f2",
+"sp": "el",
+"v": "F2",
+"t": "Τον λένε Φέλιξ.",
+"f": "audio/kurs-el/familie/f2.mp3",
+"asr": "Το λένε Φέλιξ.",
+"laut": "t o r l ɛ n e f ɛ l ɪ k s"
+},
+{
+"id": "hotel-domatio",
+"sp": "el",
+"v": "F2",
+"t": "το δωμάτιο",
+"f": "audio/kurs-el/hotel/domatio.mp3",
+"asr": "Το δωμάτιο",
+"laut": "t o ð o m aː t i o"
+},
+{
+"id": "hotel-xenodochio",
+"sp": "el",
+"v": "F2",
+"t": "το ξενοδοχείο",
+"f": "audio/kurs-el/hotel/xenodochio.mp3",
+"asr": "Το ξενοδοχείο.",
+"laut": "t o k s ɛ n o ð ɔ ç iː"
+},
+{
+"id": "hotel-kratisi",
+"sp": "el",
+"v": "F2",
+"t": "έχω κράτηση",
+"f": "audio/kurs-el/hotel/kratisi.mp3",
+"asr": "Έχω κράτηση.",
+"laut": "e x o k ɾ a t i s i"
+},
+{
+"id": "hotel-meproino",
+"sp": "el",
+"v": "F2",
+"t": "με πρωινό",
+"f": "audio/kurs-el/hotel/meproino.mp3",
+"asr": "Με πρωινό.",
+"laut": "m eː p r oː n ɔ"
+},
+{
+"id": "hotel-k1",
+"sp": "el",
+"v": "F1",
+"t": "Καλησπέρα! Έχετε κράτηση;",
+"f": "audio/kurs-el/hotel/k1.mp3",
+"asr": "Καλησπέρα. Έχετε κράτηση.",
+"laut": "k a l i s p e r a e x e t e k r a t i s i"
+},
+{
+"id": "hotel-du2",
+"sp": "el",
+"v": "M5",
+"t": "Ναι. Με πρωινό, παρακαλώ.",
+"f": "audio/kurs-el/hotel/du2.mp3",
+"asr": "Ναι, με πρωινό παρακαλώ.",
+"laut": "n e m e p r o n o p a ɾ a k a l o"
+},
+{
+"id": "hotel-g3",
+"sp": "el",
+"v": "M4",
+"t": "Ευχαριστώ. Πού είναι το δωμάτιο;",
+"f": "audio/kurs-el/hotel/g3.mp3",
+"asr": "Ευχαριστώ. Πού είναι το δωμάτιο?",
+"laut": "e f x a r i s t o p u i n e t o ð o m aː t i o"
+},
+{
+"id": "hotel-t3",
+"sp": "el",
+"v": "F4",
+"t": "Το δωμάτιο είναι στον πρώτο όροφο.",
+"f": "audio/kurs-el/hotel/t3.mp3",
+"asr": "Το δωμάτιο είναι στον πρώτο όροφο.",
+"laut": "t o ð o m aː t j o e n e s t o b r o t o r o f o"
+},
+{
+"id": "hotel-f1",
+"sp": "el",
+"v": "F2",
+"t": "Δύο νύχτες, παρακαλώ.",
+"f": "audio/kurs-el/hotel/f1.mp3",
+"asr": "Δύο νύχτες παρακαλώ.",
+"laut": "ð i o n i x t e s p a ɾ a k a l o"
+},
+{
+"id": "hotel-r3",
+"sp": "el",
+"v": "F2",
+"t": "Στο δωμάτιο. Στον πρώτο όροφο.",
+"f": "audio/kurs-el/hotel/r3.mp3",
+"asr": "Στο δωμάτιο, στον πρώτο όροφο.",
+"laut": "p s t o ð o m a t i j o s t a b r o t o r o f o"
+},
+{
+"id": "bahnhof-apovathra",
+"sp": "el",
+"v": "F2",
+"t": "η αποβάθρα",
+"f": "audio/kurs-el/bahnhof/apovathra.mp3",
+"asr": "Η αποβάθρα.",
+"laut": "i a p o v a θ r a"
+},
+{
+"id": "bahnhof-stisdeka",
+"sp": "el",
+"v": "F2",
+"t": "στις δέκα",
+"f": "audio/kurs-el/bahnhof/stisdeka.mp3",
+"asr": "Στις 10.",
+"laut": "s t i z v ɛ k a"
+},
+{
+"id": "bahnhof-tiora",
+"sp": "el",
+"v": "F2",
+"t": "τι ώρα;",
+"f": "audio/kurs-el/bahnhof/tiora.mp3",
+"asr": "Τι ώρα?",
+"laut": "t i o r a"
+},
+{
+"id": "bahnhof-apotin",
+"sp": "el",
+"v": "F2",
+"t": "από την αποβάθρα πέντε",
+"f": "audio/kurs-el/bahnhof/apotin.mp3",
+"asr": "Από την αποβάθρα 5.",
+"laut": "a p o t i n ɔ p o v aː θ r a p ɛ n d t"
+},
+{
+"id": "bahnhof-k2",
+"sp": "el",
+"v": "M4",
+"t": "Απλό; Με επιστροφή;",
+"f": "audio/kurs-el/bahnhof/k2.mp3",
+"asr": "Απλό με επιστροφή.",
+"laut": "a p l o m e p i s t r o f i"
+},
+{
+"id": "bahnhof-du3",
+"sp": "el",
+"v": "M5",
+"t": "Από ποια αποβάθρα;",
+"f": "audio/kurs-el/bahnhof/du3.mp3",
+"asr": "Από ποια από βάθρα.",
+"laut": "a p o p j a p o v a θ r a"
+},
+{
+"id": "bahnhof-t2",
+"sp": "el",
+"v": "F3",
+"t": "Έχει ένα εισιτήριο για Αθήνα.",
+"f": "audio/kurs-el/bahnhof/t2.mp3",
+"asr": "Έχει ένα εισιτήριο για Αθήνα.",
+"laut": "e x j e n a i s i t i r j o j a θ i n a"
+},
+{
+"id": "bahnhof-satz",
+"sp": "el",
+"v": "M5",
+"t": "Με επιστροφή, παρακαλώ.",
+"f": "audio/kurs-el/bahnhof/satz.mp3",
+"asr": "Με επιστροφή παρακαλώ.",
+"laut": "m e e p i s t ɾ o f i p a ɾ a k a l o"
+},
+{
+"id": "bahnhof-r1",
+"sp": "el",
+"v": "F2",
+"t": "Τι ώρα φεύγει; Στις δέκα.",
+"f": "audio/kurs-el/bahnhof/r1.mp3",
+"asr": "Τι ώρα φεύγει στις 10.",
+"laut": "t iː ɔ r a f ɛ v j ɨ s t iː z l ɛ k a"
+},
+{
+"id": "arzt-lemos",
+"sp": "el",
+"v": "F2",
+"t": "ο λαιμός",
+"f": "audio/kurs-el/arzt/lemos.mp3",
+"asr": "Ολεμος.",
+"laut": "o l e m ɑ ʃ"
+},
+{
+"id": "arzt-piretos",
+"sp": "el",
+"v": "F2",
+"t": "ο πυρετός",
+"f": "audio/kurs-el/arzt/piretos.mp3",
+"asr": "Ο πυρετός.",
+"laut": "o p i r e t o ʃ"
+},
+{
+"id": "arzt-echopireto",
+"sp": "el",
+"v": "F2",
+"t": "έχω πυρετό",
+"f": "audio/kurs-el/arzt/echopireto.mp3",
+"asr": "Έχω πειρετό.",
+"laut": "e x o p i r e t o"
+},
+{
+"id": "arzt-apopote",
+"sp": "el",
+"v": "F2",
+"t": "από πότε;",
+"f": "audio/kurs-el/arzt/apopote.mp3",
+"asr": "Από πότε.",
+"laut": "a p o p o t e"
+},
+{
+"id": "arzt-du1",
+"sp": "el",
+"v": "M5",
+"t": "Με πονάει το κεφάλι.",
+"f": "audio/kurs-el/arzt/du1.mp3",
+"asr": "Με πονάει το κεφάλι.",
+"laut": "m eː b o n aɪ t o k j e f a l i"
+},
+{
+"id": "arzt-g2",
+"sp": "el",
+"v": "F3",
+"t": "Από χθες. Έχω πυρετό.",
+"f": "audio/kurs-el/arzt/g2.mp3",
+"asr": "Από χθες, έχω πυρετό.",
+"laut": "a p o x θ e s e x o p i r e t o"
+},
+{
+"id": "arzt-k4",
+"sp": "el",
+"v": "F5",
+"t": "Ορίστε, η συνταγή. Περαστικά!",
+"f": "audio/kurs-el/arzt/k4.mp3",
+"asr": "Ορίστε η συνταγή. Περαστικά.",
+"laut": "o r i s t e i s ɪ n d a j i p e r a s t i k a"
+},
+{
+"id": "arzt-t4",
+"sp": "el",
+"v": "M1",
+"t": "Ο Νίκος πάει στο φαρμακείο.",
+"f": "audio/kurs-el/arzt/t4.mp3",
+"asr": "Ο Νίκος πάει στο φαρμακείο.",
+"laut": "o n i k o s p aɪ s t o f a r m a k i o"
+},
+{
+"id": "arzt-f1",
+"sp": "el",
+"v": "F2",
+"t": "Έχω πυρετό.",
+"f": "audio/kurs-el/arzt/f1.mp3",
+"asr": "Έχω πυρετό.",
+"laut": "e x o p i r e t o"
+},
+{
+"id": "arzt-r3",
+"sp": "el",
+"v": "F2",
+"t": "Από πότε; Από χθες.",
+"f": "audio/kurs-el/arzt/r3.mp3",
+"asr": "Από πότε, από χθες.",
+"laut": "a p o p o t e a p o x θ e s t"
+},
+{
+"id": "wetter-ombrela",
+"sp": "el",
+"v": "F2",
+"t": "η ομπρέλα",
+"f": "audio/kurs-el/wetter/ombrela.mp3",
+"asr": "Υπορελα.",
+"laut": "i o b r e l a"
+},
+{
+"id": "wetter-vrechi",
+"sp": "el",
+"v": "F2",
+"t": "βρέχει",
+"f": "audio/kurs-el/wetter/vrechi.mp3",
+"asr": "Βρέχει.",
+"laut": "v r ɛ ç ɨ"
+},
+{
+"id": "wetter-taleme",
+"sp": "el",
+"v": "F2",
+"t": "τα λέμε αύριο",
+"f": "audio/kurs-el/wetter/taleme.mp3",
+"asr": "Τα λέμε αύριο.",
+"laut": "t a l e m v r j o"
+},
+{
+"id": "wetter-kaliidea",
+"sp": "el",
+"v": "F2",
+"t": "καλή ιδέα",
+"f": "audio/kurs-el/wetter/kaliidea.mp3",
+"asr": "Καλή ιδέα.",
+"laut": "k a l i ð e a"
+},
+{
+"id": "wetter-k2",
+"sp": "el",
+"v": "M3",
+"t": "Και αύριο;",
+"f": "audio/kurs-el/wetter/k2.mp3",
+"asr": "Και αύριο.",
+"laut": "k e a v r i o"
+},
+{
+"id": "wetter-du3",
+"sp": "el",
+"v": "M5",
+"t": "Καλή ιδέα. Τα λέμε αύριο!",
+"f": "audio/kurs-el/wetter/du3.mp3",
+"asr": "Καλή ιδέα. Τα λέμε αύριο.",
+"laut": "k a l i ð e a t a l e m a v r j o"
+},
+{
+"id": "wetter-t2",
+"sp": "el",
+"v": "F1",
+"t": "Βρέχει και έχει αέρα.",
+"f": "audio/kurs-el/wetter/t2.mp3",
+"asr": "Βρέχει και έχει αέρα.",
+"laut": "v r ɛ x i k j a ç j a ɛ r a"
+},
+{
+"id": "wetter-satz",
+"sp": "el",
+"v": "M5",
+"t": "Σήμερα έχει ήλιο και κάνει ζέστη.",
+"f": "audio/kurs-el/wetter/satz.mp3",
+"asr": "Σήμερα έχει ήλιο και κάνει ζέστη.",
+"laut": "s i m e r aɪ x i l i o k e k aː n i z ɛ s t i"
+},
+{
+"id": "wetter-r1",
+"sp": "el",
+"v": "F2",
+"t": "Κάνει ζέστη. Έχει ήλιο.",
+"f": "audio/kurs-el/wetter/r1.mp3",
+"asr": "Κάνει ζέστη, έχει ήλιο.",
+"laut": "k a n i z ɛ s t i e x i l j o"
+},
+{
+"id": "cafe-atea",
+"sp": "en",
+"v": "F2",
+"t": "a tea",
+"f": "audio/kurs-en/cafe/atea.mp3",
+"asr": "A T",
+"laut": "ɐ t iː"
+},
+{
+"id": "cafe-please",
+"sp": "en",
+"v": "F2",
+"t": "please",
+"f": "audio/kurs-en/cafe/please.mp3",
+"asr": "Please.",
+"laut": "p l iː z"
+},
+{
+"id": "cafe-togo",
+"sp": "en",
+"v": "F2",
+"t": "to go",
+"f": "audio/kurs-en/cafe/togo.mp3",
+"asr": "To go",
+"laut": "t ə ɡ ɛ"
+},
+{
+"id": "cafe-heretogo",
+"sp": "en",
+"v": "F2",
+"t": "for here or to go?",
+"f": "audio/kurs-en/cafe/heretogo.mp3",
+"asr": "For here to go?",
+"laut": "f ɚ h iː ɹ ɚ t ə ɡ oʊ"
+},
+{
+"id": "cafe-sugar",
+"sp": "en",
+"v": "F2",
+"t": "sugar",
+"f": "audio/kurs-en/cafe/sugar.mp3",
+"asr": "Sugar",
+"laut": "ʃ ʊ ɡ ɚ"
+},
+{
+"id": "cafe-du1",
+"sp": "en",
+"v": "M5",
+"t": "A coffee, please.",
+"f": "audio/kurs-en/cafe/du1.mp3",
+"asr": "A coffee please.",
+"laut": "ɐ k ɔ f ɨ p l iː z"
+},
+{
+"id": "cafe-g2",
+"sp": "en",
+"v": "F1",
+"t": "For here, please.",
+"f": "audio/kurs-en/cafe/g2.mp3",
+"asr": "For here please.",
+"laut": "f oː h iː ɹ p l iː z d"
+},
+{
+"id": "cafe-k4",
+"sp": "en",
+"v": "M3",
+"t": "Three fifty, please. Thanks! Have a great day!",
+"f": "audio/kurs-en/cafe/k4.mp3",
+"asr": "3.50 please. Thanks. Have a great day.",
+"laut": "θ ɹ iː f ɪ f t i p l iː z θ æ ŋ k s h æ v ɐ ɡ ɹ eɪ t d eɪ"
+},
+{
+"id": "cafe-t4",
+"sp": "en",
+"v": "F4",
+"t": "The apple juice is to go.",
+"f": "audio/kurs-en/cafe/t4.mp3",
+"asr": "The apple juice is to go.",
+"laut": "ð ɪ æ p əl dʒ uː s ɪ z t ə ɡ oʊ"
+},
+{
+"id": "cafe-f2",
+"sp": "en",
+"v": "F2",
+"t": "A tea without sugar.",
+"f": "audio/kurs-en/cafe/f2.mp3",
+"asr": "A tea without sugar.",
+"laut": "ɐ t iː w ɪ ð aʊ t ʃ ʊ ɡ ɚ"
+},
+{
+"id": "wegbeschreibung-gg",
+"sp": "el",
+"v": "F2",
+"t": "συγγνώμη",
+"f": "audio/kurs-el/wegbeschreibung/gg.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+}
+]
