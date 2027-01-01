@@ -42,6 +42,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 01.01.2027 (EN-5) · ENGLISCH, LEKTION 1 „IM CAFÉ“ NEU NACH REGEL 0, `/kurs-en.html`
+· 20 Seiten, alles steht vorher auf einer Karte, Gespräch vereinfacht, kritischer Lektor eingearbeitet. Einzelheiten: `KURS-EN.md`. **Wartet auf Leos Urteil**, danach Lektion 2–10.
+· Damit ist Regel 0 für Englisch erledigt; offen bleibt sie für Spanisch (`node kurs-el-pruefen.js es`, Hauptchat).
+
 Stand: 01.01.2027 (EN-4) · ⭐ ZUHÖREN NACH LÖSUNG A, ALLE SPRACHEN, ALLE LEKTIONEN (**Leo, 01.01., 15:33: „A“**, aus EN-3)
 · Motor geändert auf Leos Auftrag (30.12., 23:21: „Alle Sprachen müssen diese Struktur dann haben“): `kurs.js` (Seite `dialog`), `kurs.css` (`.saetze`), `kurs-hilfe.js` (`stuecke`: ein Satz Wort für Wort aus dem `glossar`), `capy-wegweiser.js` (`kursSatz`, nur Kurs).
 · Ablauf: „Hilf mir“ oder „Frag mich“ spielt zuerst nur die entscheidenden Sätze mit Text, beim zweiten Mal leuchtet die Lösung. Nach der richtigen Antwort steht das ganze Gespräch da: antippen = hören und Deutsch. „Frag mich“ erklärt dann den Satz Wort für Wort, mit „Nächster Satz“; dahinter Fragen und Suche wie bisher.
