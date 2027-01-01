@@ -13,6 +13,6 @@ for x in L:
     s=list(s)
     with torch.no_grad():g=ph(pr(a,sampling_rate=16000,return_tensors='pt').input_values).logits.argmax(-1)
     from phonemizer import phonemize
-    soll=phonemize(x['t'],language={'el':'el','en':'en-us'}[x['sp']],backend='espeak',strip=True)
+    soll=phonemize(x['t'],language={'el':'el','en':'en-us','de':'de'}[x['sp']],backend='espeak',strip=True)
     R.append({**x,'soll':soll,'asr':' '.join(q.text.strip() for q in s),'sicher':(s[0].avg_logprob if s else -9),'laut':pr.batch_decode(g)[0]});print(R[-1]['id'],'|',x['t'],'|',R[-1]['asr'],'|',R[-1]['laut'],flush=True)
 json.dump(R,open(aus,'w'),ensure_ascii=False,indent=0)
