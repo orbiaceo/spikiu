@@ -1,0 +1,250 @@
+{
+ "chapter": 5,
+ "kopf": "καλός · πιο",
+ "title": "Dinge beschreiben",
+ "sections": [
+  {
+   "id": "5.1",
+   "kurz": "καλός<br>καλή",
+   "topic": "Eigenschaften passen sich an",
+   "headline_es": "Κρύα η μπίρα, κρύος ο καφές,<br>κρύο και το σουβλάκι!",
+   "headline_de": "Kalt das Bier, kalt der Kaffee, und kalt auch das Souvlaki!",
+   "index": [
+    "Adjektive",
+    "Eigenschaften",
+    "καλός, καλή, καλό",
+    "Endungen",
+    "κρύος",
+    "ελεύθερο"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wer ist hier frei?",
+     "szene": "Ein Tourist mit Blumenhemd und Koffer beugt sich charmant zum offenen Fenster eines Taxis hinunter. Am Steuer sitzt eine kräftige Fahrerin mit Sonnenbrille auf der Stirn. Sie hält ihm mit strengem Blick den Handrücken mit einem dicken Ehering entgegen und zeigt mit dem Daumen der anderen Hand nach hinten auf die leere Rückbank.",
+     "ort": "Taxi ohne Schrift, Koffer, Ehering",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Είστε<br>ελεύθερη;",
+      "Το ταξί είναι<br>ελεύθερο.<br>Εγώ όχι!"
+     ],
+     "gloss": "<es>ελεύθερη</es> frei, auch: nicht vergeben – über eine Frau · <es>ελεύθερο</es> frei – über das Taxi (<es>το ταξί</es>)",
+     "anordnung": "Der Tourist steht links, das Taxi mit der Fahrerin rechts."
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Das Eigenschaftswort zieht dieselbe Kleidung an wie sein Wort: <es><c1>ο</c1> καλ<c1>ός</c1>, <c2>η</c2> καλ<c2>ή</c2>, το καλ<b>ό</b></es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "ο",
+       "η",
+       "το"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "καλ<c1>ός</c1> <de>gut</de>",
+        "καλ<c2>ή</c2>",
+        "καλ<b>ό</b>"
+       ],
+       [
+        "ελεύθερ<c1>ος</c1> <de>frei</de>",
+        "ελεύθερ<c2>η</c2>",
+        "ελεύθερ<b>ο</b>"
+       ],
+       [
+        "κρύ<c1>ος</c1> <de>kalt</de>",
+        "κρύ<c2>α</c2>",
+        "κρύ<b>ο</b>"
+       ],
+       [
+        "καλ<c1>οί</c1> <de>mehrere</de>",
+        "καλ<c2>ές</c2>",
+        "καλ<b>ά</b>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Steht vor der Endung ein Vokal, nimmt <es>η</es> meist -α: <es>κρύα, ωραία, νέα</es>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Η μπίρα είναι κρύα.",
+        "Das Bier ist kalt."
+       ],
+       [
+        "Ο καφές είναι κρύος.",
+        "Der Kaffee ist kalt."
+       ],
+       [
+        "ένα μεγάλο δωμάτιο",
+        "ein großes Zimmer"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Auf Deutsch ist alles einfach „kalt“, sobald „ist“ davorsteht. Auf Griechisch passt es sich auch dann an."
+     },
+     {
+      "type": "trick",
+      "text": "Auch wenn du über dich sprichst: Ein Mann ist <es>κουρασμένος</es>, eine Frau ist <es>κουρασμένη</es> (müde)."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Η θάλασσα είναι ___.",
+     "options": [
+      "κρύος",
+      "κρύα",
+      "κρύο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ένα ___ δωμάτιο, παρακαλώ.",
+     "options": [
+      "μεγάλη",
+      "μεγάλο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Η Ελένη είναι ___.",
+     "options": [
+      "κουρασμένος",
+      "κουρασμένη"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "kurz": "πιο<br>μεγάλο",
+   "topic": "Größer, schöner, langsamer",
+   "headline_es": "Ποιο είναι πιο ωραίο;<br>Το πιο ακριβό!",
+   "headline_de": "Welches ist schöner? Das teuerste!",
+   "index": [
+    "Steigerung",
+    "vergleichen",
+    "πιο",
+    "πιο … από",
+    "καλύτερος",
+    "ποιο oder πιο"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "03-03.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 17,
+       "w": 48,
+       "tail": "bl",
+       "text": "Αγάπη μου, ποιο<br>είναι πιο ωραίο;"
+      },
+      {
+       "x": 31,
+       "y": 32,
+       "w": 42,
+       "tail": "bc",
+       "text": "Το δικό του!<br>Πολύ πιο ωραίο!"
+      }
+     ],
+     "gloss": "<es>ποιο;</es> welches? · <es>πιο</es> -er, mehr – beides klingt gleich · <es>το δικό του</es> seins"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Ein Wörtchen genügt: <c1>πιο</c1> + Eigenschaft. <es>πιο μεγάλο</es> größer, <es>πιο αργά</es> langsamer. „Als“ heißt <c2>από</c2>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Πιο αργά, παρακαλώ!",
+        "Langsamer, bitte!"
+       ],
+       [
+        "Ο Νίκος είναι <c1>πιο</c1> μεγάλος <c2>από</c2> την Άννα.",
+        "Nikos ist älter (größer) als Anna."
+       ],
+       [
+        "Έχετε κάτι πιο φτηνό;",
+        "Haben Sie etwas Billigeres?"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Mit Artikel: am meisten"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Είναι το πιο ωραίο νησί!",
+        "Es ist die schönste Insel!"
+       ],
+       [
+        "ο πιο καλός καφές της Αθήνας",
+        "der beste Kaffee von Athen"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Für „besser“ hörst du sehr oft <es>καλύτερος, καλύτερη, καλύτερο</es>: <es>Αυτό είναι καλύτερο.</es> Das ist besser."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>ποιο</es> und <es>πιο</es> klingen gleich. Mit <b>οι</b> fragst du: welches? Mit <b>ι</b> steigerst du: schöner."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Η Άννα είναι πιο μεγάλη ___ τον Νίκο.",
+     "options": [
+      "από",
+      "σε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Μπορείτε να μιλάτε ___ αργά;",
+     "options": [
+      "ποιο",
+      "πιο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Die schönste Insel: ___ νησί",
+     "options": [
+      "πιο ωραίο",
+      "το πιο ωραίο"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

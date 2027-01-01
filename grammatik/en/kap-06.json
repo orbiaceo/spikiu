@@ -1,0 +1,533 @@
+{
+ "chapter": 6,
+ "kopf": "was · did",
+ "title": "Vergangenheit",
+ "sections": [
+  {
+   "id": "6.1",
+   "kurz": "was<br>-ed",
+   "topic": "war und machte: was, were, -ed",
+   "headline_es": "I was young. You were shy.<br>We danced.",
+   "headline_de": "Ich war jung. Du warst schüchtern. Wir haben getanzt.",
+   "index": [
+    "was und were",
+    "war, waren",
+    "-ed",
+    "regelmäßige Verben",
+    "yesterday",
+    "ago",
+    "vor zwei Jahren"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "11-04.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 17,
+       "w": 55,
+       "tail": "bl",
+       "text": "She was so sweet!<br>She loved mud!"
+      },
+      {
+       "x": 58,
+       "y": 29,
+       "w": 40,
+       "tail": "bc",
+       "text": "Mum!<br>I was two!"
+      }
+     ],
+     "gloss": "<es>mud</es> Matsch · <es>she loved</es> sie liebte · <es>I was two</es> ich war zwei"
+    },
+    "wer": "ow"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Vergangen und vorbei? Häng <c1>-ed</c1> ans Verb. Das gilt für alle Personen, auch das s bei <es>he</es> hat frei."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I worked. She worked. They worked.",
+        "Ich arbeitete. Sie arbeitete. Sie arbeiteten."
+       ],
+       [
+        "We watched a film yesterday.",
+        "Wir haben gestern einen Film gesehen."
+       ],
+       [
+        "He called two days ago.",
+        "Er hat vor zwei Tagen angerufen."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Kleine Anpassungen: <es>live → lived, stop → stopped, try → tried</es>. Das e von <es>-ed</es> hört man nur nach t und d: <es>wanted, needed</es>."
+     },
+     {
+      "type": "h",
+      "text": "Nur „sein“ hat zwei Formen"
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "I",
+       "you",
+       "he, she, it",
+       "we",
+       "they"
+      ],
+      "verbs": [
+       {
+        "inf": "be",
+        "de": "sein",
+        "forms": [
+         "was",
+         "were",
+         "was",
+         "were",
+         "were"
+        ]
+       },
+       {
+        "inf": "not",
+        "de": "nicht",
+        "forms": [
+         "wasn’t",
+         "weren’t",
+         "wasn’t",
+         "weren’t",
+         "weren’t"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "„Vor zwei Tagen“ heißt <es>two days ago</es>, und <es>ago</es> steht hinten. Das deutsche „vor“ bleibt zu Hause."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "We ___ in London last year.",
+     "options": [
+      "was",
+      "were"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I ___ you yesterday.",
+     "options": [
+      "called",
+      "call"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I moved here two years ___.",
+     "options": [
+      "before",
+      "ago",
+      "for"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "6.2",
+   "kurz": "went<br>saw",
+   "topic": "Unregelmäßig: went, saw, bought",
+   "headline_es": "I came, I saw,<br>I bought shoes.",
+   "headline_de": "Ich kam, ich sah, ich kaufte Schuhe.",
+   "index": [
+    "unregelmäßige Verben",
+    "went",
+    "had",
+    "saw",
+    "bought",
+    "ate, drank",
+    "Liste",
+    "Vergangenheit"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "11-03.png",
+     "bubbles": [
+      {
+       "x": 50,
+       "y": 17,
+       "w": 47,
+       "tail": "br",
+       "text": "How was<br>your holiday?"
+      },
+      {
+       "x": 3,
+       "y": 19,
+       "w": 44,
+       "tail": "bc",
+       "text": "I went to the<br>beach. Big<br>mistake."
+      }
+     ],
+     "gloss": "<es>I went</es> ich ging, ich bin gefahren · <es>holiday</es> Urlaub · <es>mistake</es> Fehler"
+    },
+    "wer": "ow"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Die häufigsten Verben haben keine Lust auf <es>-ed</es>. Dafür gibt es nur eine Form für alle: <es>I went, she went, they went</es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "heute",
+       "gestern",
+       "Deutsch"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "go · come",
+        "<c1>went</c1> · <c1>came</c1>",
+        "gehen · kommen"
+       ],
+       [
+        "have · do",
+        "<c1>had</c1> · <c1>did</c1>",
+        "haben · machen"
+       ],
+       [
+        "see · say",
+        "<c1>saw</c1> · <c1>said</c1>",
+        "sehen · sagen"
+       ],
+       [
+        "eat · drink",
+        "<c1>ate</c1> · <c1>drank</c1>",
+        "essen · trinken"
+       ],
+       [
+        "get · take",
+        "<c1>got</c1> · <c1>took</c1>",
+        "bekommen · nehmen"
+       ],
+       [
+        "buy · think",
+        "<c1>bought</c1> · <c1>thought</c1>",
+        "kaufen · denken"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "We went to Rome last year.",
+        "Wir sind letztes Jahr nach Rom gefahren."
+       ],
+       [
+        "She bought a red car.",
+        "Sie hat ein rotes Auto gekauft."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Viele sind Verwandte des Deutschen: <es>drink – drank</es> wie trinken – trank, <es>come – came</es> wie kommen – kam, <es>sing – sang</es> wie singen – sang."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>said</es> klingt wie „sed“, nicht wie „säid“. Und <es>bought</es> und <es>thought</es> reimen sich, das <es>gh</es> ist stumm."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "We ___ to Rome last year.",
+     "options": [
+      "goed",
+      "went"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "He ___ a new car in May.",
+     "options": [
+      "bought",
+      "buyed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I ___ two coffees this morning.",
+     "options": [
+      "drinked",
+      "drank"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "6.3",
+   "kurz": "did<br>didn’t",
+   "topic": "did: Fragen und verneinen",
+   "headline_es": "I didn’t break the cup.<br>It fell.",
+   "headline_de": "Ich habe die Tasse nicht zerbrochen. Sie ist gefallen.",
+   "index": [
+    "did",
+    "didn’t",
+    "Fragen in der Vergangenheit",
+    "Verneinung",
+    "Did you see?",
+    "Grundform"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "04-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 9,
+       "w": 60,
+       "tail": "bl",
+       "text": "Did you eat<br>the cake?"
+      },
+      {
+       "x": 47,
+       "y": 34,
+       "w": 40,
+       "tail": "bl",
+       "text": "No, I didn’t!<br>HE did!"
+      }
+     ],
+     "gloss": "<es>Did you eat …?</es> Hast du … gegessen? · <es>He did</es> Er war’s"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>do</es> kennst du schon (<g>4.2</g>). Gestern heißt es <c1>did</c1>, für alle Personen. Das Verb danach bleibt in der Grundform."
+     },
+     {
+      "type": "table",
+      "head": [
+       "heute",
+       "gestern"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "Do you like it?",
+        "<c1>Did</c1> you like it?"
+       ],
+       [
+        "She doesn’t work.",
+        "She <c1>didn’t</c1> work."
+       ],
+       [
+        "Where do they live?",
+        "Where <c1>did</c1> they live?"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Did you see him? – Yes, I did.",
+        "Hast du ihn gesehen? – Ja."
+       ],
+       [
+        "I didn’t go to the party.",
+        "Ich bin nicht zur Party gegangen."
+       ],
+       [
+        "What did you do yesterday?",
+        "Was hast du gestern gemacht?"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Einmal Vergangenheit reicht. Steckt sie in <c1>did</c1>, braucht das Verb sie nicht mehr: <es>I went</es>, aber <es>I didn’t go</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>was</es> und <es>were</es> machen es ohne <es>did</es>: <es>Were you at home? – No, I wasn’t.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Did you ___ him yesterday?",
+     "options": [
+      "saw",
+      "see"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "She ___ come to the party last night.",
+     "options": [
+      "didn’t",
+      "wasn’t"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where ___ you yesterday evening?",
+     "options": [
+      "did",
+      "were"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "6.4",
+   "kurz": "I’ve<br>seen",
+   "topic": "Die Perfekt-Falle: gestern ohne have",
+   "headline_es": "I’ve lost my keys.<br>I lost them yesterday.",
+   "headline_de": "Ich habe meine Schlüssel verloren. Ich habe sie gestern verloren.",
+   "index": [
+    "Perfekt",
+    "have + Partizip",
+    "I have seen",
+    "yesterday",
+    "ever, never, already",
+    "seit",
+    "since und for",
+    "Vergangenheit-Falle"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "11-06.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 16,
+       "w": 50,
+       "tail": "bc",
+       "text": "I’ve run ten<br>miles today!"
+      },
+      {
+       "x": 58,
+       "y": 27,
+       "w": 40,
+       "tail": "bc",
+       "text": "And the bag?<br>You bought it<br>in January."
+      }
+     ],
+     "gloss": "<es>I’ve run</es> heute, der Tag läuft noch · <es>you bought</es> im Januar, der ist vorbei · An der Tasche hängt noch das Preisschild: nie benutzt!"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>I have seen</es> sieht aus wie „ich habe gesehen“, ist aber etwas anderes. Steht ein „Wann“ aus der Vergangenheit dabei, ist <es>have</es> verboten."
+     },
+     {
+      "type": "table",
+      "head": [
+       "<c1>Wann? Vorbei.</c1>",
+       "<c2>Kein Wann. Wichtig für jetzt.</c2>"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "I saw him yesterday.",
+        "I’ve seen him. He’s here!"
+       ],
+       [
+        "I went to Rome in 2019.",
+        "I’ve been to Rome."
+       ],
+       [
+        "yesterday, last week, in May, ago",
+        "ever, never, already, yet, just"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Have you ever eaten haggis?",
+        "Hast du schon mal Haggis gegessen?"
+       ],
+       [
+        "I’ve never been to Wales.",
+        "Ich war noch nie in Wales."
+       ],
+       [
+        "We’ve just arrived.",
+        "Wir sind gerade angekommen."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Bau: <es>have</es> oder <es>has</es> + dritte Form: <es>worked, seen, been, done, eaten, lost</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "Auch „seit“ braucht <es>have</es>: <es>I’ve lived here for two years</es> heißt „Ich wohne hier seit zwei Jahren“. Zeitraum: <es>for</es>, Startpunkt: <es>since May</es>."
+     },
+     {
+      "type": "trick",
+      "text": "Siehst du <es>yesterday</es>, <es>last</es> oder <es>ago</es>? Streich das <es>have</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "I ___ him yesterday.",
+     "options": [
+      "saw",
+      "have seen"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Have you ever ___ to Scotland?",
+     "options": [
+      "was",
+      "been"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "We ___ that film last week.",
+     "options": [
+      "have watched",
+      "watched"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

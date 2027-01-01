@@ -1,0 +1,371 @@
+{
+ "chapter": 5,
+ "kopf": "like · must",
+ "title": "Wünsche und Regeln",
+ "sections": [
+  {
+   "id": "5.1",
+   "kurz": "like<br>I’d",
+   "topic": "Mögen und möchten: like, I’d like",
+   "headline_es": "I like swimming.<br>But I’d like a boat.",
+   "headline_de": "Ich schwimme gern. Aber ich hätte gern ein Boot.",
+   "index": [
+    "like",
+    "would like",
+    "gern",
+    "möchte",
+    "mögen",
+    "like + -ing",
+    "bestellen",
+    "I want"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der durstige Gast",
+     "szene": "Teestube. Links sitzt ein ausgetrockneter Gast, die Zunge hängt ihm fast heraus. Er hält mit beiden Händen seine leere Tasse hoch und lächelt hoffnungsvoll. Rechts ein eleganter Kellner mit einer dampfenden Teekanne in der Hand, der begeistert nickt, die freie Hand aufs Herz legt und sich im selben Moment schon fröhlich zum Gehen wendet, ohne einzuschenken.",
+     "ort": "kleiner Tisch, leere Tasse, dampfende Teekanne",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "I like tea!",
+      "Me too, sir!"
+     ],
+     "gloss": "<es>I like tea</es> ich mag Tee · <es>I’d like some tea</es> ich hätte gern Tee · <es>me too</es> ich auch"
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>I like</c1> ist dein Geschmack, immer. <c2>I’d like</c2> ist dein Wunsch, jetzt. Ein Apostroph und ein d trennen dich vom Tee."
+     },
+     {
+      "type": "table",
+      "head": [
+       "<c1>ich mag, ich … gern</c1>",
+       "<c2>ich möchte</c2>"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "I like coffee.",
+        "I’d like a coffee."
+       ],
+       [
+        "I like cook<b>ing</b>.",
+        "I’d like <b>to</b> cook."
+       ],
+       [
+        "Do you like fish?",
+        "Would you like some fish?"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "„gern“ heißt like + -ing"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I like reading.",
+        "Ich lese gern."
+       ],
+       [
+        "She doesn’t like driving.",
+        "Sie fährt nicht gern Auto."
+       ],
+       [
+        "Would you like some cake? – Yes, please.",
+        "Möchtest du Kuchen? – Ja, gern."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>I want a beer</es> ist nicht falsch, klingt aber schroff. Besser: <es>I’d like a beer, please.</es> <es>I’d</es> steht für <es>I would</es>."
+     },
+     {
+      "type": "variantes",
+      "text": "<es>I like to cook</es> hörst du auch, besonders in den USA."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "In summer I like ___.",
+     "options": [
+      "swim",
+      "swimming"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Hello. I’d like ___ a table, please.",
+     "options": [
+      "booking",
+      "to book"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "___ a cup of tea, please.",
+     "options": [
+      "I’d like",
+      "I like"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "kurz": "can<br>must",
+   "topic": "Können, müssen, nicht dürfen",
+   "headline_es": "You don’t have to dance.<br>But you mustn’t sleep.",
+   "headline_de": "Du musst nicht tanzen. Aber du darfst nicht schlafen.",
+   "index": [
+    "can und can’t",
+    "must",
+    "have to",
+    "mustn’t",
+    "nicht müssen",
+    "nicht dürfen",
+    "können, müssen, dürfen",
+    "Erlaubnis"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Nicht alles aufessen",
+     "szene": "Esstisch beim Mittagessen. Links eine freundliche Gastgeberin mit Schürze, die ihrem Gast lächelnd und beruhigend eine Hand auf den Arm legt. Vor ihm steht ein gewaltiger Berg Knödel. Rechts der Gast, der erstarrt ist wie ein ertappter Dieb: Backen prall gefüllt, Gabel mit Knödel kurz vor dem Mund, Augen vor Schreck aufgerissen, die andere Hand schon schuldbewusst erhoben.",
+     "ort": "Esstisch, großer Teller mit Knödelberg, Gabel",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "You mustn’t<br>eat it all!",
+      "Oh! Sorry!<br>I was hungry!"
+     ],
+     "gloss": "<es>You mustn’t</es> du darfst nicht · Sie meint: <es>You don’t have to eat it all.</es> Du musst nicht alles essen."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>can</es> und <es>must</es> sind bequem: kein s, kein <es>do</es>, kein <es>to</es>. Nur die Verneinung von „müssen“ ist eine Falle."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Englisch",
+       "Deutsch"
+      ],
+      "es_cols": [
+       0
+      ],
+      "rows": [
+       [
+        "<c1>can</c1> · <c1>can’t</c1>",
+        "kann, darf · kann nicht, darf nicht"
+       ],
+       [
+        "<c1>must</c1> · <c1>have to</c1>",
+        "muss"
+       ],
+       [
+        "<c2>mustn’t</c2>",
+        "darf nicht (verboten!)"
+       ],
+       [
+        "<c2>don’t have to</c2>",
+        "muss nicht (freiwillig)"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "She can swim. Can you swim?",
+        "Sie kann schwimmen. Kannst du schwimmen?"
+       ],
+       [
+        "I have to go. He has to work.",
+        "Ich muss los. Er muss arbeiten."
+       ],
+       [
+        "You mustn’t touch that!",
+        "Fass das nicht an! Das darfst du nicht."
+       ],
+       [
+        "You don’t have to wait.",
+        "Du musst nicht warten."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Nach <es>can</es> und <es>must</es> braucht es ein Verb: „Ich kann Englisch“ heißt <es>I can speak English</es>, „Ich muss nach Hause“ <es>I must go home</es>."
+     },
+     {
+      "type": "trick",
+      "text": "<es>have to</es> ist ein normales Verb mit s und <es>do</es>: <es>she has to, do I have to?</es> Im Alltag hörst du es öfter als <es>must</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "It’s Sunday and you’re free today. You ___ get up early.",
+     "options": [
+      "mustn’t",
+      "don’t have to"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "She can ___ very well.",
+     "options": [
+      "sing",
+      "sings",
+      "to sing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "This is a hospital. You ___ smoke here!",
+     "options": [
+      "don’t have to",
+      "mustn’t"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "5.3",
+   "kurz": "please<br>sorry",
+   "topic": "Höflich sein: please, sorry, could you",
+   "headline_es": "Sorry, could you please<br>stop saying sorry?",
+   "headline_de": "Entschuldigung, könntest du bitte aufhören, dich zu entschuldigen?",
+   "index": [
+    "höflich",
+    "please",
+    "bitte",
+    "sorry und excuse me",
+    "could you",
+    "you’re welcome",
+    "here you are",
+    "bestellen"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der falsche Fuß",
+     "szene": "Bushaltestelle im Regen. Zwei sehr britische Herren mit Hut und Regenschirm stehen eng nebeneinander. Der linke ist dem rechten mit vollem Gewicht auf den Fuß getreten und steht immer noch darauf, die Hand entsetzt vor dem Mund. Der rechte hat vor Schmerz Tränen in den Augen und ein schmerzverzerrtes Gesicht, lächelt aber tapfer und verbeugt sich entschuldigend.",
+     "ort": "zwei Regenschirme, Haltestellenpfosten ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Oh! Sorry!",
+      "No, no!<br>I’M sorry!"
+     ],
+     "gloss": "<es>sorry</es> Entschuldigung, tut mir leid · Auf der Insel sagt es oft auch der, dem es wehtut"
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Eine Bitte verpackt man im Englischen als Frage. <es>Could you …?</es> und <es>Can I have …?</es> öffnen Türen, der bloße Befehl schließt sie."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Could you help me, please?",
+        "Könntest du mir bitte helfen?"
+       ],
+       [
+        "Can I have the bill, please?",
+        "Kann ich bitte die Rechnung haben?"
+       ],
+       [
+        "Would you like some more? – No, thanks.",
+        "Noch etwas? – Nein, danke."
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Ein „bitte“, vier Wörter"
+     },
+     {
+      "type": "table",
+      "head": [
+       "Wann?",
+       "Englisch"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "Du willst etwas.",
+        "please"
+       ],
+       [
+        "Du gibst jemandem etwas.",
+        "Here you are."
+       ],
+       [
+        "Jemand sagt danke.",
+        "You’re welcome."
+       ],
+       [
+        "Du hast nichts verstanden.",
+        "Sorry?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Vorher <es>Excuse me</es>, nachher <es>Sorry</es>: <es>Excuse me, where’s the station?</es> Aber wer jemanden anrempelt, sagt <es>Sorry!</es>"
+     },
+     {
+      "type": "variantes",
+      "text": "In den USA heißt die Rechnung im Restaurant <es>the check</es>, und wer jemanden anrempelt, sagt oft <es>Excuse me</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "“Thank you!” — “___”",
+     "options": [
+      "Please.",
+      "You’re welcome."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "“___, where’s the station, please?”",
+     "options": [
+      "Excuse me",
+      "You’re welcome"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Du reichst jemandem den Kaffee: “___”",
+     "options": [
+      "Please.",
+      "Here you are."
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

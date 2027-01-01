@@ -1,0 +1,484 @@
+{
+ "chapter": 1,
+ "kopf": "Α · Β · Γ",
+ "title": "Buchstaben und Klang",
+ "sections": [
+  {
+   "id": "1.1",
+   "kurz": "Ρ ist r",
+   "topic": "Buchstaben, die täuschen",
+   "headline_es": "Το νερό δεν είναι «nepo».",
+   "headline_de": "Wasser heißt nicht „nepo“.",
+   "index": [
+    "Alphabet",
+    "falsche Freunde",
+    "Ρ, Η, Ν, Υ, Χ, Β",
+    "Großbuchstaben",
+    "lesen lernen"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Kopie",
+     "szene": "Ein stolzer Vater mit großer Nase, buschigen Augenbrauen und Locken hält seine kleine Tochter auf dem Arm. Sie sieht genauso aus wie er: gleiche Nase, gleiche Brauen, gleiche Locken, gleicher Blick. Links beugt sich ein Tourist mit Sonnenhut über ein aufgeschlagenes Wörterbuch, zeigt mit dem Finger hinein und schaut verblüfft zwischen Vater und Kind hin und her. Der Vater hebt empört die freie Hand.",
+     "ort": "ein Wörterbuch ohne Schrift, ein Sonnenhut",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "ΚΟΡΗ…<br>«Kopi»;",
+      "Όχι! Κόρη!<br>Η κόρη μου!"
+     ],
+     "gloss": "<es>η κόρη</es> (kóri) die Tochter – das <es>Ρ</es> ist ein r, kein P. Der Tourist liest „Kopie“",
+     "anordnung": "Der Tourist steht links, der Vater mit dem Kind rechts."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Viele griechische Buchstaben sehen aus wie unsere. Diese sechs führen dich am leichtesten in die Irre: <es>Ρ, Η, Ν, Υ, Χ, Β</es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Buchstabe",
+       "klingt wie",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "Ρ ρ",
+        "<c1>r</c1>, nie p",
+        "νερό <de>(neró) Wasser</de>"
+       ],
+       [
+        "Η η",
+        "<c1>i</c1>, nie h",
+        "ήλιος <de>(ílios) Sonne</de>"
+       ],
+       [
+        "Ν ν",
+        "<c1>n</c1>. Das kleine <es>ν</es> sieht nur aus wie v",
+        "ναι <de>(ne) ja</de>"
+       ],
+       [
+        "Υ υ",
+        "<c1>i</c1>, nie u",
+        "ρύζι <de>(rísi) Reis</de>"
+       ],
+       [
+        "Χ χ",
+        "<c1>ch</c1>, nie x",
+        "χάρτης <de>(chártis) Landkarte</de>"
+       ],
+       [
+        "Β β",
+        "<c1>w</c1>, nie b",
+        "βράδυ <de>(wrádi) Abend</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Auf Schildern steht oft alles groß und ohne Akzent: <es>ΝΕΡΟ</es> (neró) ist <es>νερό</es>, <es>ΧΑΡΤΗΣ</es> (chártis) ist <es>χάρτης</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "Das kleine <es>σ</es> (s) hat am Wortende eine eigene Form: <es>ς</es>. Es bleibt ein s: <es>σταθμός</es> (stathmós), der Bahnhof."
+     },
+     {
+      "type": "trick",
+      "text": "Der griechische P-Laut ist <es>Π π</es>, wie im <es>π</es> aus dem Mathebuch: <es>πατάτα</es> (patáta), die Kartoffel."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "<es>ΝΕΡΟ</es> (Wasser) liest du: ___",
+     "options": [
+      "nepo",
+      "neró"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "<es>βράδυ</es> (Abend) beginnt mit dem Laut ___",
+     "options": [
+      "b",
+      "w"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "<es>ΧΑΡΤΗΣ</es> (Landkarte) liest du: ___",
+     "options": [
+      "chártis",
+      "xaptis",
+      "chápis"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "kurz": "fünfmal<br>i",
+   "topic": "Ein Laut, viele Schreibweisen: i",
+   "headline_es": "Γράφω άλλα,<br>ακούω τα ίδια.",
+   "headline_de": "Ich schreibe Verschiedenes und höre immer das Gleiche.",
+   "index": [
+    "i-Laute",
+    "ι, η, υ, ει, οι",
+    "Rechtschreibung",
+    "φίλη – φίλοι",
+    "Aussprache"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der Tisch für zwei",
+     "szene": "Ein Mann im feinen Hemd steht entsetzt an einem romantisch gedeckten Tisch für genau zwei Personen, mit Kerze und einer Rose. Durch die offene Tür rechts drängen zwei kräftige, strahlende Männer mit Fanschals und riesigen Chipstüten herein. Der vordere hat noch das Telefon in der Hand und winkt fröhlich. Der Mann am Tisch zeigt verzweifelt auf die Kerze.",
+     "ort": "Tisch mit zwei Gedecken, Kerze, eine Rose, Fanschals ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Είπες «φίλη»!",
+      "Όχι!<br>Είπα «φίλοι»!"
+     ],
+     "gloss": "<es>φίλη</es> (fíli) Freundin · <es>φίλοι</es> (fíli) Freunde – klingt genau gleich · <es>είπες</es> (ípes) du hast gesagt",
+     "anordnung": "Der Mann am Tisch links, die Freunde rechts in der Tür."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>ι, η, υ, ει, οι</es>: fünf Schreibweisen, <em>ein</em> Laut. Alle klingen wie unser i."
+     },
+     {
+      "type": "table",
+      "head": [
+       "geschrieben",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "ι",
+        "σπίτι <de>(spíti) Haus</de>"
+       ],
+       [
+        "η",
+        "μήλο <de>(mílo) Apfel</de>"
+       ],
+       [
+        "υ",
+        "τυρί <de>(tirí) Käse</de>"
+       ],
+       [
+        "ει",
+        "είναι <de>(íne) ist</de>"
+       ],
+       [
+        "οι",
+        "φίλοι <de>(fíli) Freunde</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Gute Nachricht: Beim Lesen und Sprechen ist es kinderleicht. Nur beim Schreiben musst du dir merken, welches i hineingehört."
+     },
+     {
+      "type": "trick",
+      "text": "Am Wortende hilft die Grammatik: <es>η φίλη</es> (i fíli) ist <em>eine</em> Freundin, <es>οι φίλοι</es> (i fíli) sind <em>mehrere</em> Freunde."
+     },
+     {
+      "type": "ojo",
+      "text": "Steht ein unbetontes i zwischen Konsonant und Vokal, wird es oft ganz kurz, fast wie j: <es>μια</es> (mja) eine, <es>γεια</es> (ja) hallo."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "<es>φίλοι</es> klingt genauso wie ___",
+     "options": [
+      "φίλη",
+      "φίλε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Das <es>ει</es> in <es>είναι</es> klingt wie ___",
+     "options": [
+      "ei",
+      "i",
+      "e"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Der Apfel heißt ___",
+     "options": [
+      "το μίλο",
+      "το μήλο"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "kurz": "μπ = b",
+   "topic": "Buchstabenpaare",
+   "headline_es": "Μία μπίρα και ένα ούζο,<br>παρακαλώ.",
+   "headline_de": "Ein Bier und einen Ouzo, bitte.",
+   "index": [
+    "Buchstabenpaare",
+    "ου, αι, ευ, αυ",
+    "μπ, ντ, γκ",
+    "b, d, g",
+    "Aussprache"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Das Baby kann es schon",
+     "szene": "Ein kräftiger Mann sitzt am Küchentisch, schwitzt und hält ein Lernbuch dicht vor die Nase. Er presst die Lippen zusammen und bläst die Backen auf, als würde er einen Ballon aufpusten. Gegenüber sitzt ein Baby im Hochstuhl. Es breitet lachend die Arme aus und ruft ihm mühelos etwas zu, der Löffel fliegt durch die Luft.",
+     "ort": "Lernbuch ohne Schrift, Hochstuhl, Löffel",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Μ… π… α…<br>μ… π… α…",
+      "Μπαμπά!"
+     ],
+     "gloss": "<es>μπαμπά!</es> (babá) Papa! – <es>μπ</es> ist einfach ein b",
+     "anordnung": "Der Mann sitzt links, das Baby rechts."
+    },
+    "wer": "mk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Manche Buchstaben treten zu zweit auf und klingen zusammen anders als einzeln. Lies das Paar, nicht die Teile."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Paar",
+       "klingt wie",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "<c1>ου</c1>",
+        "u",
+        "ούζο <de>(úso) Ouzo</de>"
+       ],
+       [
+        "<c1>αι</c1>",
+        "e",
+        "και <de>(ke) und</de>"
+       ],
+       [
+        "<c1>αυ</c1>",
+        "aw oder af",
+        "αύριο <de>(áwrio) morgen</de>"
+       ],
+       [
+        "<c1>ευ</c1>",
+        "ew oder ef",
+        "ευρώ <de>(ewró) Euro</de>"
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "Paar",
+       "klingt wie",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "<c2>μπ</c2>",
+        "b",
+        "μπίρα <de>(bíra) Bier</de>"
+       ],
+       [
+        "<c2>ντ</c2>",
+        "d",
+        "ντομάτα <de>(domáta) Tomate</de>"
+       ],
+       [
+        "<c2>γκ</c2>",
+        "g",
+        "γκαράζ <de>(garás) Garage</de>"
+       ],
+       [
+        "<c2>γγ</c2>",
+        "ng",
+        "Αγγλία <de>(anglía) England</de>"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Deutsche Augen lesen falsch: <es>αι</es> ist nicht „ai“, <es>ει</es> nicht „ei“ und <es>ευ</es> nicht „eu“. <es>Ευχαριστώ</es> beginnt mit ef-: efcharistó."
+     },
+     {
+      "type": "p",
+      "text": "Mitten im Wort hörst du oft noch ein m oder n davor: <es>λάμπα</es> (lámba) Lampe, <es>πάντα</es> (pánda) immer."
+     },
+     {
+      "type": "trick",
+      "text": "Akzent auf dem ersten Buchstaben oder zwei Pünktchen heißt: einzeln lesen. <es>τσάι</es> (tsái) Tee, <es>λαϊκή</es> (laikí) Wochenmarkt."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "<es>και</es> (und) liest du: ___",
+     "options": [
+      "kai",
+      "ke"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ein Bier, bitte! Μία ___, παρακαλώ!",
+     "options": [
+      "βίρα",
+      "μπίρα",
+      "πίρα"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "<es>ευρώ</es> liest du: ___",
+     "options": [
+      "oiró",
+      "ewró"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "1.4",
+   "kurz": "πότε<br>ποτέ",
+   "topic": "Der Akzent ändert die Bedeutung",
+   "headline_es": "Πότε; Ποτέ!",
+   "headline_de": "Wann? Nie!",
+   "index": [
+    "Akzent",
+    "Betonung",
+    "πότε – ποτέ",
+    "νόμος – νομός",
+    "θέα – θεά"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Zimmer mit Göttin",
+     "szene": "An einer Hotelrezeption steht links ein Tourist mit Koffer und lächelt erwartungsvoll. Hinter dem Tresen hebt die Empfangsdame eine Augenbraue und zeigt mit dem Stift über die Schulter. Dort lehnt an der Wand gelangweilt eine antike Göttin in langem Gewand mit Lorbeerkranz, hält einen Zimmerschlüssel in der Hand und betrachtet ihre Fingernägel.",
+     "ort": "Tresen, Koffer, Stift, Zimmerschlüssel, Lorbeerkranz",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Ένα δωμάτιο<br>με θεά,<br>παρακαλώ!",
+      "Με θέα;<br>Ή με… θεά;"
+     ],
+     "gloss": "<es>η θέα</es> (théa) die Aussicht · <es>η θεά</es> (theá) die Göttin · <es>δωμάτιο</es> (domátio) Zimmer",
+     "anordnung": "Der Tourist links, die Empfangsdame rechts, die Göttin ganz rechts dahinter."
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Der kleine Strich zeigt, welche Silbe du betonst. Sitzt er woanders, ist es manchmal ein anderes Wort."
+     },
+     {
+      "type": "table",
+      "head": [
+       "vorn betont",
+       "hinten betont"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>πότε;</c1> <de>(póte) wann?</de>",
+        "<c2>ποτέ</c2> <de>(poté) nie</de>"
+       ],
+       [
+        "<c1>νόμος</c1> <de>(nómos) Gesetz</de>",
+        "<c2>νομός</c2> <de>(nomós) Verwaltungsbezirk</de>"
+       ],
+       [
+        "<c1>θέα</c1> <de>(théa) Aussicht</de>",
+        "<c2>θεά</c2> <de>(theá) Göttin</de>"
+       ],
+       [
+        "<c1>φίλη</c1> <de>(fíli) Freundin</de>",
+        "<c2>φιλί</c2> <de>(filí) Kuss</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Jedes Wort mit zwei oder mehr Silben hat einen Akzent, immer auf einer der letzten drei Silben: <es>θάλασσα</es> (thálassa) Meer, <es>κρασί</es> (krassí) Wein."
+     },
+     {
+      "type": "ojo",
+      "text": "Kurze Wörter mit einer Silbe haben keinen Akzent. Ausnahmen: <es>ή</es> (i) oder, <es>πού;</es> (pu) wo?, <es>πώς;</es> (pos) wie?"
+     },
+     {
+      "type": "trick",
+      "text": "Lies den Akzent laut und kräftig. Ein falscher Laut wird verziehen, eine falsche Betonung oft nicht verstanden."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Wann fährt der Zug? ___ φεύγει το τρένο;",
+     "options": [
+      "Πότε",
+      "Ποτέ"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ich trinke nie Wein. Δεν πίνω ___ κρασί.",
+     "options": [
+      "πότε",
+      "ποτέ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ένα δωμάτιο με ___ στη θάλασσα, παρακαλώ.",
+     "options": [
+      "θεά",
+      "θέα"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

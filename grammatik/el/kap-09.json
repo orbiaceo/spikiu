@@ -1,0 +1,422 @@
+{
+ "chapter": 9,
+ "kopf": "θα · -σα",
+ "title": "Morgen und gestern",
+ "sections": [
+  {
+   "id": "9.1",
+   "kurz": "θα",
+   "topic": "Die Zukunft mit θα",
+   "headline_es": "Αύριο θα κάνω δίαιτα.<br>Σήμερα θα φάω.",
+   "headline_de": "Morgen mache ich Diät. Heute esse ich.",
+   "index": [
+    "Zukunft",
+    "werden",
+    "θα",
+    "morgen",
+    "Pläne",
+    "bestellen",
+    "θα πάρω"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "10-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 19,
+       "w": 46,
+       "tail": "bc",
+       "text": "Τη Δευτέρα θα<br>αρχίσω να τρέχω!"
+      },
+      {
+       "x": 57,
+       "y": 23,
+       "w": 37,
+       "tail": "br",
+       "text": "Ποια Δευτέρα;"
+      }
+     ],
+     "gloss": "<es>τη Δευτέρα</es> am Montag · <es>θα αρχίσω</es> ich werde anfangen · <es>τρέχω</es> laufen"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Ein <es><c1>θα</c1></es> vor das Verb, und du bist in der Zukunft. <es>θα</es> selbst ändert sich nie, das Verb dahinter aber oft."
+     },
+     {
+      "type": "table",
+      "head": [
+       "heute",
+       "morgen"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "πληρώνω <de>ich zahle</de>",
+        "<c1>θα</c1> πληρώσω"
+       ],
+       [
+        "τρώω <de>ich esse</de>",
+        "<c1>θα</c1> φάω"
+       ],
+       [
+        "πάω <de>ich gehe</de>",
+        "<c1>θα</c1> πάω"
+       ],
+       [
+        "έρχομαι <de>ich komme</de>",
+        "<c1>θα</c1> έρθω"
+       ],
+       [
+        "είμαι <de>ich bin</de>",
+        "<c1>θα</c1> είμαι"
+       ],
+       [
+        "έχω <de>ich habe</de>",
+        "<c1>θα</c1> έχω"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Αύριο θα βρέξει.",
+        "Morgen wird es regnen."
+       ],
+       [
+        "Τι θα πάρετε; – Θα πάρω τον μουσακά.",
+        "Was nehmen Sie? – Ich nehme den Moussaka."
+       ],
+       [
+        "Δεν θα έρθω.",
+        "Ich komme nicht."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Kommt dir die Form bekannt vor? Sie ist dieselbe wie nach <es>να</es> (<g>7.1</g>): <es>να φάω, θα φάω</es>. Einmal lernen, zweimal benutzen."
+     },
+     {
+      "type": "ojo",
+      "text": "Wir sagen „Morgen gehe ich“ und meinen die Zukunft. Auf Griechisch nimmst du dafür lieber <es>θα</es>: <es>Αύριο θα πάω.</es> „Nicht“ steht davor: <es>δεν θα</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Morgen wird es regnen. Αύριο ___.",
+     "options": [
+      "θα βρέξει",
+      "έβρεξε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ich werde nicht kommen. ___ έρθω.",
+     "options": [
+      "Θα δεν",
+      "Δεν θα"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Το βράδυ θα ___ ψάρι.",
+     "options": [
+      "φάω",
+      "έφαγα"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "9.2",
+   "kurz": "-σα<br>χθες",
+   "topic": "Gestern: die Endung -σα",
+   "headline_es": "Ρώτησα, πλήρωσα, έκλαψα.",
+   "headline_de": "Ich fragte, ich zahlte, ich weinte.",
+   "index": [
+    "Vergangenheit",
+    "-σα",
+    "gestern",
+    "πλήρωσα",
+    "Endungen",
+    "Akzent wandert"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "11-02.png",
+     "bubbles": [
+      {
+       "x": 59,
+       "y": 37,
+       "w": 37,
+       "tail": "bc",
+       "text": "Σήμερα<br>πληρώνω εγώ!"
+      },
+      {
+       "x": 3,
+       "y": 43,
+       "w": 42,
+       "tail": "bc",
+       "text": "Άργησες!<br>Πλήρωσα εγώ."
+      }
+     ],
+     "gloss": "<es>πληρώνω</es> ich zahle · <es>πλήρωσα</es> ich habe gezahlt · <es>άργησες</es> du bist zu spät"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Für Dinge, die vorbei sind, nimmst du meist <es>-<c1>σα</c1></es>: <es>πληρώνω → πλήρω<c1>σα</c1></es>. Das heißt „ich zahlte“ und „ich habe gezahlt“."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "ich",
+       "du",
+       "er, sie, es",
+       "wir",
+       "ihr · Sie",
+       "sie (mehrere)"
+      ],
+      "verbs": [
+       {
+        "inf": "πληρώνω",
+        "de": "bezahlen, gestern",
+        "forms": [
+         "πλήρωσα",
+         "πλήρωσες",
+         "πλήρωσε",
+         "πληρώσαμε",
+         "πληρώσατε",
+         "πλήρωσαν"
+        ]
+       },
+       {
+        "inf": "μιλάω",
+        "de": "sprechen, gestern",
+        "forms": [
+         "μίλησα",
+         "μίλησες",
+         "μίλησε",
+         "μιλήσαμε",
+         "μιλήσατε",
+         "μίλησαν"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Χθες αγόρασα εισιτήριο.",
+        "Gestern habe ich eine Fahrkarte gekauft."
+       ],
+       [
+        "Μίλησες με τον Νίκο;",
+        "Hast du mit Nikos gesprochen?"
+       ],
+       [
+        "Φτάσαμε!",
+        "Wir sind da!"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Der Akzent springt auf die drittletzte Silbe: <es>πληρ<b>ώ</b>νω → πλ<b>ή</b>ρωσα</es>. Ist das Wort zu kurz, kommt vorn ein <es>ε</es> dazu: <es>φτάνω → <b>έ</b>φτασα</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "Manchmal verschmilzt das σ zu <es>ξ</es> oder <es>ψ</es>: <es>ανοίγω → άνοιξα</es> (öffnen), <es>γράφω → έγραψα</es> (schreiben)."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Χθες ___ εγώ.",
+     "options": [
+      "πληρώνω",
+      "πλήρωσα"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Εμείς ___ στις δέκα.",
+     "options": [
+      "φτάσαμε",
+      "έφτασαν"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Χθες η Άννα ___ με τον Νίκο.",
+     "options": [
+      "μίλησε",
+      "μίλησα"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "9.3",
+   "kurz": "πήγα<br>είδα",
+   "topic": "Die wichtigsten Ausreißer",
+   "headline_es": "Ήρθα, είδα… και έφαγα.",
+   "headline_de": "Ich kam, ich sah … und ich aß.",
+   "index": [
+    "unregelmäßig",
+    "Vergangenheit",
+    "πήγα, ήρθα, είδα",
+    "έφαγα, ήπια",
+    "war und hatte",
+    "ήμουν, είχα"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "11-03.png",
+     "bubbles": [
+      {
+       "x": 50,
+       "y": 17,
+       "w": 47,
+       "tail": "br",
+       "text": "Παιδί μου!<br>Πώς ήταν οι<br>διακοπές;"
+      },
+      {
+       "x": 3,
+       "y": 25,
+       "w": 44,
+       "tail": "bc",
+       "text": "Πήγα στη θάλασσα.<br>Ήταν λάθος."
+      }
+     ],
+     "gloss": "<es>πήγα</es> ich ging, ich bin gegangen · <es>ήταν</es> war, waren · <es>το λάθος</es> der Fehler"
+    },
+    "wer": "ow"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Gerade die häufigsten Verben machen gestern, was sie wollen. Es ist nur eine Handvoll. Lern sie als fertige Wörter."
+     },
+     {
+      "type": "table",
+      "head": [
+       "heute",
+       "gestern"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "πάω <de>gehen</de>",
+        "πήγα"
+       ],
+       [
+        "έρχομαι <de>kommen</de>",
+        "ήρθα"
+       ],
+       [
+        "βλέπω <de>sehen</de>",
+        "είδα"
+       ],
+       [
+        "τρώω <de>essen</de>",
+        "έφαγα"
+       ],
+       [
+        "πίνω <de>trinken</de>",
+        "ήπια"
+       ],
+       [
+        "παίρνω <de>nehmen</de>",
+        "πήρα"
+       ],
+       [
+        "λέω <de>sagen</de>",
+        "είπα"
+       ],
+       [
+        "έχω <de>haben</de>",
+        "είχα"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Die Endungen kennst du schon aus <g>9.2</g>: <es>πήγα, πήγες, πήγε, πήγαμε, πήγατε, πήγαν</es>."
+     },
+     {
+      "type": "h",
+      "text": "Und „ich war“?"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Ήμουν στην Αθήνα.",
+        "Ich war in Athen."
+       ],
+       [
+        "Πού ήσουν;",
+        "Wo warst du?"
+       ],
+       [
+        "Ήταν πολύ ωραία!",
+        "Es war sehr schön!"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>ήμουν</es> ich war, <es>ήσουν</es> du warst, <es>ήταν</es> er, sie, es war und auch: sie waren."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Χθες ___ στη θάλασσα.",
+     "options": [
+      "πάω",
+      "πήγα"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Τι ___ χθες; – Ένα σουβλάκι.",
+     "options": [
+      "έφαγες",
+      "ήπιες"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Το ξενοδοχείο ___ πολύ ωραίο.",
+     "options": [
+      "ήμουν",
+      "ήταν"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

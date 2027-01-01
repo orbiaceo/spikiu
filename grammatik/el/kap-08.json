@@ -1,0 +1,419 @@
+{
+ "chapter": 8,
+ "kopf": "στο · με · το",
+ "title": "Kleine Wörter",
+ "sections": [
+  {
+   "id": "8.1",
+   "kurz": "στο<br>στη",
+   "topic": "In, an, auf, zu: alles σε",
+   "headline_es": "Στο σπίτι, στην παραλία,<br>στο σπίτι. Ποτέ στη δουλειά!",
+   "headline_de": "Zu Hause, am Strand, zu Hause. Nie bei der Arbeit!",
+   "index": [
+    "in, an, auf, zu, nach",
+    "σε",
+    "στο, στη, στον",
+    "wo und wohin",
+    "Ort",
+    "σπίτι"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "02-04.png",
+     "bubbles": [
+      {
+       "x": 44,
+       "y": 24,
+       "w": 54,
+       "tail": "bc",
+       "text": "Πάω στο μπαρ.<br>Γυρίζω στις δέκα."
+      },
+      {
+       "x": 3,
+       "y": 39,
+       "w": 40,
+       "tail": "bl",
+       "text": "Στις δέκα<br>ποιας μέρας;"
+      }
+     ],
+     "gloss": "<es>στο μπαρ</es> = <es>σε + το</es> · <es>στις δέκα</es> = <es>σε + τις</es> · <es>γυρίζω</es> ich komme zurück · <es>ποιας μέρας;</es> welches Tages?"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>σε</es> heißt in, an, auf, zu und nach. Vor dem Artikel verschmilzt es, so wie „in dem“ zu „im“: <es><c1>σ</c1>ε + <c2>το</c2> → <c1>σ</c1><c2>το</c2></es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "σε +",
+       "wird",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "τον",
+        "<c1>σ</c1><c2>τον</c2>",
+        "στον σταθμό"
+       ],
+       [
+        "τη(ν)",
+        "<c1>σ</c1><c2>τη(ν)</c2>",
+        "στην πλατεία"
+       ],
+       [
+        "το",
+        "<c1>σ</c1><c2>το</c2>",
+        "στο λιμάνι"
+       ],
+       [
+        "τους",
+        "<c1>σ</c1><c2>τους</c2>",
+        "στους φίλους μου"
+       ],
+       [
+        "τις",
+        "<c1>σ</c1><c2>τις</c2>",
+        "στις δέκα"
+       ],
+       [
+        "τα",
+        "<c1>σ</c1><c2>τα</c2>",
+        "στα νησιά"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Wo und wohin sind gleich. Nur das Verb macht den Unterschied:"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Είμαι στο ξενοδοχείο.",
+        "Ich bin im Hotel."
+       ],
+       [
+        "Πάω στο ξενοδοχείο.",
+        "Ich gehe ins Hotel."
+       ],
+       [
+        "Πάω στην Αθήνα.",
+        "Ich fahre nach Athen."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Vor „ein“ bleibt <es>σε</es> allein: <es>σε ένα νησί</es>, auf einer Insel. Und nach Hause gehst du meist ganz ohne: <es>Πάω σπίτι.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Πάω ___ αεροδρόμιο.",
+     "options": [
+      "στο",
+      "στον",
+      "σε το"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Είμαστε ___ πλατεία.",
+     "options": [
+      "στην",
+      "στο"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Το τρένο φεύγει ___ δέκα.",
+     "options": [
+      "στις",
+      "στα"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "8.2",
+   "kurz": "από με<br>για",
+   "topic": "Von, mit, für",
+   "headline_es": "Ένας καφές με ζάχαρη,<br>από τον Νίκο, για μένα!",
+   "headline_de": "Ein Kaffee mit Zucker, von Nikos, für mich!",
+   "index": [
+    "von, aus, seit",
+    "mit, ohne",
+    "für",
+    "από",
+    "με, χωρίς",
+    "για"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Ja, ja, alles für mich",
+     "szene": "Ein Kellner mit einem großen Tablett voller Kaffeetassen schaut suchend über die Köpfe hinweg und will gerade jemanden aufrufen. Vor ihm sitzt ein Tourist, nickt eifrig und greift schon mit beiden Händen nach der nächsten Tasse. Sein kleiner Tisch ist bereits völlig mit Tassen zugestellt, eine balanciert er sogar auf dem Knie.",
+     "ort": "Tablett, viele Kaffeetassen, kleiner Tisch",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Ο καφές είναι<br>για…",
+      "Ja! Ja!<br>Ευχαριστώ!"
+     ],
+     "gloss": "<es>για</es> für – klingt genau wie das deutsche „ja“",
+     "anordnung": "Der Kellner steht links, der Tourist sitzt rechts."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Drei kleine Wörter für fast alles: <es><c1>από</c1></es> woher, <es><c2>με</c2></es> womit, <es><b>για</b></es> für wen."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Wort",
+       "heißt",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "<c1>από</c1>",
+        "von, aus",
+        "Είμαι από τη Γερμανία."
+       ],
+       [
+        "<c1>από</c1>",
+        "seit",
+        "από χθες"
+       ],
+       [
+        "<c2>με</c2>",
+        "mit",
+        "με το τρένο"
+       ],
+       [
+        "χωρίς",
+        "ohne",
+        "χωρίς γάλα"
+       ],
+       [
+        "<b>για</b>",
+        "für",
+        "για δύο νύχτες"
+       ],
+       [
+        "<b>για</b>",
+        "nach (Ziel)",
+        "το τρένο για την Αθήνα"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Danach steht immer die Form für „wen“, also bei Männern ohne ς: <es>με τον Νίκο, για τον πατέρα μου</es>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Έναν καφέ με γάλα, χωρίς ζάχαρη.",
+        "Einen Kaffee mit Milch, ohne Zucker."
+       ],
+       [
+        "Αυτό είναι για σένα.",
+        "Das ist für dich."
+       ],
+       [
+        "Έρχεσαι μαζί μου;",
+        "Kommst du mit mir?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Im Deutschen heißt es „mit <em>dem</em> Freund“, im Griechischen „mit <em>den</em> Freund“: <es>με τον φίλο</es>. Nur <em>eine</em> Form, kein Kopfzerbrechen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Πάμε στην Αθήνα ___ το τρένο.",
+     "options": [
+      "με",
+      "σε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Έναν καφέ ___ γάλα, παρακαλώ. Δεν πίνω γάλα.",
+     "options": [
+      "με",
+      "χωρίς"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Πάω στην ταβέρνα με ___.",
+     "options": [
+      "ο Νίκος",
+      "τον Νίκο"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "8.3",
+   "kurz": "το έχω<br>τον, τη",
+   "topic": "Ihn, sie, es: vor das Verb",
+   "headline_es": "Το βλέπω, το θέλω,<br>το παίρνω, το μετανιώνω.",
+   "headline_de": "Ich sehe es, ich will es, ich nehme es, ich bereue es.",
+   "index": [
+    "ihn, sie, es",
+    "Pronomen",
+    "το θέλω",
+    "τον, την, το",
+    "mich, dich",
+    "Wortstellung"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "09-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 27,
+       "w": 46,
+       "tail": "br",
+       "text": "Το κινητό μου;<br>Ποιος το έχει;"
+      },
+      {
+       "x": 50,
+       "y": 35,
+       "w": 47,
+       "tail": "bc",
+       "text": "Εγώ δεν το έχω.<br>Το έχει<br>ο δεινόσαυρος!"
+      }
+     ],
+     "gloss": "<es>το έχω</es> ich habe es · <es>το κινητό</es> das Handy · <es>ο δεινόσαυρος</es> der Dinosaurier"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "„Ich habe es“ heißt „es ich-habe“: <es><c1>Το</c1> έχω.</es> Das kleine Wort steht <em>vor</em> dem Verb."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Ding oder Mensch",
+       "kurz",
+       "Satz"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "ο λογαριασμός",
+        "<c1>τον</c1>",
+        "Τον πληρώνω εγώ."
+       ],
+       [
+        "η βαλίτσα",
+        "<c1>τη(ν)</c1>",
+        "Δεν τη βλέπω."
+       ],
+       [
+        "το κλειδί",
+        "<c1>το</c1>",
+        "Το έχω εδώ."
+       ],
+       [
+        "τα εισιτήρια",
+        "<c1>τα</c1>",
+        "Τα έχει η Άννα."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Bei Menschen auch: <es>με</es> mich, <es>σε</es> dich, <es>μας</es> uns, <es>σας</es> euch, Sie. <es>Σε αγαπάω!</es> Ich liebe dich!"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Δεν το θέλω.",
+        "Ich will es nicht."
+       ],
+       [
+        "Θα το πάρω.",
+        "Ich nehme es."
+       ],
+       [
+        "Μπορώ να το δω;",
+        "Kann ich es sehen?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>δεν</es>, <es>να</es> und <es>θα</es> stehen noch davor, das kleine Wort klebt direkt am Verb: <es>Δεν <c1>το</c1> ξέρω.</es>"
+     },
+     {
+      "type": "trick",
+      "text": "Nur beim Auffordern kommt es nach hinten: <es>Δες το!</es> Sieh es dir an! Mit <es>μην</es> bleibt es vorn: <es>Μην το πάρεις!</es> Nimm es nicht!"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Πού είναι η βαλίτσα; Δεν ___ βλέπω.",
+     "options": [
+      "τη",
+      "το"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ich will es nicht. ___ θέλω.",
+     "options": [
+      "Το δεν",
+      "Δεν το"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich habe es. ___",
+     "options": [
+      "Έχω το.",
+      "Το έχω."
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

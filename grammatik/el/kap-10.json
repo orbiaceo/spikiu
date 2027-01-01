@@ -1,0 +1,517 @@
+{
+ "chapter": 10,
+ "kopf": "τρία · τρεις",
+ "title": "Zahlen und Höflichkeit",
+ "sections": [
+  {
+   "id": "10.1",
+   "kurz": "τρεις<br>τρία",
+   "topic": "Eins, drei und vier passen sich an",
+   "headline_es": "Μία μπίρα, τρεις μπίρες,<br>τέσσερα προβλήματα.",
+   "headline_de": "Ein Bier, drei Bier, vier Probleme.",
+   "index": [
+    "Zahlen",
+    "ein, eine",
+    "ένας, μία, ένα",
+    "τρεις – τρία",
+    "τέσσερις – τέσσερα",
+    "zählen"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Drei und eins",
+     "szene": "Vor einem Imbiss am Hafen steht ein Vater mit seinem hungrigen kleinen Sohn, der mit offenem Mund nach oben starrt. Der Wirt serviert mit stolzem Schwung ein Tablett: darauf drei riesige Bierkrüge und ein einziger, winziger Fleischspieß. Der Vater hat noch die Finger zum Zählen in der Luft und schaut entsetzt auf den einsamen Spieß.",
+     "ort": "Tablett, drei Bierkrüge, ein Fleischspieß",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Τρεις και ένα,<br>παρακαλώ!",
+      "Τρεις μπίρες,<br>ένα σουβλάκι!"
+     ],
+     "gloss": "gewollt: <es>τρία σουβλάκια και μία μπίρα</es>, also kurz: <es>τρία και μία</es> · <es>η μπίρα</es> das Bier · <es>το σουβλάκι</es> der Fleischspieß",
+     "anordnung": "Der Vater mit dem Sohn steht links, der Wirt rechts."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Bis hundert bleiben fast alle Zahlen gleich. Nur <c1>eins</c1>, <c2>drei</c2> und <c2>vier</c2> richten sich nach dem Wort: <es>τρ<c2>εις</c2> μπίρες</es>, aber <es>τρ<c2>ία</c2> σουβλάκια</es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "bei ο und η",
+       "bei το"
+      ],
+      "es_cols": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "1",
+        "ένας φίλος, μία φίλη",
+        "ένα παιδί"
+       ],
+       [
+        "3",
+        "τρεις φίλοι, τρεις φίλες",
+        "τρία παιδιά"
+       ],
+       [
+        "4",
+        "τέσσερις φίλοι, τέσσερις φίλες",
+        "τέσσερα παιδιά"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Der Rest ist Zählen"
+     },
+     {
+      "type": "table",
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "2, 5 bis 10",
+        "δύο, πέντε, έξι, εφτά, οχτώ, εννιά, δέκα"
+       ],
+       [
+        "11, 12, 20",
+        "έντεκα, δώδεκα, είκοσι"
+       ],
+       [
+        "30, 40, 50",
+        "τριάντα, σαράντα, πενήντα"
+       ],
+       [
+        "100",
+        "εκατό"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Bestellst du etwas mit <es>ο</es>, heißt es <es>έναν</es>: <es>έναν καφέ</es>. Der Euro ist <es>το</es>, also: <es>τρία ευρώ, τέσσερα ευρώ</es>."
+     },
+     {
+      "type": "variantes",
+      "text": "Für 7 und 8 hörst du auch <es>επτά</es> und <es>οκτώ</es>, für „eine“ auch kurz <es>μια</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ μπίρες, παρακαλώ.",
+     "options": [
+      "Τρεις",
+      "Τρία"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Κάνει ___ ευρώ.",
+     "options": [
+      "τέσσερις",
+      "τέσσερα"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Έχω ___ αδερφή.",
+     "options": [
+      "ένας",
+      "μία",
+      "ένα"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "10.2",
+   "kurz": "τι ώρα<br>είναι",
+   "topic": "Wie spät ist es?",
+   "headline_es": "Είναι μία και μισή.<br>Για πρωινό είναι νωρίς!",
+   "headline_de": "Es ist halb zwei. Zu früh fürs Frühstück!",
+   "index": [
+    "Uhrzeit",
+    "halb",
+    "Viertel vor, Viertel nach",
+    "τι ώρα είναι",
+    "στις",
+    "και, παρά"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "07-03.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 12,
+       "w": 60,
+       "tail": "bl",
+       "text": "Είναι εννιά!<br>Είπαμε στις οχτώ!"
+      },
+      {
+       "x": 50,
+       "y": 24,
+       "w": 48,
+       "tail": "bc",
+       "text": "Ηρέμησε! Είναι<br>μόνο μία ώρα."
+      }
+     ],
+     "gloss": "<es>είναι εννιά</es> es ist neun · <es>στις οχτώ</es> um acht · <es>μία ώρα</es> eine Stunde · <es>ηρέμησε</es> beruhig dich"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Die Stunde ist weiblich, <es>η ώρα</es>. Darum: <es>Είναι μία, τρεις, τέσσερις.</es> „Nach“ ist <es><c1>και</c1></es>, „vor“ ist <es><c2>παρά</c2></es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Uhr",
+       "auf Griechisch"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "3:00",
+        "τρεις"
+       ],
+       [
+        "3:10",
+        "τρεις <c1>και</c1> δέκα"
+       ],
+       [
+        "3:15",
+        "τρεις <c1>και</c1> τέταρτο"
+       ],
+       [
+        "3:30",
+        "τρεις <c1>και</c1> μισή"
+       ],
+       [
+        "3:45",
+        "τέσσερις <c2>παρά</c2> τέταρτο"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Die große Falle: „<em>Halb vier</em>“ heißt <es>τρεις και μισή</es>, „drei und eine halbe“. Wer <es>τέσσερις και μισή</es> sagt, kommt eine Stunde zu spät."
+     },
+     {
+      "type": "h",
+      "text": "Um wie viel Uhr?"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Τι ώρα φεύγει το τρένο; – Στις δέκα.",
+        "Um wie viel Uhr fährt der Zug? – Um zehn."
+       ],
+       [
+        "Στη μία, στις τρεις, στις τέσσερις",
+        "um eins, um drei, um vier"
+       ]
+      ]
+     },
+     {
+      "type": "variantes",
+      "text": "Schnell gesprochen wird aus <es>τρεις και μισή</es> oft ein einziges Wort: <es>τρεισήμισι</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Halb fünf heißt: ___",
+     "options": [
+      "τέσσερις και μισή",
+      "πέντε και μισή"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Το τρένο φεύγει στις ___.",
+     "options": [
+      "τέσσερις",
+      "τέσσερα"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "5:45 heißt: ___",
+     "options": [
+      "έξι παρά τέταρτο",
+      "πέντε παρά τέταρτο"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "10.3",
+   "kurz": "σου<br>σας",
+   "topic": "Du oder Sie?",
+   "headline_es": "Γεια σας, κύριε!<br>Γεια σου, γάτα!",
+   "headline_de": "Guten Tag, mein Herr! Hallo, Katze!",
+   "index": [
+    "höflich",
+    "du und Sie",
+    "siezen, duzen",
+    "σας",
+    "εσείς",
+    "Γεια σας"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wer sitzt denn noch hier?",
+     "szene": "Ein einzelner Gast sitzt allein an einem winzigen Tisch in einem leeren Café. Eine höfliche Kellnerin mit Notizblock beugt sich freundlich zu ihm hinunter. Der Gast dreht sich misstrauisch um, schaut über die Schulter und hebt gleichzeitig mit einer Hand die Tischdecke an, um nachzusehen, wer außer ihm noch da sein könnte.",
+     "ort": "kleiner Tisch mit Tischdecke, leere Stühle, Notizblock",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Τι θα πάρετε;",
+      "Εγώ… και<br>ποιος άλλος;"
+     ],
+     "gloss": "<es>τι θα πάρετε;</es> was nehmen Sie? – oder: was nehmt ihr? · <es>ποιος άλλος;</es> wer noch?",
+     "anordnung": "Die Kellnerin steht links, der Gast sitzt rechts."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "„Sie“ ist auf Griechisch dasselbe wie „ihr“. Zu einem Fremden sprichst du also, als wäre er mehrere: <es>Τι θέλ<c2>ετε</c2>;</es>"
+     },
+     {
+      "type": "table",
+      "head": [
+       "du",
+       "Sie"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "Γεια <c1>σου</c1>!",
+        "Γεια <c2>σας</c2>!"
+       ],
+       [
+        "Τι κάν<c1>εις</c1>;",
+        "Τι κάν<c2>ετε</c2>;"
+       ],
+       [
+        "Πώς <c1>σε</c1> λένε;",
+        "Πώς <c2>σας</c2> λένε;"
+       ],
+       [
+        "το όνομά <c1>σου</c1>",
+        "το όνομά <c2>σας</c2>"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Μιλάτε γερμανικά;",
+        "Sprechen Sie Deutsch? Sprecht ihr Deutsch?"
+       ],
+       [
+        "Κύριε Παππά, πού μένετε;",
+        "Herr Pappas, wo wohnen Sie?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Nicht das deutsche „sie haben“ übersetzen! <es>έχουν</es> sind immer andere Leute. „Haben Sie Brot?“ heißt <es>Έχετε ψωμί;</es>"
+     },
+     {
+      "type": "trick",
+      "text": "Im Zweifel mit <es>σας</es> anfangen. Griechen gehen oft schnell zum Du über. Dann machst du einfach mit."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Zu einer fremden Dame: Γεια ___!",
+     "options": [
+      "σου",
+      "σας"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Haben Sie ein Zimmer? ___ δωμάτιο;",
+     "options": [
+      "Έχετε",
+      "Έχουν"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Καλημέρα, κύριε Παππά! Πώς ___;",
+     "options": [
+      "είστε",
+      "είναι"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "10.4",
+   "kurz": "έλα<br>πάρτε",
+   "topic": "Komm! Nehmen Sie! Warte!",
+   "headline_es": "Έλα, κάτσε, φάε!<br>Η γιαγιά διατάζει.",
+   "headline_de": "Komm, setz dich, iss! Oma befiehlt.",
+   "index": [
+    "Aufforderung",
+    "Befehl",
+    "έλα, ελάτε",
+    "πάρε, πάρτε",
+    "bitten",
+    "Telefon: Έλα!"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Er ist sofort gekommen",
+     "szene": "Eine Frau steht entspannt in ihrer Wohnungstür, das Telefon am Ohr, und hat gerade erst abgehoben. Direkt vor ihr steht schon ein völlig außer Atem geratener Mann in Bademantel und Hausschuhen, ebenfalls mit dem Telefon am Ohr. Schweiß spritzt von seiner Stirn, ein Hausschuh fehlt. Die Frau reißt überrascht die Augen auf.",
+     "ort": "zwei Telefone, Bademantel, ein Hausschuh, Wohnungstür",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Έλα!",
+      "Ήρθα!<br>Τι έγινε;"
+     ],
+     "gloss": "<es>έλα!</es> komm! – und am Telefon einfach: Ja, hallo? · <es>ήρθα</es> ich bin da · <es>τι έγινε;</es> was ist passiert?",
+     "anordnung": "Die Frau steht links, der Mann rechts."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Zum Auffordern gibt es zwei Formen: eine für <c1>du</c1>, eine für <c2>Sie</c2> und ihr. Die zweite endet fast immer auf -τε."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "du",
+       "Sie, ihr"
+      ],
+      "es_cols": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "komm",
+        "<c1>έλα</c1>",
+        "<c2>ελάτε</c2>"
+       ],
+       [
+        "nimm",
+        "<c1>πάρε</c1>",
+        "<c2>πάρτε</c2>"
+       ],
+       [
+        "gib",
+        "<c1>δώσε</c1>",
+        "<c2>δώστε</c2>"
+       ],
+       [
+        "warte",
+        "<c1>περίμενε</c1>",
+        "<c2>περιμένετε</c2>"
+       ],
+       [
+        "setz dich",
+        "<c1>κάτσε</c1>",
+        "<c2>καθίστε</c2>"
+       ],
+       [
+        "sag",
+        "<c1>πες</c1>",
+        "<c2>πείτε</c2>"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Πάρτε ένα χάπι.",
+        "Nehmen Sie eine Tablette."
+       ],
+       [
+        "Περίμενε λίγο!",
+        "Warte kurz!"
+       ],
+       [
+        "Μου δίνετε το αλάτι;",
+        "Geben Sie mir bitte das Salz?"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Soll jemand etwas lassen, nimmst du <es>μην</es>: <es>Μην περιμένεις!</es> Warte nicht! (<g>7.4</g>)"
+     },
+     {
+      "type": "ojo",
+      "text": "<es>Έλα!</es> kann viel: „Komm!“, am Telefon „Hallo!“ und erstaunt <es>Έλα!</es> „Ach komm, wirklich?“"
+     },
+     {
+      "type": "trick",
+      "text": "<es>Πάμε!</es> heißt „Los, gehen wir!“ und passt immer."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Νίκο, ___ εδώ, παιδί μου!",
+     "options": [
+      "έλα",
+      "ελάτε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Κυρία Παππά, ___ ένα χάπι.",
+     "options": [
+      "πάρε",
+      "πάρτε"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Warte nicht! ___ περιμένεις!",
+     "options": [
+      "Δεν",
+      "Μην"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

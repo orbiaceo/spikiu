@@ -1,0 +1,636 @@
+{
+ "chapter": 6,
+ "kopf": "κάνω · μιλάω",
+ "title": "Ich, du und die Verben",
+ "sections": [
+  {
+   "id": "6.1",
+   "kurz": "είμαι<br>έχω",
+   "topic": "Sein und haben",
+   "headline_es": "Είμαι εδώ, έχω χρόνο,<br>έχει και κρασί!",
+   "headline_de": "Ich bin da, ich habe Zeit, und Wein gibt es auch!",
+   "index": [
+    "sein",
+    "haben",
+    "είμαι",
+    "έχω",
+    "es gibt",
+    "έχει"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Katze hat Fisch",
+     "szene": "In einer Taverne sitzt ein hungriger Gast mit Serviette um den Hals und zeigt fragend auf seinen leeren Teller. Der Kellner neben ihm kratzt sich verlegen am Kopf und weist mit dem Daumen auf den Boden: Dort stolziert eine sehr zufriedene Katze mit einem riesigen Fisch quer im Maul zur Tür hinaus.",
+     "ort": "Tisch, leerer Teller, Katze mit Fisch",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Έχει ψάρι<br>σήμερα;",
+      "Η γάτα έχει.<br>Εμείς όχι πια."
+     ],
+     "gloss": "<es>έχει;</es> gibt es? – und auch: er, sie, es hat · <es>όχι πια</es> nicht mehr",
+     "anordnung": "Der Gast sitzt links, der Kellner steht rechts."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es><c1>είμαι</c1></es> ich bin, <es><c2>έχω</c2></es> ich habe. Und <es><c2>έχει</c2></es> kann noch mehr: Es heißt auch „es gibt“."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "ich",
+       "du",
+       "er, sie, es",
+       "wir",
+       "ihr · Sie",
+       "sie (mehrere)"
+      ],
+      "verbs": [
+       {
+        "inf": "είμαι",
+        "de": "sein",
+        "forms": [
+         "είμαι",
+         "είσαι",
+         "είναι",
+         "είμαστε",
+         "είστε",
+         "είναι"
+        ]
+       },
+       {
+        "inf": "έχω",
+        "de": "haben",
+        "forms": [
+         "έχω",
+         "έχεις",
+         "έχει",
+         "έχουμε",
+         "έχετε",
+         "έχουν"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Είμαι από τη Γερμανία.",
+        "Ich bin aus Deutschland."
+       ],
+       [
+        "Έχετε δωμάτιο για δύο νύχτες;",
+        "Haben Sie ein Zimmer für zwei Nächte?"
+       ],
+       [
+        "Έχει ψάρι σήμερα;",
+        "Gibt es heute Fisch?"
+       ],
+       [
+        "Είμαι γιατρός.",
+        "Ich bin Arzt. Ich bin Ärztin."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>είμαι</es> und <es>είναι</es>: ein Buchstabe Unterschied. <es>εί<b>μ</b>αι</es> bin nur ich. <es>εί<b>ν</b>αι</es> sagst du über andere: er ist, sie ist, sie sind."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Εμείς ___ από το Βερολίνο.",
+     "options": [
+      "είμαστε",
+      "είστε",
+      "είναι"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Η Άννα ___ δύο βαλίτσες.",
+     "options": [
+      "είναι",
+      "έχει",
+      "έχω"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Εγώ ___ γιατρός.",
+     "options": [
+      "είμαι",
+      "είναι"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "6.2",
+   "kurz": "κάνω<br>κάνεις",
+   "topic": "Verben auf -ω",
+   "headline_es": "Θέλω, θέλεις, θέλει:<br>και ποιος πληρώνει;",
+   "headline_de": "Ich will, du willst, er will: Und wer bezahlt?",
+   "index": [
+    "Verben",
+    "Gegenwart",
+    "Endungen",
+    "κάνω, θέλω, πληρώνω",
+    "Ich-Form",
+    "Τι κάνεις;"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wie geht’s? Viel zu tun!",
+     "szene": "Ein Mann hängt kopfüber an einer wackligen Leiter, ein Bein in den Sprossen verhakt, und ist in ein Lampenkabel eingewickelt. Aus der Hosentasche ragt ein Schraubenzieher, in der Hand hält er eine Glühbirne. Unten kommt eine Nachbarin mit Einkaufstasche vorbei, winkt herzlich und grüßt, als wäre nichts Besonderes.",
+     "ort": "Leiter, Kabel, Glühbirne, Einkaufstasche",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Γεια σου!<br>Τι κάνεις;",
+      "Φτιάχνω…<br>το φως!"
+     ],
+     "gloss": "<es>τι κάνεις;</es> wie geht’s? – wörtlich: was machst du? · <es>φτιάχνω</es> ich repariere · <es>το φως</es> das Licht",
+     "anordnung": "Die Nachbarin steht links, der Mann hängt rechts an der Leiter."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Die Endung sagt, <em>wer</em> etwas tut: <es>κάν<c1>ω</c1></es> ich mache, <es>κάν<c1>εις</c1></es> du machst. So gehen die meisten Verben."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "ich",
+       "du",
+       "er, sie, es",
+       "wir",
+       "ihr · Sie",
+       "sie (mehrere)"
+      ],
+      "verbs": [
+       {
+        "inf": "κάνω",
+        "de": "machen",
+        "forms": [
+         "κάνω",
+         "κάνεις",
+         "κάνει",
+         "κάνουμε",
+         "κάνετε",
+         "κάνουν"
+        ]
+       },
+       {
+        "inf": "θέλω",
+        "de": "wollen",
+        "forms": [
+         "θέλω",
+         "θέλεις",
+         "θέλει",
+         "θέλουμε",
+         "θέλετε",
+         "θέλουν"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Τι κάνεις; – Καλά, εσύ;",
+        "Wie geht’s? – Gut, und dir?"
+       ],
+       [
+        "Παίρνουμε ένα ταξί;",
+        "Nehmen wir ein Taxi?"
+       ],
+       [
+        "Μένω στο Μόναχο.",
+        "Ich wohne in München."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Ein eigenes „gerade“ gibt es nicht: <es>Διαβάζω</es> heißt „ich lese“ und „ich lese gerade“."
+     },
+     {
+      "type": "trick",
+      "text": "Im Wörterbuch steht nicht „machen“, sondern „ich mache“: <es>κάνω</es>. Die Ich-Form ist der Name des Verbs."
+     },
+     {
+      "type": "ojo",
+      "text": "Ein paar kurze Verben ziehen sich zusammen: <es>πάω, πας, πάει, πάμε, πάτε, πάνε</es> (gehen). Genauso <es>τρώω</es> essen und <es>λέω</es> sagen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Εμείς ___ ένα ταξί.",
+     "options": [
+      "παίρνουμε",
+      "παίρνουν"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Εσύ τι ___;",
+     "options": [
+      "κάνω",
+      "κάνεις",
+      "κάνουν"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Η Άννα και ο Νίκος ___ ψάρι.",
+     "options": [
+      "θέλει",
+      "θέλουν"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "6.3",
+   "kurz": "μιλάω<br>μιλάς",
+   "topic": "Verben auf -άω und -ώ",
+   "headline_es": "Πεινάω, διψάω, αγαπάω.<br>Με αυτή τη σειρά!",
+   "headline_de": "Ich habe Hunger, ich habe Durst, ich liebe. In dieser Reihenfolge!",
+   "index": [
+    "Verben auf -άω",
+    "μιλάω",
+    "μπορώ",
+    "πεινάω, διψάω, πονάω",
+    "Hunger und Durst",
+    "ευχαριστώ"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Hunger mit Verband",
+     "szene": "In einer Taverne sitzt ein vergnügter Gast mit Messer und Gabel in den Fäusten und reibt sich den runden Bauch. Hinter ihm steht ein besorgter Kellner und wickelt ihm in großer Eile einen dicken Verband um den Kopf. Ein Pflaster klebt schon auf der Nase. Der Gast schielt verwundert nach oben, der Teller vor ihm ist leer.",
+     "ort": "Messer, Gabel, leerer Teller, Verband, Pflaster",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Πονάω πολύ!",
+      "Αμέσως!<br>Έρχεται<br>ο γιατρός!"
+     ],
+     "gloss": "<es>πονάω</es> mir tut etwas weh · gemeint war <es>πεινάω</es> ich habe Hunger · <es>αμέσως</es> sofort",
+     "anordnung": "Der Gast sitzt links, der Kellner steht rechts hinter ihm."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Bei manchen Verben liegt die Betonung auf der Endung. Dann klingt sie anders: <es>μιλ<c1>άω</c1></es> ich spreche, <es>μιλ<c1>άς</c1></es> du sprichst. Oder wie bei <es>μπορ<c2>ώ</c2></es>, ich kann."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "ich",
+       "du",
+       "er, sie, es",
+       "wir",
+       "ihr · Sie",
+       "sie (mehrere)"
+      ],
+      "verbs": [
+       {
+        "inf": "μιλάω",
+        "de": "sprechen",
+        "forms": [
+         "μιλάω",
+         "μιλάς",
+         "μιλάει",
+         "μιλάμε",
+         "μιλάτε",
+         "μιλάνε"
+        ]
+       },
+       {
+        "inf": "μπορώ",
+        "de": "können",
+        "forms": [
+         "μπορώ",
+         "μπορείς",
+         "μπορεί",
+         "μπορούμε",
+         "μπορείτε",
+         "μπορούν"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Μιλάτε γερμανικά;",
+        "Sprechen Sie Deutsch?"
+       ],
+       [
+        "Διψάς; – Ναι, και πεινάω!",
+        "Hast du Durst? – Ja, und Hunger!"
+       ],
+       [
+        "Πονάει το κεφάλι μου.",
+        "Mein Kopf tut weh."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Ein Vokal entscheidet: <es>π<b>ει</b>νάω</es> ich habe Hunger, <es>π<b>ο</b>νάω</es> ich habe Schmerzen. Und <es>πίνω</es>, vorn betont, heißt ich trinke."
+     },
+     {
+      "type": "trick",
+      "text": "Zwei davon kennst du längst: <es>ευχαριστώ</es> ist eigentlich „ich danke“, <es>παρακαλώ</es> „ich bitte“. Zu zweit sagt ihr <es>ευχαριστούμε</es>, wir danken."
+     },
+     {
+      "type": "variantes",
+      "text": "Statt <es>μιλάω</es> hörst du auch <es>μιλώ</es>, statt <es>μιλάνε</es> auch <es>μιλούν</es>. Beides ist richtig."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Συγγνώμη, ___ γερμανικά;",
+     "options": [
+      "μιλάτε",
+      "μιλάετε"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Η Ελένη ___ πολύ καλά ελληνικά.",
+     "options": [
+      "μιλάς",
+      "μιλάει"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich habe Hunger! ___!",
+     "options": [
+      "Πονάω",
+      "Πεινάω",
+      "Πίνω"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "6.4",
+   "kurz": "ohne<br>εγώ",
+   "topic": "„Ich“ sagst du nur mit Nachdruck",
+   "headline_es": "Ποιος πληρώνει;<br>Όχι εγώ. Εσύ!",
+   "headline_de": "Wer bezahlt? Nicht ich. Du!",
+   "index": [
+    "ich, du, er, sie",
+    "Pronomen",
+    "εγώ, εσύ",
+    "kein ich nötig",
+    "Betonung auf der Person"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "04-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 9,
+       "w": 60,
+       "tail": "bl",
+       "text": "Ποιος το έκανε;"
+      },
+      {
+       "x": 47,
+       "y": 34,
+       "w": 40,
+       "tail": "bl",
+       "text": "Όχι εγώ!<br>Αυτός!"
+      }
+     ],
+     "gloss": "<es>ποιος;</es> wer? · <es>έκανε</es> hat gemacht · <es>εγώ</es> ich · <es>αυτός</es> er, der da"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Die Endung sagt schon, wer gemeint ist. <es>Θέλω</es> heißt „ich möchte“, ganz ohne <es>εγώ</es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "einer",
+       "mehrere"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "εγώ <de>ich</de>",
+        "εμείς <de>wir</de>"
+       ],
+       [
+        "εσύ <de>du</de>",
+        "εσείς <de>ihr, Sie</de>"
+       ],
+       [
+        "αυτός <de>er</de>",
+        "αυτοί <de>sie</de>"
+       ],
+       [
+        "αυτή <de>sie</de>",
+        "αυτές <de>sie (nur Frauen)</de>"
+       ],
+       [
+        "αυτό <de>es</de>",
+        "αυτά <de>sie (Dinge, Kinder)</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Du brauchst diese Wörter nur, wenn du mit dem Finger auf jemanden zeigen könntest: ich, nicht du!"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Θέλω έναν καφέ.",
+        "Ich möchte einen Kaffee."
+       ],
+       [
+        "Σήμερα πληρώνω εγώ!",
+        "Heute bezahle <em>ich</em>!"
+       ],
+       [
+        "Εγώ πίνω κρασί. Εσύ;",
+        "Ich trinke Wein. Und du?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Wer vor jedes Verb <es>εγώ</es> setzt, klingt wie jemand, der sich ständig auf die Brust klopft."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Εγώ πίνω κρασί, ___ πίνεις νερό.",
+     "options": [
+      "εσύ",
+      "εσείς"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ich habe Hunger, ganz normal gesagt: ___",
+     "options": [
+      "Εγώ πεινάω.",
+      "Πεινάω."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ποιος πληρώνει; – ___!",
+     "options": [
+      "Εγώ",
+      "Με"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "6.5",
+   "kurz": "με<br>λένε",
+   "topic": "Ich heiße …",
+   "headline_es": "Με λένε Νίκο.<br>Εσένα πώς σε λένε;",
+   "headline_de": "Ich heiße Nikos. Und wie heißt du?",
+   "index": [
+    "heißen",
+    "Name",
+    "sich vorstellen",
+    "με λένε",
+    "πώς σε λένε",
+    "Τον λένε"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Lene, wie weiter?",
+     "szene": "An einer Hotelrezeption wartet ein geduldiger Portier mit gezücktem Stift über dem aufgeschlagenen Gästebuch. Er beugt sich erwartungsvoll vor und hält eine Hand hinter das Ohr. Vor ihm steht eine Touristin mit Koffer, zeigt mit beiden Händen auf sich selbst und wird vor Verzweiflung schon ganz rot im Gesicht.",
+     "ort": "Tresen, leeres Gästebuch, Stift, Koffer",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Με λένε Λένε!",
+      "Ναι, ναι…<br>Πώς σας λένε;"
+     ],
+     "gloss": "<es>με λένε</es> ich heiße, wörtlich „mich nennen sie“ – und die Dame heißt nun einmal Lene",
+     "anordnung": "Die Touristin steht links, der Portier rechts."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Auf Griechisch <em>heißt</em> du nicht, du <em>wirst genannt</em>: <es><c1>με</c1> λένε …</es>, „mich nennen sie …“. Nur das kleine Wort vorn ändert sich."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Frage",
+       "Antwort"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "Πώς <c1>σε</c1> λένε; <de>du</de>",
+        "<c1>Με</c1> λένε Άννα."
+       ],
+       [
+        "Πώς <c1>σας</c1> λένε; <de>Sie</de>",
+        "<c1>Με</c1> λένε Άννα Βέμπερ."
+       ],
+       [
+        "Πώς <c1>τον</c1> λένε; <de>er</de>",
+        "<c1>Τον</c1> λένε Πέτρο."
+       ],
+       [
+        "Πώς <c1>τη</c1> λένε; <de>sie</de>",
+        "<c1>Τη</c1> λένε Ελένη."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Du nennst <em>wen</em> wie? Also verlieren Männer das ς (<g>4.1</g>): <es>Με λένε Νίκο.</es> Aber: <es>Είμαι ο Νίκος.</es>"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Έχω μία αδερφή. Τη λένε Κλάρα.",
+        "Ich habe eine Schwester. Sie heißt Klara."
+       ],
+       [
+        "Πώς σας λένε; – Με λένε Φέλιξ.",
+        "Wie heißen Sie? – Ich heiße Felix."
+       ]
+      ]
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Γεια! Με λένε ___.",
+     "options": [
+      "Πέτρος",
+      "Πέτρο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Πώς ___ λένε; – Με λένε Άννα.",
+     "options": [
+      "σε",
+      "με"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Έχω έναν αδερφό. ___ λένε Φέλιξ.",
+     "options": [
+      "Τον",
+      "Τη"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

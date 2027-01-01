@@ -1,0 +1,388 @@
+{
+ "chapter": 4,
+ "kopf": "τον · του",
+ "title": "Wer, wen, wessen",
+ "sections": [
+  {
+   "id": "4.1",
+   "kurz": "ο<br>τον",
+   "topic": "Wer tut etwas? Wen trifft es?",
+   "headline_es": "Ο Νίκος θέλει τον καφέ.<br>Ο καφές δεν θέλει τον Νίκο.",
+   "headline_de": "Nikos will den Kaffee. Der Kaffee will Nikos nicht.",
+   "index": [
+    "wer oder wen",
+    "Nominativ",
+    "Akkusativ",
+    "τον, την",
+    "έναν καφέ",
+    "das ς fällt weg"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wer beißt hier wen?",
+     "szene": "Ein Mann auf allen vieren hat sich mit wildem Blick in den Schwanz eines großen Hundes verbissen. Der Hund schaut mit weit aufgerissenen Augen über die Schulter zurück und ist völlig fassungslos. Daneben steht eine Frau mit Einkaufskorb und Handy am Ohr. Sie berichtet aufgeregt und zeigt mit dem Finger auf die beiden.",
+     "ort": "Einkaufskorb, Handy",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Τον σκύλο<br>δαγκώνει<br>ο Νίκος!",
+      "Εμένα;!"
+     ],
+     "gloss": "<es>ο σκύλος</es> der Hund · <es>δαγκώνει</es> beißt · <es>ο Νίκος</es> beißt, <es>τον σκύλο</es> trifft es · <es>εμένα;</es> mich?",
+     "anordnung": "Die Frau steht links, der Kopf des Hundes ist rechts."
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>Wer</c1> etwas tut, hat <es>ο</es>. <c2>Wen</c2> es trifft, hat <es>τον</es>, und das Wort verliert sein ς."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "wer?",
+       "wen?"
+      ],
+      "es_cols": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "männlich",
+        "<c1>ο</c1> Νίκο<b>ς</b>",
+        "<c2>τον</c2> Νίκο"
+       ],
+       [
+        "weiblich",
+        "<c1>η</c1> Ελένη",
+        "<c2>την</c2> Ελένη"
+       ],
+       [
+        "sächlich",
+        "το ψωμί",
+        "το ψωμί"
+       ],
+       [
+        "mehrere",
+        "<c1>οι</c1> φίλοι, <c1>οι</c1> φίλες",
+        "<c2>τους</c2> φίλους, <c2>τις</c2> φίλες"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Έναν καφέ, παρακαλώ.",
+        "Einen Kaffee, bitte."
+       ],
+       [
+        "Ο Νίκος παίρνει τον μουσακά.",
+        "Nikos nimmt den Moussaka."
+       ],
+       [
+        "Τον λογαριασμό, παρακαλώ!",
+        "Die Rechnung, bitte!"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Die Reihenfolge ist frei. <es>Ο σκύλος δαγκώνει τον Νίκο</es> ist normal. <es>Τον σκύλο δαγκώνει ο Νίκος</es> ist eine Zeitungsmeldung."
+     },
+     {
+      "type": "trick",
+      "text": "Beim Bestellen willst du immer <em>etwas haben</em>. Also: ς weg! <es>ο καφές → έναν καφέ</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>την</es> verliert vor vielen Konsonanten sein ν: <es>τη σαλάτα, τη λαϊκή</es>. Vor Vokalen und κ, π, τ bleibt es: <es>την Άννα, την πλατεία</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Βλέπω ___.",
+     "options": [
+      "ο Νίκος",
+      "τον Νίκο",
+      "τον Νίκος"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Θέλω έναν ___, παρακαλώ.",
+     "options": [
+      "καφές",
+      "καφέ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "___ δεν είναι εδώ.",
+     "options": [
+      "Ο Πέτρος",
+      "Τον Πέτρο"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "4.2",
+   "kurz": "του<br>της",
+   "topic": "Wessen? Wem gehört das?",
+   "headline_es": "Ο Γιάννης χάνει το ς,<br>η Άννα το βρίσκει.",
+   "headline_de": "Jannis verliert das ς, Anna findet es.",
+   "index": [
+    "wessen",
+    "Genitiv",
+    "του, της",
+    "Besitz",
+    "τίνος",
+    "von"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der Hut mit Blumen",
+     "szene": "Links hält eine Krankenschwester einen großen Damenhut mit Blumen und Federn in die Höhe und fragt in die Runde. In der Mitte grinst ein sehr bärtiger Arzt im weißen Kittel verlegen und greift schon nach dem Hut. Rechts steht eine Ärztin im weißen Kittel mit verschränkten Armen, hebt eine Augenbraue und streckt fordernd die Hand aus.",
+     "ort": "Damenhut mit Blumen, zwei Arztkittel",
+     "leer": "oben links, oben Mitte und oben rechts",
+     "blasen": [
+      "Είναι<br>του γιατρού;",
+      "Εμ… ναι;",
+      "Όχι!<br>Της γιατρού!"
+     ],
+     "gloss": "<es>του γιατρού</es> gehört dem Arzt · <es>της γιατρού</es> gehört der Ärztin – nur der kleine Artikel verrät es",
+     "anordnung": "Krankenschwester links, Arzt in der Mitte, Ärztin rechts."
+    },
+    "wer": "wmw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Wem etwas gehört, sagst du mit <c1>του</c1> (bei <es>ο</es> und <es>το</es>) oder <c2>της</c2> (bei <es>η</es>). Zuerst das Ding, dann der Mensch."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "wer?",
+       "wessen?"
+      ],
+      "es_cols": [
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "-ος",
+        "ο Νίκος",
+        "<c1>του</c1> Νίκου"
+       ],
+       [
+        "-ας, -ης",
+        "ο Γιάννης",
+        "<c1>του</c1> Γιάννη"
+       ],
+       [
+        "-α, -η",
+        "η Άννα, η Ελένη",
+        "<c2>της</c2> Άννας, <c2>της</c2> Ελένης"
+       ],
+       [
+        "-ο",
+        "το ξενοδοχείο",
+        "<c1>του</c1> ξενοδοχείου"
+       ],
+       [
+        "-ι",
+        "το παιδί",
+        "<c1>του</c1> παιδιού"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "το αυτοκίνητο του Νίκου",
+        "das Auto von Nikos"
+       ],
+       [
+        "το κλειδί της Ελένης",
+        "Elenis Schlüssel"
+       ],
+       [
+        "Τίνος είναι η βαλίτσα; – Της Άννας.",
+        "Wem gehört der Koffer? – Anna."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Männer auf -ας und -ης <em>verlieren</em> das ς, Frauen <em>bekommen</em> eins: <es>ο Γιάννης → του Γιάννη</es>, <es>η Άννα → της Άννας</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>ο γιατρός</es> ist der Arzt, <es>η γιατρός</es> die Ärztin. Die Endung ist gleich, nur der Artikel macht den Unterschied."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Αυτό είναι το κλειδί ___ Ελένης.",
+     "options": [
+      "του",
+      "της"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Πού είναι το σπίτι του ___;",
+     "options": [
+      "Νίκος",
+      "Νίκου",
+      "Νίκο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "___ είναι η βαλίτσα; – Της Άννας.",
+     "options": [
+      "Ποιος",
+      "Τίνος"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "4.3",
+   "kurz": "μου<br>σου",
+   "topic": "Mein und dein stehen hinten",
+   "headline_es": "Το σπίτι μου, το κρασί μου,<br>η γάτα… της γάτας.",
+   "headline_de": "Mein Haus, mein Wein, die Katze … gehört der Katze.",
+   "index": [
+    "mein, dein, sein, ihr",
+    "Besitz",
+    "μου, σου, του, της",
+    "μας, σας, τους",
+    "δικό μου"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Kuh antwortet",
+     "szene": "Ein kleiner Junge steht auf einer Wiese am Zaun und zeigt stolz mit ausgestrecktem Arm nach hinten: Dort steht seine Mutter klein vor einem Häuschen und winkt. Direkt neben ihm streckt eine große Kuh mit Glocke den Kopf über den Zaun, reißt das Maul weit auf und ruft begeistert mit, als wäre sie gefragt. Der Junge zuckt zusammen.",
+     "ort": "Zaun, Kuhglocke, kleines Haus im Hintergrund",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Η μαμά μου!<br>Το σπίτι μου!",
+      "Μουουου!"
+     ],
+     "gloss": "<es>μου</es> mein, meine – klingt genau wie die Kuh, die auch auf Griechisch „muh“ sagt",
+     "anordnung": "Der Junge steht links, die Kuh rechts."
+    },
+    "wer": "kk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Auf Deutsch steht „mein“ vorn, auf Griechisch <c1>hinten</c1>. Und der Artikel bleibt: <es><c2>το</c2> σπίτι <c1>μου</c1></es>, wörtlich „das Haus mein“."
+     },
+     {
+      "type": "table",
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "μου",
+        "mein",
+        "η μητέρα μου"
+       ],
+       [
+        "σου",
+        "dein",
+        "ο αδερφός σου"
+       ],
+       [
+        "του · της",
+        "sein · ihr",
+        "το παιδί του, το παιδί της"
+       ],
+       [
+        "μας",
+        "unser",
+        "το δωμάτιό μας"
+       ],
+       [
+        "σας",
+        "euer, Ihr",
+        "το όνομά σας"
+       ],
+       [
+        "τους",
+        "ihr (mehrere)",
+        "η οικογένειά τους"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Schön bequem: Das kleine Wort ändert sich nie. <es>ο φίλος μου, η φίλη μου, τα παιδιά μου</es>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Ποιο είναι το όνομά σας;",
+        "Wie ist Ihr Name?"
+       ],
+       [
+        "Είναι δικό μου!",
+        "Das gehört mir!"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Liegt der Akzent auf der drittletzten Silbe, kommt ein zweiter dazu: <es>το όνομα → το όνομ<b>ά</b> μου, το δωμάτιο → το δωμάτι<b>ό</b> μας</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Αυτή είναι ___.",
+     "options": [
+      "η αδερφή μου",
+      "η μου αδερφή"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ποιο είναι το ___ σου;",
+     "options": [
+      "όνομα",
+      "όνομά"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich suche meinen Schlüssel. Ψάχνω ___.",
+     "options": [
+      "μου κλειδί",
+      "το κλειδί μου"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

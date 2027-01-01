@@ -1,0 +1,494 @@
+{
+ "chapter": 7,
+ "kopf": "θέλω να",
+ "title": "Wollen, können, mögen",
+ "sections": [
+  {
+   "id": "7.1",
+   "kurz": "θέλω<br>να",
+   "topic": "Ich will, dass ich …",
+   "headline_es": "Θέλω να φάω.<br>Θέλεις να πληρώσεις;",
+   "headline_de": "Ich möchte essen. Möchtest du bezahlen?",
+   "index": [
+    "wollen",
+    "θέλω να",
+    "kein Infinitiv",
+    "να",
+    "möchten",
+    "να πληρώσω"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der Kellner soll zahlen",
+     "szene": "Nach einem üppigen Essen lehnt sich ein Gast zufrieden zurück, hebt lächelnd die Hand und zeigt freundlich auf den Kellner. Auf dem Tisch stehen leere Teller und ein kleines Tellerchen mit der zusammengefalteten Rechnung. Der Kellner ist völlig verdattert, legt eine Hand auf die Brust und zieht mit der anderen das leere Futter seiner Hosentasche heraus.",
+     "ort": "leere Teller, gefaltete Rechnung ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Θέλω να<br>πληρώσεις!",
+      "Εγώ;<br>Γιατί;"
+     ],
+     "gloss": "<es>θέλω να πληρώσεις</es> ich will, dass <em>du</em> zahlst · gemeint war <es>θέλω να πληρώσω</es> ich möchte zahlen",
+     "anordnung": "Der Gast sitzt links, der Kellner steht rechts."
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Ein „zahlen“ ohne Person gibt es nicht. Du sagst: „Ich will, dass <em>ich</em> zahle“, <es>θέλ<c1>ω</c1> <b>να</b> πληρώσ<c1>ω</c1></es>. Beide Verben haben eine Endung."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Θέλ<c1>ω</c1> να πληρώσ<c1>ω</c1>.",
+        "Ich möchte zahlen."
+       ],
+       [
+        "Θέλ<c2>εις</c2> να πληρώσ<c2>εις</c2>;",
+        "Möchtest du zahlen?"
+       ],
+       [
+        "Θέλ<c1>ω</c1> να πληρώσ<c2>εις</c2>.",
+        "Ich will, dass du zahlst."
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Nach να ändert sich oft das Verb"
+     },
+     {
+      "type": "table",
+      "head": [
+       "heute",
+       "nach να"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "πληρώνω <de>zahlen</de>",
+        "να πληρώσω"
+       ],
+       [
+        "τρώω <de>essen</de>",
+        "να φάω"
+       ],
+       [
+        "πίνω <de>trinken</de>",
+        "να πιω"
+       ],
+       [
+        "παίρνω <de>nehmen</de>",
+        "να πάρω"
+       ],
+       [
+        "βλέπω <de>sehen</de>",
+        "να δω"
+       ],
+       [
+        "πάω <de>gehen</de>",
+        "να πάω"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Lern die zweite Form gleich mit. Du brauchst sie auch für die Zukunft (<g>9.1</g>)."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>θέλω</es> klingt im Café nicht unhöflich. Noch freundlicher ist <es>θα ήθελα</es>, ich hätte gern."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Ich möchte zahlen. Θέλω να ___.",
+     "options": [
+      "πληρώσεις",
+      "πληρώσω"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Möchtest du essen? Θέλεις ___ φας;",
+     "options": [
+      "να",
+      "—"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Anna möchte Wein trinken. Η Άννα θέλει να ___ κρασί.",
+     "options": [
+      "πιω",
+      "πιει"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "7.2",
+   "kurz": "μπορώ<br>να",
+   "topic": "Können, dürfen, müssen",
+   "headline_es": "Μπορώ να φάω κι άλλο;<br>Μπορώ. Πρέπει!",
+   "headline_de": "Darf ich noch mehr essen? Ich darf. Ich muss!",
+   "index": [
+    "können",
+    "dürfen",
+    "müssen",
+    "μπορώ να",
+    "πρέπει να",
+    "ξέρω"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "05-02.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 4,
+       "w": 54,
+       "tail": "bl",
+       "text": "Θεία, μπορώ να<br>φάω σοκολάτα;"
+      },
+      {
+       "x": 64,
+       "y": 11,
+       "w": 18,
+       "tail": "bc",
+       "text": "Όχι."
+      },
+      {
+       "x": 18,
+       "y": 25,
+       "w": 36,
+       "tail": "br",
+       "text": "Κι εμείς<br>μπορούμε;"
+      }
+     ],
+     "gloss": "<es>μπορώ;</es> darf ich? · <es>κι εμείς μπορούμε;</es> und wir, dürfen wir? · <es>η θεία</es> die Tante"
+    },
+    "wer": "kwk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es><c1>μπορώ να</c1></es> heißt ich kann und ich darf. <es><c2>πρέπει να</c2></es> heißt müssen. Nach <es>να</es> kommt wieder die passende Person."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Μπορ<c1>ώ</c1> να πληρώσ<c1>ω</c1> με κάρτα;",
+        "Kann ich mit Karte zahlen?"
+       ],
+       [
+        "Μπορ<c1>είτε</c1> να με βοηθήσ<c1>ετε</c1>;",
+        "Können Sie mir helfen?"
+       ],
+       [
+        "Μπορ<c1>ούμε</c1> να φύγ<c1>ουμε</c1>;",
+        "Können wir gehen?"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Müssen: ein Wort für alle"
+     },
+     {
+      "type": "table",
+      "es_cols": [
+       0
+      ],
+      "rows": [
+       [
+        "<c2>Πρέπει</c2> να φύγ<c1>ω</c1>.",
+        "Ich muss gehen."
+       ],
+       [
+        "<c2>Πρέπει</c2> να φύγ<c1>εις</c1>.",
+        "Du musst gehen."
+       ],
+       [
+        "<c2>Πρέπει</c2> να φύγ<c1>ουμε</c1>.",
+        "Wir müssen gehen."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Etwas gelernt haben ist <es>ξέρω</es>, wissen: „Ich kann Griechisch“ heißt <es>Ξέρω ελληνικά.</es> Oder einfach: <es>Μιλάω ελληνικά.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Dürfen wir hier essen? ___ να φάμε εδώ;",
+     "options": [
+      "Μπορώ",
+      "Μπορούμε"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich muss gehen. ___ να φύγω.",
+     "options": [
+      "Πρέπω",
+      "Πρέπει"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich kann Griechisch. ___ ελληνικά.",
+     "options": [
+      "Μπορώ",
+      "Ξέρω"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "7.3",
+   "kurz": "μου<br>αρέσει",
+   "topic": "Das gefällt mir",
+   "headline_es": "Μου αρέσει η δουλειά.<br>Μπορώ να τη βλέπω ώρες.",
+   "headline_de": "Ich mag Arbeit. Ich kann ihr stundenlang zusehen.",
+   "index": [
+    "mögen",
+    "gefallen",
+    "μου αρέσει",
+    "μου αρέσουν",
+    "schmecken",
+    "Μου άρεσε"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "05-05.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 22,
+       "w": 50,
+       "tail": "bl",
+       "text": "Μμμ! Μου<br>αρέσεις πολύ!"
+      },
+      {
+       "x": 50,
+       "y": 15,
+       "w": 48,
+       "tail": "bl",
+       "text": "Ευχαριστώ…<br>αλλά είμαι<br>παντρεμένος."
+      }
+     ],
+     "gloss": "<es>μου αρέσεις</es> du gefällst mir – gemeint war: <es>μου αρέσει</es>, das schmeckt mir · <es>παντρεμένος</es> verheiratet"
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Nicht ich mag den Kaffee, der Kaffee <em>gefällt mir</em>: <es><c1>Μου</c1> αρέσ<c2>ει</c2> ο καφές.</es> Genau wie im Deutschen bei „gefallen“."
+     },
+     {
+      "type": "table",
+      "head": [
+       "eins gefällt",
+       "mehreres gefällt"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "Μου αρέσ<c2>ει</c2> η θάλασσα.",
+        "Μου αρέσ<c2>ουν</c2> τα νησιά."
+       ],
+       [
+        "Σου αρέσ<c2>ει</c2> ο μουσακάς;",
+        "Σου αρέσ<c2>ουν</c2> οι ντομάτες;"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Wem? Das sagt das kleine Wort vorn: <es>μου</es> mir, <es>σου</es> dir, <es>του</es> ihm, <es>της</es> ihr, <es>μας</es> uns, <es>σας</es> euch, Ihnen, <es>τους</es> ihnen."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Δεν μου αρέσει το γάλα.",
+        "Ich mag keine Milch."
+       ],
+       [
+        "Σας αρέσει η Ελλάδα;",
+        "Gefällt Ihnen Griechenland?"
+       ],
+       [
+        "Μου αρέσει να χορεύω.",
+        "Ich tanze gern."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Mit -εις sagst du es einem Menschen ins Gesicht: <es>Μου αρέσεις!</es> Du gefällst mir! Beim Kellner lieber nicht."
+     },
+     {
+      "type": "trick",
+      "text": "Nach dem Essen freut sich jeder Koch über <es>Μου άρεσε πολύ!</es> Es hat mir sehr geschmeckt!"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Μου ___ τα νησιά.",
+     "options": [
+      "αρέσει",
+      "αρέσουν"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Μου αρέσει ___.",
+     "options": [
+      "ο καφές",
+      "τον καφέ"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ελένη, ___ αρέσει το κρασί;",
+     "options": [
+      "σου",
+      "εσύ"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "7.4",
+   "kurz": "δεν<br>μην",
+   "topic": "Zweimal „nicht“: δεν und μην",
+   "headline_es": "Δεν τρέχω.<br>Μην τρέχεις ούτε εσύ!",
+   "headline_de": "Ich renne nicht. Renn du auch nicht!",
+   "index": [
+    "nicht",
+    "kein",
+    "Verneinung",
+    "δεν",
+    "μην",
+    "nichts, nie",
+    "verbieten"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Den will ich nicht!",
+     "szene": "Ein kleines Mädchen mit zusammengepressten Lippen schiebt mit beiden Händen einen Teller weg, auf dem sich ein absurd hoher Berg Spinat türmt. Eine junge Babysitterin missversteht alles, strahlt über das ganze Gesicht und klatscht mit einer riesigen Kelle noch eine Portion obendrauf. Spinat tropft schon über den Tellerrand.",
+     "ort": "Teller, Spinatberg, große Kelle, Topf",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Δεν θέλω!",
+      "«Den»;<br>Ορίστε!"
+     ],
+     "gloss": "<es>δεν θέλω</es> ich will nicht – klingt für deutsche Ohren wie „den will ich“ · <es>ορίστε</es> bitte schön",
+     "anordnung": "Das Mädchen sitzt links, die Babysitterin steht rechts."
+    },
+    "wer": "kw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es><c1>δεν</c1></es> sagt, dass etwas nicht so ist. <es><c2>μην</c2></es> sagt, dass es nicht passieren <em>soll</em>. Beide stehen vor dem Verb."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "<c1>Δεν</c1> θέλω κρασί, ευχαριστώ.",
+        "Ich möchte keinen Wein, danke."
+       ],
+       [
+        "<c1>Δεν</c1> καταλαβαίνω.",
+        "Ich verstehe nicht."
+       ],
+       [
+        "<c2>Μην</c2> τρέχεις!",
+        "Renn nicht!"
+       ],
+       [
+        "Θέλω να <c2>μην</c2> αργήσουμε.",
+        "Ich will, dass wir nicht zu spät kommen."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Ein Wort für „kein“ brauchst du nicht: <es>Δεν έχω χρόνο.</es> Ich habe keine Zeit."
+     },
+     {
+      "type": "h",
+      "text": "Doppelt hält besser"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Δεν βλέπω τίποτα.",
+        "Ich sehe nichts."
+       ],
+       [
+        "Δεν πίνω ποτέ κρασί.",
+        "Ich trinke nie Wein."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>δεν</es> klingt fast wie das deutsche „den“, ist aber ein klares Nein. Nach <es>να</es> steht immer <es>μην</es>. Vor manchen Konsonanten fällt sein ν weg: <es>Μη φοβάσαι!</es> Hab keine Angst!"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ θέλω κρασί, ευχαριστώ.",
+     "options": [
+      "Δεν",
+      "Μην"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Vergiss den Schlüssel nicht! ___ ξεχάσεις το κλειδί!",
+     "options": [
+      "Δεν",
+      "Μην"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ich sehe nichts. ___ τίποτα.",
+     "options": [
+      "Βλέπω",
+      "Δεν βλέπω"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

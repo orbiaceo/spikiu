@@ -2,6 +2,7 @@
    korb = [Lektion, Wort] · schlag = [Lektion, Wort, Silben, lauteste], fehlt noch: In Lektion 1 ist immer die erste Silbe laut. Ab etwa fünf längeren Wörtern (tomato, hotel …) hier eintragen, dann erscheint das Spiel von selbst.
    wendungen = [Bild, Satz, wörtlich, [[Antwort, richtig]], Ton in /audio/kurs-en/frei/] · regional = [Bild, Deutsch, {Land:Wort}, Satz] */
 window.KursFreiInhalt=({B1})=>({
+held:'maria',gram:{bild:'/bilder/gram-en/03-02.webp',seite:'/grammatikbuch.html?sp=en'},
 korb:[['cafe','a coffee'],['cafe','a tea'],['cafe','milk'],['cafe','water'],['cafe','sugar'],['cafe','an apple juice']],
 wendungen:N=>[
  ['<svg viewBox="-70 -100 140 122" aria-hidden="true"><ellipse cy="4" rx="62" ry="12" fill="#e7ecf4"/><path d="M-44 -48L44 -62V-6L-44 2z" fill="#f3c98b"/><path d="M-44 -28L44 -40v10L-44 -18z" fill="#d8402f"/><path d="M-44 -48L10 -84L44 -62z" fill="#fff" stroke="#e6dcc6" stroke-width="3" stroke-linejoin="round"/><circle cx="8" cy="-80" r="10" fill="#d8402f"/></svg>','It’s a piece of cake','Wörtlich: Das ist ein Stück Kuchen.',[['Das ist kinderleicht.',1],['Ich habe Hunger.',0]],'w1'],

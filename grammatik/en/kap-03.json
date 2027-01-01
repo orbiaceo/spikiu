@@ -1,0 +1,536 @@
+{
+ "chapter": 3,
+ "kopf": "I · you · it",
+ "title": "Wer ist wer?",
+ "sections": [
+  {
+   "id": "3.1",
+   "kurz": "he she<br>it",
+   "topic": "he, she, it: Dinge sind immer it",
+   "headline_es": "The moon? It’s big.<br>My cat? She’s bigger.",
+   "headline_de": "Der Mond? Er ist groß. Meine Katze? Sie ist größer.",
+   "index": [
+    "he, she, it",
+    "er, sie, es",
+    "it für Dinge",
+    "Pronomen",
+    "me, him, her",
+    "ihn, ihm, ihr",
+    "they",
+    "you"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wer ist in der Hose?",
+     "szene": "Café, zwei Menschen an einem Tisch. Links ist ein Mann aufgesprungen, klopft sich erleichtert und strahlend auf die Hosentasche, aus der oben ein Telefon herausschaut. Rechts sitzt eine elegante Frau, die das Telefon nicht sehen kann: Sie hat die Kaffeetasse auf halbem Weg zum Mund angehalten, Augen weit aufgerissen, und rückt mit dem Stuhl ein Stück von ihm weg.",
+     "ort": "Cafétisch, zwei Tassen, Telefon in der Hosentasche, Bildschirm leer",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Oh! He’s in<br>my trousers!",
+      "WHO is in<br>your trousers?"
+     ],
+     "gloss": "<es>trousers</es> Hose · Er sucht sein Telefon. Dinge sind <es>it</es>: <es>It’s in my trousers.</es>"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Menschen sind <c1>he</c1> oder <c1>she</c1>, jedes Ding ist <c2>it</c2>. Der Schlüssel, die Lampe, das Auto: im Englischen alles „es“."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Where’s my key? – It’s on the table.",
+        "Wo ist mein Schlüssel? – Er liegt auf dem Tisch."
+       ],
+       [
+        "I like this lamp. It’s old.",
+        "Ich mag diese Lampe. Sie ist alt."
+       ],
+       [
+        "This is Bello. He’s very lazy.",
+        "Das ist Bello. Er ist sehr faul."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Tiere, die man kennt, sind <es>he</es> oder <es>she</es>. Eine fremde Katze ist <es>it</es>. Weißt du bei einem Menschen nicht, wer es ist, sag <es>they</es>: <es>Somebody’s at the door. What do they want?</es>"
+     },
+     {
+      "type": "table",
+      "head": [
+       "wer?",
+       "wen? wem?",
+       "Deutsch"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "I",
+        "me",
+        "mich, mir"
+       ],
+       [
+        "you",
+        "you",
+        "dich, dir, euch, Sie, Ihnen"
+       ],
+       [
+        "he · she · it",
+        "him · her · it",
+        "ihn, ihm · sie, ihr · es"
+       ],
+       [
+        "we · they",
+        "us · them",
+        "uns · sie, ihnen"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>I</es> schreibt man immer groß, <es>you</es> heißt du, ihr und Sie. Und am Telefon sagst du: <es>It’s me!</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Where’s my key? — ___ on the table.",
+     "options": [
+      "He’s",
+      "It’s"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "That’s Anna. I love ___.",
+     "options": [
+      "she",
+      "her"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "This is my brother. ___ lives in Kiel.",
+     "options": [
+      "It",
+      "Him",
+      "He"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "kurz": "his her<br>Kate’s",
+   "topic": "Wem gehört das? his, her, Kate’s",
+   "headline_es": "Anna loves her husband.<br>Her husband loves his car.",
+   "headline_de": "Anna liebt ihren Mann. Ihr Mann liebt sein Auto.",
+   "index": [
+    "my, your, his, her",
+    "mein, dein, sein",
+    "Genitiv-s",
+    "Apostroph",
+    "Kate’s",
+    "its und it’s",
+    "our, their"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "02-03.png",
+     "bubbles": [
+      {
+       "x": 4,
+       "y": 22,
+       "w": 42,
+       "tail": "bl",
+       "text": "Help! A dog<br>on the sofa!"
+      },
+      {
+       "x": 55,
+       "y": 31,
+       "w": 42,
+       "tail": "bc",
+       "text": "It’s not A dog.<br>It’s Dad’s dog!"
+      }
+     ],
+     "gloss": "<es>a dog</es> irgendein Hund · <es>Dad’s dog</es> Papas Hund"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Frag nur: Wem gehört es? Ihm: <c1>his</c1>. Ihr: <c2>her</c2>. Was es ist und ob es mehrere sind, ist egal, die Form bleibt gleich."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Tom and his wife, his son and his dogs",
+        "Tom und seine Frau, sein Sohn und seine Hunde"
+       ],
+       [
+        "Kate and her husband, her son and her dogs",
+        "Kate und ihr Mann, ihr Sohn und ihre Hunde"
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "wer?",
+       "wessen?",
+       "Deutsch"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "I · you",
+        "my · your",
+        "mein · dein, euer, Ihr"
+       ],
+       [
+        "he · she · it",
+        "his · her · its",
+        "sein · ihr · sein"
+       ],
+       [
+        "we · they",
+        "our · their",
+        "unser · ihr"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Name + Apostroph + s"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Kate’s car",
+        "Kates Auto"
+       ],
+       [
+        "my children’s room",
+        "das Zimmer meiner Kinder"
+       ],
+       [
+        "my parents’ house",
+        "das Haus meiner Eltern (Mehrzahl auf -s: nur Apostroph)"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>its</es> heißt „sein“, <es>it’s</es> heißt „es ist“: <es>It’s late. The dog wants its dinner.</es> Diesen Fehler machen sogar Engländer."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Kate is happy. ___ husband is a good cook.",
+     "options": [
+      "His",
+      "Her"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "This is ___ bike.",
+     "options": [
+      "Kates",
+      "Kate’s"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The dog wants ___ dinner.",
+     "options": [
+      "its",
+      "it’s"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "3.3",
+   "kurz": "be<br>I’m",
+   "topic": "be: sein, auch beim Hunger",
+   "headline_es": "I’m hungry, I’m cold,<br>and I’m only thirty.",
+   "headline_de": "Ich habe Hunger, mir ist kalt, und ich bin erst dreißig.",
+   "index": [
+    "be",
+    "am, are, is",
+    "sein",
+    "Hunger und Durst",
+    "mir ist kalt",
+    "Alter",
+    "bored und boring",
+    "isn’t, aren’t"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der ehrliche Gast",
+     "szene": "Wohnzimmerparty. Links sitzt ein Mann tief im Sofa versunken, Kopf auf die Hand gestützt, gähnend, mit einem Partyhütchen schief auf dem Kopf. Er seufzt ehrlich. Rechts beugt sich eine herzliche ältere Gastgeberin zu ihm herunter und tätschelt ihm tröstend die Schulter, voller Mitleid, als hätte er gerade etwas sehr Trauriges über sich selbst gestanden.",
+     "ort": "Sofa, Partyhütchen, ein Glas",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "I’m so<br>boring!",
+      "Oh no, dear.<br>You’re lovely!"
+     ],
+     "gloss": "<es>I’m boring</es> ich bin ein Langweiler · <es>I’m bored</es> mir ist langweilig · <es>dear</es> mein Lieber"
+    },
+    "wer": "mo"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>be</es> heißt „sein“. Im Gespräch verschmilzt es fast immer: <es>I am</es> wird <es>I’m</es>."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "I",
+       "you",
+       "he, she, it",
+       "we",
+       "they"
+      ],
+      "verbs": [
+       {
+        "inf": "be",
+        "de": "sein",
+        "forms": [
+         "am (I’m)",
+         "are (you’re)",
+         "is (he’s)",
+         "are (we’re)",
+         "are (they’re)"
+        ]
+       },
+       {
+        "inf": "not",
+        "de": "nicht",
+        "forms": [
+         "I’m not",
+         "you aren’t",
+         "he isn’t",
+         "we aren’t",
+         "they aren’t"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Fragen: einfach umdrehen. <es>Are you tired? – Yes, I am. / No, I’m not.</es>"
+     },
+     {
+      "type": "h",
+      "text": "Hier sagt Englisch „ich bin“"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I’m hungry. I’m thirsty.",
+        "Ich habe Hunger. Ich habe Durst."
+       ],
+       [
+        "I’m cold.",
+        "Mir ist kalt."
+       ],
+       [
+        "You’re right.",
+        "Du hast recht."
+       ],
+       [
+        "She’s afraid of dogs.",
+        "Sie hat Angst vor Hunden."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>bored</es> ist, wer sich langweilt. <es>boring</es> ist, was langweilig ist: <es>The film is boring. I’m bored.</es> Genauso <es>interested</es> und <es>interesting</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Can we eat? I ___ hungry.",
+     "options": [
+      "have",
+      "am"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "There’s nothing to do here. I’m ___.",
+     "options": [
+      "bored",
+      "boring"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "My parents ___ from Austria.",
+     "options": [
+      "is",
+      "are"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "3.4",
+   "kurz": "have<br>got",
+   "topic": "have got: haben auf Britisch",
+   "headline_es": "I’ve got time, you’ve got cake.<br>Perfect!",
+   "headline_de": "Ich habe Zeit, du hast Kuchen. Perfekt!",
+   "index": [
+    "have got",
+    "haben",
+    "has got",
+    "haven’t got",
+    "besitzen",
+    "have breakfast",
+    "do you have"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "09-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 27,
+       "w": 46,
+       "tail": "br",
+       "text": "Who’s got<br>my phone?"
+      },
+      {
+       "x": 50,
+       "y": 35,
+       "w": 47,
+       "tail": "bc",
+       "text": "Not me!<br>The dinosaur’s<br>got it."
+      }
+     ],
+     "gloss": "<es>Who’s got …?</es> Wer hat …? · <es>’s got</es> = <es>has got</es>"
+    },
+    "wer": "wk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Was du hast oder besitzt, sagst du auf Britisch oft mit <es>have got</es>. Nur bei <es>he, she, it</es> wird <c1>have</c1> zu <c2>has</c2>."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "I",
+       "you",
+       "he, she, it",
+       "we",
+       "they"
+      ],
+      "verbs": [
+       {
+        "inf": "have got",
+        "de": "haben",
+        "forms": [
+         "’ve got",
+         "’ve got",
+         "’s got",
+         "’ve got",
+         "’ve got"
+        ]
+       },
+       {
+        "inf": "not",
+        "de": "nicht haben",
+        "forms": [
+         "haven’t got",
+         "haven’t got",
+         "hasn’t got",
+         "haven’t got",
+         "haven’t got"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Have you got a pen? – Yes, I have.",
+        "Hast du einen Stift? – Ja."
+       ],
+       [
+        "She’s got two brothers.",
+        "Sie hat zwei Brüder."
+       ],
+       [
+        "I haven’t got a car.",
+        "Ich habe kein Auto."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Bei Tätigkeiten steht <es>have</es> allein, ohne <es>got</es>: <es>have breakfast</es> frühstücken, <es>have a shower</es> duschen, <es>have fun</es> Spaß haben."
+     },
+     {
+      "type": "variantes",
+      "text": "Überall richtig und in den USA üblicher: <es>Do you have a pen? I don’t have a car.</es> Mehr zu <es>do</es> in <g>4.2</g>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ you got a pen?",
+     "options": [
+      "Do",
+      "Have"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "She ___ got two cats.",
+     "options": [
+      "has",
+      "have"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "We always ___ breakfast at eight.",
+     "options": [
+      "have",
+      "have got"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

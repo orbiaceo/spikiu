@@ -1,0 +1,378 @@
+{
+ "chapter": 10,
+ "kopf": "there is",
+ "title": "Orte und Fallen",
+ "sections": [
+  {
+   "id": "10.1",
+   "kurz": "there<br>is",
+   "topic": "Es gibt: there is, there are",
+   "headline_es": "There’s a pub, there are two cats,<br>and there’s no Wi-Fi.",
+   "headline_de": "Es gibt einen Pub, es gibt zwei Katzen, und es gibt kein WLAN.",
+   "index": [
+    "es gibt",
+    "there is, there are",
+    "there isn’t",
+    "it gives",
+    "da ist, da sind",
+    "there was",
+    "there, their, they’re"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Kuh im Zimmer",
+     "szene": "Hof einer ländlichen Pension. Links ein entsetzter Urlauber im Schlafanzug mit Zahnbürste in der Hand, der hinter sich auf ein offenes Fenster im Erdgeschoss zeigt. Aus dem Fenster schaut gemütlich eine große Kuh heraus und kaut auf dem Vorhang. Rechts eine ältere Bäuerin in Gummistiefeln mit Milchkanne, die stolz nickt und die Kanne zufrieden hochhält.",
+     "ort": "offenes Fenster mit Vorhang, Zahnbürste, Milchkanne",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "It gives a cow<br>in my room!",
+      "Yes. It gives<br>milk, too."
+     ],
+     "gloss": "<es>It gives</es> sie gibt (etwas her) · Er meint: <es>There’s a cow in my room!</es>"
+    },
+    "wer": "mo"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "„Es gibt“ hat nichts mit „geben“ zu tun. Eins: <c1>there is</c1>, kurz <c1>there’s</c1>. Mehrere: <c2>there are</c2>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "There’s a bank in the High Street.",
+        "In der Hauptstraße gibt es eine Bank."
+       ],
+       [
+        "There are two eggs in the fridge.",
+        "Im Kühlschrank sind zwei Eier."
+       ],
+       [
+        "Is there a toilet here? – Yes, there is.",
+        "Gibt es hier eine Toilette? – Ja."
+       ],
+       [
+        "There isn’t any milk.",
+        "Es ist keine Milch da."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Gestern: <es>There was a party. There were fifty people.</es>"
+     },
+     {
+      "type": "h",
+      "text": "Neu: there’s. Schon bekannt: it’s"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "There’s a café near here. It’s very nice.",
+        "Hier in der Nähe ist ein Café. Es ist sehr schön."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Drei Wörter, ein Klang: <es>there</es> da, dort · <es>their</es> ihr (mehrere) · <es>they’re</es> sie sind."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ a problem with my room.",
+     "options": [
+      "It gives",
+      "There’s"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "There ___ three bakeries in this street.",
+     "options": [
+      "are",
+      "is"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "___ a good café near here?",
+     "options": [
+      "Is there",
+      "Gives it"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "10.2",
+   "kurz": "in on<br>at",
+   "topic": "Wo und wohin? in, on, at, to",
+   "headline_es": "I’m on the bus, at the station,<br>in trouble.",
+   "headline_de": "Ich bin im Bus, am Bahnhof, in Schwierigkeiten.",
+   "index": [
+    "in, on, at",
+    "to",
+    "im Bus",
+    "zu Hause",
+    "nach Hause",
+    "Ort und Richtung",
+    "by bus",
+    "Stockwerk"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Auf dem Bus",
+     "szene": "Geteilte Szene, zwei Leute telefonieren. Links sitzt eine Frau gemütlich im Sessel, das Telefon am Ohr, und fragt beiläufig etwas. Rechts fährt ein Doppeldeckerbus, und obendrauf auf dem Dach klammert sich bäuchlings ein Mann fest, Haare und Krawatte waagrecht im Fahrtwind. Er hält ebenfalls ein Telefon ans Ohr und lächelt zuversichtlich, als wäre das völlig normal.",
+     "ort": "Sessel, zwei Telefone, Doppeldeckerbus ohne Schrift und Nummer",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Are you in<br>the car?",
+      "No, I’m on<br>the bus!"
+     ],
+     "gloss": "<es>in the car</es> im Auto · <es>on the bus</es> im Bus. Man sitzt trotzdem innen!"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<b>in</b>: mittendrin. <c1>on</c1>: drauf oder dran. <c2>at</c2>: ein Punkt auf der Karte, egal ob drin oder davor."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "Beispiele"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<b>in</b>",
+        "in the kitchen · in London · in the car"
+       ],
+       [
+        "<c1>on</c1>",
+        "on the table · on the wall · on the left · on the bus, on the train"
+       ],
+       [
+        "<c2>at</c2>",
+        "at home · at work · at the station · at Kate’s"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Wohin? to"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I’m going to London.",
+        "Ich fahre nach London."
+       ],
+       [
+        "Let’s go to the pub.",
+        "Gehen wir in den Pub."
+       ],
+       [
+        "I’m going home.",
+        "Ich gehe nach Hause. (ohne <es>to</es>)"
+       ],
+       [
+        "I go to work by bus.",
+        "Ich fahre mit dem Bus zur Arbeit."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Kannst du im Fahrzeug herumlaufen, ist es <es>on</es>: Bus, Zug, Flugzeug. Musst du dich hineinfalten, ist es <es>in</es>: Auto, Taxi."
+     },
+     {
+      "type": "variantes",
+      "text": "<es>on the first floor</es> ist in Großbritannien der erste Stock wie bei uns. In den USA ist es das Erdgeschoss."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "I’m ill today. I’m ___ home.",
+     "options": [
+      "at",
+      "to"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The picture is ___ the wall.",
+     "options": [
+      "at",
+      "on"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "We’re driving ___ London tomorrow.",
+     "options": [
+      "after",
+      "to",
+      "at"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "10.3",
+   "kurz": "gift<br>chef",
+   "topic": "Falsche Freunde: gift, chef, become",
+   "headline_es": "My boss is a brave chef.<br>His gift? Soup.",
+   "headline_de": "Mein Chef ist ein mutiger Koch. Sein Geschenk? Suppe.",
+   "index": [
+    "falsche Freunde",
+    "become und bekommen",
+    "gift",
+    "chef",
+    "handy",
+    "also",
+    "brave",
+    "aktuell",
+    "sensibel",
+    "Verwechslung"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Das giftige Geschenk",
+     "szene": "Wohnzimmer. Links eine strahlende Frau mit Schleife im Haar, die mit offenen Händen auf eine hübsche Pralinenschachtel mit großer Schleife zeigt. Rechts ein Mann, der schon drei Pralinen im Mund hat und erstarrt: Backen voll, Augen riesig, Haare zu Berge, eine Hand an der Kehle, aus der anderen fällt gerade die nächste Praline.",
+     "ort": "Pralinenschachtel mit Schleife, fallende Praline",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Enjoy!<br>It’s a gift!",
+      "GIFT?!"
+     ],
+     "gloss": "<es>gift</es> Geschenk · Gift heißt <es>poison</es> · <es>enjoy!</es> lass es dir schmecken"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Diese Wörter sehen aus wie Deutsch und meinen etwas anderes. Die netteste Falle der Sprache, man fällt genau einmal hinein."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Englisch",
+       "heißt",
+       "Was du vielleicht suchst"
+      ],
+      "es_cols": [
+       0
+      ],
+      "rows": [
+       [
+        "become",
+        "werden",
+        "bekommen: <es>get</es>"
+       ],
+       [
+        "gift",
+        "Geschenk",
+        "Gift: <es>poison</es>"
+       ],
+       [
+        "chef",
+        "Koch, Köchin",
+        "Chef: <es>boss</es>"
+       ],
+       [
+        "handy",
+        "praktisch",
+        "Handy: <es>mobile, phone</es>"
+       ],
+       [
+        "also",
+        "auch",
+        "also: <es>so</es>"
+       ],
+       [
+        "brave",
+        "mutig",
+        "brav: <es>good</es>"
+       ],
+       [
+        "actually",
+        "eigentlich",
+        "aktuell: <es>current</es>"
+       ],
+       [
+        "sensible",
+        "vernünftig",
+        "sensibel: <es>sensitive</es>"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I got a letter from Kate.",
+        "Ich habe einen Brief von Kate bekommen."
+       ],
+       [
+        "She wants to become a doctor.",
+        "Sie will Ärztin werden."
+       ],
+       [
+        "So, what shall we do?",
+        "Also, was machen wir?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>I become a steak</es> heißt „Ich werde ein Steak“. Der Kellner wird höflich nicken und sich Sorgen machen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "My ___ is nice, but she pays me badly.",
+     "options": [
+      "chef",
+      "boss"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Did you ___ my email?",
+     "options": [
+      "get",
+      "become"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "This little bag is very ___.",
+     "options": [
+      "also",
+      "handy"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

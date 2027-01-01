@@ -1,0 +1,475 @@
+{
+ "chapter": 2,
+ "kopf": "the · a · an",
+ "title": "Artikel und Mengen",
+ "sections": [
+  {
+   "id": "2.1",
+   "kurz": "the",
+   "topic": "the: einer für alle",
+   "headline_es": "The sun, the moon, the girl.<br>Where’s the problem?",
+   "headline_de": "Die Sonne, der Mond, das Mädchen. Wo ist das Problem?",
+   "index": [
+    "the",
+    "der, die, das",
+    "bestimmter Artikel",
+    "ohne Artikel",
+    "Länder",
+    "allgemein"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Löffel, Gabel, Messer",
+     "szene": "Küchentisch. Links sitzt eine gut gelaunte Frau und hält Löffel, Gabel und Messer wie einen kleinen Blumenstrauß hoch, entspannt und zufrieden. Rechts sitzt ein Mann mit zerrauften Haaren vor demselben Besteck: ein Löffel, eine Gabel, ein Messer, sorgfältig weit auseinandergelegt. Er starrt sie verzweifelt an, Schweiß auf der Stirn, beide Hände im Haar, neben ihm ein dickes aufgeschlagenes Wörterbuch.",
+     "ort": "Küchentisch, zweimal Besteck, dickes Wörterbuch ohne lesbare Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "The spoon,<br>the fork, the<br>knife. Easy!",
+      "Der, die, das …<br>Why?!"
+     ],
+     "gloss": "<es>spoon</es> Löffel · <es>fork</es> Gabel · <es>knife</es> Messer · Hier lernt ein Engländer Deutsch"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>the</es> heißt der, die, das, den, dem und die für mehrere. Ein Wort, es ändert sich nie. Genieß es!"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "The key is in the car.",
+        "Der Schlüssel ist im Auto."
+       ],
+       [
+        "I know the man and the woman.",
+        "Ich kenne den Mann und die Frau."
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Geht es um alle? Dann ohne the"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I love dogs.",
+        "Ich liebe Hunde. (alle)"
+       ],
+       [
+        "The dogs next door are loud.",
+        "Die Hunde nebenan sind laut. (genau die)"
+       ],
+       [
+        "Life is short.",
+        "Das Leben ist kurz."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Ohne <es>the</es>: <es>Switzerland</es> die Schweiz, <es>Turkey</es> die Türkei, <es>most people</es> die meisten Leute. Aber: <es>the UK, the Netherlands</es>."
+     },
+     {
+      "type": "trick",
+      "text": "Vor einem gesprochenen Vokal klingt <es>the</es> wie „thi“: <es>the apple, the end</es>. Geschrieben bleibt es gleich."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Can you close ___ door, please?",
+     "options": [
+      "the",
+      "—"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "My aunt lives in ___ Switzerland.",
+     "options": [
+      "the",
+      "—"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "He says that ___ life is short.",
+     "options": [
+      "the",
+      "—"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "kurz": "a · an",
+   "topic": "a oder an: das Ohr entscheidet",
+   "headline_es": "An hour in a uniform<br>is a long hour.",
+   "headline_de": "Eine Stunde in einer Uniform ist eine lange Stunde.",
+   "index": [
+    "a und an",
+    "ein, eine",
+    "unbestimmter Artikel",
+    "an hour",
+    "a uniform",
+    "Beruf",
+    "vor Vokal"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Ein Mann aus Eis",
+     "szene": "Verschneiter Garten. Links eine freundliche ältere Dame mit Handtasche und Pudelmütze, die entzückt die Hände zusammenschlägt und einen Mann bewundert. Der Mann in der Mitte ist eine glatte, durchsichtig glänzende Eisfigur mit Zylinder, Schal und elegant angewinkeltem Arm. Rechts ein Kind in dicker Winterjacke mit Hammer und kleinem Meißel, das die Dame trocken berichtigt, einen Zeigefinger erhoben.",
+     "ort": "Eisfigur mit Zylinder und Schal, Schnee, Hammer und Meißel",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Ooh!<br>A nice man!",
+      "No. An<br>ice man."
+     ],
+     "gloss": "<es>a nice man</es> ein netter Mann · <es>an ice man</es> ein Mann aus Eis · Beides klingt fast gleich"
+    },
+    "wer": "ok"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>a</c1> vor einem Konsonanten, <c2>an</c2> vor einem Vokal. Es zählt, was du <em>hörst</em>, nicht, was du siehst."
+     },
+     {
+      "type": "table",
+      "head": [
+       "a",
+       "an"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>a</c1> dog <de>ein Hund</de>",
+        "<c2>an</c2> apple <de>ein Apfel</de>"
+       ],
+       [
+        "<c1>a</c1> uniform <de>klingt „ju“</de>",
+        "<c2>an</c2> umbrella <de>klingt „a“</de>"
+       ],
+       [
+        "<c1>a</c1> house <de>h ist zu hören</de>",
+        "<c2>an</c2> hour <de>h ist stumm</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Das nächste Wort entscheidet, auch wenn es gar nicht das Ding selbst ist: <es><c2>an</c2> egg</es>, aber <es><c1>a</c1> big egg</es>."
+     },
+     {
+      "type": "h",
+      "text": "Beruf einer Person: immer mit a oder an"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "She’s a doctor.",
+        "Sie ist Ärztin."
+       ],
+       [
+        "I’m an engineer.",
+        "Ich bin Ingenieur."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Auch hier steht ein <es>a</es>, wo Deutsch keins hat: <es>a hundred</es> hundert, <es>I’ve got a headache</es> ich habe Kopfschmerzen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "The train leaves in ___ hour.",
+     "options": [
+      "a",
+      "an"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "He’s wearing ___ uniform.",
+     "options": [
+      "a",
+      "an"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "My sister is ___ teacher.",
+     "options": [
+      "a",
+      "an",
+      "—"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "2.3",
+   "kurz": "mice<br>people",
+   "topic": "Mehrzahl: meist -s, manchmal Mäuse",
+   "headline_es": "One mouse, two mice,<br>three people, no cheese.",
+   "headline_de": "Eine Maus, zwei Mäuse, drei Leute, kein Käse.",
+   "index": [
+    "Mehrzahl",
+    "Plural",
+    "-s und -es",
+    "children",
+    "people",
+    "men, women",
+    "mice, feet",
+    "this und these"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Maus verbessert",
+     "szene": "Küche am Abend. Links steht ein Mann im Schlafanzug in Panik auf einem wackligen Stuhl, hält sich die Hosenbeine hoch und zeigt auf den Boden. Rechts auf den Fliesen zwei kleine Mäuse neben einem Stück Käse. Die eine nagt ungestört weiter, die andere steht aufrecht wie eine strenge Lehrerin, trägt eine winzige Brille und hebt belehrend die Pfote.",
+     "ort": "Stuhl, ein Stück Käse, zwei Mäuse",
+     "leer": "oben links und rechts über den Mäusen",
+     "blasen": [
+      "Help!<br>Two mouses!",
+      "Two MICE,<br>please."
+     ],
+     "gloss": "<es>mouse</es> Maus · <es>mice</es> Mäuse"
+    },
+    "wer": "mk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Häng ein <c1>-s</c1> an, fertig. Nach einem Zischlaut wird es <c1>-es</c1>. Nur ein paar sehr alte Wörter machen, was sie wollen."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Endung",
+       "Beispiele"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "<c1>+ s</c1>",
+        "car → cars · key → keys"
+       ],
+       [
+        "<c1>+ es</c1> nach s, x, ch, sh",
+        "bus → buses · sandwich → sandwiches"
+       ],
+       [
+        "Konsonant + y → <c1>ies</c1>",
+        "city → cities · baby → babies"
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "eins",
+       "mehrere"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "man · woman <de>Mann, Frau</de>",
+        "<c2>men · women</c2>"
+       ],
+       [
+        "child · person",
+        "<c2>children · people</c2>"
+       ],
+       [
+        "foot · tooth <de>Fuß, Zahn</de>",
+        "<c2>feet · teeth</c2>"
+       ],
+       [
+        "sheep · fish",
+        "<c2>sheep · fish</c2> <de>bleiben gleich</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Auch „dieser“ und „jener“ haben eine Mehrzahl: hier <es>this key – these keys</es>, dort <es>that key – those keys</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "Kein Apostroph in der Mehrzahl: <es>two photos, three taxis</es>. Und eine Hose ist immer mehrere: <es>These trousers are new.</es> Genauso <es>glasses</es>, die Brille."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "They’ve got three ___.",
+     "options": [
+      "childs",
+      "childrens",
+      "children"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Two ___, please.",
+     "options": [
+      "sandwichs",
+      "sandwiches",
+      "sandwich’s"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much are ___ shoes?",
+     "options": [
+      "this",
+      "these"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "2.4",
+   "kurz": "much<br>many",
+   "topic": "Zählen oder messen: much, many",
+   "headline_es": "How many shoes? Too many.<br>How much money? Not much.",
+   "headline_de": "Wie viele Schuhe? Zu viele. Wie viel Geld? Nicht viel.",
+   "index": [
+    "much und many",
+    "some und any",
+    "zählbar",
+    "unzählbar",
+    "viel, viele",
+    "etwas",
+    "kein",
+    "a lot of",
+    "information, hair"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Drei Haare",
+     "szene": "Friseursalon. Links sitzt im Friseurstuhl ein würdevoller älterer Herr mit Umhang, fast völlig kahl: Auf seinem Kopf stehen genau drei einzelne lange Haare. Er zeigt ernst mit dem Finger nach oben. Rechts die Friseurin mit Schere und Kamm, tief über ihn gebeugt. Sie betrachtet die drei Haare mit höchster Konzentration, eine Augenbraue hochgezogen, und zählt mit der Kammspitze nach.",
+     "ort": "Friseurstuhl, Umhang, Schere, Kamm",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Please cut<br>my hairs.",
+      "All three,<br>sir?"
+     ],
+     "gloss": "<es>hair</es> die Haare auf dem Kopf · <es>hairs</es> einzelne Haare · Richtig: <es>Please cut my hair.</es>"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Kannst du es zählen? Dann <c1>many</c1>. Musst du es messen oder wiegen? Dann <c2>much</c2>. <es>a lot of</es> passt bei beidem."
+     },
+     {
+      "type": "table",
+      "head": [
+       "zählbar",
+       "nicht zählbar"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "How <c1>many</c1> eggs?",
+        "How <c2>much</c2> milk?"
+       ],
+       [
+        "<c1>a few</c1> friends <de>ein paar</de>",
+        "<c2>a little</c2> time <de>ein bisschen</de>"
+       ],
+       [
+        "a lot of friends",
+        "a lot of time"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "some und any: etwas, welche, kein"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "We’ve got some bread.",
+        "Wir haben etwas Brot."
+       ],
+       [
+        "We haven’t got any bread.",
+        "Wir haben kein Brot."
+       ],
+       [
+        "Have you got any eggs?",
+        "Haben Sie Eier?"
+       ],
+       [
+        "Would you like some tea?",
+        "Möchtest du Tee? (Beim Anbieten <es>some</es>)"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Im Englischen nicht zählbar, also ohne -s und ohne <es>a</es>: <es>information, advice</es> (Rat), <es>furniture</es> (Möbel), <es>homework</es>. Ein Ratschlag: <es>a piece of advice</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "How ___ money have you got?",
+     "options": [
+      "many",
+      "much"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Sorry, we haven’t got ___ milk.",
+     "options": [
+      "some",
+      "any"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I need some ___ about the trains.",
+     "options": [
+      "information",
+      "informations"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

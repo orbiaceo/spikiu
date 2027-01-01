@@ -1,0 +1,509 @@
+{
+ "chapter": 9,
+ "kopf": "who · how",
+ "title": "Satz und Wörter",
+ "sections": [
+  {
+   "id": "9.1",
+   "kurz": "I often<br>…",
+   "topic": "Wortstellung: Wer zuerst kommt",
+   "headline_es": "On Sundays I never<br>get up before lunch.",
+   "headline_de": "Sonntags stehe ich nie vor dem Mittagessen auf.",
+   "index": [
+    "Wortstellung",
+    "Satzbau",
+    "Ort vor Zeit",
+    "always, often, never",
+    "Häufigkeit",
+    "heute gehe ich",
+    "because"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Mann beißt Hund",
+     "szene": "Straße mit Gartenzaun. Rechts ein Briefträger, der weglaufen will, die Briefe fliegen durch die Luft. Ein kleiner struppiger Hund hat sich mit ganzer Kraft in seinen Hosenboden verbissen und hängt daran. Der Briefträger dreht den Kopf empört nach links und zeigt auf den Hund. Links eine aufgeregte Frau am Zaun, die um Hilfe ruft und ausgerechnet den Briefträger vorwurfsvoll anklagt.",
+     "ort": "Gartenzaun, fliegende Briefe ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Help! The man<br>bites the dog!",
+      "No! The DOG<br>is biting ME!"
+     ],
+     "gloss": "<es>bite</es> beißen · „Den Mann beißt der Hund“ geht nur auf Deutsch · Richtig: <es>The dog is biting the man!</es>"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Im Englischen verrät nur der Platz, wer was tut: erst <c1>wer</c1>, dann <c2>macht</c2>, dann was. Wer vorn steht, beißt."
+     },
+     {
+      "type": "table",
+      "head": [
+       "wer + macht",
+       "was",
+       "wo, dann wann"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "<c1>I</c1> <c2>met</c2>",
+        "Kate",
+        "in London last week."
+       ],
+       [
+        "<c1>We</c1> <c2>have</c2>",
+        "lunch",
+        "at home on Sundays."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "<b>Ort vor Zeit</b>, genau andersherum als im Deutschen: „Ich fahre morgen nach York“ heißt <es>I’m going to York tomorrow.</es>"
+     },
+     {
+      "type": "h",
+      "text": "Die Zeit darf nach vorn, das Verb bleibt"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Today I’m working at home.",
+        "Heute arbeite ich zu Hause."
+       ],
+       [
+        "Yesterday we saw a fox.",
+        "Gestern haben wir einen Fuchs gesehen."
+       ],
+       [
+        "I’m tired because I work too much.",
+        "Ich bin müde, weil ich zu viel arbeite."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>always, often, sometimes, never</es> stehen vor dem Verb: <es>I often play tennis.</es> Aber nach <es>be</es>: <es>I’m always late.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Yesterday ___ Kate.",
+     "options": [
+      "met I",
+      "I met"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I ___ tea in the morning.",
+     "options": [
+      "always drink",
+      "drink always"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "We went ___.",
+     "options": [
+      "last week to Rome",
+      "to Rome last week"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "9.2",
+   "kurz": "who<br>where",
+   "topic": "Fragewörter: who ist nicht wo",
+   "headline_es": "Who are you? Where am I?<br>And why is it Monday?",
+   "headline_de": "Wer bist du? Wo bin ich? Und warum ist Montag?",
+   "index": [
+    "Fragewörter",
+    "who und where",
+    "wer und wo",
+    "what, when, why, how",
+    "which",
+    "whose",
+    "where from"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Wer steht vor der Tür?",
+     "szene": "Geteilte Szene. Links in der Wohnung eine Frau mit Handtuch um den nassen Kopf, die misstrauisch in den Hörer der Türsprechanlage spricht. Rechts draußen vor derselben Tür ein Mann mit Pizzakarton, der eifrig ins Mikrofon antwortet und mit dem Finger auf den Boden unter seinen Füßen zeigt, sehr stolz auf seine genaue Auskunft.",
+     "ort": "Wand mit Tür in der Mitte, Türsprechanlage, Pizzakarton ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Hello?<br>Who are you?",
+      "In front of<br>your door!"
+     ],
+     "gloss": "<es>who</es> wer · <es>where</es> wo · Er hat „Wo bist du?“ verstanden"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>who</c1> klingt fast wie „hu“ und heißt <b>wer</b>. <c2>where</c2> klingt fast wie „wer“ und heißt <b>wo</b>. Das haben sie mit Absicht gemacht."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Englisch",
+       "Deutsch"
+      ],
+      "es_cols": [
+       0
+      ],
+      "rows": [
+       [
+        "<c1>who</c1> · <c2>where</c2>",
+        "wer · wo, wohin"
+       ],
+       [
+        "what · which",
+        "was · welcher, welche"
+       ],
+       [
+        "when · why",
+        "wann · warum"
+       ],
+       [
+        "how · how old",
+        "wie · wie alt"
+       ],
+       [
+        "how much · how many",
+        "wie viel · wie viele"
+       ],
+       [
+        "whose",
+        "wessen"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Where are you from?",
+        "Woher kommst du?"
+       ],
+       [
+        "Who are you waiting for?",
+        "Auf wen wartest du?"
+       ],
+       [
+        "What’s your name?",
+        "Wie heißt du?"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Kleine Wörter wie <es>from, for, with</es> wandern in der Frage ans Ende. Auf Deutsch undenkbar, auf Englisch normal."
+     },
+     {
+      "type": "ojo",
+      "text": "Fragt <es>who</es> nach dem, der etwas tut, brauchst du kein <es>do</es>: <es>Who lives here?</es> Wer wohnt hier? Aber: <es>Who do you love?</es> Wen liebst du?"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ is my phone? — On the table.",
+     "options": [
+      "Who",
+      "Where"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "___ is that man? — He’s my uncle.",
+     "options": [
+      "Who",
+      "Where"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who ___ in this house?",
+     "options": [
+      "live",
+      "lives"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "9.3",
+   "kurz": "bigger<br>than",
+   "topic": "Adjektive und Vergleiche",
+   "headline_es": "Older than my car,<br>but as good as new.",
+   "headline_de": "Älter als mein Auto, aber so gut wie neu.",
+   "index": [
+    "Adjektive",
+    "ohne Endung",
+    "Steigerung",
+    "than und as",
+    "größer als",
+    "so groß wie",
+    "better, worse",
+    "more, most"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "03-01.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 2,
+       "w": 48,
+       "tail": "bl",
+       "text": "Striped jumper,<br>striped scarf,<br>striped hat!"
+      },
+      {
+       "x": 51,
+       "y": 8,
+       "w": 47,
+       "tail": "bl",
+       "text": "Striped dog.<br>Thanks, Gran."
+      }
+     ],
+     "gloss": "<es>striped</es> gestreift, gestreifter, gestreifte, gestreiftes: immer gleich · <es>jumper</es> Pullover"
+    },
+    "wer": "om"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Das Adjektiv ändert sich nie. Großer Hund, große Katze, große Häuser: immer <c1>big</c1>. Erst beim Vergleichen bekommt es etwas angehängt."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "a big dog, two big dogs",
+        "ein großer Hund, zwei große Hunde"
+       ],
+       [
+        "the red one",
+        "der rote, die rote, das rote"
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "so",
+       "mehr",
+       "am meisten"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "cheap · big",
+        "cheap<b>er</b> · big<b>ger</b>",
+        "the cheap<b>est</b> · the big<b>gest</b>"
+       ],
+       [
+        "happy",
+        "happ<b>ier</b>",
+        "the happ<b>iest</b>"
+       ],
+       [
+        "expensive <de>(langes Wort)</de>",
+        "<b>more</b> expensive",
+        "the <b>most</b> expensive"
+       ],
+       [
+        "good · bad",
+        "<b>better</b> · <b>worse</b>",
+        "the <b>best</b> · the <b>worst</b>"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "als oder wie?"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "She’s taller <c1>than</c1> me.",
+        "Sie ist größer als ich."
+       ],
+       [
+        "He’s <c2>as</c2> tall <c2>as</c2> me.",
+        "Er ist so groß wie ich."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "„größer als“ heißt <es>bigger than</es>. <es>as</es> klingt nach „als“, heißt hier aber „so“ und „wie“."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "London is bigger ___ Berlin.",
+     "options": [
+      "as",
+      "than"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I’ve got two ___ dogs.",
+     "options": [
+      "big",
+      "bigs"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "This hotel is ___ than that one.",
+     "options": [
+      "more cheap",
+      "cheaper",
+      "cheapest"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "9.4",
+   "kurz": "good<br>well",
+   "topic": "Wie tust du es? -ly, good und well",
+   "headline_es": "He sings badly,<br>but he sings loudly.",
+   "headline_de": "Er singt schlecht, aber er singt laut.",
+   "index": [
+    "Adverb",
+    "-ly",
+    "good und well",
+    "gut",
+    "hard und hardly",
+    "fast",
+    "schnell",
+    "kaum"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der fleißige Angestellte",
+     "szene": "Büro. Links steht ein völlig erschöpfter Angestellter mit schiefer Krawatte, hochgekrempelten Ärmeln und Schweißtropfen auf der Stirn. Er hält schwankend einen riesigen Aktenstapel im Arm und verkündet stolz seine Leistung. Rechts sitzt die Chefin am Schreibtisch, lehnt sich langsam zurück, verschränkt die Arme und sieht ihn über den Brillenrand eiskalt an.",
+     "ort": "Schreibtisch, hoher Aktenstapel ohne Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "I hardly<br>work, boss!",
+      "Yes. I can<br>see that."
+     ],
+     "gloss": "<es>hardly</es> kaum · Er meint: <es>I work hard, boss!</es> Ich arbeite hart!"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Wie <em>ist</em> etwas? <c1>slow</c1>. Wie <em>tut</em> man etwas? <c2>slowly</c2>. Deutsch sagt beide Male „langsam“, Englisch hängt ein <c2>-ly</c2> an."
+     },
+     {
+      "type": "table",
+      "head": [
+       "<c1>So ist es.</c1>",
+       "<c2>So tut man es.</c2>"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "a slow train",
+        "The train goes slow<c2>ly</c2>."
+       ],
+       [
+        "an easy test",
+        "I passed the test eas<c2>ily</c2>."
+       ],
+       [
+        "She’s a good singer.",
+        "She sings <c2>well</c2>."
+       ],
+       [
+        "a fast car",
+        "He drives <c2>fast</c2>."
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "You speak English very well.",
+        "Du sprichst sehr gut Englisch."
+       ],
+       [
+        "The soup smells good.",
+        "Die Suppe riecht gut."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Nach <es>be, look, smell, taste</es> und <es>feel</es> steht kein <es>-ly</es>: Da beschreibst du die Suppe, nicht das Riechen."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>fast, hard, late</es> bleiben, wie sie sind. <es>hardly</es> gibt es auch, heißt aber „kaum“: <es>I work hard</es> ist gut, <es>I hardly work</es> lieber nicht dem Chef sagen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "She speaks English very ___.",
+     "options": [
+      "good",
+      "well"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Mmm! This soup tastes ___.",
+     "options": [
+      "good",
+      "well"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "She’s tired because she works very ___.",
+     "options": [
+      "hardly",
+      "hard"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "chapter": 8,
+ "kopf": "at · on · in",
+ "title": "Uhr und Kalender",
+ "sections": [
+  {
+   "id": "8.1",
+   "kurz": "half<br>seven",
+   "topic": "Uhr und Zahlen: half seven ist 7:30",
+   "headline_es": "Dinner at half seven?<br>I was there at half six!",
+   "headline_de": "Abendessen um halb acht? Ich war um halb sieben da!",
+   "index": [
+    "Uhrzeit",
+    "half past",
+    "halb acht",
+    "quarter past, quarter to",
+    "am und pm",
+    "Zahlen",
+    "thirteen, thirty",
+    "Komma und Punkt"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "07-03.png",
+     "bubbles": [
+      {
+       "x": 2,
+       "y": 12,
+       "w": 60,
+       "tail": "bl",
+       "text": "We said<br>half seven!"
+      },
+      {
+       "x": 50,
+       "y": 24,
+       "w": 48,
+       "tail": "bc",
+       "text": "It IS<br>half seven!"
+      }
+     ],
+     "gloss": "<es>half seven</es> = 7:30, halb acht · Sie wartet seit 6:30"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Deutsch schaut nach vorn: halb <em>acht</em>. Englisch schaut zurück: eine halbe Stunde nach <em>sieben</em>. Wer das mischt, wartet eine Stunde."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Uhr",
+       "Englisch"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "7:00",
+        "seven o’clock"
+       ],
+       [
+        "7:10",
+        "ten <c1>past</c1> seven"
+       ],
+       [
+        "7:15",
+        "quarter <c1>past</c1> seven"
+       ],
+       [
+        "7:30",
+        "half <c1>past</c1> seven · half seven"
+       ],
+       [
+        "7:40",
+        "twenty <c2>to</c2> eight"
+       ],
+       [
+        "7:45",
+        "quarter <c2>to</c2> eight"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "What time is it? – It’s five past nine.",
+        "Wie spät ist es? – Fünf nach neun."
+       ],
+       [
+        "at 8 am, at 8 pm",
+        "um 8 Uhr morgens, um 8 Uhr abends"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Zahlen: lies einfach von links nach rechts"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "twenty-one, forty-five",
+        "einundzwanzig, fünfundvierzig"
+       ],
+       [
+        "a hundred and six",
+        "hundertsechs"
+       ],
+       [
+        "£1,000 – £1.50",
+        "1.000 Pfund – 1,50 Pfund (Punkt und Komma sind vertauscht!)"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>thirTEEN</es> (13) betont man eher hinten und lang, <es>THIRty</es> (30) vorn. Genauso <es>fifteen – fifty</es>. Im Zweifel frag: <es>One five or five oh?</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "7:30 heißt auf Britisch kurz half ___.",
+     "options": [
+      "seven",
+      "eight"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "8:45 – It’s quarter ___ nine.",
+     "options": [
+      "past",
+      "to"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Halb zehn. – It’s half past ___.",
+     "options": [
+      "nine",
+      "ten"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "8.2",
+   "kurz": "at on<br>in",
+   "topic": "Wann? at, on und in",
+   "headline_es": "On Monday? At six?<br>In the morning? Never.",
+   "headline_de": "Am Montag? Um sechs? Morgens? Niemals.",
+   "index": [
+    "at, on, in",
+    "um, am, im",
+    "Uhrzeit",
+    "Wochentage",
+    "Monate",
+    "am Wochenende",
+    "am Morgen",
+    "Datum",
+    "next, last"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "02-04.png",
+     "bubbles": [
+      {
+       "x": 44,
+       "y": 24,
+       "w": 54,
+       "tail": "bc",
+       "text": "I’m off! I’ll be<br>back at ten."
+      },
+      {
+       "x": 3,
+       "y": 39,
+       "w": 40,
+       "tail": "bl",
+       "text": "At ten?<br>On which day?"
+      }
+     ],
+     "gloss": "<es>at ten</es> um zehn · <es>on which day</es> an welchem Tag · <es>I’m off</es> ich bin weg"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Je größer die Zeit, desto größer die Kiste: <c1>at</c1> für die Uhrzeit, <c2>on</c2> für den Tag, <b>in</b> für alles, was länger dauert."
+     },
+     {
+      "type": "table",
+      "head": [
+       "",
+       "Beispiele"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>at</c1>",
+        "at six o’clock · at night · at the weekend · at Christmas"
+       ],
+       [
+        "<c2>on</c2>",
+        "on Monday · on 5 May · on my birthday"
+       ],
+       [
+        "<b>in</b>",
+        "in May · in summer · in 2027 · in the morning"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "See you on Friday at seven.",
+        "Bis Freitag um sieben."
+       ],
+       [
+        "I was born in 1990.",
+        "Ich bin 1990 geboren."
+       ],
+       [
+        "We’re leaving in two days.",
+        "Wir reisen in zwei Tagen ab."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Deutsch sagt „am Morgen“ und „am Abend“, Englisch <es>in the morning, in the evening</es>. Aber <es>on Monday morning</es>: Der Tag gewinnt. <es>at night</es> und <es>at the weekend</es> lernst du am besten als Ganzes."
+     },
+     {
+      "type": "p",
+      "text": "Bei <es>next, last, this</es> und <es>every</es> fällt alles weg: <es>next Monday, last year, every day</es>."
+     },
+     {
+      "type": "variantes",
+      "text": "In den USA heißt es <es>on the weekend</es>, und das Datum steht andersherum: Monat vor Tag."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "See you ___ Monday!",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The film starts ___ eight o’clock.",
+     "options": [
+      "at",
+      "on",
+      "in"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I always drink coffee ___ the morning.",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

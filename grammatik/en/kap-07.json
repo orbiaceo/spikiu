@@ -1,0 +1,249 @@
+{
+ "chapter": 7,
+ "kopf": "will · won’t",
+ "title": "Zukunft",
+ "sections": [
+  {
+   "id": "7.1",
+   "kurz": "going<br>to",
+   "topic": "Pläne: going to",
+   "headline_es": "I’m going to get up early.<br>Tomorrow. Maybe.",
+   "headline_de": "Ich werde früh aufstehen. Morgen. Vielleicht.",
+   "index": [
+    "going to",
+    "Zukunft",
+    "Plan",
+    "Vorhaben",
+    "morgen",
+    "Verabredung",
+    "gonna"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "10-01.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 19,
+       "w": 46,
+       "tail": "bc",
+       "text": "On Monday I’m<br>going to start<br>running!"
+      },
+      {
+       "x": 57,
+       "y": 23,
+       "w": 37,
+       "tail": "br",
+       "text": "WHICH Monday?"
+      }
+     ],
+     "gloss": "<es>I’m going to start</es> ich habe vor anzufangen · <es>which</es> welcher"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Du hast einen Plan? <c1>am, are, is + going to</c1> + Verb. Mit „gehen“ hat das nichts mehr zu tun, du darfst dabei liegen."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I’m going to learn English.",
+        "Ich werde Englisch lernen. Ich hab’s vor."
+       ],
+       [
+        "She isn’t going to come.",
+        "Sie wird nicht kommen."
+       ],
+       [
+        "What are you going to do?",
+        "Was hast du vor?"
+       ],
+       [
+        "Look at the sky! It’s going to rain.",
+        "Schau mal zum Himmel! Es regnet gleich."
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "<es>going to</es> passt auch, wenn man schon sieht, was gleich passiert: dunkle Wolken, wackelnde Vase."
+     },
+     {
+      "type": "h",
+      "text": "Fest verabredet? Dann -ing"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I’m meeting Kate at six.",
+        "Ich treffe Kate um sechs."
+       ],
+       [
+        "We’re flying to Malta on Friday.",
+        "Wir fliegen am Freitag nach Malta."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "„Ich koche morgen“ geht auf Deutsch in der Gegenwart. <es>I cook tomorrow</es> klingt falsch. Sag: <es>I’m going to cook tomorrow.</es> Locker gesprochen wird daraus oft <es>gonna</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "We ___ going to buy a house.",
+     "options": [
+      "are",
+      "will"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "She’s going to ___ a taxi.",
+     "options": [
+      "takes",
+      "take",
+      "taking"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Look at those black clouds! It ___ rain.",
+     "options": [
+      "goes to",
+      "is going to"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "7.2",
+   "kurz": "will<br>won’t",
+   "topic": "will: „I will“ ist nicht „ich will“",
+   "headline_es": "I’ll do it tomorrow.<br>I promise. I won’t forget.",
+   "headline_de": "Ich mache es morgen. Versprochen. Ich vergesse es nicht.",
+   "index": [
+    "will",
+    "won’t",
+    "ich will",
+    "I want",
+    "Zukunft",
+    "Versprechen",
+    "Vorhersage",
+    "spontan"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Hochzeit mit Torte",
+     "szene": "Kirche, Trauung. Links der Bräutigam im Anzug, der neben seiner fassungslosen Braut steht. Er sieht nicht sie an, sondern eine riesige mehrstöckige Hochzeitstorte am Rand, auf die er gierig und strahlend mit beiden Händen zeigt. Rechts der Pfarrer mit aufgeschlagenem Buch, der sich vorbeugt und ihn leise und geduldig berichtigt, einen Finger dezent erhoben.",
+     "ort": "Hochzeitstorte auf einem Tischchen, Brautstrauß, aufgeschlagenes Buch ohne lesbare Schrift",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "I will cake!",
+      "Just “I will”,<br>please."
+     ],
+     "gloss": "<es>I will</es> Ja, ich will (vor dem Altar) · Er meint: <es>I want some cake!</es>"
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>will</c1> ist „werden“, nicht „wollen“. Gesprochen wird es kurz: <es>I’ll, you’ll, she’ll</es>. Verneint heißt es <es>won’t</es>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Deutsch",
+       "Englisch"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "Ich <b>will</b> Kuchen.",
+        "I <c2>want</c2> some cake."
+       ],
+       [
+        "Ich <b>möchte</b> Kuchen.",
+        "I<c2>’d like</c2> some cake."
+       ],
+       [
+        "Ich <b>werde</b> dir helfen.",
+        "I<c1>’ll</c1> help you."
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Wofür du will brauchst"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "The phone! I’ll answer it.",
+        "Das Telefon! Ich geh ran. (gerade erst entschieden)"
+       ],
+       [
+        "I’ll call you. I promise.",
+        "Ich ruf dich an. Versprochen."
+       ],
+       [
+        "You’ll love it!",
+        "Du wirst es lieben! (Vermutung)"
+       ],
+       [
+        "It won’t hurt.",
+        "Es wird nicht wehtun."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Vorher geplant? <g>7.1</g>. Erst beim Sprechen entschieden? <es>I’ll</es>. Im Restaurant hörst du genau das: <es>I’ll have the soup, please.</es>"
+     },
+     {
+      "type": "ojo",
+      "text": "<es>will</es> mag kein <es>to</es> und kein s: <es>she will come</es>. Und <es>won’t</es> (wird nicht) klingt anders als <es>want</es>: Das o ist wie in <es>no</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Der Gast möchte bestellen: “I ___ a coffee, please.”",
+     "options": [
+      "’d like",
+      "will"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The phone! I ___ answer it!",
+     "options": [
+      "want",
+      "’ll"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Don’t worry. I ___ forget your birthday.",
+     "options": [
+      "won’t",
+      "want"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

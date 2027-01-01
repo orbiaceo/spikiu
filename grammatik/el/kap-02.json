@@ -1,0 +1,359 @@
+{
+ "chapter": 2,
+ "kopf": "ναι · όχι",
+ "title": "Ja, nein und Fragen",
+ "sections": [
+  {
+   "id": "2.1",
+   "kurz": "ναι<br>όχι",
+   "topic": "Ναι heißt ja",
+   "headline_es": "Ναι, ναι, ναι!<br>Όχι, δεν είπα όχι.",
+   "headline_de": "Ja, ja, ja! Nein, ich habe nicht Nein gesagt.",
+   "index": [
+    "ja",
+    "nein",
+    "ναι",
+    "όχι",
+    "Kopfnicken",
+    "εντάξει"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Kein Kuchen für dich",
+     "szene": "Eine freundliche Gastgeberin in Sandalen zieht mit bedauerndem Lächeln eine Platte mit einem prächtigen Stück Torte weg. Am Tisch sitzt ein Mann mit Serviette um den Hals und gezückter Gabel. Er nickt begeistert und streckt beide Arme verzweifelt nach der Torte aus, die Gabel berührt gerade noch die Sahne.",
+     "ort": "Tisch, Torte, Gabel, Serviette",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Ναι! Ναι!",
+      "«Nee»;<br>Εντάξει…"
+     ],
+     "gloss": "<es>ναι</es> heißt ja, klingt für die Gastgeberin aber wie das deutsche „nee“ · <es>εντάξει</es> in Ordnung",
+     "anordnung": "Der Gast sitzt links, die Gastgeberin steht rechts."
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<es>Ναι</es> klingt fast wie „nee“, heißt aber <c1>ja</c1>. <es>Όχι</es> klingt ein bisschen wie „okay“, heißt aber <c2>nein</c2>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Θέλεις καφέ; – Ναι, ευχαριστώ.",
+        "Möchtest du Kaffee? – Ja, danke."
+       ],
+       [
+        "Είναι μακριά; – Όχι, πέντε λεπτά.",
+        "Ist es weit? – Nein, fünf Minuten."
+       ],
+       [
+        "Εντάξει;",
+        "In Ordnung?"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Der Kopf spricht mit"
+     },
+     {
+      "type": "table",
+      "es_cols": [],
+      "rows": [
+       [
+        "<c1>ja</c1>",
+        "Der Kopf neigt sich nach unten, oft leicht zur Seite."
+       ],
+       [
+        "<c2>nein</c2>",
+        "Der Kopf geht einmal nach oben, die Augenbrauen auch. Manchmal hörst du dazu nur ein „ts“."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Ein kurzes Kopfheben ist also kein halbes Nicken, sondern ein ganzes <es>όχι</es>."
+     },
+     {
+      "type": "trick",
+      "text": "Das <es>χ</es> in <es>όχι</es> klingt weich, wie in „ich“. Ein höfliches Ja im Laden oder Hotel ist <es>μάλιστα</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Έχετε κράτηση; – ___, στο όνομα Βέμπερ.",
+     "options": [
+      "Ναι",
+      "Όχι"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Είναι μακριά; – ___, είναι πολύ κοντά.",
+     "options": [
+      "Ναι",
+      "Όχι"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Θέλεις κρασί; – ___, δεν πίνω κρασί.",
+     "options": [
+      "Ναι",
+      "Όχι"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "kurz": "; = ?",
+   "topic": "Das griechische Fragezeichen",
+   "headline_es": "Έρχεσαι; Ναι; Πότε;",
+   "headline_de": "Kommst du? Ja? Wann?",
+   "index": [
+    "Fragezeichen",
+    "Strichpunkt",
+    "Satzzeichen",
+    "Ja-Nein-Frage",
+    "Satzmelodie"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der Satz geht nicht weiter",
+     "szene": "Ein Mann sitzt in Pantoffeln im Sessel und starrt geduldig auf sein Handy. Zwischen seinem Ellbogen und der Lehne hängen Spinnweben, sein Bart ist sehr lang geworden. In der Tür steht eine tropfnasse Frau im Abendkleid mit verbogenem Regenschirm, eine Hand in die Hüfte gestemmt, und funkelt ihn böse an.",
+     "ort": "Sessel, Handy, Spinnweben, kaputter Regenschirm",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Έγραψα:<br>«Έρχεσαι;»",
+      "Ναι. Περιμένω<br>τη συνέχεια."
+     ],
+     "gloss": "<es>έρχεσαι;</es> kommst du? · <es>έγραψα</es> ich habe geschrieben · <es>η συνέχεια</es> die Fortsetzung",
+     "anordnung": "Die Frau steht links in der Tür, der Mann sitzt rechts."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Was für uns ein Strichpunkt ist, ist im Griechischen das <c1>Fragezeichen</c1>: <es>;</es>"
+     },
+     {
+      "type": "table",
+      "head": [
+       "Aussage",
+       "Frage"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "Έρχεσαι. <de>Du kommst.</de>",
+        "Έρχεσαι<c1>;</c1> <de>Kommst du?</de>"
+       ],
+       [
+        "Είναι μακριά. <de>Es ist weit.</de>",
+        "Είναι μακριά<c1>;</c1> <de>Ist es weit?</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Siehst du es? Die Wörter bleiben, wo sie sind. Nichts wird umgestellt wie im Deutschen. Beim Sprechen geht am Ende einfach die Stimme hoch."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Έχετε μουσακά;",
+        "Haben Sie Moussaka?"
+       ],
+       [
+        "Είναι ελεύθερο;",
+        "Ist es frei?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Weil <es>;</es> schon vergeben ist, sieht der griechische Strichpunkt anders aus: ein Punkt oben, <es>·</es>. Du wirst ihn selten brauchen."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Πού είναι η πλατεία___",
+     "options": [
+      "?",
+      ";",
+      "."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ist es weit? ___",
+     "options": [
+      "Μακριά είναι.",
+      "Είναι μακριά;"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Das Zeichen <es>;</es> am Satzende bedeutet: Hier wird ___",
+     "options": [
+      "gefragt",
+      "etwas aufgezählt"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "2.3",
+   "kurz": "ποιος<br>πού",
+   "topic": "Fragewörter",
+   "headline_es": "Ποιος; Πού; Γιατί;<br>Η μαμά ρωτάει πάλι.",
+   "headline_de": "Wer? Wo? Warum? Mama fragt wieder.",
+   "index": [
+    "Fragewörter",
+    "wer, was, wo, wann",
+    "warum und weil",
+    "γιατί",
+    "ποιος",
+    "πόσο"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "07-01.png",
+     "bubbles": [
+      {
+       "x": 52,
+       "y": 1,
+       "w": 46,
+       "tail": "bl",
+       "text": "Μπαμπά, γιατί<br>έχει τόσο μικρά<br>χέρια;"
+      },
+      {
+       "x": 2,
+       "y": 40,
+       "w": 32,
+       "tail": "bc",
+       "text": "Γιατί έτσι!"
+      }
+     ],
+     "gloss": "<es>γιατί;</es> warum? · <es>γιατί</es> weil · <es>γιατί έτσι</es> darum, einfach so · <es>χέρια</es> Arme, Hände"
+    },
+    "wer": "km"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Das Fragewort steht vorn, wie im Deutschen. Und eins kann gleich zwei Dinge: <es>γιατί</es> heißt <c1>warum</c1> und <c2>weil</c2>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Frage",
+       "heißt",
+       "Beispiel"
+      ],
+      "es_cols": [
+       0,
+       2
+      ],
+      "rows": [
+       [
+        "τι",
+        "was",
+        "Τι θέλεις;"
+       ],
+       [
+        "πού",
+        "wo, wohin",
+        "Πού πάμε;"
+       ],
+       [
+        "πότε",
+        "wann",
+        "Πότε φεύγει το τρένο;"
+       ],
+       [
+        "πώς",
+        "wie",
+        "Πώς σε λένε;"
+       ],
+       [
+        "πόσο",
+        "wie viel",
+        "Πόσο κάνει;"
+       ],
+       [
+        "ποιος, ποια, ποιο",
+        "wer, welcher",
+        "Ποιος πληρώνει;"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "<c1>Γιατί</c1> δεν τρως;",
+        "Warum isst du nicht?"
+       ],
+       [
+        "<c2>Γιατί</c2> δεν πεινάω.",
+        "Weil ich keinen Hunger habe."
+       ],
+       [
+        "Από πού είσαι;",
+        "Woher kommst du?"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Auf den Akzent achten: <es>πού;</es> heißt wo?, <es>που</es> ohne Akzent heißt „der, die, das“: <es>ο φίλος που μένει εδώ</es>, der Freund, der hier wohnt."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ είναι ο σταθμός; – Ευθεία και δεξιά.",
+     "options": [
+      "Πού",
+      "Πότε",
+      "Ποιος"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "___ κάνει; – Τρία ευρώ.",
+     "options": [
+      "Ποιος",
+      "Πόσο"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Δεν τρώω, ___ δεν πεινάω.",
+     "options": [
+      "πού",
+      "γιατί",
+      "πότε"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

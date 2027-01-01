@@ -1,0 +1,384 @@
+{
+ "chapter": 3,
+ "kopf": "ο · η · το",
+ "title": "Wörter und Artikel",
+ "sections": [
+  {
+   "id": "3.1",
+   "kurz": "ο η το",
+   "topic": "Der, die, das",
+   "headline_es": "Ο ήλιος, η θάλασσα<br>και το παγωτό. Διακοπές!",
+   "headline_de": "Die Sonne, das Meer und das Eis. Urlaub!",
+   "index": [
+    "Genus",
+    "Artikel",
+    "männlich, weiblich, sächlich",
+    "ο, η, το",
+    "Endungen",
+    "ο ήλιος"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Sonne ist ein Herr",
+     "szene": "Am Strand liegt eine Touristin auf einem Handtuch und winkt fröhlich nach oben. Am Himmel hängt eine große Sonne mit einem männlichen Gesicht, dickem gezwirbeltem Schnurrbart und Zylinder. Sie schaut beleidigt auf die Frau herunter und zeigt mit einem Strahlenfinger streng auf den eigenen Schnurrbart.",
+     "ort": "Handtuch, Strand, Zylinder der Sonne",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Καλημέρα!<br>Η ήλιος!",
+      "Η; Όχι!<br>Ο ήλιος,<br>παρακαλώ!"
+     ],
+     "gloss": "<es>ο ήλιος</es> die Sonne – auf Griechisch männlich",
+     "anordnung": "Die Touristin liegt unten links. Die Sonne steht rechts auf halber Höhe, darüber bleibt alles frei."
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Griechisch hat drei Sorten, genau wie Deutsch: <c1>ο</c1> der, <c2>η</c2> die, <es>το</es> das. Und hier verrät die Endung fast immer, welche es ist."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Artikel",
+       "Endung",
+       "Beispiele"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "<c1>ο</c1>",
+        "-ς",
+        "ο σταθμός, ο πατέρας, ο χάρτης"
+       ],
+       [
+        "<c2>η</c2>",
+        "-α, -η",
+        "η σαλάτα, η νύχτα, η αδερφή"
+       ],
+       [
+        "το",
+        "-ο, -ι, -μα",
+        "το νερό, το κρασί, το όνομα"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Wörter aus anderen Sprachen sind oft <es>το</es>: <es>το ταξί, το ασανσέρ, το γκαράζ</es>."
+     },
+     {
+      "type": "ojo",
+      "text": "Übersetz den Artikel nie aus dem Deutschen: <es>ο ήλιος</es> ist <em>die</em> Sonne, <es>το φεγγάρι</es> <em>der</em> Mond, <es>η θάλασσα</es> <em>das</em> Meer."
+     },
+     {
+      "type": "trick",
+      "text": "Kinder sind sächlich: <es>το παιδί</es> das Kind, <es>το κορίτσι</es> das Mädchen und sogar <es>το αγόρι</es>, der Junge. Ein paar Ausreißer gibt es auch: <es>η οδός</es> die Straße, <es>το λάθος</es> der Fehler."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ κρασί είναι καλό.",
+     "options": [
+      "Ο",
+      "Η",
+      "Το"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "___ θάλασσα είναι κρύα.",
+     "options": [
+      "Ο",
+      "Η"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Πού είναι ___ ήλιος;",
+     "options": [
+      "ο",
+      "η",
+      "το"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "kurz": "ο<br>Νίκος",
+   "topic": "Auch Namen haben einen Artikel",
+   "headline_es": "Ο Νίκος, η Ελένη, ο Μαξ:<br>όλοι έχουν άρθρο.",
+   "headline_de": "Nikos, Eleni, Max: Alle haben einen Artikel.",
+   "index": [
+    "Artikel vor Namen",
+    "Namen",
+    "jemanden rufen",
+    "Νίκος – Νίκο",
+    "κύριε"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Oh, Max!",
+     "szene": "Eine ältere Dame mit Schürze stellt mit ruhiger Handbewegung einen gelassenen, schnauzbärtigen Mann vor. Ihnen gegenüber steht ein junger Besucher mit Rucksack. Er glaubt, man müsse sich hier mit großem Staunen vorstellen: Er reißt Mund und Augen auf, schlägt eine Hand an die Wange und zeigt mit der anderen auf sich selbst. Der Schnauzbärtige schaut ratlos.",
+     "ort": "Rucksack, Schürze",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Αυτός είναι<br>ο Νίκος.",
+      "Ωωω!<br>Και εγώ είμαι<br>οοο Μαξ!"
+     ],
+     "gloss": "<es>ο Νίκος</es> Nikos – das <es>ο</es> ist der Artikel, kein „Oh!“ · <es>και εγώ</es> ich auch",
+     "anordnung": "Die ältere Dame steht links, der Schnauzbärtige in der Mitte, der junge Besucher rechts."
+    },
+    "wer": "om"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Sprichst du <em>über</em> jemanden, bekommt der Name einen Artikel: <es>ο Νίκος, η Ελένη</es>. Rufst du ihn, fällt der Artikel weg."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Ο Νίκος είναι εδώ.",
+        "Nikos ist hier."
+       ],
+       [
+        "Η Ελένη παίρνει ψάρι.",
+        "Eleni nimmt Fisch."
+       ],
+       [
+        "Γεια σας, είμαι ο Μαξ.",
+        "Guten Tag, ich bin Max."
+       ],
+       [
+        "Η Αθήνα είναι μεγάλη.",
+        "Athen ist groß."
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Rufen: Bei Männern verschwindet das ς"
+     },
+     {
+      "type": "table",
+      "head": [
+       "über ihn, über sie",
+       "rufen"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "ο Νίκος",
+        "Νίκο!"
+       ],
+       [
+        "ο Γιάννης",
+        "Γιάννη!"
+       ],
+       [
+        "ο Κώστας",
+        "Κώστα!"
+       ],
+       [
+        "η Ελένη",
+        "Ελένη!"
+       ],
+       [
+        "ο κύριος Παππάς",
+        "Κύριε Παππά!"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "„Hallo, Nikos!“ heißt <es>Γεια σου, Νίκο!</es> Mit ς klingt es, als würdest du ein Türschild vorlesen."
+     },
+     {
+      "type": "p",
+      "text": "Auch Länder und Städte haben einen Artikel: <es>η Γερμανία, η Αθήνα, το Βερολίνο</es>. Manche längeren Namen enden beim Rufen auf -ε: <es>Αλέξανδρε!</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Nikos ist hier. ___ είναι εδώ.",
+     "options": [
+      "Νίκος",
+      "Ο Νίκος"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Γεια σου, ___!",
+     "options": [
+      "Νίκος",
+      "Νίκο",
+      "ο Νίκος"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Καλημέρα, ___ Παππά!",
+     "options": [
+      "κύριος",
+      "κύριε"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "3.3",
+   "kurz": "οι<br>φίλοι",
+   "topic": "Die Mehrzahl",
+   "headline_es": "Ένας καφές, δύο καφέδες,<br>χίλια προβλήματα.",
+   "headline_de": "Ein Kaffee, zwei Kaffee, tausend Probleme.",
+   "index": [
+    "Mehrzahl",
+    "Plural",
+    "οι, τα",
+    "φίλοι – φίλες",
+    "καφέδες",
+    "gemischte Gruppe"
+   ],
+   "cartoon": {
+    "bild": {
+     "datei": "02-02.png",
+     "bubbles": [
+      {
+       "x": 3,
+       "y": 28,
+       "w": 42,
+       "tail": "bl",
+       "text": "Οι φίλες<br>της Πέμπτης!"
+      },
+      {
+       "x": 54,
+       "y": 24,
+       "w": 40,
+       "tail": "bc",
+       "text": "Συγγνώμη:<br>οι φίλοι<br>της Πέμπτης."
+      }
+     ],
+     "gloss": "<es>οι φίλες</es> die Freundinnen – kommt ein Mann dazu: <es>οι φίλοι</es> · <es>η Πέμπτη</es> Donnerstag"
+    },
+    "wer": "om"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Aus <es>ο</es> und <es>η</es> wird beide Male <es>οι</es>. Aus <es>το</es> wird <es>τα</es>. Ob Männer oder Frauen gemeint sind, zeigt höchstens noch die Endung."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Endung",
+       "eins",
+       "mehrere"
+      ],
+      "es_cols": [
+       0,
+       1,
+       2
+      ],
+      "rows": [
+       [
+        "-ος → <c1>-οι</c1>",
+        "ο φίλος",
+        "οι φίλοι"
+       ],
+       [
+        "-ας, -ης → <c1>-ες</c1>",
+        "ο χάρτης",
+        "οι χάρτες"
+       ],
+       [
+        "-α, -η → <c2>-ες</c2>",
+        "η σαλάτα",
+        "οι σαλάτες"
+       ],
+       [
+        "-ο → <b>-α</b>",
+        "το μήλο",
+        "τα μήλα"
+       ],
+       [
+        "-ι → <b>-ια</b>",
+        "το κλειδί",
+        "τα κλειδιά"
+       ],
+       [
+        "-μα → <b>-ματα</b>",
+        "το όνομα",
+        "τα ονόματα"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Ein Mann genügt, und die ganze Gruppe wird männlich: <es>η Άννα, η Ελένη και ο Νίκος</es> sind <es>οι φίλοι μου</es>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Δύο καφέδες, παρακαλώ.",
+        "Zwei Kaffee, bitte."
+       ],
+       [
+        "Οι παππούδες μου μένουν στην Αθήνα.",
+        "Meine Großeltern wohnen in Athen."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Ein paar Wörter schieben -δ- ein: <es>ο καφές → οι καφέδες, η γιαγιά → οι γιαγιάδες</es>. Fremdwörter bleiben, wie sie sind: <es>τα ταξί, τα ευρώ</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Δύο ___, παρακαλώ.",
+     "options": [
+      "καφές",
+      "καφέδες"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Πού είναι τα ___;",
+     "options": [
+      "κλειδί",
+      "κλειδιά",
+      "κλειδές"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Η Άννα και η Ελένη είναι ___ μου.",
+     "options": [
+      "φίλοι",
+      "φίλες"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "chapter": 4,
+ "kopf": "do · does",
+ "title": "Gegenwart",
+ "sections": [
+  {
+   "id": "4.1",
+   "kurz": "he<br>works",
+   "topic": "Die Gegenwart und das kleine s",
+   "headline_es": "I sleep, she works,<br>and the dog watches TV.",
+   "headline_de": "Ich schlafe, sie arbeitet, und der Hund sieht fern.",
+   "index": [
+    "einfache Gegenwart",
+    "Präsens",
+    "s bei he, she, it",
+    "goes, watches",
+    "Gewohnheit",
+    "Verben"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die Schlange verbessert",
+     "szene": "Kinderzimmer. Links steht ein stolzes Mädchen mit Zöpfen, das sein Haustier vorstellt und mit ausgestrecktem Arm darauf zeigt. Rechts eine lange Schlange, die sich um einen Kleiderständer gewickelt hat. Sie beugt den Kopf zu dem Mädchen hinunter, trägt eine kleine runde Brille, schaut streng wie eine Lehrerin und streckt beim Zischen die gespaltene Zunge weit heraus.",
+     "ort": "Kleiderständer, Schlange mit Brille",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "My snake<br>like mice.",
+      "LikeSSSSS!"
+     ],
+     "gloss": "<es>snake</es> Schlange · <es>mice</es> Mäuse · Richtig: <es>My snake likes mice.</es>"
+    },
+    "wer": "kk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Das Verb bleibt für alle gleich. Nur bei <c1>he, she, it</c1> kommt ein <c1>s</c1> dran. Ein einziger Buchstabe, und jeder vergisst ihn."
+     },
+     {
+      "type": "conj",
+      "pron": [
+       "I",
+       "you",
+       "he, she, it",
+       "we",
+       "they"
+      ],
+      "verbs": [
+       {
+        "inf": "work",
+        "de": "arbeiten",
+        "forms": [
+         "work",
+         "work",
+         "work<b>s</b>",
+         "work",
+         "work"
+        ]
+       },
+       {
+        "inf": "go",
+        "de": "gehen, fahren",
+        "forms": [
+         "go",
+         "go",
+         "go<b>es</b>",
+         "go",
+         "go"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "Endung",
+       "Beispiele"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "meistens <c1>+ s</c1>",
+        "likes · lives · plays"
+       ],
+       [
+        "<c1>+ es</c1> nach s, x, ch, sh, o",
+        "watches · goes · does"
+       ],
+       [
+        "Konsonant + y → <c1>ies</c1>",
+        "try → tries · study → studies"
+       ],
+       [
+        "Ausnahme",
+        "have → has"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Anna lives in Leeds.",
+        "Anna wohnt in Leeds."
+       ],
+       [
+        "It rains a lot.",
+        "Es regnet viel."
+       ],
+       [
+        "My parents live in Kassel.",
+        "Meine Eltern wohnen in Kassel."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Auch ein Name oder ein Ding ist <es>he, she, it</es>: <es>Tom works, the bus stops.</es> Aber <es>people</es> ist Mehrzahl: <es>People talk.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "My brother ___ in Berlin.",
+     "options": [
+      "live",
+      "lives"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "She ___ TV every evening.",
+     "options": [
+      "watchs",
+      "watch",
+      "watches"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "My parents ___ a lot of tea.",
+     "options": [
+      "drink",
+      "drinks"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "4.2",
+   "kurz": "do<br>don’t",
+   "topic": "Fragen und verneinen mit do",
+   "headline_es": "Do you snore?<br>No, I don’t. The dog does.",
+   "headline_de": "Schnarchst du? Nein. Der Hund schnarcht.",
+   "index": [
+    "do und does",
+    "don’t, doesn’t",
+    "Fragen",
+    "Verneinung",
+    "nicht",
+    "Kurzantwort"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Frage an den Hai",
+     "szene": "Unter Wasser. Links schwebt ein Taucher mit Schnorchel, Flossen und rundem Bauch, der freundlich und völlig arglos eine höfliche Frage stellt, einen Finger erhoben wie ein Schüler. Rechts ein riesiger Hai mit Lesebrille auf der Nase, der ihm geduldig zuhört und ihn berichtigt, eine Flosse belehrend erhoben. Er lächelt dabei sehr breit und zeigt sehr viele Zähne.",
+     "ort": "ein paar Luftblasen, zwei kleine Fische, die flüchten",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Eat you<br>people?",
+      "“DO you eat<br>people?” –<br>Yes, I do."
+     ],
+     "gloss": "<es>people</es> Menschen · Der Hai verbessert: Die Frage braucht <es>do</es>"
+    },
+    "wer": "mk"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "„Trinkst du?“ einfach umdrehen geht nicht. Englisch holt ein Hilfswort: <c1>do</c1>, bei <es>he, she, it</es> <c2>does</c2>."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Frage",
+       "nein"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>Do</c1> you like tea?",
+        "I <c1>don’t</c1> like tea."
+       ],
+       [
+        "<c2>Does</c2> she like tea?",
+        "She <c2>doesn’t</c2> like tea."
+       ],
+       [
+        "<c1>Do</c1> they live here?",
+        "They <c1>don’t</c1> live here."
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "Where do you live?",
+        "Wo wohnst du?"
+       ],
+       [
+        "What does this mean?",
+        "Was bedeutet das?"
+       ],
+       [
+        "Do you smoke? – No, I don’t.",
+        "Rauchst du? – Nein."
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Es gibt nur ein einziges s. Steckt es in <es>does</es>, ist das Verb nackt: <es>Does he work?</es> Nie <em>does he works</em>."
+     },
+     {
+      "type": "ojo",
+      "text": "<es>be</es>, <es>can</es> und <es>have got</es> brauchen kein <es>do</es>: <es>Are you tired? Can you swim? Have you got a dog?</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "___ you speak German?",
+     "options": [
+      "Are",
+      "Does",
+      "Do"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "He doesn’t ___ fish.",
+     "options": [
+      "like",
+      "likes"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Sorry, I ___ understand.",
+     "options": [
+      "not",
+      "don’t"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "4.3",
+   "kurz": "-ing<br>now",
+   "topic": "Immer oder gerade jetzt?",
+   "headline_es": "I never dance.<br>So why am I dancing?",
+   "headline_de": "Ich tanze nie. Warum tanze ich dann gerade?",
+   "index": [
+    "Verlaufsform",
+    "-ing",
+    "gerade",
+    "I drink und I’m drinking",
+    "always, now",
+    "know, want, need"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der höfliche Einbrecher",
+     "szene": "Nacht, Hauswand mit offenem Fenster. Rechts klemmt ein Einbrecher mit Augenmaske und gestreiftem Pullover bäuchlings halb im Fensterrahmen, die Beine strampeln draußen, der volle Sack hängt am Arm. Er schaut über die Schulter und lächelt höflich wie beim Kennenlernen auf einer Feier. Links ein verdutzter Polizist, der ihn mit der Taschenlampe anleuchtet, die andere Hand in die Hüfte gestemmt.",
+     "ort": "offenes Fenster, Sack, Taschenlampe",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "What are you<br>doing?",
+      "I’m a baker.<br>And you?"
+     ],
+     "gloss": "<es>What are you doing?</es> Was machst du da gerade? · <es>What do you do?</es> Was machst du beruflich?"
+    },
+    "wer": "mm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>I drink</c1> heißt: normalerweise. <c2>I’m drinking</c2> heißt: genau jetzt, die Tasse ist in der Hand. Deutsch sagt beides gleich."
+     },
+     {
+      "type": "table",
+      "head": [
+       "<c1>immer wieder</c1>",
+       "<c2>gerade jetzt</c2>"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "I drink coffee every day.",
+        "I’m drinking coffee."
+       ],
+       [
+        "He works in a bank.",
+        "He’s working. Call later."
+       ],
+       [
+        "always, often, every day",
+        "now, at the moment, Look!"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "So baust du es: <es>am, are, is</es> + Verb + <b>-ing</b>. Das stumme e fällt weg: <es>make → making</es>. Kurze Wörter verdoppeln oft: <es>run → running, sit → sitting</es>."
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "What are you doing? – I’m cooking.",
+        "Was machst du gerade? – Ich koche."
+       ],
+       [
+        "It isn’t raining.",
+        "Es regnet gerade nicht."
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "Wissen, wollen, brauchen, verstehen bekommen kein <es>-ing</es>, auch wenn es gerade jetzt ist: <es>I know, I want, I need, I understand.</es>"
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Quiet, please! The baby ___.",
+     "options": [
+      "sleeps",
+      "is sleeping"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I ___ coffee every morning.",
+     "options": [
+      "drink",
+      "am drinking"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Ah, now I ___!",
+     "options": [
+      "understand",
+      "am understanding"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

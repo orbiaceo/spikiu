@@ -1,0 +1,565 @@
+{
+ "chapter": 1,
+ "kopf": "th · w · sh",
+ "title": "Laute und Schrift",
+ "sections": [
+  {
+   "id": "1.1",
+   "kurz": "th<br>think",
+   "topic": "Das th: think ist nicht sink",
+   "headline_es": "Three thin thieves<br>think of Thursday.",
+   "headline_de": "Drei dünne Diebe denken an Donnerstag.",
+   "index": [
+    "th",
+    "think und sink",
+    "Aussprache",
+    "Lispeln",
+    "Zunge",
+    "this, that",
+    "stimmhaft und stimmlos"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Das singende Ding",
+     "szene": "Flohmarkt. Links ein Tourist mit Rucksack und Sonnenbrand, der höflich lächelnd auf einen völlig rätselhaften alten Apparat mit Kurbel, Trichter und Federn zeigt. Rechts hinter dem Tisch eine kräftige Verkäuferin, die seine Bitte ganz anders verstanden hat: Sie singt aus voller Kehle wie eine Operndiva, Augen geschlossen, eine Hand auf dem Herzen, die andere weit ausgestreckt. Der Tourist zuckt erschrocken zusammen.",
+     "ort": "Tapeziertisch mit etwas Trödel, in der Mitte der rätselhafte Apparat",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "This sing,<br>please!",
+      "Sing? OK!<br>La la laaa!"
+     ],
+     "gloss": "<es>thing</es> Ding · <es>sing</es> sing! · Er meint: <es>This thing, please!</es>"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Leg die Zungenspitze locker an die oberen Schneidezähne und lass Luft durch. Ja, das ist Lispeln. Im Englischen ist es richtig."
+     },
+     {
+      "type": "table",
+      "head": [
+       "nur Luft",
+       "mit Stimme, es summt"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>th</c1>ink <de>denken</de>",
+        "<c2>th</c2>is <de>dies</de>"
+       ],
+       [
+        "<c1>th</c1>ree <de>drei</de>",
+        "<c2>th</c2>e <de>der, die, das</de>"
+       ],
+       [
+        "mou<c1>th</c1> <de>Mund</de>",
+        "bro<c2>th</c2>er <de>Bruder</de>"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Ein s macht ein anderes Wort"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "I think. – I sink.",
+        "Ich denke. – Ich gehe unter."
+       ],
+       [
+        "my mouth – my mouse",
+        "mein Mund – meine Maus"
+       ],
+       [
+        "a thing – Sing!",
+        "ein Ding – Sing!"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Sprich vor dem Spiegel: Beim <es>th</es> siehst du deine Zungenspitze. Siehst du nur Zähne, war es ein s."
+     },
+     {
+      "type": "ojo",
+      "text": "Ein paar Namen haben ein einfaches t: <es>Thomas</es>, <es>Thailand</es> und der Fluss <es>Thames</es> in London."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "I ___ it’s Thursday.",
+     "options": [
+      "sink",
+      "think"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Der Zahnarzt sagt: “Open your ___, please.”",
+     "options": [
+      "mouth",
+      "mouse"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "<es>Thomas</es> beginnt mit demselben Laut wie ___.",
+     "options": [
+      "think",
+      "tea"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "kurz": "w · v<br>wet vet",
+   "topic": "w und v: wine ist nicht vine",
+   "headline_es": "The vet is very wet.<br>What wonderful weather!",
+   "headline_de": "Der Tierarzt ist sehr nass. Was für ein wunderbares Wetter!",
+   "index": [
+    "w und v",
+    "wine und vine",
+    "wet und vet",
+    "Aussprache",
+    "very",
+    "Lippen"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Der nasse Tierarzt",
+     "szene": "Wartezimmer einer Tierarztpraxis. Links kommt gerade ein Mann zur Tür herein, von Kopf bis Fuß klatschnass vom Regen, Haare im Gesicht, unter ihm eine große Pfütze, in der Hand ein umgeklappter, kaputter Regenschirm. Er zeigt jammernd auf sich selbst. Rechts springt eine ältere Dame strahlend vom Stuhl auf und streckt ihm mit beiden Armen ihren dicken, beleidigten Kater entgegen.",
+     "ort": "zwei Wartestühle, Pfütze, kaputter Regenschirm",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "I’m very vet!",
+      "A vet? Lovely!<br>My cat is ill."
+     ],
+     "gloss": "<es>vet</es> Tierarzt · <es>wet</es> nass · Er meint: <es>I’m very wet!</es> · <es>ill</es> krank"
+    },
+    "wer": "mo"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>w</c1>: Lippen rund wie beim Pfeifen, die Zähne bleiben weg. <c2>v</c2>: obere Zähne auf die Unterlippe, genau wie das deutsche w in „Wasser“."
+     },
+     {
+      "type": "table",
+      "head": [
+       "runde Lippen",
+       "Zähne auf der Lippe"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "<c1>w</c1>et <de>nass</de>",
+        "<c2>v</c2>et <de>Tierarzt</de>"
+       ],
+       [
+        "<c1>w</c1>ine <de>Wein</de>",
+        "<c2>v</c2>ine <de>Weinrebe</de>"
+       ],
+       [
+        "<c1>w</c1>est <de>Westen</de>",
+        "<c2>v</c2>est <de>Unterhemd</de>"
+       ]
+      ]
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "We want warm water.",
+        "Wir wollen warmes Wasser."
+       ],
+       [
+        "very good vegetables",
+        "sehr gutes Gemüse"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Fang beim <es>w</es> mit einem kurzen u an: u-ine, u-et, u-ater. Dann rutschen die Zähne nicht dazwischen."
+     },
+     {
+      "type": "ojo",
+      "text": "Die Gegenfalle: Wer fleißig runde Lippen übt, sagt bald auch <em>wery</em>. Aber <es>very</es> beginnt wie „Wetter“."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "My cat is ill. I’m taking her to the ___.",
+     "options": [
+      "wet",
+      "vet"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A glass of red ___, please.",
+     "options": [
+      "wine",
+      "vine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I had no umbrella. Now I’m ___.",
+     "options": [
+      "vet",
+      "wet"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "kurz": "bad<br>bat",
+   "topic": "Das Ende bleibt weich: bad, bat",
+   "headline_es": "A bad bat in a bag<br>on my back.",
+   "headline_de": "Eine böse Fledermaus in einer Tasche auf meinem Rücken.",
+   "index": [
+    "Auslaut",
+    "bad und bat",
+    "bag und back",
+    "eyes und ice",
+    "weiches d, b, g",
+    "Endung"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Die schönen Augen",
+     "szene": "Romantisches Abendessen bei Kerzenschein. Links ein verliebter Mann, das Kinn in die Hände gestützt, der seinem Gegenüber schmachtend tief in die Augen sieht. Rechts eine Frau mit einem riesigen Eisbecher vor sich und dem Löffel in der Hand. Sie bezieht sein Kompliment auf das Eis: Sie schaut freundlich und stolz auf ihren Becher und zeigt mit dem Löffel darauf.",
+     "ort": "kleiner runder Tisch, eine Kerze, ein sehr großer Eisbecher",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "You have<br>beautiful ice!",
+      "Thanks.<br>It’s vanilla."
+     ],
+     "gloss": "<es>eyes</es> Augen · <es>ice</es> Eis · Er meint: <es>You have beautiful eyes!</es>"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Auf Deutsch klingt „Rad“ wie „Rat“. Im Englischen nie: <c1>b, d, g, v</c1> bleiben auch am Wortende weich, sonst sagst du ein anderes Wort."
+     },
+     {
+      "type": "table",
+      "head": [
+       "weich",
+       "hart"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "ba<c1>d</c1> <de>schlecht</de>",
+        "ba<c2>t</c2> <de>Fledermaus</de>"
+       ],
+       [
+        "ba<c1>g</c1> <de>Tasche</de>",
+        "ba<c2>ck</c2> <de>Rücken, zurück</de>"
+       ],
+       [
+        "do<c1>g</c1> <de>Hund</de>",
+        "do<c2>ck</c2> <de>Hafenbecken</de>"
+       ],
+       [
+        "eye<c1>s</c1> <de>Augen</de>",
+        "i<c2>ce</c2> <de>Eis</de>"
+       ]
+      ]
+     },
+     {
+      "type": "trick",
+      "text": "Zieh den Vokal davor in die Länge: <es>baaad</es>, aber kurz <es>bat</es>. Daran hört man den Unterschied am besten."
+     },
+     {
+      "type": "ojo",
+      "text": "Auch das s am Ende summt oft, wie in „Sonne“: <es>is, his, dogs, eyes</es>. Scharf bleibt es nach p, t, k und f: <es>cats, books</es>. Und in kleinen Wörtern wie <es>this, yes, bus</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "She’s got blue ___.",
+     "options": [
+      "eyes",
+      "ice"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Put the books in your ___.",
+     "options": [
+      "back",
+      "bag"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The food was really ___.",
+     "options": [
+      "bad",
+      "bat"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "1.4",
+   "kurz": "ship<br>sheep",
+   "topic": "Kurz oder lang: ship und sheep",
+   "headline_es": "This ship is cheap.<br>These sheep are not.",
+   "headline_de": "Dieses Schiff ist billig. Diese Schafe nicht.",
+   "index": [
+    "ship und sheep",
+    "kurzes i",
+    "langes i",
+    "live und leave",
+    "ee und ea",
+    "Aussprache"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Zweimal Schaf, bitte",
+     "szene": "Kleiner Hafen am Meer. Links eine Touristin mit Koffer und Sonnenhut, die zwei Finger hochhält und fröhlich etwas bestellt. Rechts ein alter Seemann mit weißem Bart und Kapitänsmütze, der ihr völlig ernst ein gesatteltes Schaf am Zügel hinhält. Das Schaf trägt einen Rettungsring um den Bauch und schaut die Frau gleichgültig an. Hinten liegt ungenutzt die Fähre.",
+     "ort": "Hafenmauer, Koffer, gesatteltes Schaf mit Rettungsring, kleine Fähre im Hintergrund",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Two tickets<br>for the sheep,<br>please!",
+      "OK. But she’s<br>very slow."
+     ],
+     "gloss": "<es>sheep</es> Schaf · <es>ship</es> Schiff · Sie meint: <es>Two tickets for the ship!</es>"
+    },
+    "wer": "wm"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "<c1>Kurzes i</c1> wie in „Schiff“, <c2>langes i</c2> wie in „Spiegel“. Der Unterschied macht aus einer Kreuzfahrt einen Bauernhof."
+     },
+     {
+      "type": "table",
+      "head": [
+       "kurz",
+       "lang"
+      ],
+      "es_cols": [
+       0,
+       1
+      ],
+      "rows": [
+       [
+        "sh<c1>i</c1>p <de>Schiff</de>",
+        "sh<c2>ee</c2>p <de>Schaf</de>"
+       ],
+       [
+        "l<c1>i</c1>ve <de>leben, wohnen</de>",
+        "l<c2>ea</c2>ve <de>weggehen</de>"
+       ],
+       [
+        "s<c1>i</c1>t <de>sitzen</de>",
+        "s<c2>ea</c2>t <de>Sitzplatz</de>"
+       ],
+       [
+        "th<c1>i</c1>s <de>dies</de>",
+        "th<c2>e</c2>se <de>diese (mehrere)</de>"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Die Schrift hilft ein bisschen: Ein einzelnes <es>i</es> zwischen Konsonanten ist meist kurz. <es>ee</es> ist lang, <es>ea</es> meistens auch."
+     },
+     {
+      "type": "ojo",
+      "text": "Meistens! In <es>bread</es> und <es>head</es> ist <es>ea</es> ein kurzes e. Und <es>read</es> klingt als „lesen“ wie „ried“, als „las“ wie <es>red</es>. Geschrieben wird beides gleich."
+     },
+     {
+      "type": "trick",
+      "text": "Lern jedes neue Wort mit dem Ohr, nicht nur mit dem Auge. Die Schreibung ist im Englischen nur ein Vorschlag."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "The ___ goes to Dover.",
+     "options": [
+      "sheep",
+      "ship"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Is this ___ free?",
+     "options": [
+      "sit",
+      "seat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "I ___ in a small flat.",
+     "options": [
+      "live",
+      "leave"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "1.5",
+   "kurz": "night<br>knight",
+   "topic": "Stumme Buchstaben",
+   "headline_es": "Who knows the knight<br>with the wrong knife?",
+   "headline_de": "Wer kennt den Ritter mit dem falschen Messer?",
+   "index": [
+    "stumme Buchstaben",
+    "knife, knee, know",
+    "Wednesday",
+    "write",
+    "walk, talk",
+    "night",
+    "e am Ende",
+    "Schreibung"
+   ],
+   "cartoon": {
+    "neu": {
+     "titel": "Ritter bei Nacht",
+     "szene": "Nacht, Haustür eines kleinen Reihenhauses. Links steht auf der Fußmatte ein Ritter in voller Rüstung mit Federbusch, hochgeklapptem Visier und Schwert, der sich stolz mit der Hand auf der Brust vorstellt. Rechts in der Tür eine Frau im Bademantel mit Lockenwicklern, völlig verschlafen und unbeeindruckt. Sie winkt müde zum Abschied und schiebt die Tür schon wieder zu.",
+     "ort": "Haustür, Fußmatte, Mond am Himmel",
+     "leer": "oben links und oben rechts",
+     "blasen": [
+      "Hello!<br>I’m a knight!",
+      "Good night!"
+     ],
+     "gloss": "<es>knight</es> Ritter und <es>night</es> Nacht klingen genau gleich"
+    },
+    "wer": "mw"
+   },
+   "gramatica": [
+    [
+     {
+      "type": "oneline",
+      "text": "Viele englische Buchstaben stehen nur zur Zierde da. Viele davon hat man vor Jahrhunderten gesprochen, heute schreibt man sie nur noch."
+     },
+     {
+      "type": "table",
+      "head": [
+       "stumm",
+       "Wörter"
+      ],
+      "es_cols": [
+       1
+      ],
+      "rows": [
+       [
+        "<b>k</b> vor n am Wortanfang",
+        "know <de>wissen</de> · knife <de>Messer</de> · knee <de>Knie</de>"
+       ],
+       [
+        "<b>w</b> vor r",
+        "write <de>schreiben</de> · wrong <de>falsch</de>"
+       ],
+       [
+        "<b>b</b> nach m am Wortende",
+        "comb <de>Kamm</de> · climb <de>klettern</de>"
+       ],
+       [
+        "<b>l</b>",
+        "walk <de>gehen</de> · talk <de>reden</de> · half <de>halb</de>"
+       ],
+       [
+        "<b>gh</b>",
+        "night <de>Nacht</de> · daughter <de>Tochter</de>"
+       ],
+       [
+        "<b>t</b>",
+        "listen <de>zuhören</de> · castle <de>Schloss</de>"
+       ],
+       [
+        "<b>h</b>",
+        "hour <de>Stunde</de> · honest <de>ehrlich</de>"
+       ]
+      ]
+     },
+     {
+      "type": "h",
+      "text": "Das e am Ende: stumm, aber wichtig"
+     },
+     {
+      "type": "examples",
+      "items": [
+       [
+        "hat – hate",
+        "Hut – hassen (klingt wie „häit“)"
+       ],
+       [
+        "not – note",
+        "nicht – Notiz (klingt wie „nout“)"
+       ]
+      ]
+     },
+     {
+      "type": "ojo",
+      "text": "<es>Wednesday</es> (Mittwoch) spricht man „Wensdäi“: Das erste d ist stumm, ein e auch. Und <es>two</es> klingt genau wie <es>too</es>."
+     }
+    ]
+   ],
+   "test": [
+    {
+     "q": "Das k ist stumm in ___.",
+     "options": [
+      "knee",
+      "king"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "<es>Knight</es> klingt genauso wie ___.",
+     "options": [
+      "kite",
+      "night"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Man hört das l in ___.",
+     "options": [
+      "walk",
+      "milk",
+      "half"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}
