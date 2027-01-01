@@ -1,0 +1,382 @@
+[
+{
+"id": "alt-1-1",
+"f": "audio/roman-alt/1-1.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm, zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.11111641639754885,
+"laut": "l uː k ɑː s h ɔ f m a n d ɾ aɪ ʊ n ts v a n ts ɪ ç a ɾ ç ɪ t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ k ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f ɜ h ɪ n t ɜ z ɪ ç h ɛ ɾ n oɪ n m oː n a t ə m a d ɾ ɪ t l iː ɡ ə n t f oː ɾ iː m ts v aɪ z ə m ɛ s t ɜ ʃ p ɑː n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ ts s k ɔ m t t d ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "alt-1-23",
+"f": "audio/roman-alt/1-23.mp3",
+"sp": "de",
+"t": "Paco nickt, und nimmt den Fuß vom Gas. Das Taxi wird langsamer. Eigentlich wollte Lukas, dass Paco langsamer spricht. Er sagt nichts. Hauptsache, er kommt lebend an.",
+"soll": "pɑːkoː nɪkt ʊnt nɪmt deːn fuːs fɔm ɡɑːs das taksiː vɪɾt laŋzɑːmɜ aɪɡəntlɪç vɔltə luːkɑːs das pɑːkoː laŋzɑːmɜ ʃpɾɪçt ɛɾ zɑːkt nɪçts haʊptzaxə ɛɾ kɔmt leːbənt an",
+"asr": "Paco nickt und nimmt den Fuß vom Gas. Das Taxi wird langsamer. Eigentlich wollte Lukas, dass Paco langsamer spricht. Er sagt nichts. Hauptsache, er kommt lebend an.",
+"sicher": -0.046935025751590725,
+"laut": "p a k oː n ɪ k t ʊ n t n ɪ m t d eː n f uː s f ɔ m ɡ a s d a s t a k s iː v ɪ ɾ t l a ŋ z a m ɜ aɪ ɡ ə l ɪ ç v ɔ l t ə l uː k a s d a s p a k oː l a ŋ z a m ɜ ʃ p ɾ ɪ ç t ɛ ɾ z a k t n ɪ ç ts h aʊ p t z a x ə ɛ ɾ k ɔ m t l eː b ə n t a n"
+},
+{
+"id": "alt-1-38",
+"f": "audio/roman-alt/1-38.mp3",
+"sp": "de",
+"t": "Lukas gibt ihm vierzig. Auch den nächsten Satz hat er geübt. Er mag ihn am meisten: Er klingt nach jemandem, der weiß, was er tut.",
+"soll": "luːkɑːs ɡiːpt iːm fiːɾtsɪç aʊx deːn nɛçstən zats hat ɛɾ ɡəyːpt ɛɾ mɑːk iːn am maɪstən ɛɾ klɪŋt nɑːx jeːmandəm dɛɾ vaɪs vas ɛɾ tuːt",
+"asr": "Lukas gibt ihm 40. Auch den nächsten Satz hat er geübt. Er mag ihn am meisten. Er klingt nach jemandem, der weiß, was er tut.",
+"sicher": -0.0926194175013474,
+"laut": "l uː k a s ɡ ɪ p t iː m f iː ɾ ts ɪ ç aʊ x d eː n n ɛ k s t ə n z a ts h a t ɛ ɾ ɡ ə y p t ɛ ɾ m ɑː k iː n a m m aɪ s t ə n ɛ ɾ k l ɪ ŋ t n ɑː x j eː m a n d ə m d ɛ ɾ v aɪ s v a s ɛ ɾ t uː t"
+},
+{
+"id": "alt-2-0",
+"f": "audio/roman-alt/2-0.mp3",
+"sp": "de",
+"t": "Am nächsten Morgen. Lukas hat zwölf Stunden geschlafen. In der Küche steht María, schon angezogen, die Haare noch nass.",
+"soll": "am nɛçstən mɔɾɡən luːkɑːs hat tsvœlf ʃtʊndən ɡəʃlɑːfən ɪn dɛɾ kʏçə ʃteːt mɑriːɑː ʃoːn anɡətsoːɡən diː hɑːrə nɔx nas",
+"asr": "Am nächsten Morgen. Lukas hat zwölf Stunden geschlafen. In der Küche steht Maria, schon angezogen, die Haare noch nass.",
+"sicher": -0.04866798873990774,
+"laut": "a m n ɛ k s t ə n m ɔ ɾ ɡ ə n l uː k a s h a t ts v ɛ l f ʃ t ʊ n d ə n ɡ ə ʃ l ɑː f ə n ɪ n d ɛ ɾ k y ç ə ʃ t eː t m a r iː a ʃ oː n a n ɡ ə ts oː ɡ ə n d iː h a r ə n ɔ x n a s"
+},
+{
+"id": "alt-2-18",
+"f": "audio/roman-alt/2-18.mp3",
+"sp": "de",
+"t": "Lukas zeigt María die E-Mail aus Hamburg. Sie liest, zieht die Augenbrauen hoch, und lacht.",
+"soll": "luːkɑːs tsaɪkt mɑriːɑː diː eː(en)meɪl(de) aʊs hambʊɐk ziː liːst tsiːt diː aʊɡənbɾaʊən hoːx ʊnt laxt",
+"asr": "Lukas zeigt Maria die E-Mail aus Hamburg. Sie liest, zieht die Augenbrauen hoch und lacht.",
+"sicher": -0.08290267040332158,
+"laut": "l uː k a s ts aɪ k t m a r iː a d iː eː m ɛ l aʊ s h a m b ʊ ɾ k z iː l iː s t ts iː t d iː aʊ ɡ ə n b r aʊ ə n h oː x x ʊ n t l a x t"
+},
+{
+"id": "alt-3-0",
+"f": "audio/roman-alt/3-0.mp3",
+"sp": "de",
+"t": "Am Donnerstag drückt ihm Pablo einen Zettel in die Hand. Pablo ist der zweite Mitbewohner: Sevillaner, Musiker, lockige Haare, laut wie ein ganzes Orchester.",
+"soll": "am dɔnɜstɑːk dɾʏkt iːm pabloː aɪnən tsɛtəl ɪn diː hant pabloː ɪst dɛɾ tsvaɪtə mɪtbəvoːnɜ zeːvɪlɑːnɜ muːziːkɜ lɔkɪɡə hɑːrə laʊt viː aɪn ɡantsəs ɔɾkɛstɜ",
+"asr": "Am Donnerstag drückt ihm Pablo einen Zettel in die Hand. Pablo ist der zweite Mitbewohner, Sevilana, Musiker, lockige Haare, laut wie ein ganzes Orchester.",
+"sicher": -0.10331172115948735,
+"laut": "a m d ɔ n ɑː s t ɑː k d ɾ y k t iː m p a b l oː aɪ n ts ɛ t ə l ɪ n d iː h a n t p a b l oː ɪ s t d ɛ ɾ ts v aɪ t ə m ɪ t b ə v oː n ɜ z ɛ v ɪ l ɑː n ɜ m uː z i k ɑː l ɔ k ɡ ə h ɑː r ə l aʊ t v iː aɪ n ɡ a n ts ə s ɔ ɾ ç ɛ s t ɜ"
+},
+{
+"id": "alt-3-15",
+"f": "audio/roman-alt/3-15.mp3",
+"sp": "de",
+"t": "Lukas nimmt einen Apfel, dreht ihn, riecht daran. Der Blick eines Profis.",
+"soll": "luːkɑːs nɪmt aɪnən apfəl dɾeːt iːn riːçt dɑːran dɛɾ blɪk aɪnəs pɾoːfɪs",
+"asr": "Lukas nimmt den Apfel, dreht ihn riecht daran, der Blick eines Profis.",
+"sicher": -0.22462639709313711,
+"laut": "l uː k a s n ɪ m t ɛ n a p f ɛ l d ɾ eː t iː n r ɪ ç t t d ɑː r a n d ɛ ɾ b l ɪ k aɪ n ə s p ɾ oː f ɪ s"
+},
+{
+"id": "alt-3-45",
+"f": "audio/roman-alt/3-45.mp3",
+"sp": "de",
+"t": "Sie legt auf und grinst.",
+"soll": "ziː leːkt aʊf ʊnt ɡɾɪnst",
+"asr": "Sie legt auf und grinst.",
+"sicher": -0.11915210973132741,
+"laut": "z iː l eː k t aʊ f ʊ n t ɡ ɾ ɪ n ts t"
+},
+{
+"id": "alt-4-11",
+"f": "audio/roman-alt/4-11.mp3",
+"sp": "de",
+"t": "Zehn Minuten später steht er auf einem kleinen Platz mit einer Kirche, einem Brunnen und zwei Tauben.",
+"soll": "tseːn miːnuːtən ʃpɛːtɜ ʃteːt ɛɾ aʊf aɪnəm klaɪnən plats mɪt aɪnɜ kɪɾçə aɪnəm bɾʊnən ʊnt tsvaɪ taʊbən",
+"asr": "Zehn Minuten später steht er auf einem kleinen Platz mit einer Kirche, einem Brunnen und zwei Tauben.",
+"sicher": -0.050470351620956706,
+"laut": "ts eː n m iː n uː t ə n ʃ p eː t ɜ ʃ t eː t ɛ ɾ aʊ f aɪ n ə m k l aɪ n ə n p l a ts m ɪ t aɪ n ɜ k ɪ ɾ ç ə aɪ n ə m b ɾ ʊ n ə n ʊ n t ts v aɪ t aʊ b ə n"
+},
+{
+"id": "alt-4-24",
+"f": "audio/roman-alt/4-24.mp3",
+"sp": "de",
+"t": "An einem Tisch hinter der Tür sitzt ein Mann in Uniform.",
+"soll": "an aɪnəm tɪʃ hɪntɜ dɛɾ tyːɾ zɪtst aɪn man ɪn uːniːfɔɾm",
+"asr": "An einem Tisch hinter der Tür sitzt ein Mann in Uniform.",
+"sicher": -0.07125687785446644,
+"laut": "a n aɪ n ə m t ɪ ʃ h ɪ n t ɜ d ɛ ɾ t yː ɾ z ɪ ts t aɪ n m a n ɪ n j uː n ɪ f ɔ ɾ m"
+},
+{
+"id": "alt-5-15",
+"f": "audio/roman-alt/5-15.mp3",
+"sp": "de",
+"t": "Fünf Minuten. Lukas lächelt. Zu Hause nennt man das pünktlich.",
+"soll": "fʏnf miːnuːtən luːkɑːs lɛçəlt tsuː haʊzə nɛnt man das pʏŋktlɪç",
+"asr": "Fünf Minuten. Lukas lächelt. Zu Hause nennt man das pünktlich.",
+"sicher": -0.08867192454636097,
+"laut": "f y n f m ɪ n uː t ə n l uː k a s l ɛ ç ə l t ts uː h aʊ z ə n ɛ n t m a n d a s p y ŋ t l ɪ ç"
+},
+{
+"id": "alt-5-27",
+"f": "audio/roman-alt/5-27.mp3",
+"sp": "de",
+"t": "Am Ausgang steht ein alter Mann. Weißes Haar, Hut, Spazierstock, eine Zeitung unter dem Arm. Er schaut auf die Uhr.",
+"soll": "am aʊsɡaŋ ʃteːt aɪn altɜ man vaɪsəs hɑːɾ huːt ʃpatsiːɾstɔk aɪnə tsaɪtʊŋ ʊntɜ deːm aɾm ɛɾ ʃaʊt aʊf diː uːɾ",
+"asr": "Am Ausgang steht ein alter Mann. Weißes Haar, Hood, Spazier, Storke, eine Zeitung unter dem Arm. Er schaut auf die Uhr.",
+"sicher": -0.14707157090306283,
+"laut": "a m aʊ s ɡ a ŋ ʃ t eː t aɪ n a l t ɜ m a n v aɪ s ə s h ɑː h ʊ t ʃ p ɑː ɾ ts iː ɾ ʃ t ɔ k ɔ k aɪ n ə ts aɪ t ʊ ŋ ʊ n t ɜ d eː m a ɾ m ɛ ɾ ʃ aʊ t aʊ f d iː uː ɾ"
+},
+{
+"id": "alt-6-16",
+"f": "audio/roman-alt/6-16.mp3",
+"sp": "de",
+"t": "Lucía bringt Wasser, Wein, Brot. Und dann die Suppe: Brot, Knoblauch, Paprika, ein Ei, das langsam im heißen Teller stockt. Lukas isst den ersten Löffel und vergisst für einen Moment das Padrón.",
+"soll": "luːkiːɑː bɾɪŋt vasɜ vaɪn bɾoːt ʊnt dan diː zʊpə bɾoːt knɔblaʊx papɾiːkɑː aɪn aɪ das laŋzɑːm ɪm haɪsən tɛlɜ ʃtɔkt luːkɑːs ɪst deːn eːɾstən lœfəl ʊnt fɛɾɡɪst fyːɾ aɪnən moːmɛnt das padɾoːn",
+"asr": "Lucia bringt Wasser, Wein, Brot. Und dann die Suppe, Brot, Knorr, Paprika, Paprika, ein Ei, das langsam im heißen Teller stockt. Lukas ist den ersten Löffel und vergisst für einen Moment das Padron.",
+"sicher": -0.1101717478595674,
+"laut": "l uː tʃ i a b ɾ ɪ ŋ t v a s ɜ v aɪ n b ɹ ɔ t ʊ n t d a n d iː z ʊ p ə b r oː t k n ɔ x p a p r iː k a p a p r iː k aɪ n aɪ d a s l a ŋ z a m ɪ m h aɪ s ə n t ɛ l ɜ ʃ t ɔ k t l uː k a s ɪ s d eː n ɛ ɾ s t ə n l ə f ə l ʊ n t f ɛ ɾ ɡ ɪ s t f y ɾ aɪ n m ɔ m ɛ n t d a s p a d ɾ oː n"
+},
+{
+"id": "alt-6-34",
+"f": "audio/roman-alt/6-34.mp3",
+"sp": "de",
+"t": "Lukas legt die Erlaubnis auf die weiße Tischdecke. Don Anselmo unterschreibt langsam, in großen blauen Buchstaben. Dann holt er aus seiner Brieftasche eine Kopie seines Ausweises. Schon fertig gemacht.",
+"soll": "luːkɑːs leːkt diː ɛɾlaʊbnɪs aʊf diː vaɪsə tɪʃdɛkə doːn anzɛlmoː ʊntɜʃraɪpt laŋzɑːm ɪn ɡɾoːsən blaʊən buːxʃtɑːbən dan hɔlt ɛɾ aʊs zaɪnɜ bɾiːftaʃə aɪnə koːpiː zaɪnəs aʊsvaɪzəs ʃoːn fɛɾtɪç ɡəmaxt",
+"asr": "Lukas legt die Erlaubnis auf die weiße Tischdecke. Don Anselmo unterschreibt langsam in großen blauen Buchstaben. Dann holt er aus seiner Brieftasche eine Kopie seines Ausweises. Schon fertig gemacht.",
+"sicher": -0.06883155541904902,
+"laut": "l uː k a s l eː k t t d iː ɛ ɾ l aʊ p n ɪ s aʊ f d iː v aɪ s ə t ɪ ʃ t ɛ k ə d ɔ n a n z ɛ l m oː ʊ n t ɜ ʃ ɾ aɪ p p t l a ŋ z a m ɪ n ɡ ɾ oː s ə n b l aʊ ə n b uː x ʃ t ɑː b ə n d a n h oː l t ɛ ɾ aʊ s z aɪ n ɜ ɾ b ɾ iː f t a ʃ ə aɪ n ə k ʊ p iː z aɪ n ə s aʊ s v aɪ z ə s ʃ oː n f ɛ ɾ t ɪ ç ɡ ə m a x t"
+},
+{
+"id": "alt-7-14",
+"f": "audio/roman-alt/7-14.mp3",
+"sp": "de",
+"t": "Von oben kommt Carmen die Treppe herunter, die dritte Mitbewohnerin. Galicierin, Ingenieurin. Sie sagt selten mehr als drei Sätze am Tag. Heute sind es zwei.",
+"soll": "fɔn oːbən kɔmt kaɾmən diː tɾɛpə hɛrʊntɜ diː dɾɪtə mɪtbəvoːnərɪn ɡaliːsiːərɪn ɪndʒənjøːrin ziː zɑːkt zɛltən meːɾ als dɾaɪ zɛtsə am tɑːk hɔøtə zɪnt ɛs tsvaɪ",
+"asr": "Von oben kommt Carmen die Treppe herunter, die dritte Mitbewohnerin, Galizierin, Ingenieurin, sie sagt selten mehr als drei Sätze am Tag. Heute sind es zwei.",
+"sicher": -0.0330427580823501,
+"laut": "f ɔ n oː b ə n k ɔ m t k ɑː m ə n d iː t ɾ ɛ p ə h ɛ ɾ ʊ n t ɜ d iː d ɾ ɪ t ə m ɪ t b ə v oː n ə r ɪ n ɡ a l iː ts iː r ɪ n ɪ n ɡ n j ø r ə n z iː z a k t z ɛ l t ə n m eː ɾ a l s s d ɾ aɪ z ɛ ts ə a m t ɑː k h aʊ t ə z ɪ n t ɛ s ts v aɪ"
+},
+{
+"id": "alt-7-26",
+"f": "audio/roman-alt/7-26.mp3",
+"sp": "de",
+"t": "Im dritten Stock geht eine Tür auf. Natürlich.",
+"soll": "ɪm dɾɪtən ʃtɔk ɡeːt aɪnə tyːɾ aʊf nɑːtyːɾlɪç",
+"asr": "Im dritten Stock geht eine Tür auf. Natürlich.",
+"sicher": -0.17661987670830318,
+"laut": "ɪ m d ɾ ɪ t ə n s t ɔ k ɡ eː t aɪ n ə t yː ɾ aʊ f n a t yː ɾ l ɪ ç"
+},
+{
+"id": "alt-8-11",
+"f": "audio/roman-alt/8-11.mp3",
+"sp": "de",
+"t": "Er korrigiert sich selbst. Mitten im Fieber. Irgendwo in seinem Kopf sitzt ein kleiner Spanischlehrer, der nie krank wird.",
+"soll": "ɛɾ kɔrɪɡiːɾt zɪç zɛlpst mɪtən ɪm fiːbɜ ɪɾɡɛndvoː ɪn zaɪnəm kɔpf zɪtst aɪn klaɪnɜ ʃpɑnɪʃleːrɜ dɛɾ niː kɾaŋk vɪɾt",
+"asr": "Er korrigiert sich selbst. Mitten im Fieber, irgendwo in seinem Kopf sitzt ein kleiner Spanischlehrer, der nie krank wird.",
+"sicher": -0.03698359188195821,
+"laut": "ɛ ɾ k ɔ r ɪ ɡ iː ɾ t z ɪ ç z ɛ l p s t m ɪ t ə n ɪ m f iː b ɜ ɪ ɾ ɡ ə t v oː ɪ n z aɪ n ə m k ɔ p f z ɪ ts t aɪ n k l aɪ n ɜ ʃ p aɪ n ə ʃ l eː r d ɛ ɾ n iː k r a ŋ k v ɪ ɾ t"
+},
+{
+"id": "alt-9-1",
+"f": "audio/roman-alt/9-1.mp3",
+"sp": "de",
+"t": "Um zehn hört er ein Geräusch aus dem Bad. Plopp. Pause. Plopp. Pause. Plopp.",
+"soll": "ʊm tseːn hœɾt ɛɾ aɪn ɡərɔøʃ aʊs deːm bɑːt plɔp paʊzə plɔp paʊzə plɔp",
+"asr": "Um zehn hört ein Geräusch aus dem Bad. Plopp. Pause. Plopp. Pause. Plopp.",
+"sicher": -0.11769348691249716,
+"laut": "ʊ m ts eː n h œ ɾ t aɪ n ɡ ə r aʊ ʃ aʊ s d eː m b ɑː t p l ɔ p p aʊ z ə p l ɔ p aʊ z ə p l ɔ p"
+},
+{
+"id": "alt-9-11",
+"f": "audio/roman-alt/9-11.mp3",
+"sp": "de",
+"t": "Wohin heute Nacht? Pablo geht zu einem Freund, Carmen zu ihrer Cousine, María zu ihrer Schwester. Für Lukas, mit Fieber, bucht María ein Zimmer in einem Hostal zwei Straßen weiter.",
+"soll": "voːhiːn hɔøtə naxt pabloː ɡeːt tsuː aɪnəm frɔønt kaɾmən tsuː iːrɜ kuːziːnə mɑriːɑː tsuː iːrɜ ʃvɛstɜ fyːɾ luːkɑːs mɪt fiːbɜ buːxt mɑriːɑː aɪn tsɪmɜ ɪn aɪnəm hɔstɑːl tsvaɪ ʃtɾɑːsən vaɪtɜ",
+"asr": "Wohin heute Nacht? Pablo geht zu einem Freund, Carmen zu ihrer Cousine, Maria zu ihrer Schwester. Für Lukas mit Fieber bucht Maria ein Zimmer in einem Hostal zwei Straßen weiter.",
+"sicher": -0.09468862445404132,
+"laut": "v oː ɪ n h ɔ t ə n a x t p a p l oː ɡ eː t ts uː aɪ n ə m f r aɪ n t k ɑː m ə n ts uː iː r ɜ k u z iː n ə m a r iː a ts uː iː r ɜ ʃ v ɛ s t ɜ f yː ɾ l uː k a s m ɪ t f iː b ɑː b ʊ x t m a r iː a aɪ n ts ɪ m ɜ ɪ n aɪ n ə m h ɔ s t ɑː l ts v aɪ ʃ t ɾ a s ə n v aɪ t ɜ"
+},
+{
+"id": "alt-9-35",
+"f": "audio/roman-alt/9-35.mp3",
+"sp": "de",
+"t": "Kein Goyo gegenüber. Lukas legt Don Anselmos Papier flach auf den Tisch, mit seinem dicksten Architekturbuch obendrauf, damit es glatt trocknet.",
+"soll": "kaɪn ɡoːjoː ɡeːɡənyːbɜ luːkɑːs leːkt doːn anzɛlmoːs papiːɾ flax aʊf deːn tɪʃ mɪt zaɪnəm dɪkstən aɾçiːtɛktʊɐbʊx oːbəndɾaʊf dɑːmɪt ɛs ɡlat tɾɔknət",
+"asr": "Kein Goyo gegenüber. Lukas legt Don Anselmus Papier flach auf den Tisch mit seinem dicksten Architekturbuch obendrauf, damit's glatt trocknet.",
+"sicher": -0.0572832852602005,
+"laut": "k aɪ n ɡ ɔ j oː ɡ eː ɡ ə n y b ɜ l uː k a s l eː k t ɔ n a n z ɛ l m ʊ s p a p iː ɾ f l a x aʊ f d eː n t ɪ ʃ m ɪ t z aɪ n ə m d ɪ k s t ə n a ɾ ç ɪ t ɛ k t uː ɾ b ʊ x oː b ə n d r aʊ f d a m ɪ ts ɡ l a t t ɾ ɔ k n ə t"
+},
+{
+"id": "alt-10-5",
+"f": "audio/roman-alt/10-5.mp3",
+"sp": "de",
+"t": "Diesmal, ohne sich zu verlaufen.",
+"soll": "diːsmɑːl oːnə zɪç tsuː fɛɾlaʊfən",
+"asr": "Diesmal ohne sich zu verlaufen.",
+"sicher": -0.16680594285329184,
+"laut": "d iː s m ɑː l oː n ə z ɪ ç ts uː f ɛ ɾ l aʊ f ə n"
+},
+{
+"id": "alt-10-32",
+"f": "audio/roman-alt/10-32.mp3",
+"sp": "de",
+"t": "Vecino. Nachbar. Und zugleich: Einwohner. Auf Spanisch ist man nicht einfach in einer Stadt gemeldet. Man ist ihr Nachbar.",
+"soll": "veːkiːnoː nɑːxbɑːɾ ʊnt tsuːɡlaɪç aɪnvoːnɜ aʊf ʃpɑnɪʃ ɪst man nɪçt aɪnfax ɪn aɪnɜ ʃtat ɡəmɛldət man ɪst iːɾ nɑːxbɑːɾ",
+"asr": "vecino nachbar und zugleich einwohner auf spanisch ist man nicht einfach in einer stadt gemeldet man ist ihr nachbar",
+"sicher": -0.18136570090427995,
+"laut": "f ɛ ts iː n oː n a x b ɑː ɾ ʊ n t ts uː ɡ l aɪ ç aɪ n v oː n ɜ aʊ f ʃ p ɑː n ɪ ʃ ɪ s t m a n ɪ ç t aɪ n f a x ɪ n aɪ n ɜ ʃ t a t ɡ ə m ɛ l d ə t m a n ɪ s t iː ɾ n n a x b ɑː"
+},
+{
+"id": "alt-10-45",
+"f": "audio/roman-alt/10-45.mp3",
+"sp": "de",
+"t": "Clara klatscht. Sein Vater hält den Apfel hoch wie einen Pokal.",
+"soll": "klɑrɑː klatʃt zaɪn fɑːtɜ hɛlt deːn apfəl hoːx viː aɪnən poːkɑːl",
+"asr": "Klara klatscht. Sein Vater hält den Apfel hoch wie ein Pokal.",
+"sicher": -0.18147869069467892,
+"laut": "k l ɑː ɾ a k l a ʃ t z aɪ n f ɑː t ɜ h ɛ l t eː n a p f ə l h oː x v iː aɪ n p oː k ɑː l"
+},
+{
+"id": "ez-F1-1-2",
+"f": "audio/proben-supertonic/nv-ez-F1-1-2.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.11817937942616867,
+"laut": "l uː k a s h ɔ f m a n d ɾ aɪ ʊ n ts v a n ts ɪ ç a ɾ ç iː t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ ɡ ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f ɜ h ɪ n t ɜ z ɪ ç h eː ɾ n oɪ n m oː n a t m a d ɾ ɪ t l iː ɡ ə n f oː ɾ iː m ts v aɪ z ə m ɛ s t ɜ ʃ p a n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ s t k ɔ m d ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "ez-F1-4-2",
+"f": "audio/proben-supertonic/nv-ez-F1-4-2.mp3",
+"sp": "de",
+"t": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"soll": "ʊnt dan fɛːɾt ɛɾ loːs ʃnɛl zeːɾ ʃnɛl aʊtoːbɑːn dɾaɪ ʃpuːrən alə fɔl ʊnt dɛɾ fɑːrɜ reːdət dɑːbaɪ aɪnə hant am lɛŋkɾɑːt diː andərə ɪn dɛɾ lʊft",
+"asr": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"sicher": -0.026084745059842648,
+"laut": "ʊ n d a n f ɛ ɾ t ɛ ɾ l oː s ʃ n ɛ l z eː ɾ ʃ n ɛ l aʊ t oː b ɑː n d r aɪ ʃ p uː r ə n a l ə f ɔ l ʊ n t d ɛ ɾ f ɑː r ɜ r eː d ə t d a b aɪ aɪ n ə h a n t a m l ɛ n k r ɑː t d iː a n d ə r ə ɪ n d ɛ ɾ l ʊ f t"
+},
+{
+"id": "ez-F2-3-1",
+"f": "audio/proben-supertonic/nv-ez-F2-3-1.mp3",
+"sp": "de",
+"t": "Empadronamiento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"soll": "ɛmpadɾoːnamiːntoː aɪn vɔɾt zoː laŋ viː diː aʊtoːbɑːn luːkɑːs liːst ɛs laɪzə fɔɾ zɪlbə fyːɾ zɪlbə",
+"asr": "Im Patronamento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"sicher": -0.07659371693929036,
+"laut": "ɪ m p a t ɾ o n a m j ɛ n t oː aɪ n v ɔ ɾ t z oː l a ŋ v iː d iː aʊ t oː b ɑː n l uː k a s l iː s t ɛ s l aɪ z ə f oː ɾ z ɪ l b ə f y ɾ z ɪ l b ə"
+},
+{
+"id": "ez-F3-1-2",
+"f": "audio/proben-supertonic/nv-ez-F3-1-2.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.08970124066853133,
+"laut": "l uː k a s h ɔ f m a n d r aɪ ʊ n ts v a n ts ɪ ç a ɾ ç iː t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ k ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f ɜ h ɪ n t ɜ z ɪ ç h eː ɾ n oɪ n m oː n a t ə m a d r ɪ t l iː ɡ ə n f oː ɾ iː m ts v aɪ z ɛ m ɛ s t ɜ ʃ p a n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ s t k ɔ m t ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "ez-F3-4-2",
+"f": "audio/proben-supertonic/nv-ez-F3-4-2.mp3",
+"sp": "de",
+"t": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"soll": "ʊnt dan fɛːɾt ɛɾ loːs ʃnɛl zeːɾ ʃnɛl aʊtoːbɑːn dɾaɪ ʃpuːrən alə fɔl ʊnt dɛɾ fɑːrɜ reːdət dɑːbaɪ aɪnə hant am lɛŋkɾɑːt diː andərə ɪn dɛɾ lʊft",
+"asr": "Und dann fährt er los, schnell, sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"sicher": -0.09249967320457748,
+"laut": "ʊ n t t d a n f ɛ ɾ t ɛ ɾ l oː s ʃ n ɛ l z eː ɾ ʃ n ɛ l aʊ t oː b ɑː n d r aɪ ʃ p uː r ə n a l ə f ɔ l ʊ n t d ɛ ɾ f a r ɜ r eː d ə t d a b aɪ aɪ n ə h a n t a m l ɛ ŋ k r a d iː a n d ə r ə ɪ n d ɛ ɾ l ʊ f t"
+},
+{
+"id": "ez-F4-3-1",
+"f": "audio/proben-supertonic/nv-ez-F4-3-1.mp3",
+"sp": "de",
+"t": "Empadronamiento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"soll": "ɛmpadɾoːnamiːntoː aɪn vɔɾt zoː laŋ viː diː aʊtoːbɑːn luːkɑːs liːst ɛs laɪzə fɔɾ zɪlbə fyːɾ zɪlbə",
+"asr": "Im Padronamiento ein Wort, so lang wie die Autobahn, Lukas liest es leise vor, Silbe für Silbe.",
+"sicher": -0.16240462847054005,
+"laut": "ɪ m p a t ɾ oː n a m j ɛ n t oː aɪ n v ɔ ɾ t z oː l a ŋ ŋ v iː d iː aʊ t oː b ɑː n l uː k a s l iː s t ɛ s l aɪ z ə f oː ɾ z ɪ l b ə f y ɾ z ɪ l b ə"
+},
+{
+"id": "ez-F5-1-2",
+"f": "audio/proben-supertonic/nv-ez-F5-1-2.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.10729088890747945,
+"laut": "l uː k a s h ɔ f m a n d ɾ aɪ ʊ n t ts v a n ts ɪ ç a ɾ ç ɪ t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ k ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f ɜ h ɪ n t ɜ z ɪ ç h eː ɾ n oɪ n m oː n a t ə m a d r ɪ t l iː ɡ ə n f oː ɾ iː m ts v aɪ z ə m ɛ s t ɜ ʃ p ɑː n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ s k ɔ m t ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "ez-F5-4-2",
+"f": "audio/proben-supertonic/nv-ez-F5-4-2.mp3",
+"sp": "de",
+"t": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"soll": "ʊnt dan fɛːɾt ɛɾ loːs ʃnɛl zeːɾ ʃnɛl aʊtoːbɑːn dɾaɪ ʃpuːrən alə fɔl ʊnt dɛɾ fɑːrɜ reːdət dɑːbaɪ aɪnə hant am lɛŋkɾɑːt diː andərə ɪn dɛɾ lʊft",
+"asr": "Und dann fährt er los. Schnell, sehr schnell. Autobahn drei Spuren alle voll und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"sicher": -0.05784006670794704,
+"laut": "ʊ n d a n f ɛ ɾ t ɛ ɾ l oː s ʃ n ɛ l z eː ɾ ʃ n ɛ l aʊ t oː b ɑː n d r aɪ ʃ p uː r ə n a l ə f ɔ l ʊ n t d ɛ ɾ f a r ɜ r eː d ə t d a b aɪ aɪ n ə h a n t a m l ɛ ŋ k r ɑː t d iː a n d ə r ə ɪ n d ɛ ɾ l ʊ f f t"
+},
+{
+"id": "ez-M1-3-1",
+"f": "audio/proben-supertonic/nv-ez-M1-3-1.mp3",
+"sp": "de",
+"t": "Empadronamiento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"soll": "ɛmpadɾoːnamiːntoː aɪn vɔɾt zoː laŋ viː diː aʊtoːbɑːn luːkɑːs liːst ɛs laɪzə fɔɾ zɪlbə fyːɾ zɪlbə",
+"asr": "Empadronamiento. Ein Wort so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"sicher": -0.12933058850467205,
+"laut": "ɪ m p a t r o n a m eː n t oː aɪ n v ɔ ɾ t z oː l a ŋ v iː d iː aʊ t oː b ɑː n l uː k a s l iː s t ɛ s l aɪ z ə f oː ɾ z ɪ l b ə f y ɾ z ɪ l b ə"
+},
+{
+"id": "ez-M2-1-2",
+"f": "audio/proben-supertonic/nv-ez-M2-1-2.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.08270870172788226,
+"laut": "l uː k a s h ɔ f m a n d ɾ aɪ ʊ n ts v a n ts ɪ ç a ɾ ç iː t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ k ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f ɜ h ɪ n t ɜ z ɪ ç h eː ɾ n oɪ n m oː n a t ə m a d ɾ r eː t l iː ɡ ə n f oː ɾ h iː m ts v aɪ z ə m ɛ s t ɜ ʃ p ɑː n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ ts s t k ɔ m t t d ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "ez-M2-4-2",
+"f": "audio/proben-supertonic/nv-ez-M2-4-2.mp3",
+"sp": "de",
+"t": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"soll": "ʊnt dan fɛːɾt ɛɾ loːs ʃnɛl zeːɾ ʃnɛl aʊtoːbɑːn dɾaɪ ʃpuːrən alə fɔl ʊnt dɛɾ fɑːrɜ reːdət dɑːbaɪ aɪnə hant am lɛŋkɾɑːt diː andərə ɪn dɛɾ lʊft",
+"asr": "Dann fährt er los. Schnell, sehr schnell. Autobahn, drei Spuren, alle voll und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"sicher": -0.04770740999115838,
+"laut": "d a n f ɛ ɾ t ɛ ɾ l oː s ʃ n ɛ l z eː ɾ ʃ n ɛ l aʊ t oː b ɑː n d ɾ aɪ ʃ p uː r ə n a l ə f ɔ l ʊ n t d ɛ ɾ f ɑː r ɜ r eː d ə t d a b aɪ aɪ n ə h a n t a m l ɛ ŋ k r a d iː a n d ə r ə ɪ n d ɛ ɾ l ʊ f t"
+},
+{
+"id": "ez-M3-3-1",
+"f": "audio/proben-supertonic/nv-ez-M3-3-1.mp3",
+"sp": "de",
+"t": "Empadronamiento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"soll": "ɛmpadɾoːnamiːntoː aɪn vɔɾt zoː laŋ viː diː aʊtoːbɑːn luːkɑːs liːst ɛs laɪzə fɔɾ zɪlbə fyːɾ zɪlbə",
+"asr": "Empadronamiento. Ein Wort so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"sicher": -0.15567652749664643,
+"laut": "ɛ m p a d r oː n a m j ɛ n t oː aɪ n v ɔ ɾ t z oː l a ŋ v iː d iː aʊ t oː b ɑː n l uː k a s l iː s t ɛ s l aɪ z ə f oː ɾ z ɪ l b ə f y ɾ z ɪ l b ə"
+},
+{
+"id": "ez-M4-1-2",
+"f": "audio/proben-supertonic/nv-ez-M4-1-2.mp3",
+"sp": "de",
+"t": "Lukas Hoffmann, dreiundzwanzig, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"soll": "luːkɑːs hɔfman dɾaɪʊnttsvantsɪç aɾçiːtɛktʊɐstuːdɛnt aʊs hambʊɐk tsiːt aɪnən ɡɾoːsən roːtən kɔfɜ hɪntɜ zɪç heːɾ nɔøn moːnɑːtə madɾiːt liːɡən fɔɾ iːm tsvaɪ zeːməstɜ ʃpɑnɪʃ an dɛɾ uːniː liːɡən hɪntɜ iːm jɛtst kɔmt dɛɾ ɛçtə tɛst",
+"asr": "Lukas Hoffmann, 23, Architekturstudent aus Hamburg, zieht einen großen roten Koffer hinter sich her. Neun Monate Madrid liegen vor ihm. Zwei Semester Spanisch an der Uni liegen hinter ihm. Jetzt kommt der echte Test.",
+"sicher": -0.07631120217903968,
+"laut": "l uː k a s h ɔ f m a n d ɾ aɪ ʊ n t ts v a n ts ɪ ç a ɾ ç iː t ɛ k t uː ɾ ʃ t uː d ɛ n t aʊ s h a m b ʊ ɾ ɡ ts iː t aɪ n ə n ɡ ɾ oː s ə n r oː t ə n k ɔ f h ɪ n t ɜ z ɪ ç h eː ɾ n oɪ n m oː n a t ə m a d ɾ ɪ t l iː ɡ ə n f oː ɾ iː m ts v aɪ z ɛ m ɛ s t ɜ ʃ p ɑː n ɪ ʃ a n d ɛ ɾ uː n iː l iː ɡ ə n h ɪ n t ɜ iː m j ɛ s k ɔ m t ɛ ɾ ɛ ç t ə t ɛ s t"
+},
+{
+"id": "ez-M4-4-2",
+"f": "audio/proben-supertonic/nv-ez-M4-4-2.mp3",
+"sp": "de",
+"t": "Und dann fährt er los. Schnell. Sehr schnell. Autobahn, drei Spuren, alle voll, und der Fahrer redet dabei, eine Hand am Lenkrad, die andere in der Luft.",
+"soll": "ʊnt dan fɛːɾt ɛɾ loːs ʃnɛl zeːɾ ʃnɛl aʊtoːbɑːn dɾaɪ ʃpuːrən alə fɔl ʊnt dɛɾ fɑːrɜ reːdət dɑːbaɪ aɪnə hant am lɛŋkɾɑːt diː andərə ɪn dɛɾ lʊft",
+"asr": "Und dann fährt er los, schnell, sehr schnell, Autobahn drei Spuren, alle voll und der Fahrer redet dabei eine Hand am Lenkrad, die andere in der Luft.",
+"sicher": -0.06441411653230357,
+"laut": "ʊ n d a n f ɛ ɾ t ɛ ɾ l oː s ʃ n ɛ l z eː ɾ ʃ n ɛ l aʊ t oː b ɑː n d ɾ aɪ ʃ p uː r ə n a l ə f ɔ l ʊ n t d ɛ ɾ f a r ɜ r eː d ə t d a b aɪ aɪ n ə h a n t a m l ɛ ŋ k r ɑː t d iː a n d ə r ə ɪ n d ɛ ɾ l ʊ f t"
+},
+{
+"id": "ez-M5-3-1",
+"f": "audio/proben-supertonic/nv-ez-M5-3-1.mp3",
+"sp": "de",
+"t": "Empadronamiento. Ein Wort, so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"soll": "ɛmpadɾoːnamiːntoː aɪn vɔɾt zoː laŋ viː diː aʊtoːbɑːn luːkɑːs liːst ɛs laɪzə fɔɾ zɪlbə fyːɾ zɪlbə",
+"asr": "Empadronamiento. Ein Wort so lang wie die Autobahn. Lukas liest es leise vor, Silbe für Silbe.",
+"sicher": -0.15108843799680471,
+"laut": "ɪ m p a d r o n a m j ɛ n t oː aɪ n v ɔ ɾ t z oː l a ŋ v d iː aʊ t oː b ɑː n l uː k a s l iː s t ɛ s l aɪ z ə f oː z ɪ l b ə f y ɾ z ɪ l b ə"
+}
+]
