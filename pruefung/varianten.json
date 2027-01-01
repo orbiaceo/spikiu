@@ -1,0 +1,335 @@
+[
+{
+"id": "wort-a1",
+"sp": "el",
+"v": "F2",
+"t": "συγγνώμη",
+"f": "audio/proben-supertonic/nv-wort-a1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɑ m i"
+},
+{
+"id": "wort-a2",
+"sp": "el",
+"v": "F2",
+"t": "συγγνώμη",
+"f": "audio/proben-supertonic/nv-wort-a2.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-a3",
+"sp": "el",
+"v": "F2",
+"t": "συγγνώμη",
+"f": "audio/proben-supertonic/nv-wort-a3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-b1",
+"sp": "el",
+"v": "F2",
+"t": "συγνώμη",
+"f": "audio/proben-supertonic/nv-wort-b1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-b2",
+"sp": "el",
+"v": "F2",
+"t": "συγνώμη",
+"f": "audio/proben-supertonic/nv-wort-b2.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-b3",
+"sp": "el",
+"v": "F2",
+"t": "συγνώμη",
+"f": "audio/proben-supertonic/nv-wort-b3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i x n ɔ m i"
+},
+{
+"id": "wort-c1",
+"sp": "el",
+"v": "F2",
+"t": "σιγνώμη",
+"f": "audio/proben-supertonic/nv-wort-c1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m ɪ θ"
+},
+{
+"id": "wort-c2",
+"sp": "el",
+"v": "F2",
+"t": "σιγνώμη",
+"f": "audio/proben-supertonic/nv-wort-c2.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n o m i"
+},
+{
+"id": "wort-c3",
+"sp": "el",
+"v": "F2",
+"t": "σιγνώμη",
+"f": "audio/proben-supertonic/nv-wort-c3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s ɪ ɡ n ɔ m i"
+},
+{
+"id": "wort-d1",
+"sp": "el",
+"v": "F2",
+"t": "Συγγνώμη!",
+"f": "audio/proben-supertonic/nv-wort-d1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-d2",
+"sp": "el",
+"v": "F2",
+"t": "Συγγνώμη!",
+"f": "audio/proben-supertonic/nv-wort-d2.mp3",
+"asr": "Συγγνώμη!",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-d3",
+"sp": "el",
+"v": "F2",
+"t": "Συγγνώμη!",
+"f": "audio/proben-supertonic/nv-wort-d3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-e1",
+"sp": "el",
+"v": "F2",
+"t": "Συγνώμη.",
+"f": "audio/proben-supertonic/nv-wort-e1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-e2",
+"sp": "el",
+"v": "F2",
+"t": "Συγνώμη.",
+"f": "audio/proben-supertonic/nv-wort-e2.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-e3",
+"sp": "el",
+"v": "F2",
+"t": "Συγνώμη.",
+"f": "audio/proben-supertonic/nv-wort-e3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-f1",
+"sp": "el",
+"v": "F2",
+"t": "σιγνόμι",
+"f": "audio/proben-supertonic/nv-wort-f1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-f2",
+"sp": "el",
+"v": "F2",
+"t": "σιγνόμι",
+"f": "audio/proben-supertonic/nv-wort-f2.mp3",
+"asr": "Σιγνομι",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-f3",
+"sp": "el",
+"v": "F2",
+"t": "σιγνόμι",
+"f": "audio/proben-supertonic/nv-wort-f3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "wort-g1",
+"sp": "el",
+"v": "F2",
+"t": "Σιγνώμη;",
+"f": "audio/proben-supertonic/nv-wort-g1.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i t"
+},
+{
+"id": "wort-g2",
+"sp": "el",
+"v": "F2",
+"t": "Σιγνώμη;",
+"f": "audio/proben-supertonic/nv-wort-g2.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n o m i"
+},
+{
+"id": "wort-g3",
+"sp": "el",
+"v": "F2",
+"t": "Σιγνώμη;",
+"f": "audio/proben-supertonic/nv-wort-g3.mp3",
+"asr": "Συγγνώμη.",
+"laut": "s i ɡ n ɔ m i"
+},
+{
+"id": "du1-a1",
+"sp": "el",
+"v": "M5",
+"t": "Γεια σας! Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-du1-a1.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j e s a s s i ɡ n o m i b oː i n aɪ p l a t i a"
+},
+{
+"id": "du1-a2",
+"sp": "el",
+"v": "M5",
+"t": "Γεια σας! Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-du1-a2.mp3",
+"asr": "Γεια σας. Συγγνώμη. Πού είναι η πλατεία?",
+"laut": "j e s a s s i ɡ n o m i p uː n eɪ p l a t i a"
+},
+{
+"id": "du1-b1",
+"sp": "el",
+"v": "M5",
+"t": "Γεια σας! Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-du1-b1.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j e s a s s i ɡ n o m i p uː n e i p l a t i a"
+},
+{
+"id": "du1-b2",
+"sp": "el",
+"v": "M5",
+"t": "Γεια σας! Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-du1-b2.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j a s a s s i ɡ n o m i p uː n aɪ p l a t e a"
+},
+{
+"id": "g1-a1",
+"sp": "el",
+"v": "M4",
+"t": "Γεια σας! Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-g1-a1.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j a s a s s i ɡ n o m i p uː n aɪ p l a t i a"
+},
+{
+"id": "g1-a2",
+"sp": "el",
+"v": "M4",
+"t": "Γεια σας! Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-g1-a2.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j e s a s s i ɡ n o m i p uː n aɪ i p l a t i a"
+},
+{
+"id": "g1-b1",
+"sp": "el",
+"v": "M4",
+"t": "Γεια σας! Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-g1-b1.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j a s a s s i ɡ n o m i p uː n aɪ p l a t i a"
+},
+{
+"id": "g1-b2",
+"sp": "el",
+"v": "M4",
+"t": "Γεια σας! Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-g1-b2.mp3",
+"asr": "Γεια σας. Συγγνώμη, πού είναι η πλατεία?",
+"laut": "j a s a s s i ɡ n o m i p uː n e i p l a t i a"
+},
+{
+"id": "satz-a1",
+"sp": "el",
+"v": "M5",
+"t": "Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-satz-a1.mp3",
+"asr": "Συγγνώμη, πού είναι η πλατεία?",
+"laut": "s i ɡ n o m i p uː n aɪ p l a t i a"
+},
+{
+"id": "satz-a2",
+"sp": "el",
+"v": "M5",
+"t": "Συγγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-satz-a2.mp3",
+"asr": "Συγγνώμη, πού είναι η πλατεία?",
+"laut": "s i ɡ n o m i p uː n i p l a t i a"
+},
+{
+"id": "satz-b1",
+"sp": "el",
+"v": "M5",
+"t": "Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-satz-b1.mp3",
+"asr": "Συγγνώμη, πού είναι η πλατεία?",
+"laut": "s i ɡ n o m i p uː n a i p l a t i a"
+},
+{
+"id": "satz-b2",
+"sp": "el",
+"v": "M5",
+"t": "Συγνώμη, πού είναι η πλατεία;",
+"f": "audio/proben-supertonic/nv-satz-b2.mp3",
+"asr": "Συγγνώμη, πού είναι η πλατεία?",
+"laut": "s i ɡ n o m i p oː i n eɪ p l a t i a"
+},
+{
+"id": "muster-a1",
+"sp": "el",
+"v": "M5",
+"t": "Συγγνώμη, πού είναι το φαρμακείο; Είναι μακριά;",
+"f": "audio/proben-supertonic/nv-muster-a1.mp3",
+"asr": "Συγγνώμη, πού είναι το φαρμακείο. Είναι μακριά.",
+"laut": "s i ɡ n o m i p o i n e t o f a r m a k i o i n e m a k r i a"
+},
+{
+"id": "muster-a2",
+"sp": "el",
+"v": "M5",
+"t": "Συγγνώμη, πού είναι το φαρμακείο; Είναι μακριά;",
+"f": "audio/proben-supertonic/nv-muster-a2.mp3",
+"asr": "Συγγνώμη, πού είναι το φαρμακείο? Είναι μακριά?",
+"laut": "s i ɡ n o m i p uː n e t o f a r m a k i o i n e m a k r i a"
+},
+{
+"id": "muster-b1",
+"sp": "el",
+"v": "M5",
+"t": "Συγνώμη, πού είναι το φαρμακείο; Είναι μακριά;",
+"f": "audio/proben-supertonic/nv-muster-b1.mp3",
+"asr": "Συγγνώμη, πού είναι το φαρμακείο, είναι μακριά.",
+"laut": "s i ɡ n o m i p u n e t o f a r m a k i o i n e m a k r i a"
+},
+{
+"id": "muster-b2",
+"sp": "el",
+"v": "M5",
+"t": "Συγνώμη, πού είναι το φαρμακείο; Είναι μακριά;",
+"f": "audio/proben-supertonic/nv-muster-b2.mp3",
+"asr": "Συγγνώμη, πού είναι το φαρμακείο, είναι μακριά.",
+"laut": "s i x n o m i p u i n e t o f a r m a k i o i n e m a k r i a"
+}
+]
