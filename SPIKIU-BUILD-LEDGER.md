@@ -66,7 +66,7 @@ Stand: 01.01.2027 (EN-4) · ⭐ ZUHÖREN NACH LÖSUNG A, ALLE SPRACHEN, ALLE LEK
 
 Stand: 31.12.2026 (EL-7) · SPIKIU HAT SEINE STIMME: F5 (**Leo, 31.12., 18:49: „Frau 5! Die ist genau der Capy!“**)
 · Alle Spikiu-Sätze neu mit F5, normale Höhe: `audio/kurs/spikiu` (105), `audio/kurs-en/spikiu` (23), `audio/kurs-el/spikiu` (145), `audio/kurs/frei` (25). M2 ist für Spikiu abgelöst; Skripte und `KURS-SPRACHEN.md` §7 angepasst. Tempo, Pausen, Höhe, Pegel gemessen, keine Ausreißer; nicht angehört.
-· **OFFEN (Leo gefragt):** F5 spricht im Kurs auch andere: Marktfrau und Ärztin (Spanisch, Griechisch), einzelne Wörter in Wegbeschreibung, Familie, Hotel, Wetter (Spanisch), Figuren im Roman und in den Cartoons. Vorschlag: umbesetzen, damit F5 nur Spikiu gehört.
+· **Entschieden (Leo, 01.01.2027):** F5 spricht im Kurs auch andere: Marktfrau und Ärztin (Spanisch, Griechisch), einzelne Wörter in Wegbeschreibung, Familie, Hotel, Wetter (Spanisch), Figuren im Roman und in den Cartoons. Das bleibt so, keine Umbesetzung: Spikius Stimme darf ab und zu auch anderswo vorkommen.
 
 Stand: 31.12.2026 (EL-6) · PROTOTYP „SPIKIU SUCHT SEINE STIMME“ (**Leo, 31.12., 17:32: die Stimme ist „zu ernst, zu tief, fast robotisch und zu bestimmend, wie ein böser Lehrer“; gewünscht: nett, weiblich oder hohe männliche Stimme**) · nur Prototyp, im Kurs noch nichts geändert
 · `prototyp-stimme-spikiu.html`: alle zehn Supertonic-Stimmen, vier Sätze, drei Höhen (normal, +2, +4 Halbtöne, `rubberband` mit Formanten). Ton: `audio/proben-spikiu/`. Gemessen: M2 (heute) 95 Hz; am höchsten F2 239 Hz, bei den Männern M1 158 Hz. Nicht angehört.
