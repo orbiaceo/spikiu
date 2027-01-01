@@ -43,12 +43,12 @@ function wav(muster, sr) {
   h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(daten.length, 40);
   return Buffer.concat([h, daten]);
 }
-async function synth(text, sprache, ttl, sdp) {
+async function synth(text, sprache, ttl, sdp, tempo = TEMPO) {
   const ids = [...vorbereiten(text, sprache)].map((c) => { const cp = c.codePointAt(0); return BigInt(cp < indexer.length ? indexer[cp] : -1); });
   const n = ids.length;
   const textIds = new T("int64", BigInt64Array.from(ids), [1, n]);
   const textMask = new T("float32", new Float32Array(n).fill(1), [1, 1, n]);
-  const d = (await dp.run({ text_ids: textIds, style_dp: sdp, text_mask: textMask })).duration.data[0] / TEMPO;
+  const d = (await dp.run({ text_ids: textIds, style_dp: sdp, text_mask: textMask })).duration.data[0] / tempo;
   const e = await enc.run({ text_ids: textIds, style_ttl: ttl, text_mask: textMask });
   const sr = cfgs.ae.sample_rate;
   const chunk = cfgs.ae.base_chunk_size * cfgs.ttl.chunk_compress_factor;
@@ -65,13 +65,13 @@ async function synth(text, sprache, ttl, sdp) {
 
 await mkdir(aus, { recursive: true });
 // Prototyp „Serie“, Folge 1: Liste [id, sprache, stimme, text]
-const serie = JSON.parse(await readFile(new URL("file://" + process.env.GITHUB_WORKSPACE + "/scripts/tts-proben/serie.json"), "utf8"));
+const serie = JSON.parse(await readFile(new URL("file://" + process.env.GITHUB_WORKSPACE + "/scripts/tts-proben/serie.json"), "utf8")).filter((x, i) => i % +process.env.VON === +process.env.TEIL);
 for (const stimme of new Set(serie.map((x) => x[2]))) {
   const roh = JSON.parse((await hole(`voice_styles/${stimme}.json`)).toString());
   const ttl = new T("float32", Float32Array.from(roh.style_ttl.data.flat(Infinity)), roh.style_ttl.dims);
   const sdp = new T("float32", Float32Array.from(roh.style_dp.data.flat(Infinity)), roh.style_dp.dims);
-  for (const [id, sprache, , text] of serie.filter((x) => x[2] === stimme)) {
-    try { await writeFile(`${aus}/nv-${id}.wav`, wav(await synth(text, sprache, ttl, sdp), cfgs.ae.sample_rate)); console.log(id); }
+  for (const [id, sprache, , text, tempo] of serie.filter((x) => x[2] === stimme)) {
+    try { await writeFile(`${aus}/nv-${id}.wav`, wav(await synth(text, sprache, ttl, sdp, tempo), cfgs.ae.sample_rate)); console.log(id); }
     catch (f) { console.log(`übersprungen ${id}: ${String(f).slice(0, 160)}`); }
   }
 }
