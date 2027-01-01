@@ -10,6 +10,9 @@ for x in L:
     pcm=subprocess.run(['ffmpeg','-loglevel','error','-i',wurzel+'/'+x['f'],'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(pcm,np.float32)
     s,_=m.transcribe(a,language=x['sp'],beam_size=5,condition_on_previous_text=False)
+    s=list(s)
     with torch.no_grad():g=ph(pr(a,sampling_rate=16000,return_tensors='pt').input_values).logits.argmax(-1)
-    R.append({**x,'asr':' '.join(q.text.strip() for q in s),'laut':pr.batch_decode(g)[0]});print(R[-1]['id'],'|',x['t'],'|',R[-1]['asr'],'|',R[-1]['laut'],flush=True)
+    from phonemizer import phonemize
+    soll=phonemize(x['t'],language={'el':'el','en':'en-us'}[x['sp']],backend='espeak',strip=True)
+    R.append({**x,'soll':soll,'asr':' '.join(q.text.strip() for q in s),'sicher':(s[0].avg_logprob if s else -9),'laut':pr.batch_decode(g)[0]});print(R[-1]['id'],'|',x['t'],'|',R[-1]['asr'],'|',R[-1]['laut'],flush=True)
 json.dump(R,open(aus,'w'),ensure_ascii=False,indent=0)
