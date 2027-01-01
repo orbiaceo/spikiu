@@ -1,0 +1,14 @@
+/* node grammatik/pruefen.js el|en — Form der Kapitel prüfen (Regeln: REGELN.md) */
+const fs=require('fs'),sp=process.argv[2],d=`${__dirname}/${sp}`,E=[],e=(i,t)=>E.push(i+': '+t),B=new Set(),ID=new Set(),REF=[];let n=0;
+const L=s=>s.replace(/<[^>]+>/g,'').length,ART=['oneline','h','p','examples','table','conj','ojo','trick','variantes','story'];
+for(const f of fs.readdirSync(d).filter(x=>/^kap-\d\d\.json$/.test(x)).sort()){let K;try{K=JSON.parse(fs.readFileSync(d+'/'+f,'utf8'))}catch(x){e(f,'kein gültiges JSON: '+x.message);continue}
+ if(!K.kopf||!K.title||L(K.title)>22)e(f,'kopf/title');if(L(K.kopf||'')>14)e(f,'kopf zu lang');
+ for(const s of K.sections){n++;const i=s.id;if(ID.has(i))e(i,'doppelt');ID.add(i);if(!i.startsWith(K.chapter+'.'))e(i,'Nummer passt nicht zum Kapitel');for(const k of ['kurz','topic','headline_es','headline_de','index','gramatica','test'])if(!s[k])e(i,'fehlt '+k);if(!s.test||!s.gramatica)continue;
+  const Z=s.kurz.split('<br>');if(Z.length>2||Z.some(z=>L(z)>7))e(i,'Reiter zu lang: '+s.kurz);if(L(s.topic)>40)e(i,'topic zu lang');
+  const t=JSON.stringify(s);if(/\*/.test(t))e(i,'Sternchen');for(const m of t.matchAll(/<(\/?)(\w+)/g))if(!['es','de','c1','c2','g','b','em','br','i'].includes(m[2]))e(i,'Zeichen <'+m[2]+'>');for(const k of ['es','de','c1','c2','g','b','em'])if((t.match(new RegExp('<'+k+'>','g'))||[]).length!==(t.match(new RegExp('</'+k+'>','g'))||[]).length)e(i,'<'+k+'> nicht geschlossen');for(const m of t.matchAll(/<g>(.*?)<\/g>/g))REF.push([i,m[1]]);
+  const A=s.gramatica.flat();if(A[0].type!=='oneline')e(i,'erster Block nicht oneline');if(A.length>8)e(i,'zu viele Blöcke');
+  for(const b of A){if(!ART.includes(b.type))e(i,'Block '+b.type);if(b.type==='table'){const c=b.rows[0].length;if(c<2||c>3||b.rows.some(r=>r.length!==c)||b.head&&b.head.length!==c)e(i,'Tabelle: Spalten');if(!b.es_cols)e(i,'Tabelle ohne es_cols')}if(b.type==='conj')b.verbs.forEach(v=>{if(!b.pron||v.forms.length!==b.pron.length)e(i,'conj '+v.inf)});if(b.type==='examples'&&b.items.some(x=>x.length!==2))e(i,'examples')}
+  if(s.test.length!==3)e(i,'nicht drei Fragen');s.test.forEach((q,j)=>{if(!/___/.test(q.q)||q.options.length<2||q.options.length>3||!(q.answer in q.options)||new Set(q.options).size!==q.options.length)e(i,'Frage '+(j+1))});
+  const c=s.cartoon&&s.cartoon.bild;if(c){if(!fs.existsSync(`${__dirname}/../buch/bilder/${c.datei}`))e(i,'Bild fehlt '+c.datei);if(B.has(c.datei))e(i,'Bild doppelt '+c.datei);B.add(c.datei);if((s.cartoon.wer||'').length!==c.bubbles.length||/[^mnwvok]/.test(s.cartoon.wer))e(i,'wer passt nicht zu den Blasen');c.bubbles.forEach(b=>{if(b.text.split('<br>').length>3||b.text.split('<br>').some(z=>L(z)>17))e(i,'Blase zu lang: '+b.text)})}}}
+for(const[i,r]of REF)if(!ID.has(r))e(i,'Verweis ins Leere '+r);
+console.log(E.join('\n')||'alles in Ordnung',`\n${n} Themen, ${B.size} Cartoons`);process.exitCode=E.length?1:0;

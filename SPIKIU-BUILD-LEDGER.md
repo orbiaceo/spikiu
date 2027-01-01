@@ -43,6 +43,9 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (EL-9, **in Arbeit**) · GROSSES GRAMMATIKBUCH UND ROMAN FÜR GRIECHISCH UND ENGLISCH (**Leo, 02.01., 00:12: „muss gemacht werden“, für beide Sprachen, mit einem Agenten-Team vom Griechisch-Chat aus; „Mein Griechischbuch“ als PDF: ja**)
+· **Achtung, andere Chats: nicht parallel anfangen.** Romane: Teil I von „Emma“ (`learnroman-emma.js`) und „Sofía“ (`learnroman-sofia.js`), Skript `scripts/kurs-roman-bauen-sp.js`. Grammatik: neu geschrieben in `grammatik/el`, `grammatik/en` (Regeln: `grammatik/REGELN.md`), Cartoons aus dem spanischen Buch mit neuen Sprechblasen.
+
 Stand: 01.01.2027 (EL-8) · „FREI ÜBEN“ UND „MEIN REGAL“ IN ALLEN KURSEN (**Leo, 01.01., 23:48: „Das sollte für alle Kurse aktiviert werden, dieses Menü unten.“**)
 · `kurs-frei.js` ist jetzt sprachneutral; was eine Sprache mitbringt, steht in `kurs-el-frei.js` / `kurs-en-frei.js` (Korb, Schlag, Wendungen, Regional). Neue Sprache: eine solche Datei und drei Zeilen in `kurs-<sp>.html` (kurs-frei.css, kurs-<sp>-frei.js, kurs-frei.js vor kurs.js). Spanisch unverändert bis auf einen kürzeren Spikiu-Satz (Grammatik, passte auf 360 px nicht).
 · **Griechisch:** alle vier Spiele, Wendungen, Regional (Athen, Saloniki, Kreta, Zypern), Meine Wörter. **Englisch:** dasselbe ohne „Der Schlag“, solange nur Lektion 1 da ist (immer die erste Silbe laut); `schlag` in `kurs-en-frei.js` füllen, dann erscheint es. Korb und Schlag dort mit jeder neuen Lektion ergänzen.
