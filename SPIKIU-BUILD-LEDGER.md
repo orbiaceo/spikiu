@@ -42,6 +42,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 01.01.2027 (EN-6) · SCHREIBBLATT HÖRBAR, AUFNAHMEN GEGENGEHÖRT, HAND MIT FÜNF FINGERN (Leo, 01.01., 21:29 bis 22:01)
+· **Schreiben, alle Sprachen** (`kurs.js` `hoerbar`): Blatt oder Kreis-Zeichen antippen = nur der Satz, beliebig oft, beim Abschreiben und bei der Lösung. Lautsprecher oben = nur Spikius Satz. Alle Schreibseiten in es, en, el auf zwei Handygrößen geprüft.
+· **Griechisch:** *συγγνώμη* war verdreht aufgenommen, neu. Danach 390 griechische und 41 englische Kursaufnahmen sowie alle deutschen Spikiu-Sätze per Spracherkennung geprüft (ohne Spanisch in der Zielsprache und ohne `woerterbuch`), 29 auffällige durch bessere ersetzt. „Taverne“ und „Athen“ neu. Regel dazu in `KURS-SPRACHEN.md`.
+· **Bilder:** `entschuldigung`, `elabend`, `elwinken` haben jetzt fünf Finger.
+· **FRAGE AN DESIGN, Zahlen:** bisher nicht systematisch, sondern nach Bedarf der Szene. Griechisch: 1, 2, 3, 5, 7, 10, 30 und ½, 2½; es fehlen 4, 6, 8, 9 und alles ab 11. Spanisch: auf Karten fast keine. Vorschlag liegt bei Leo.
+
 Stand: 01.01.2027 (EN-5) · ENGLISCH, LEKTION 1 „IM CAFÉ“ NEU NACH REGEL 0, `/kurs-en.html`
 · 20 Seiten, alles steht vorher auf einer Karte, Gespräch vereinfacht, kritischer Lektor eingearbeitet. Einzelheiten: `KURS-EN.md`. **Wartet auf Leos Urteil**, danach Lektion 2–10.
 · Damit ist Regel 0 für Englisch erledigt; offen bleibt sie für Spanisch (`node kurs-el-pruefen.js es`, Hauptchat).

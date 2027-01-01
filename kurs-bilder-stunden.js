@@ -140,7 +140,7 @@ Object.assign(B1,{
  wasvale:Z(kaese(-8,-46,.95)+schildchen('? €','#1f7fa0')),
  sonstnichts:Z('<path d="M-22 -50v-20a20 20 0 0 1 40 0v20" fill="none" stroke="#8a5636" stroke-width="7"/>'+apfel(-20,-58,.5)+tomate(18,-56,.46)+'<path d="M-46 -52h88l8 64h-104z" fill="#d9a96a"/><path d="M-46 -52h88l1 9h-90z" fill="#c08c4c"/>'+ok(34,-6,23)),
  wo:B1.frageort,
- entschuldigung:Z(wer(-10,-38,1.06,L.maed,'','<path d="M28 44L42 6" stroke="#ffd24a" stroke-width="16" stroke-linecap="round"/><path d="M42 6l5 -18" stroke="#efc39f" stroke-width="12" stroke-linecap="round"/><path d="M42 -14l-3 -13M48 -15l1 -14M54 -13l5 -12" stroke="#efc39f" stroke-width="5" stroke-linecap="round"/>')),
+ entschuldigung:Z(wer(-10,-38,1.06,L.maed,'','<path d="M28 44L43 12" stroke="#ffd24a" stroke-width="16" stroke-linecap="round"/><path d="M44 8l2 -8" stroke="#efc39f" stroke-width="11" stroke-linecap="round"/><path d="M38 -15h19l-1 11q-1 9 -9 9t-9 -9z" fill="#efc39f"/><path d="M40.500 -12l-2.500 -16M46 -14l-.500 -19M51.500 -13l2 -18M56 -10l5 -14M40 -4l-9 -8" stroke="#efc39f" stroke-width="5" stroke-linecap="round"/>')),
  hier:Z('<ellipse cx="0" cy="2" rx="44" ry="11" fill="#c7e89a"/>'+mensch(0,4,1.15)+nadel(0,-50,.68)),
  dort:Z('<ellipse cx="42" cy="-24" rx="24" ry="7" fill="#c7e89a"/>'+mensch(-42,8,1.35)+nadel(42,-24,.85)+pf('M-20 -14q18 6 36 -4M7 -26l10 7l-7 11','#8b90a6',6)),
  frei:Z(taxi(0,4,.98)+'<rect x="-29" y="-92" width="58" height="28" rx="10" fill="#6fa544"/><path d="M-12 -78l8 8l15 -16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),

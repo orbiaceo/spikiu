@@ -74,8 +74,8 @@ const ART={
    sagt('h5');
    hoeren={satz:()=>({z:es(Z[da].z),de:Z[da].na.de,stuecke:H.stuecke(D,L,thema,Z[da].z).map(e=>[es(e.z),e.de]),ton:()=>sag(T[da]),naechster:da<Z.length-1?()=>zeige(da+1):null})}}},
  heft(f,o){seite(f,o.sagt);mitte.append(el('div','tipps',B1.heftbuch+o.tipps.map((t,i)=>`<div><i>${i+1}</i>${t}</div>`).join('')));knopf(()=>{},'Ich bin bereit')();wieder()},
- blatt(f,o){seite(f,o.sagt,[o.ton]);mitte.append(blattpapier(o.zeilen));knopf(()=>{},'Ich habe es geschrieben')();wieder()},
- selbst(f,o){seite(f,o.sagt);const g=el('div','frage',`<div class="oben">${B1[o.bild||'te']}</div>`);mitte.append(g);unten('Zeig mir die Lösung',()=>{const S=station().schreibaufgabe.muster;mitte.replaceChildren(blattpapier(H.teile(S).flatMap(s=>s.split(/(?<=,)\s+/)).flatMap(umbruch)));spricht(o.danach);wieder=()=>sag([o.danach,'sp'],[o.ton]);knopf(()=>{},'Weiter')();pfeile();wieder()});wieder()},
+ blatt(f,o){seite(f,o.sagt,[o.ton]);mitte.append(hoerbar(blattpapier(o.zeilen),o.ton));knopf(()=>{},'Ich habe es geschrieben')();wieder();wieder=()=>sag([o.sagt,'sp'])},
+ selbst(f,o){seite(f,o.sagt);const g=el('div','frage',`<div class="oben">${B1[o.bild||'te']}</div>`);mitte.append(g);unten('Zeig mir die Lösung',()=>{const S=station().schreibaufgabe.muster;mitte.replaceChildren(hoerbar(blattpapier(H.teile(S).flatMap(s=>s.split(/(?<=,)\s+/)).flatMap(umbruch)),o.ton));spricht(o.danach);wieder=()=>sag([o.danach,'sp'],[o.ton]);knopf(()=>{},'Weiter')();pfeile();wieder();wieder=()=>sag([o.danach,'sp'])});wieder()},
  reiter(f,o){seite(f,o.sagt);const P=o.reiter,g=el('div','buch'),s=el('div','seite'),r=el('div','reiter'),da=new Set();const los=knopf(()=>zeig([...r.children].find((_,i)=>!da.has(i))));vorab(...P.map(p=>pfad(p[3])));const auf=(i,ton)=>{da.add(i);s.innerHTML=`<b lang="${SP}">${P[i][1]}</b><div>${P[i][2]}</div>`;s.onclick=()=>sag([P[i][3]]);s.classList.remove('blatt2');void s.offsetWidth;s.classList.add('blatt2');[...r.children].forEach((b,j)=>{b.classList.toggle('jetzt',i===j);b.classList.remove('licht')});if(ton)sag([P[i][3]]);if(da.size===P.length)los()};P.forEach((p,i)=>{const b=el('button','',p[0]);b.lang=SP;b.onclick=()=>auf(i,1);r.append(b)});g.append(s,r);mitte.append(g);auf(0);wieder=()=>sag([o.sagt,'sp']);sag([o.sagt,'sp'],[P[0][3]])},
  wahl(f,o){seite(f,o.sagt);const g=el('div','frage'),q=el('button','oben',es(o.oben)),r=el('div','opt quer');let ri,ok1=false;const los=knopf(()=>zeig(ri));q.onclick=()=>ok1&&sag([o.ton]);o.opt.forEach(([t,ok])=>{const b=el('button','wahl',t);b.lang=SP;if(ok)ri=b;b.onclick=()=>{if(!ok)return falsch(b);ok1=true;b.classList.remove('licht');b.classList.add('ja');q.querySelector('em').textContent=t;sag([o.ton]);los()};r.append(b)});g.append(q,r);mitte.append(g);wieder()},
  /* Liest vor; Antippen zeigt nur die Übersetzung und stört nicht. Danach spricht der angetippte Satz noch einmal. */
@@ -87,6 +87,8 @@ const ART={
 };
 /* Handschrift: nicht mehr als 19 Zeichen je Zeile */
 const umbruch=t=>t.split(' ').reduce((Z,w)=>{const l=Z[Z.length-1];l!=null&&(l+' '+w).length<20?Z[Z.length-1]=l+' '+w:Z.push(w);return Z},[]);
+/* Blatt oder Kreis-Zeichen antippen = nur der Satz, ohne Anweisung, beliebig oft (Leo, 01.01.2027) */
+const hoerbar=(b,ton)=>{const k=el('button','nochmal',NOCHMAL);k.setAttribute('aria-label','Satz noch einmal hören');b.onclick=()=>sag([ton]);b.append(k);return b};
 const blattpapier=Z=>el('div','blatt'+(Z.length>4?' voll':''),Z.map((t,i)=>`<p class="hand${Z.some(x=>x.length>13)?' lang':''}" lang="${SP}" style="animation-delay:${i*1.2}s;animation-duration:1.2s">${t}</p>`).join('')+STIFT);
 /* ── Lesezeichen ── */
 const SPEICHER='spikiu_kurs'+(SP==='es'?'':'_'+SP);let fertig=new Set(),vor=new Set();

@@ -14,4 +14,6 @@ for(const t of T.length?T:Object.keys(D.stimmen)){const S=L.station(D.stufe,t),V
  D.seiten[t].find(p=>p[1]==='reiter')[2].reiter.forEach(r=>s(r[3],V.wort,r[1].split('<br>').map(x=>punkt(gross(x))).join(' ')));
  Object.keys(D.spikiu).filter(k=>k.startsWith(t+'-')).forEach(k=>aus.push(['spikiu-'+k,'de','F5',D.spikiu[k]]))}
 const datei=id=>`${P}/audio/kurs${SP==='es'?'':'-'+SP}/${id.replace('-','/')}.mp3`;
+/* Nur für die Sprechstimme, nie auf dem Bildschirm: so geschrieben spricht F5 das Wort richtig (Leo, 01.01.2027: „Taverne“ klang wie „Táberne“) */
+const SPRICH=[[/Taverne/g,'Tawérne'],[/Athen/g,'Atehn']];for(const x of aus)if(x[1]==='de')for(const[a,b]of SPRICH)x[3]=x[3].replace(a,b);
 console.log('['+aus.filter(x=>!nurFehlt||!fs.existsSync(datei(x[0]))).map(x=>JSON.stringify(x)).join(',\n')+']');
