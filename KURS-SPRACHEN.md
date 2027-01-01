@@ -69,4 +69,4 @@ Die gemeinsamen Spikiu-Sätze, die sich nicht ändern, aus `audio/kurs/spikiu/` 
 2. Danach Lektion 2–10 am Stück. Hier lohnt sich ein Team: je ein Agent für zwei bis drei Lektionen, einer für die Zeichnungen, einer als strenger muttersprachlicher Lektor, einer als Tester am Handyformat. Nur der leitende Chat schreibt in die gemeinsamen Dateien und pusht.
 3. Fertig heißt: `node scripts/kurs-hilfe-pruefen.js --sprache=en` meldet „alles beantwortet“ · `kurs-aufnahmen.js --sprache=en --fehlt` ist leer · alle Seiten durchgeklickt, keine JS-Fehler, nichts abgeschnitten · Lektor hat jeden Satz gelesen · Vorschau „success“.
 
-„Frei üben“ und „Mein Regal“ baut der Hauptchat zuerst für Spanisch; Englisch und Griechisch kommen danach dran.
+„Frei üben“ und „Mein Regal“ gibt es seit 01.01.2027 in allen Kursen. Was die Sprache mitbringt, steht in `kurs-<sp>-frei.js`; mit jeder neuen Lektion dort `korb` und `schlag` ergänzen (nur Wörter von Karten). Roman, Großes Buch und PDF hat bisher nur Spanisch.

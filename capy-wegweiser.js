@@ -179,8 +179,8 @@ let nr=0;
 const zurueck={t:'Zurück zur Aufgabe',c:'hier',f:()=>schliess()};
 /* KURS (Leo, 25.12., 21:59): erst diese Karte, dann diese Stunde, dann das Wörterbuch. Das Grammatikbuch nie von selbst. Regeln: kurs-hilfe.js */
 const kurs=()=>{try{return KURS&&window.spikiuCapyKurs&&window.spikiuCapyKurs()||null}catch(e){return null}};
-const antwort=x=>frage(x.a,[zurueck,...(x.ton?[{t:'Anhören',f:x.ton}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');
-const ausStunde=t=>{const k=t&&kurs();return k?k.suche(t).map(e=>({typ:'kurs',titel:e.titel,neben:e.neben,p:e.p,art:e.art,bild:e.bild,ahnlich:e.ahnlich,schwach:e.schwach,auf:()=>antwort(e)})):[]};
+const antwort=x=>frage(x.a,[zurueck,...(x.ton?[{t:'Anhören',f:x.ton}]:[]),...(x.insHeft?[{t:x.imHeft?'Steht schon im Heft':'Ins Heft',f:()=>{x.insHeft();x.imHeft=true;geh(()=>antwort(x))}}]:[]),{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt');
+const ausStunde=t=>{const k=t&&kurs();return k?k.suche(t).map(e=>({typ:'kurs',titel:e.titel,neben:e.neben,p:e.p,art:e.art,bild:e.bild,insHeft:e.insHeft,imHeft:e.imHeft,ahnlich:e.ahnlich,schwach:e.schwach,auf:()=>antwort(e)})):[]};
 /* Themen aus dem Grammatikbuch werden zu EINER Zeile „kommt später“; die Durchsicht eines eigenen Satzes („Soy en Madrid“) bleibt */
 const nochNicht=(t,L)=>{const k=kurs();frage(`Das brauchst du in „${k?k.name:'dieser Lektion'}“ noch nicht. Es kommt später.`,[zurueck,{t:'Trotzdem zeigen',f:()=>geh(()=>L.length===1?frage(T[L[0]].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'):frage('Was davon?',L.map(id=>({t:T[id].n,f:()=>geh(()=>frage(T[id].kurz,[zurueck,{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt'))})),'nickt'))},{t:'Etwas anderes fragen',c:'leise',f:nochmal}],'nickt')};
 const einfach=(t,L)=>{const g=L.filter(e=>e.typ==='gram'),satz=g.filter(e=>e.p>=32).map(e=>({...e,typ:'satz',titel:esc(t),neben:'dein Satz'}));if(satz.length)return satz.slice(0,1);

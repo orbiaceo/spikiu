@@ -32,6 +32,8 @@ const WB=window.KursWoerterbuch;
 const bildZu=z=>{for(const t of [thema,...STUNDEN.map(x=>x.id)]){const w=(D.wort[t]||{})[z];if(w&&w[0]&&B1[w[0]])return B1[w[0]]}return''};
 /* Zwei Wörter dieser Karte, auf Deutsch: So sieht man sofort, dass man Deutsch tippen darf (Leo, 31.12.) */
 const deutscheBeispiele=K=>{const W=station().wortschatz,o=t=>t.replace(/^(der|die|das|ein|eine|einen) /,'').split(/,|\//)[0].trim(),n=s=>s.replace(/\u200b/g,'');return[...new Set([...K.map(z=>W.find(x=>n(x.z)===n(z))),...W].filter(x=>x&&x.na&&!/<|^wie /.test(x.na.de)).map(x=>o(x.na.de)).filter(t=>/^[A-ZÄÖÜ]\p{L}{2,12}$/u.test(t)))].slice(0,2)};
+/* „Ins Heft“ unter einer Antwort, in Kursen ohne Roman (kurs-frei.js) */
+const heft=e=>FREI&&FREI.insHeft&&e.art==='wort'&&!e.ahnlich&&e.neben?{imHeft:FREI.imHeft(e.titel),insHeft:()=>FREI.insHeft(e.titel,e.neben.replace(/<[^>]+>/g,'').split(' · ').pop(),e.ton?pfad(e.ton):'')}:{};
 window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
  const name=STUNDEN.find(x=>x.id===thema).n,R=(D.seiten[thema].find(p=>p[1]==='reiter')||[,,{reiter:[]}])[2].reiter;
  return{name,satz:da&&hoeren&&hoeren.satz?hoeren.satz():null,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
@@ -39,7 +41,7 @@ window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt
   beispiele:[...deutscheBeispiele(H.karte(D,L,thema,da?jetzt.s:0)),'Ärztin','Hilfe','kein Ton'],
   /* Erst die Lektion, dann das Wörterbuch (kurs-woerterbuch.js). Wörter aus dem Kurs bringen ihr Bild mit. */
   laden:()=>WB?WB.laden():Promise.resolve(),bereit:()=>!WB||WB.bereit(),sprache:SP,
-  suche:t=>{const S=H.suche(D,L,thema,da?jetzt.s:-1,t);return(WB?WB.suche(S,t):S).map(e=>({titel:e.titel,neben:e.neben,p:e.p,art:e.art,ahnlich:e.ahnlich,schwach:e.schwach,bild:e.art==='wort'||e.art==='klein'?bildZu(e.titel):'',...mach({a:e.a,ton:e.ton})}))}}};
+  suche:t=>{const S=H.suche(D,L,thema,da?jetzt.s:-1,t);return(WB?WB.suche(S,t):S).map(e=>({titel:e.titel,neben:e.neben,p:e.p,art:e.art,ahnlich:e.ahnlich,schwach:e.schwach,bild:e.art==='wort'||e.art==='klein'?bildZu(e.titel):'',...heft(e),...mach({a:e.a,ton:e.ton})}))}}};
 const unten=(t,fn,k='Übersicht',kf=()=>uebersicht(),c='gross')=>{const b=el('button',c,t),u=el('button','klein',k);b.onclick=fn;u.onclick=kf;foot.replaceChildren(b,u)};
 /* Ein Knopf, zwei Zustände. Gibt die Funktion zurück, die auf „gelöst“ schaltet. */
 const knopf=(hilf,text='Weiter')=>{unten('Hilf mir',hilf,undefined,undefined,'gross hilfe');const b=foot.firstChild;return()=>{b.className='gross';b.textContent=text;b.onclick=weiter}};
@@ -121,7 +123,7 @@ function uebersicht(){seite(null,'u1');const m=marke(),S=STUNDEN[m.l],da=S.s.len
 /* Kachel: die Seiten dieses Bereichs aus der aktuellen Stunde. Hier hängen später Karten, Roman, Spiele … */
 function bereich(x){const l=letzte(),s=STUNDEN[l].s.findIndex(p=>p[0]===x);if(s<0)return;jetzt={art:'bereich',l,s,fach:x,vorher:!ganz(l)};spiele()}
 function inhalt(){seite(null,'toc');const m=marke().l,g=el('div','inhalt'),t=el('div','monate'),z=el('div','zeilen');t.style.gridTemplateColumns='1fr 1fr';const auf=n=>{[...t.children].forEach((b,i)=>b.classList.toggle('jetzt',i===n));z.replaceChildren();STUNDEN.slice(n*5,n*5+5).forEach((S,i)=>{const l=n*5+i,b=el('button','zeile'+(l===m?' hier':'')+(S.s.length?'':' zu'),`${B1[S.b]}<div><b>${S.n}</b><small>Lektion ${l+1}${S.s.length?'':' · in Arbeit'}</small></div>${l===m?BAND:ganz(l)?HAKEN:''}`);b.onclick=()=>S.s.length?stunde(l,ganz(l)?0:Math.max(0,S.s.findIndex((_,k)=>!hat(l,k)))):spaeter();z.append(b)})};['Lektion 1–5','Lektion 6–10'].forEach((n,i)=>{const b=el('button','',n);b.onclick=()=>auf(i);t.append(b)});g.append(t,z);mitte.append(g);auf(Math.floor(m/5));unten('Zurück',uebersicht,'Alles von vorn',()=>{const k=foot.lastChild;if(!k.dataset.sicher){k.dataset.sicher=1;k.textContent='Wirklich? Dein Fortschritt wird gelöscht.';return}fertig.clear();vor.clear();merke();FREI&&FREI.vergiss();titel()});wieder()}
-/* Frei üben und Mein Regal: kurs-frei.js. Nur, wenn die Seite es lädt (Englisch und Griechisch bekommen es später). */
+/* Frei üben und Mein Regal: kurs-frei.js. Nur, wenn die Seite es lädt (was die Sprache mitbringt: kurs-<sp>-frei.js). */
 const FREI=window.KursFrei?window.KursFrei({fertig:()=>STUNDEN.map((_,l)=>l).filter(ganz),dran:()=>marke().l,zurueck:uebersicht,kommt(){still();seiteOffen=false;kopf.hidden=false;plan.hidden=true;mitte.dataset.weg=''}}):null;
 const ziel=location.hash;if(ziel)history.replaceState(null,'',location.pathname);
 FREI&&ziel==='#regal'?FREI.regal():FREI&&ziel==='#frei'?FREI.frei('s'):fertig.size?uebersicht():titel();

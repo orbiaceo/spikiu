@@ -1,0 +1,15 @@
+/* SPIKIU · GRIECHISCHKURS · FREI ÜBEN (01.01.2027): Inhalt für kurs-frei.js. Nur Wörter, die im Kurs auf einer Karte stehen (Regel 0).
+   Wörter aus „Die Buchstaben“ in Großbuchstaben: Nur so tragen sie ihr echtes Bild, klein geschrieben hängen sie auf einem Schild.
+   korb = [Lektion, Wort] · schlag = [Lektion, Wort, Silben, lauteste] · wendungen = [Bild, Satz, wörtlich, [[Antwort, richtig]], Ton in /audio/kurs-el/frei/] · regional = [Bild, Deutsch, {Ort:Wort}, Satz] */
+window.KursFreiInhalt=({B1})=>({
+korb:[['buchstaben','ΛΕΜΟΝΙ'],['buchstaben','ΨΩΜΙ'],['buchstaben','ΓΑΛΑ'],['buchstaben','ΚΑΦΕΣ'],['buchstaben','ΚΑΚΑΟ'],['buchstaben','ΣΑΝΔΑΛΙ'],['buchstaben','ΒΑΖΟ'],['cafe','το νερό'],['restaurant','το ψάρι'],['restaurant','η σαλάτα'],['restaurant','το κρασί'],['einkaufen','το μήλο'],['einkaufen','η ντομάτα'],['einkaufen','το τυρί']],
+schlag:[['buchstaben','ΛΕΜΟΝΙ',['λε','μό','νι'],1],['buchstaben','ΣΑΝΔΑΛΙ',['σαν','δά','λι'],1],['buchstaben','ΠΙΛΟΤΟΣ',['πι','λό','τος'],1],['buchstaben','ΠΥΡΑΜΙΔΑ',['πυ','ρα','μί','δα'],2],['buchstaben','ΤΑΞΙ',['τα','ξί'],1],['buchstaben','ΜΑΤΙ',['μά','τι'],0],['buchstaben','ΚΑΝΟ',['κα','νό'],1],['cafe','ο καφές',['κα','φές'],1],['cafe','το γάλα',['γά','λα'],0],['restaurant','η σαλάτα',['σα','λά','τα'],1],['restaurant','ο μουσακάς',['μου','σα','κάς'],2],['einkaufen','η ντομάτα',['ντο','μά','τα'],1],['einkaufen','το μήλο',['μή','λο'],0],['taxi','το λιμάνι',['λι','μά','νι'],1],['familie','η μητέρα',['μη','τέ','ρα'],1],['hotel','το κλειδί',['κλει','δί'],1],['hotel','το δωμάτιο',['δω','μά','τι','ο'],1],['bahnhof','ο σταθμός',['σταθ','μός'],1],['arzt','το κεφάλι',['κε','φά','λι'],1],['arzt','ο πυρετός',['πυ','ρε','τός'],2],['wetter','η ομπρέλα',['ο','μπρέ','λα'],1],['wetter','η βροχή',['βρο','χή'],1]],
+wendungen:N=>[
+ [B1.agua,'Πνίγομαι σε μια κουταλιά νερό','Wörtlich: Ich ertrinke in einem Löffel Wasser.',[['Eine Kleinigkeit ist mir zu viel.',1],['Ich habe großen Durst.',0]],'w1'],
+ [N.globus,'Έφαγα τον κόσμο να σε βρω','Wörtlich: Ich habe die Welt gegessen, um dich zu finden.',[['Ich bin satt.',0],['Ich habe dich überall gesucht.',1]],'w2'],
+ [B1.elstrand,'Τα έκανα θάλασσα','Wörtlich: Ich habe es zu Meer gemacht.',[['Ich habe alles falsch gemacht.',1],['Ich war am Strand.',0]],'w3']],
+regional:()=>[
+ ['<svg viewBox="-70 -100 140 122" aria-hidden="true"><path d="M-58 2L58 -88" stroke="#c98549" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-38 0 -43)"><rect x="-44" y="-58" width="24" height="30" rx="7" fill="#8a4b2c"/><rect x="-17" y="-60" width="15" height="34" rx="6" fill="#d8402f"/><rect x="1" y="-58" width="24" height="30" rx="7" fill="#a35a34"/><rect x="28" y="-60" width="14" height="34" rx="6" fill="#6cba5c"/></g></svg>','Fleischspieß',{Athen:'καλαμάκι',Saloniki:'σουβλάκι'},'„Kalamáki“ heißt auch Strohhalm. Bestell es in Thessaloniki, und du bekommst vielleicht einen!'],
+ [B1.weg||B1.plaza,'hier',{Athen:'εδώ',Kreta:'επαέ',Zypern:'δαμαί'},'Drei Orte, drei Wörter. Mit „edó“ versteht dich jeder.'],
+ [B1.wo,'was?',{Athen:'τι;',Kreta:'ίντα;',Zypern:'ίντα;'},'Auf den großen Inseln fragt man gern „ínta“.']]
+});
