@@ -6,13 +6,13 @@
    Was das Programm nicht kann (Logik, Eindeutigkeit, Natürlichkeit), prüft der kritische Lektor: Auftrag in KURS-LEKTOR.md. */
 if(typeof require!=='undefined'&&typeof window==='undefined'){
 const fs=require('fs'),vm=require('vm'),path=require('path'),sp=process.argv[2]||'el',x=sp==='es'?'':'-'+sp;
-const w={};w.window=w;vm.createContext(w);for(const f of [`lernpfad-daten${x}.js`,`kurs${x}-daten.js`,`kurs${x}-stunden.js`,'kurs-hilfe.js'])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);
+const w={};w.window=w;vm.createContext(w);for(const f of [`lernpfad-daten${x}.js`,`kurs${x}-daten.js`,`kurs${x}-stunden.js`,'kurs-hilfe.js','kurs-zahlen.js'])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);
 const D=w.KursDaten,L=w['SpikiuLernpfad'+(x?sp.toUpperCase():'')],norm=t=>t.replace(/<[^>]*>/g,' ').toLowerCase().replace(/(^|\s)ή(?=\s|$)/g,'$1ηoder') /* ή „oder“ ist nicht η „die“ */.normalize('NFD').replace(/[\u0300-\u036f\u200b\u00ad]/g,'').replace(/[^\p{L}\d' ]+/gu,' ').trim(),T=t=>norm(t).split(/\s+/).filter(Boolean);
 const regel={};const kennt=new Set(),stuecke=new Set(),klang=new Set();let n=0;const melde=x=>{n++;console.log(x)},hinweis=x=>{if(sp==='el')console.log('  (Hinweis) '+x)};
 const bekannt=k=>/^\d+$/.test(k)||kennt.has(k); /* nur genau diese Form zählt: φραπέ ist nicht φραπές */
 const PAAR=/ου|αι|ει|οι|υι|ευ|αυ|μπ|ντ|γκ|γγ|γχ|τσ|τζ/g,ohneTrema=z=>z.toLowerCase().normalize('NFC').replace(/[άέόύ](?=[ιυ])/g,' ').replace(/[ϊϋΐΰ]/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const paare=z=>[...new Set(ohneTrema(z).match(PAAR)||[])];
-const B=(()=>{for(const f of ['kurs-bilder.js','kurs-bilder-stunden.js',`kurs${x}-bilder.js`])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);return w.KursBilder.B1})();
+const B=(()=>{for(const f of ['kurs-bilder.js','kurs-bilder-stunden.js',`kurs${x}-bilder.js`])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);const b=w.KursBilder.B1;if(w.KursZahlen)w.KursZahlen.PLAN.flat().forEach(n=>{b['zahl_'+n]=b['zahl_'+n]||'<svg/>'});return b})();
 for(const[t]of D.stunden){const P=D.seiten[t];if(!P)continue;const S=L.station(D.stufe,t),Z=w.KursHilfe.zeilen(S),W=D.wort[t]||{},sag=(i,x)=>melde(`${t} ${i} ${P[i]?P[i][1]:''}: ${x}`);
  P.forEach((p,i)=>{const o=p[2];let soll=[];
   if(sp==='el'){
@@ -48,7 +48,8 @@ for(const[t]of D.stunden){const P=D.seiten[t];if(!P)continue;const S=L.station(D
   const neu=[...new Set(soll.flatMap(T))].filter(k=>!bekannt(k));
   if(neu.length)melde(`${t} ${i} ${p[1]}: ${neu.join(' · ')}`)});
  if(sp==='el'&&D.stimmen[t]){const da=new Set([...Object.values(W).map(a=>a[1]),...Z.flatMap((_,k)=>k%2?['du'+((k>>1)+1),'g'+((k>>1)+1)]:['k'+((k>>1)+1)]),...w.KursHilfe.teile(S.lesetext.z).map((_,k)=>'t'+(k+1)),'satz','muster','f1','f2','r1','r2','r3']);
-  D.fragen[t].flat().forEach(f=>{if(f[2]&&!da.has(f[2]))melde(`${t}: Aufnahme „${f[2]}“ gibt es nicht (Frage „${f[0]}“)`)});Object.entries(D.glossar[t]).forEach(([z,g])=>{if(Array.isArray(g)&&g[2]&&!da.has(g[2]))melde(`${t}: Aufnahme „${g[2]}“ gibt es nicht (Wort „${z}“)`)});
-  Object.values(W).forEach(a=>{if(!/^[a-z]+$/.test(a[1]))melde(`${t}: Tonname „${a[1]}“ nur aus a–z`)});const tt=S.wortschatz.map(a=>W[a.z][1]);if(new Set(tt).size<tt.length)melde(`${t}: derselbe Tonname zweimal`)}}
+  D.fragen[t].flat().forEach(f=>{if(f[2]&&f[2][0]!=='/'&&!da.has(f[2]))melde(`${t}: Aufnahme „${f[2]}“ gibt es nicht (Frage „${f[0]}“)`)});Object.entries(D.glossar[t]).forEach(([z,g])=>{if(Array.isArray(g)&&g[2]&&g[2][0]!=='/'&&!da.has(g[2]))melde(`${t}: Aufnahme „${g[2]}“ gibt es nicht (Wort „${z}“)`)});
+  Object.values(W).forEach(a=>{if(a[1][0]!=='/'&&!/^[a-z]+$/.test(a[1]))melde(`${t}: Tonname „${a[1]}“ nur aus a–z`)});const tt=S.wortschatz.map(a=>W[a.z][1]);if(new Set(tt).size<tt.length)melde(`${t}: derselbe Tonname zweimal`)}}
+if(w.KursZahlen)for(const k of new Set(w.KursZahlen.PLAN.flat()))if(!fs.existsSync(path.join(__dirname,w.KursZahlen.ton(k))))melde('Zahlen-Aufnahme fehlt: '+k);
 console.log(n?`${n} Punkte offen (verlangt, bevor es auf einer Karte war, oder Fehler im Aufbau)`:'alles vorher auf Karten, Aufbau stimmt');
 }

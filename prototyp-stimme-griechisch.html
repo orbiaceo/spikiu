@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Spikiu · Prototyp · Griechische Hauptstimme und Nachsprechen</title>
+<!-- Prototyp (Leo, 01.01.2027, 23:22): Welche Stimme, welches Tempo? Und: Sätze langsam oder in Stücken nachsprechen. Ändert nichts am Kurs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{--ink:#15163a;--mut:#5d5f78;--line:#e6dcc6;--gelb:#ffd24a;--pap:#fffaf0;background:var(--pap);color:var(--ink);font-family:Nunito,Roboto,'Noto Sans',sans-serif;font-weight:700}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{max-width:480px;min-height:100dvh;margin:auto;display:flex;flex-direction:column}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--gelb);padding:max(10px,env(safe-area-inset-top)) 12px 10px}
+#tabs button{min-height:46px;border-radius:23px;font-weight:900;font-size:18px}#tabs .an{background:#fff}
+main{flex:1;display:flex;flex-direction:column;gap:11px;padding:13px 14px max(14px,env(safe-area-inset-bottom))}
+.reihe{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#f1e9d6;border-radius:18px;padding:5px}
+.reihe button{min-height:42px;border-radius:14px;font-size:16px;font-weight:800;color:var(--mut)}.reihe .an{background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(21,22,58,.14)}
+.satz{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 14px;text-align:center;font-size:22px;font-weight:900;line-height:1.25;min-height:84px;display:grid;place-content:center}.satz small{display:block;font-size:16px;font-weight:700;color:var(--mut)}
+.st{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:8px;flex:1;max-height:430px}
+.st>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;background:#fff;border:3px solid var(--line);border-radius:18px;min-height:54px;overflow:hidden}
+.st .hoer{display:flex;align-items:center;gap:9px;padding-left:10px;font-size:18px;font-weight:900;text-align:left}.st .hoer svg{width:25px;height:25px;flex:none}.st .hoer small{display:block;font-size:13px;line-height:1;color:var(--mut)}
+.st .herz{display:grid;place-items:center}.st .herz svg{width:27px;height:27px;fill:none;stroke:#b9b2a0;stroke-width:2.400}
+.st .laeuft{border-color:#1f7fa0;background:#eaf6fb}.st .wahl{border-color:#8fbf5a;background:#eef8e2}.st .wahl .herz svg{fill:#d8402f;stroke:#d8402f}
+.gross{min-height:60px;border-radius:22px;background:var(--gelb);box-shadow:0 5px 0 #dba91c;font-size:20px;font-weight:900}.gross:active{transform:translateY(3px);box-shadow:0 2px 0 #dba91c}
+.kopfz{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:17px;color:var(--mut)}.kopfz button{min-height:48px;font-size:30px;font-weight:900;color:#0f6079}
+.stk{display:grid;gap:9px}.stk button{background:#fff;border:3px solid var(--line);border-radius:20px;min-height:74px;font-size:25px;font-weight:900;line-height:1.2;padding:6px}.stk small{display:block;font-size:16px;font-weight:700;color:var(--mut)}
+.stk .hier{border-color:#1f7fa0;background:#eaf6fb}.stk .du{border-color:#8fbf5a;background:#c9e99a}
+#sagt{min-height:50px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:900}#sagt.du{color:#3c7a1f}
+.drei{display:grid;gap:10px;margin-top:auto}.drei .zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}.leise{min-height:56px;border-radius:20px;background:#fff;border:3px solid var(--line);font-size:18px;font-weight:900}
+@media(max-width:375px){.st .hoer{font-size:16px;gap:6px;padding-left:7px;white-space:nowrap}.st>div{grid-template-columns:minmax(0,1fr) 40px}.reihe button{font-size:14px;white-space:nowrap}}
+@media(max-height:680px){.st>div{min-height:40px!important}.st{gap:6px}#tabs{padding-bottom:7px}#tabs button{min-height:40px}main{gap:8px;padding-top:9px}.satz{min-height:66px;font-size:20px;padding:6px 10px}.st>div{min-height:46px}.stk button{min-height:60px;font-size:22px}.reihe button{min-height:38px}.gross{min-height:54px}#sagt{min-height:36px}.leise{min-height:48px}}
+</style>
+</head>
+<body>
+<div id="app"><nav id="tabs"><button type="button">1 · Stimme</button><button type="button">2 · Nachsprechen</button></nav><main></main></div>
+<script>
+(function(){
+'use strict';
+const P='/audio/proben-griechisch/',$=s=>document.querySelector(s),haupt=$('main'),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e};
+const V=['F1','F2','F3','F4','F5','M1','M2','M3','M4','M5'],NAME=v=>(v[0]==='F'?'Frau ':'Mann ')+v[1],TEMPO=[['n','Wie heute'],['r','Ruhig'],['l','Langsam']];
+const TEXTE=[['Wort',['w'],'το ψωμί','das Brot'],['2 Fragen',['q1','q2'],'Έχετε κρασί; Έχετε ψωμί;','Haben Sie Wein? Haben Sie Brot?'],['Satz',['a'],'Θέλω ψωμί και κρασί, παρακαλώ.','Ich möchte Brot und Wein, bitte.'],['Frage',['b'],'Συγγνώμη, πού είναι η πλατεία;','Entschuldigung, wo ist der Platz?']];
+const SAETZE=[['a',[['Θέλω','Ich möchte'],['ψωμί και κρασί,','Brot und Wein,'],['παρακαλώ.','bitte.']]],['b',[['Συγγνώμη,','Entschuldigung,'],['πού είναι','wo ist'],['η πλατεία;','der Platz?']]],['c',[['Ένα τραπέζι','Einen Tisch'],['για δύο,','für zwei,'],['παρακαλώ.','bitte.']]]];
+const LAUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="#15163a"/><path d="M16.500 8.500q3 3.500 0 7M19 6q5 6 0 12" fill="none" stroke="#15163a" stroke-width="2.200" stroke-linecap="round"/></svg>',HERZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 14.500 3.500 8.800A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8.500 2.300C20.500 14.500 12 20 12 20z"/></svg>';
+let wahl='F3',text=2,tempo='r',satz=0,lauf=0;const audio=new Audio();
+const still=()=>{lauf++;audio.pause()},warte=ms=>new Promise(r=>setTimeout(r,ms));
+const spiel=k=>new Promise(r=>{let um;const aus=()=>{clearTimeout(um);audio.onended=audio.onerror=null;r()};audio.onended=audio.onerror=aus;audio.src=P+k+'.mp3';um=setTimeout(aus,12000);const p=audio.play();p&&p.catch(aus)});
+const folge=async(K,pause)=>{still();const t=lauf;for(let i=0;i<K.length;i++){if(i)await warte(pause);if(t!==lauf)return false;await spiel(K[i])}return t===lauf};
+const reihe=(W,an,fn)=>{const r=el('div','reihe');W.forEach(([k,n])=>{const b=el('button',k===an?'an':'',n);b.onclick=()=>fn(k);r.append(b)});return r};
+function stimme(){still();const T=TEXTE[text],G=el('div','st');
+ V.forEach(v=>{const d=el('div',v===wahl?'wahl':''),h=el('button','hoer',LAUT+`<span>${NAME(v)}${v==='F2'?'<small>heute</small>':''}</span>`),z=el('button','herz',HERZ);h.onclick=async()=>{G.querySelectorAll('.laeuft').forEach(x=>x.classList.remove('laeuft'));d.classList.add('laeuft');if(await folge(T[1].map(k=>`${v}_${k}_${tempo}`),900))d.classList.remove('laeuft')};z.setAttribute('aria-label',NAME(v)+' wählen');z.onclick=()=>{wahl=v;G.querySelectorAll('.wahl').forEach(x=>x.classList.remove('wahl'));d.classList.add('wahl');w.textContent=`Mit ${NAME(v)} nachsprechen`};d.append(h,z);G.append(d)});
+ const w=el('button','gross',`Mit ${NAME(wahl)} nachsprechen`);w.onclick=()=>zeig(1);
+ haupt.replaceChildren(reihe(TEXTE.map((x,i)=>[i,x[0]]),text,i=>{text=i;stimme()}),el('div','satz',`<span lang="el">${T[2]}</span><small>${T[3]}</small>`),reihe(TEMPO,tempo,k=>{tempo=k;stimme()}),G,w)}
+function nachsprechen(){still();const[id,S]=SAETZE[satz],k=el('div','kopfz',`<button type="button" aria-label="Satz davor">‹</button><span>${NAME(wahl)}</span><button type="button" aria-label="Nächster Satz">›</button>`),B=el('div','stk'),s=el('div');s.id='sagt';
+ const geh=d=>{satz=(satz+d+SAETZE.length)%SAETZE.length;nachsprechen()};k.firstChild.onclick=()=>geh(-1);k.lastChild.onclick=()=>geh(1);
+ const Q=S.map(([z,de],i)=>{const b=el('button','',`<span lang="el">${z}</span><small>${de}</small>`);b.onclick=async()=>{still();const t=lauf;marke([i],'hier');await spiel(`${wahl}_${id}${i+1}_s`);if(t===lauf)marke([])};B.append(b);return b});
+ const marke=(I,c,t='')=>{Q.forEach((b,i)=>b.className=I.includes(i)?c:'');s.textContent=t;s.className=c==='du'?'du':''},alle=S.map((_,i)=>i);
+ const ganz=async x=>{still();const t=lauf;marke(alle,'hier');await spiel(`${wahl}_${id}_${x}`);if(t===lauf)marke([])};
+ /* Stück hören, dann Zeit zum Nachsprechen: gut doppelt so lang wie das Stück. Am Ende der ganze Satz, ruhig. */
+ const stuecke=async()=>{still();const t=lauf;for(const i of alle){marke([i],'hier','Hör zu');await spiel(`${wahl}_${id}${i+1}_s`);if(t!==lauf)return;marke([i],'du','Jetzt du');await warte(900+1300*(audio.duration||1));if(t!==lauf)return}
+  marke(alle,'hier','Und jetzt ganz');await spiel(`${wahl}_${id}_r`);if(t!==lauf)return;marke(alle,'du','Jetzt du');await warte(1000+1500*(audio.duration||2));if(t===lauf)marke([])};
+ const d=el('div','drei'),g=el('button','gross','In Stücken nachsprechen'),z=el('div','zwei'),n=el('button','leise','Ganzer Satz'),l=el('button','leise','Langsam');g.onclick=stuecke;n.onclick=()=>ganz('r');l.onclick=()=>ganz('l');z.append(n,l);d.append(g,z);haupt.replaceChildren(k,B,s,d)}
+function zeig(i){[...$('#tabs').children].forEach((b,j)=>b.classList.toggle('an',i===j));(i?nachsprechen:stimme)()}
+[...$('#tabs').children].forEach((b,i)=>b.onclick=()=>zeig(i));zeig(0);
+})();
+</script>
+</body>
+</html>

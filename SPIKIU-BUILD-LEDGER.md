@@ -43,6 +43,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (EN-7) · ⭐ ZAHLEN IN ALLEN KURSEN + PROTOTYP GRIECHISCHE HAUPTSTIMME (Leo, 01.01., 23:22 und 23:25)
+· **Zahlen:** `kurs-zahlen.js` setzt in jede Lektion vor die Grammatik vier neue Zahlen, „aus dem Kopf“ und ab Lektion 2 „gemischt“ (A1: 0 bis 1000). Spanisch und Griechisch alle zehn Lektionen, Englisch Lektion 1. Plan für alle Stufen und offene Punkte (Ordnungszahlen): `KURS-ZAHLEN.md`. Neue Seiten stehen mitten in der Lektion: ein angefangenes Lesezeichen kann um bis zu drei Seiten verrutschen.
+· **Prototyp `/prototyp-stimme-griechisch.html`:** zehn Stimmen, drei Tempi; dazu Sätze langsam oder in Stücken (Syntagmen) nachsprechen. Gemessen im Kurs: Kartenstimme F2 7,5 Silben/s in Sätzen, F3 5,8. **WARTET AUF LEOS WAHL** (Stimme, Tempo, Stücke ja/nein). Danach: alle Karten und Grammatik-Beispiele neu aufnehmen, **mit hörbarer Pause zwischen zwei Beispielen** (heute oft keine, z. B. *Έχετε κρασί; Έχετε ψωμί;*), und das Nachsprechen in den Motor, alle Sprachen.
+
 Stand: 02.01.2027 (EL-9, **in Arbeit**) · GROSSES GRAMMATIKBUCH UND ROMAN FÜR GRIECHISCH UND ENGLISCH (**Leo, 02.01., 00:12: „muss gemacht werden“, für beide Sprachen, mit einem Agenten-Team vom Griechisch-Chat aus; „Mein Griechischbuch“ als PDF: ja**)
 · **Achtung, andere Chats: nicht parallel anfangen.** Romane: Teil I von „Emma“ (`learnroman-emma.js`) und „Sofía“ (`learnroman-sofia.js`), Skript `scripts/kurs-roman-bauen-sp.js`. Grammatik: neu geschrieben in `grammatik/el`, `grammatik/en` (Regeln: `grammatik/REGELN.md`), **Cartoons (Leo, 00:14): Das Bild folgt dem Problem der Sprache.** Spanische Zeichnungen nur, wo sie wirklich passen, sonst neue: Leo erzeugt sie mit ChatGPT nach einem Dokument je Sprache, schickt sie im Chat, Claude malt aus und beschriftet.
 

@@ -1,5 +1,5 @@
 /* Prüft: Hat jedes spanische Wort jeder Kursstunde eine einfache Antwort? Kennt Spikiu jede Karte?  node scripts/kurs-hilfe-pruefen.js */
-const NEU=process.argv.find(a=>/^--sprache=(en|el)$/.test(a)),SP=NEU?NEU.slice(-2):'es',DATEIEN=SP==='es'?['lernpfad-daten.js','kurs-daten.js','kurs-stunden.js','kurs-hilfe.js']:[`lernpfad-daten-${SP}.js`,`kurs-${SP}-daten.js`,`kurs-${SP}-stunden.js`,'kurs-hilfe.js'];
+const NEU=process.argv.find(a=>/^--sprache=(en|el)$/.test(a)),SP=NEU?NEU.slice(-2):'es',DATEIEN=SP==='es'?['lernpfad-daten.js','kurs-daten.js','kurs-stunden.js','kurs-hilfe.js','kurs-zahlen.js']:[`lernpfad-daten-${SP}.js`,`kurs-${SP}-daten.js`,`kurs-${SP}-stunden.js`,'kurs-hilfe.js','kurs-zahlen.js'];
 const fs=require('fs'),vm=require('vm'),p=require('path').join(__dirname,'..');const w={};w.window=w;vm.createContext(w);
 for(const f of DATEIEN)if(fs.existsSync(p+'/'+f))vm.runInContext(fs.readFileSync(p+'/'+f,'utf8'),w);
 const D=w.KursDaten,L=SP==='es'?w.SpikiuLernpfad:w['SpikiuLernpfad'+SP.toUpperCase()],H=w.KursHilfe;let fehler=0;
