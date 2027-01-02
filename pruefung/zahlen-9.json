@@ -1,35 +1,13 @@
 [
 {
-"id": "kgg_2",
+"id": "hM4_1",
 "sp": "el",
-"v": "M5",
-"t": "συγγνώμη",
-"f": "audio/proben-supertonic/nv-kgg_2.mp3",
-"soll": "siŋɡnomi",
-"asr": "Συγνόμι.",
-"sicher": -0.5249171907251532,
-"laut": "s i ɡ n ɔ m i"
-},
-{
-"id": "kau_4",
-"sp": "el",
-"v": "M5",
-"t": "Αύριο!",
-"f": "audio/proben-supertonic/nv-kau_4.mp3",
-"soll": "avrio",
-"asr": "Αύριο.",
-"sicher": -0.30315160006284714,
-"laut": "a v r i o"
-},
-{
-"id": "kthita_10",
-"sp": "el",
-"v": "M5",
-"t": "έψιλον, θήτα.",
-"f": "audio/proben-supertonic/nv-kthita_10.mp3",
-"soll": "epsilon θita",
-"asr": "Έψιλον θήτα.",
-"sicher": -0.24445145080486932,
-"laut": "ɛ b s i l o n f i t a"
+"v": "M4",
+"t": "Θήτα.",
+"f": "audio/proben-supertonic/nv-hM4_1.mp3",
+"soll": "θita",
+"asr": "Φίτα",
+"sicher": -0.7313750982284546,
+"laut": "f i t a"
 }
 ]
