@@ -1,35 +1,24 @@
 [
 {
-"id": "kaitrema_1",
+"id": "hM2_2",
 "sp": "el",
-"v": "M5",
-"t": "Λαϊκή.",
-"f": "audio/proben-supertonic/nv-kaitrema_1.mp3",
-"soll": "laɪci",
-"asr": "Λαϊκή",
-"sicher": -0.2816226929426193,
-"laut": "l aɪ k i"
-},
-{
-"id": "kts_3",
-"sp": "el",
-"v": "M5",
-"t": "Μία βαλίτσα…",
-"f": "audio/proben-supertonic/nv-kts_3.mp3",
-"soll": "mia valitsa",
-"asr": "Μια βαλίτσα.",
-"sicher": -0.22768346096078554,
-"laut": "m i a v a l i t ts a"
-},
-{
-"id": "kthita_5",
-"sp": "el",
-"v": "M5",
-"t": "Θ-ήτα.",
-"f": "audio/proben-supertonic/nv-kthita_5.mp3",
-"soll": "θitaita",
+"v": "M2",
+"t": "θήτα",
+"f": "audio/proben-supertonic/nv-hM2_2.mp3",
+"soll": "θita",
 "asr": "Φίτα.",
-"sicher": -0.3968413434922695,
-"laut": "f eː t a"
+"sicher": -0.5100608021020889,
+"laut": "f i t a"
+},
+{
+"id": "hF2_3",
+"sp": "el",
+"v": "F2",
+"t": "Θήτα…",
+"f": "audio/proben-supertonic/nv-hF2_3.mp3",
+"soll": "θita",
+"asr": "Φίτα.",
+"sicher": -0.4972560927271843,
+"laut": "s i t a"
 }
 ]
