@@ -1,46 +1,24 @@
 [
 {
-"id": "koi_2",
+"id": "hM1_2",
 "sp": "el",
-"v": "M5",
-"t": "φίλοι",
-"f": "audio/proben-supertonic/nv-koi_2.mp3",
-"soll": "fili",
-"asr": "Φίλοι",
-"sicher": -0.30115342140197754,
-"laut": "f i l i"
-},
-{
-"id": "kgg_4",
-"sp": "el",
-"v": "M5",
-"t": "Συγγνώμη!",
-"f": "audio/proben-supertonic/nv-kgg_4.mp3",
-"soll": "siŋɡnomi",
-"asr": "Σιγνομί.",
-"sicher": -0.632877516746521,
-"laut": "s i ɡ n ɔ m i"
-},
-{
-"id": "kthita_2",
-"sp": "el",
-"v": "M5",
-"t": "Θίτα.",
-"f": "audio/proben-supertonic/nv-kthita_2.mp3",
+"v": "M1",
+"t": "θήτα",
+"f": "audio/proben-supertonic/nv-hM1_2.mp3",
 "soll": "θita",
 "asr": "Φίτα.",
-"sicher": -0.5219625160098076,
+"sicher": -0.5875912085175514,
 "laut": "f i t a"
 },
 {
-"id": "kthita_12",
+"id": "hM4_3",
 "sp": "el",
-"v": "M5",
-"t": "θήτα, γιώτα.",
-"f": "audio/proben-supertonic/nv-kthita_12.mp3",
-"soll": "θita jota",
-"asr": "ΦΗΤΑΙΟΤΑ",
-"sicher": -0.4831061049511558,
-"laut": "f i t a j o t a"
+"v": "M4",
+"t": "Θήτα…",
+"f": "audio/proben-supertonic/nv-hM4_3.mp3",
+"soll": "θita",
+"asr": "Φίτα.",
+"sicher": -0.5308980718255043,
+"laut": "f i t a"
 }
 ]
