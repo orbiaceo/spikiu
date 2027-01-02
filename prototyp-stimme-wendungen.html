@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spikiu · Stimmen für die Wendungen</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Lora:ital,wght@0,500;0,600;1,500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Prototyp (Leo, 02.01.2027, 18:03: „Macht einen kleinen Prototyp mit anderen Stimmen. Diese Stimme gefällt mir nicht.“)
+   Alle Proben direkt ruhig bzw. langsam aufgenommen — nichts nachträglich gedehnt. Pastell Minze. */
+*{box-sizing:border-box;margin:0}
+body{background:#eef7f1;color:#15163a;font:700 1rem/1.35 'Nunito',system-ui,sans-serif;padding:0 0 3rem}
+header{background:#fff;border-bottom:1px solid #dcebe1;padding:calc(.7rem + env(safe-area-inset-top)) 1rem .7rem}
+.eb{font:500 .62rem/1.2 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#6f8279}
+h1{font:800 1.2rem/1.2 'Nunito',sans-serif}
+main{max-width:560px;margin:0 auto;padding:1rem .9rem}
+.blase{background:#fff;border:1.5px solid #dcebe1;border-radius:18px;box-shadow:0 6px 18px rgba(21,22,58,.07);padding:.8rem 1rem;margin-bottom:1rem;font-size:.95rem}
+.reihe{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.chip{border:1.5px solid #dcebe1;background:#fff;border-radius:999px;padding:.45rem .85rem;font:800 .9rem 'Nunito',sans-serif;color:#15163a;cursor:pointer}
+.chip.an{background:#c9ecd9;border-color:#a9dcc1}
+.satz{font:600 1.25rem/1.3 'Lora',Georgia,serif;margin:.2rem 0 .9rem}
+.gruppe{font:500 .62rem/1.2 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#1f7f99;margin:1rem 0 .45rem}
+.gitter{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.st{position:relative;text-align:left;border:1.5px solid #dcebe1;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(21,22,58,.07);padding:.7rem .8rem;cursor:pointer;font:inherit;color:inherit;min-height:4.4rem}
+.st b{display:block;font:800 1rem 'Nunito',sans-serif}
+.st small{display:block;font:600 .78rem/1.25 'Nunito',sans-serif;color:#6f8279}
+.st.spielt{background:#dff3e7;border-color:#a9dcc1}
+.st.fehlt{opacity:.4;cursor:default}
+.st .heute{position:absolute;top:.55rem;right:.6rem;font:800 .6rem 'Nunito',sans-serif;border:1.5px solid #a9dcc1;border-radius:999px;padding:.12rem .4rem;color:#1f7f99;background:#fff}
+.st .herz{position:absolute;bottom:.5rem;right:.6rem;font-size:1rem;opacity:.25}
+.st.gemerkt .herz{opacity:1}
+.hinweis{font:600 .82rem/1.35 'Nunito',sans-serif;color:#6f8279;margin-top:1rem}
+#warte{display:none}
+</style>
+</head>
+<body>
+<header><div class="eb">Prototyp · Stimmen</div><h1>Wer spricht die Wendungen?</h1></header>
+<main>
+  <div class="blase">Tipp auf eine Stimme, dann hörst du die Wendung. Mit ♥ (zweites Tippen) merkst du dir deine Favoriten. Alle Proben sind gleich ruhig bzw. langsam <em>aufgenommen</em>, nicht nachträglich gedehnt.</div>
+  <div class="reihe" id="sprachen"></div>
+  <div class="reihe" id="saetze"></div>
+  <div class="satz" id="satz"></div>
+  <div class="reihe" id="tempi"></div>
+  <div id="stimmen"></div>
+  <p class="hinweis" id="warte">Die Proben werden gerade erzeugt. Bitte in ein paar Minuten neu laden.</p>
+  <p class="hinweis">„heute“ = die Stimme, die jetzt in der App spricht. Supertonic = die Stimmen der App; Piper = andere Sprecher zum Vergleich.</p>
+</main>
+<script>
+(function () {
+  var W = {
+    es: ['Es pan comido', 'Estoy en las nubes', 'Lo consulto con la almohada'],
+    en: ['It’s a piece of cake', 'I’m all ears', 'It costs an arm and a leg'],
+    el: ['Πνίγομαι σε μια κουταλιά νερό', 'Έφαγα τον κόσμο να σε βρω', 'Τα έκανα θάλασσα']
+  };
+  var SPN = { es: 'Spanisch', en: 'Englisch', el: 'Griechisch' };
+  var HEUTE = { es: 'F2', en: 'F2', el: 'M5' };
+  var ST = [['F1', 'Frau 1'], ['F2', 'Frau 2'], ['F3', 'Frau 3'], ['F4', 'Frau 4'], ['F5', 'Frau 5'], ['M1', 'Mann 1'], ['M2', 'Mann 2'], ['M3', 'Mann 3'], ['M4', 'Mann 4'], ['M5', 'Mann 5']];
+  var PI = {
+    es: [['P-mx-claude', 'Claude', 'Frau · Mexiko'], ['P-mx-ald', 'Ald', 'Mann · Mexiko'], ['P-es-sharvard', 'Sharvard', 'Spanien']],
+    en: [['P-us-lessac', 'Lessac', 'Frau · USA'], ['P-us-amy', 'Amy', 'Frau · USA'], ['P-us-ryan', 'Ryan', 'Mann · USA'], ['P-gb-alba', 'Alba', 'Frau · Schottland']],
+    el: [['P-gr-rapunzelina', 'Rapunzelina', 'Frau · Griechenland']]
+  };
+  var zustand = { sp: 'es', k: 1, t: 'n' };
+  var merk = {};
+  try { merk = JSON.parse(localStorage.getItem('spikiu_proto_wend') || '{}'); } catch (e) {}
+  var ton = new Audio(), aktiv = null;
+  ton.onended = function () { if (aktiv) aktiv.classList.remove('spielt'); };
+  ton.onerror = function () { if (aktiv) { aktiv.classList.remove('spielt'); aktiv.classList.add('fehlt'); } document.getElementById('warte').style.display = 'block'; };   // nur bei wirklich fehlender Datei
+  function chips(id, liste, schluessel) {
+    var box = document.getElementById(id); box.replaceChildren();
+    liste.forEach(function (x) {
+      var b = document.createElement('button'); b.className = 'chip' + (zustand[schluessel] === x[0] ? ' an' : ''); b.textContent = x[1];
+      b.onclick = function () { zustand[schluessel] = x[0]; zeichne(); }; box.append(b);
+    });
+  }
+  function datei(v) { return 'audio/proben-wendungen/' + zustand.sp + '-' + zustand.k + '-' + zustand.t + '-' + v + '.mp3'; }
+  function karte(v, titel, unter) {
+    var b = document.createElement('button'); b.className = 'st';
+    var schl = zustand.sp + ':' + v;
+    if (merk[schl]) b.classList.add('gemerkt');
+    b.innerHTML = '<b></b><small></small>' + (HEUTE[zustand.sp] === v ? '<span class="heute">heute</span>' : '') + '<span class="herz" aria-hidden="true">♥</span>';
+    b.querySelector('b').textContent = titel; b.querySelector('small').textContent = unter;
+    b.onclick = function () {
+      if (aktiv === b && !ton.paused) { merk[schl] = !merk[schl]; b.classList.toggle('gemerkt', !!merk[schl]); try { localStorage.setItem('spikiu_proto_wend', JSON.stringify(merk)); } catch (e) {} return; }
+      if (aktiv) aktiv.classList.remove('spielt');
+      aktiv = b; b.classList.add('spielt'); ton.src = datei(v); ton.play().catch(function () {});
+    };
+    return b;
+  }
+  function gruppe(titel, karten) {
+    var box = document.getElementById('stimmen');
+    var h = document.createElement('div'); h.className = 'gruppe'; h.textContent = titel; box.append(h);
+    var g = document.createElement('div'); g.className = 'gitter'; karten.forEach(function (k) { g.append(k); }); box.append(g);
+  }
+  function zeichne() {
+    chips('sprachen', Object.keys(W).map(function (s) { return [s, SPN[s]]; }), 'sp');
+    chips('saetze', W[zustand.sp].map(function (t, i) { return [i + 1, 'Wendung ' + (i + 1)]; }), 'k');
+    chips('tempi', [['n', 'ruhig'], ['l', 'langsam']], 't');
+    var s = document.getElementById('satz'); s.textContent = W[zustand.sp][zustand.k - 1]; s.lang = zustand.sp;
+    document.getElementById('stimmen').replaceChildren();
+    gruppe('Supertonic · die Stimmen der App', ST.map(function (x) { return karte(x[0], x[1], x[0][0] === 'F' ? 'weiblich' : 'männlich'); }));
+    gruppe('Piper · andere Sprecher', (PI[zustand.sp] || []).map(function (x) { return karte(x[0], x[1], x[2]); }));
+  }
+  zeichne();
+})();
+</script>
+</body>
+</html>

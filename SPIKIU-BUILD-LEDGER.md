@@ -43,6 +43,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (68) · PROTOTYP: ANDERE STIMMEN FÜR DIE WENDUNGEN (**Leo, 02.01., 18:03: „Macht einen kleinen Prototyp mit anderen Stimmen. Diese Stimme gefällt mir nicht.“**)
+- **`/prototyp-stimme-wendungen.html`** (Pastell Minze): Sprache (Spanisch · Englisch · Griechisch) → Wendung 1–3 → ruhig / langsam → Stimme antippen = hören, nochmal tippen während sie spricht = ♥ merken (im Gerät gespeichert). „heute“ markiert die jetzige Stimme (es/en F2, el M5).
+- **Stimmen:** alle zehn Supertonic-3-Stimmen (Frau 1–5, Mann 1–5) + Piper zum Vergleich: es Claude (Frau, Mexiko), Ald (Mann, Mexiko), Sharvard (Spanien) · en Lessac, Amy, Ryan (USA), Alba (Schottland) · el Rapunzelina. Kein voseo/rioplatense.
+- **Ton:** 228 Proben in `audio/proben-wendungen/<sp>-<n>-<n|l>-<stimme>.mp3`, **direkt ruhig (Supertonic Tempo 0,8 · Piper length-scale 1,25) und langsam (0,62 · 1,6) aufgenommen — nichts gedehnt**; 64k, loudnorm −16. Erzeugt in der GitHub-Werkstatt (Branch `tts/wendungen-stimmen`, Workflow `tts-wendungen.yml`, Skripte `scripts/tts-proben/*-wend*`), weil Hugging Face hier nicht erreichbar ist.
+- Geprüft headless: alle 228 Dateien laden (0 fehlend), 0 JS-Fehler. Gehört hat sie niemand außer Leo.
+- **OFFEN: Leos Wahl** (je Sprache eine Stimme, ruhig/langsam ok?). Danach die Wendungen und das Nachsprechen mit der gewählten Stimme direkt langsam neu aufnehmen (ohne `nachsprechen-tempo.js`-Dehnung).
+
 Stand: 02.01.2027 (67) · WENDUNGEN + NACHSPRECHEN: HALL UND ROBOTERKLANG WEG (**Leo, 02.01., 17:59: „Die Stimme bei Wendungen ist nicht klar … wie mit Reverberations … ein bisschen robotisch. Was ist da passiert?“**)
 - **Ursache:** EN-10 (c3ae1d393) hat 324 Aufnahmen (`audio/kurs*/nach/*`, darunter alle Wendungen) nachträglich langsamer gemacht — mit **rubberband**, einem Phasen-Vocoder. Bei Sprache verschmiert der die Obertöne: es klingt hallig und metallisch, je stärker gedehnt (bis Faktor 0,61), desto mehr. Dazu zweimal verlustbehaftet kodiert (48k).
 - **Behoben:** alle 324 Dateien **neu vom unberührten Original** (Stand vor c3ae1d393) gedehnt, gleiche Länge wie vorher (Tempo-Regel bleibt erfüllt), aber mit **`atempo`** (Zeitbereich, kein Hall) und **einmal** kodiert mit 64k / 24 kHz.
