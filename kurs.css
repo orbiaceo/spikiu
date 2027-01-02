@@ -69,3 +69,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .fussreihe{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;margin-top:4px}.fussreihe .klein{margin:0 auto}.pfeil{height:44px;display:grid;place-items:center;color:#0f6079;border-radius:14px}.pfeil svg{width:28px;height:28px}.pfeil:active{background:#d9eef3}.pfeil:disabled{opacity:0;pointer-events:none}
 #mitte{touch-action:pan-y pinch-zoom}#mitte[data-weg=v]>*{animation:vonrechts .28s both!important}#mitte[data-weg=z]>*{animation:vonlinks .28s both!important}@keyframes vonrechts{from{opacity:0;transform:translateX(60px)}}@keyframes vonlinks{from{opacity:0;transform:translateX(-60px)}}
 @media(prefers-reduced-motion:reduce){#mitte[data-weg]>*{animation:none!important}}
+/* Nachsprechen (kurs-nachsprechen.js) */
+.ns{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;min-height:0}
+.ns .satz{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 14px;text-align:center}
+.ns .satz>button{width:100%;min-height:44px;font-size:21px;font-weight:900;line-height:1.25}
+.ns small{display:block;font-size:18px;font-weight:700;color:var(--muted);margin-top:6px}
+.ns .auf{border-color:#1f7fa0;padding:14px 12px}.ns .auf>button{font-size:26px;min-height:84px}
+.ns .st{border-radius:12px;transition:background .2s}.ns .auf .st{display:inline-block;padding:4px 5px}
+.ns .inst .st{background:#f1e9d6;padding:7px 14px;margin:4px 3px}.ns .auf .hier{background:#cfeaf6}.ns .auf .du{background:var(--ok)}
+.ns .wahl2{display:grid;gap:8px;margin-top:20px}.ns .sch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#f1e9d6;border-radius:17px;padding:4px}
+.ns .sch button{min-height:46px;border-radius:13px;font-size:17px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.ns .sch .an{background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(21,22,58,.16)}.ns .sch svg{width:26px;height:20px;flex:none}
+#fuss .gross.du{background:var(--ok);box-shadow:0 4px 0 #8fbf55}
+@media(max-height:680px){.ns{gap:8px}.ns .satz>button{font-size:19px}.ns .auf{padding:9px 10px}.ns .auf>button{font-size:23px;min-height:60px}.ns .inst .st{padding:5px 11px;margin:3px 2px}.ns small{font-size:16px;margin-top:3px}.ns .sch button{min-height:42px;font-size:16px}.ns .wahl2{margin-top:10px;gap:6px}}

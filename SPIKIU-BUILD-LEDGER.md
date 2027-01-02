@@ -43,6 +43,13 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (EN-9) · ⭐ NACHSPRECHEN IN ALLEN DREI KURSEN (**Leo, 02.01., 11:02: „Es ist fantastisch. Bauen wir das so ein, wie du in dem Prototyp gemacht hast.“**)
+· **Neue Seite in jeder Lektion, direkt vor dem Gespräch am Ende** (Bereich Sprechen): drei Sätze, fast immer genau die, die man dort gleich selbst sagt. Satz antippen → er steht allein da, Schalter Normal/Langsam und Ganzer Satz/In Stücken, „Nachsprechen“ = hören, dann grün „Jetzt du“. Die Wahl bleibt gemerkt, in allen Kursen. „Frag mich“ erklärt den offenen Satz Wort für Wort.
+· **Wo:** Spanisch und Griechisch je zehn Lektionen, Englisch Lektion 1; neue Lektionen: drei Sätze in `kurs-nachsprechen.js` eintragen (`|` trennt die Stücke). Die griechische Buchstaben-Lektion hat keine (nur Ein-Wort-Sätze). Motor: `ART.nachsprechen` in `kurs.js`.
+· **Ton:** `audio/kurs[-sp]/nach/`, Normal 0,85, Langsam 0,7; Spanisch und Englisch F2, Griechisch M5; je drei Fassungen, mit `pruef.py` gegengehört, nicht von Menschen gehört.
+· **Lesezeichen:** Wer eine Lektion schon fertig hatte, behält sie (Umstellung auf v2 in `kurs.js`), auch nach dem Einbau der Zahlen, wenn die nächste Lektion schon begonnen war.
+· **Offen:** Ob F2 im Spanischen *z* und *c* lateinamerikanisch spricht, lässt sich messen nicht sicher sagen → Leo hören lassen.
+
 Stand: 02.01.2027 (65) · „ROMAN“ RICHTIG BETONT (**Leo, 02.01., 11:07: Capy betont „Roman“ auf „Ro“, richtig ist „man“**)
 · Ursache: Die Sprechstimme F5 kennt keine Betonungsregeln, sie rät aus der Schreibung. Gemessen in „Tipp im Roman“: o 170 ms, a 100 bis 120 ms. Mit „Román“ geschrieben: o 110 ms, a 160 ms. Nur für die Aufnahme, auf dem Bildschirm steht „Roman“.
 · Neu: `audio/kurs/frei/heftleer`, `heft`, `romtoc`. Mehr Capy-Aufnahmen mit „Roman“ gibt es nicht. Regel in `SPRICH` (`scripts/kurs-aufnahmen.js`), dort steht seit 01.01. auch „Taverne“. Die Sätze aus `kurs-frei.js` laufen nicht durch dieses Skript: Schreibung dort von Hand übernehmen. Gemessen, nicht angehört.
@@ -58,7 +65,7 @@ Stand: 02.01.2027 (EL-10) · ⭐ REGEL FÜR ALLE SPRACHEN: VORGELESEN WIRD NUR D
 
 Stand: 02.01.2027 (EN-8) · ⭐ ZAHLEN A1 VOLLSTÄNDIG · GRIECHISCHE HAUPTSTIMME = MANN 5, RUHIG · PROTOTYP NACHSPRECHEN IM KURS (Leo, 02.01., 00:30 und 00:40)
 · **Entschieden (Leo, 00:40): griechische Hauptstimme M5, Tempo „Ruhig“ (0,85).** Die Zahlen sprechen schon so. **Erledigt:** alle griechischen Karten, Beispiele, Buchstaben, Klänge und das Wörterbuch (563 Dateien, bisher F2) neu, je mindestens drei Fassungen, mit `pruef.py` gegengehört, die beste genommen; zwischen zwei Beispielen 0,9 s Pause. Gespräche, Lesetexte, Roman, Grammatikbuch und „Frei üben“ unverändert. **Ausnahme:** M5 spricht das einzelne Wort *θήτα* wie „fita“, dort spricht F3 (als einzige von sieben geprüften Stimmen eindeutig richtig). Nicht von Menschen gehört.
-· **Prototyp `/prototyp-nachsprechen.html`:** Satz antippen → er steht allein groß da, darunter zwei Schalter: Normal/Langsam und Ganzer Satz/In Stücken. „Nachsprechen“ = hören, dann „Jetzt du“. Die Wahl bleibt gemerkt. **WARTET AUF LEOS URTEIL**, danach in den Motor, alle Sprachen.
+· **Prototyp `/prototyp-nachsprechen.html`:** Satz antippen → er steht allein groß da, darunter zwei Schalter: Normal/Langsam und Ganzer Satz/In Stücken. „Nachsprechen“ = hören, dann „Jetzt du“. Die Wahl bleibt gemerkt. **Eingebaut, siehe EN-9.**
 · **Zahlen:** nach den offiziellen Listen ergänzt (`KURS-ZAHLEN.md`): ab Lektion 3 zweite Runde vor dem Lesen: Null und Telefonnummer, Ordnungszahlen bis 10, Uhrzeit, alle Hunderter, große Zahlen. A2 bis C1 ist geplant, gebaut wird mit den Lektionen der Stufe. Offen: englische Listen ab B1 und griechische ab A2 nachlesen.
 
 Stand: 02.01.2027 (64) · PROTOTYP ERZÄHLERSTIMME IM ROMAN, `/prototyp-stimme-erzaehler.html` · **ÜBERHOLT durch EL-10: Deutsch wird im Roman nicht mehr vorgelesen** (**Leo, 02.01., 00:26: die deutsche Erzählerin hat „manchmal einen englischen Touch“; die Dialoge sind okay; vielleicht soll Capys Stimme, Frau 5, den Roman lesen**)

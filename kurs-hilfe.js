@@ -41,7 +41,7 @@ const fragen=(D,thema)=>{const da={};return(D.fragen[thema]||[]).flatMap((L,s)=>
 /* Text dieser Seite: Was hier vorkommt, hat Vorrang */
 function karte(D,L,thema,s){const p=(D.seiten[thema]||[])[s];if(!p)return[];const S=L.station(D.stufe,thema),o=p[2];
  if(o.woerter)return o.woerter;if(p[1]==='lesen'||p[1]==='lesefrage')return S.lesetext.z.split(/(?<=[.!?])\s+/);if(p[1]==='gespraech'||p[1]==='dialog')return zeilen(S).map(z=>z.z);
- if(o.zeilen)return[o.zeilen.join(' ')];if(p[1]==='selbst')return[S.schreibaufgabe.muster];if(o.reiter)return o.reiter.map(r=>r[1].replace(/<br>/g,' '));if(o.oben)return[o.oben.replace(/<em>.*?<\/em>/,'')+' '+o.opt.map(x=>x[0]).join(' ')];return[]}
+ if(o.saetze)return o.saetze.map(x=>x.z);if(o.zeilen)return[o.zeilen.join(' ')];if(p[1]==='selbst')return[S.schreibaufgabe.muster];if(o.reiter)return o.reiter.map(r=>r[1].replace(/<br>/g,' '));if(o.oben)return[o.oben.replace(/<em>.*?<\/em>/,'')+' '+o.opt.map(x=>x[0]).join(' ')];return[]}
 
 /* Die Suche: gibt höchstens vier Treffer, der beste zuerst; leer = gehört nicht zu dieser Stunde */
 function suche(D,L,thema,s,text){

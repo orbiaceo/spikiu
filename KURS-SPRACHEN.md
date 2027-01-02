@@ -72,3 +72,6 @@ Die gemeinsamen Spikiu-Sätze, die sich nicht ändern, aus `audio/kurs/spikiu/` 
 3. Fertig heißt: `node scripts/kurs-hilfe-pruefen.js --sprache=en` meldet „alles beantwortet“ · `kurs-aufnahmen.js --sprache=en --fehlt` ist leer · alle Seiten durchgeklickt, keine JS-Fehler, nichts abgeschnitten · Lektor hat jeden Satz gelesen · Vorschau „success“.
 
 „Frei üben“ und „Mein Regal“ gibt es seit 01.01.2027 in allen Kursen. Was die Sprache mitbringt, steht in `kurs-<sp>-frei.js`; mit jeder neuen Lektion dort `korb` und `schlag` ergänzen (nur Wörter von Karten). Roman und Großes Buch gibt es auch für Griechisch und Englisch, das PDF für Spanisch und Griechisch (Ledger EL-9).
+
+## Nachsprechen (Leo, 02.01.2027)
+Jede Lektion hat vor dem Gespräch eine Seite „Nachsprechen“ mit drei Sätzen. Neue Lektion oder neue Sprache: Sätze in `kurs-nachsprechen.js` eintragen, Stücke mit `|` trennen (Sinneinheiten, nie mitten in einer Wendung), Aufnahmen nach `audio/kurs-<sp>/nach/`. `node kurs-el-pruefen.js <sp>` meldet, was fehlt.

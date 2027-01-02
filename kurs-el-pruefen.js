@@ -6,7 +6,7 @@
    Was das Programm nicht kann (Logik, Eindeutigkeit, Natürlichkeit), prüft der kritische Lektor: Auftrag in KURS-LEKTOR.md. */
 if(typeof require!=='undefined'&&typeof window==='undefined'){
 const fs=require('fs'),vm=require('vm'),path=require('path'),sp=process.argv[2]||'el',x=sp==='es'?'':'-'+sp;
-const w={};w.window=w;vm.createContext(w);for(const f of [`lernpfad-daten${x}.js`,`kurs${x}-daten.js`,`kurs${x}-stunden.js`,'kurs-hilfe.js','kurs-zahlen.js'])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);
+const w={};w.window=w;vm.createContext(w);for(const f of [`lernpfad-daten${x}.js`,`kurs${x}-daten.js`,`kurs${x}-stunden.js`,'kurs-hilfe.js','kurs-zahlen.js','kurs-nachsprechen.js'])if(fs.existsSync(path.join(__dirname,f)))vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),w);
 const D=w.KursDaten,L=w['SpikiuLernpfad'+(x?sp.toUpperCase():'')],norm=t=>t.replace(/<[^>]*>/g,' ').toLowerCase().replace(/(^|\s)ή(?=\s|$)/g,'$1ηoder') /* ή „oder“ ist nicht η „die“ */.normalize('NFD').replace(/[\u0300-\u036f\u200b\u00ad]/g,'').replace(/[^\p{L}\d' ]+/gu,' ').trim(),T=t=>norm(t).split(/\s+/).filter(Boolean);
 const regel={};const kennt=new Set(),stuecke=new Set(),klang=new Set();let n=0;const melde=x=>{n++;console.log(x)},hinweis=x=>{if(sp==='el')console.log('  (Hinweis) '+x)};
 const bekannt=k=>/^\d+$/.test(k)||kennt.has(k); /* nur genau diese Form zählt: φραπέ ist nicht φραπές */
@@ -39,6 +39,7 @@ for(const[t]of D.stunden){const P=D.seiten[t];if(!P)continue;const S=L.station(D
    if(sp==='el'&&t!=='buchstaben')o.woerter.filter(z=>stuecke.has(norm(z))).forEach(z=>hinweis(`${t} ${i}: „${z}“ war schon auf einer Karte`));
    o.woerter.forEach(z=>{stuecke.add(norm(z));T(z).forEach(k=>kennt.add(k))});return}
   if(p[1]==='kopf'){o.woerter.filter(z=>!stuecke.has(norm(z))&&!(o.zahlen&&T(z).every(bekannt))).forEach(z=>melde(`${t} ${i} aus dem Kopf: „${z}“ stand auf keiner Karte`));return}
+  if(p[1]==='nachsprechen'){soll=o.saetze.map(s=>s.z);o.saetze.forEach(s=>{if(!s.de)melde(`${t} ${i} nachsprechen: keine Übersetzung, der Satz steht so nicht im Gespräch: ${s.z}`);['r','l'].forEach(k=>[s.ganz(k),...s.T.map((_,j)=>s.teil(j,k))].forEach(f=>{if(!fs.existsSync(path.join(__dirname,f)))melde('Nachsprech-Aufnahme fehlt: '+f)}))})}
   if(p[1]==='blatt')soll=[o.zeilen.join(' ')];
   if(p[1]==='selbst'&&!o.nurBuchstaben)soll=[S.schreibaufgabe.muster];
   /* Auch was die anderen sagen, muss vorher auf einer Karte gewesen sein (Leo, 31.12., 00:58, zu ορίστε) */
