@@ -43,6 +43,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (65) · „ROMAN“ RICHTIG BETONT (**Leo, 02.01., 11:07: Capy betont „Roman“ auf „Ro“, richtig ist „man“**)
+· Ursache: Die Sprechstimme F5 kennt keine Betonungsregeln, sie rät aus der Schreibung. Gemessen in „Tipp im Roman“: o 170 ms, a 100 bis 120 ms. Mit „Román“ geschrieben: o 110 ms, a 160 ms. Nur für die Aufnahme, auf dem Bildschirm steht „Roman“.
+· Neu: `audio/kurs/frei/heftleer`, `heft`, `romtoc`. Mehr Capy-Aufnahmen mit „Roman“ gibt es nicht. Regel in `SPRICH` (`scripts/kurs-aufnahmen.js`), dort steht seit 01.01. auch „Taverne“. Die Sätze aus `kurs-frei.js` laufen nicht durch dieses Skript: Schreibung dort von Hand übernehmen. Gemessen, nicht angehört.
+
 Stand: 02.01.2027 (EL-11) · SPIKIU ERKLÄRT DAS HEFT BEIM ERSTEN LESEN, IN DREI MOMENTEN (**Leo, 02.01., 10:59: Wer den Roman erst später entdeckt, erkennt die Funktion nicht; 11:01: einverstanden**)
 > Alle drei Kurse, `kurs-frei.js` (`ROMTIPP`, gemerkt in `S.tipp`), jeder Satz genau einmal, stumm, oben an Spikius Platz: **(1)** erste Seite mit fremden Sätzen: „Tipp auf ein Wort, das du nicht kennst.“ **(2)** erstes angetipptes Wort: „Willst du es dir merken? Tipp unten auf „+ ins Heft“.“, der Knopf wackelt kurz. **(3)** erstes gespeichertes Wort: „Es liegt in deinem Heft. Später kannst du damit spielen.“ Danach steht dort wieder der Kapitelname. Das Doppeltippen wird bewusst nicht erklärt (nur ein Weg). Nachlesen: „Frag mich“ hat im Roman eigene Fragen (`ROMFRAGEN`, `FREI.hilfe()`).
 > **Prinzip für neue Funktionen:** erklären, wenn man sie braucht, nicht vorher; einmal; ein Weg.
