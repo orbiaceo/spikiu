@@ -6,7 +6,7 @@ name: TTS-Hörproben
 on:
   workflow_dispatch:
   push:
-    branches: ["tts/**"]
+    branches: ["tts/**", "!tts/nach**", "!tts/wendungen**"]
 permissions:
   contents: write
 jobs:

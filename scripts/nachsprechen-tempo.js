@@ -1,4 +1,5 @@
-/* NACHSPRECHEN: TEMPO ANGLEICHEN (02.01.2027). Die Stimme spricht kurze Sätze trotz gleicher Einstellung oft schneller.
+/* VERALTET seit 02.01.2027 abends: Nachsprechen und Wendungen werden direkt im Zieltempo aufgenommen (scripts/nach-auftrag.js). Nicht mehr auf diese Dateien anwenden.
+   NACHSPRECHEN: TEMPO ANGLEICHEN (02.01.2027). Die Stimme spricht kurze Sätze trotz gleicher Einstellung oft schneller.
    Regel: „Normal“ höchstens 5,3 Silben je Sekunde, „Langsam“ mindestens 1,3-mal so lang wie „Normal“. Dehnt nur, was die Regel verletzt, die Tonhöhe bleibt.
    node scripts/nachsprechen-tempo.js        → nur messen      … --tun → dehnen. Nach neuen Aufnahmen einmal laufen lassen. */
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),P=require('path').join(__dirname,'..'),TUN=process.argv.includes('--tun'),MAX=5.3,MAL=1.3,GRENZE=.6;

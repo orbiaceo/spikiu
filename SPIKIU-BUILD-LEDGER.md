@@ -43,12 +43,19 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (69) · NACHSPRECHEN + WENDUNGEN MIT NEUEN STIMMEN, UNGEDEHNT (**Leo, 02.01., 18:30: gewählt Spanisch Mann 1, Englisch Mann 1, Griechisch Mann 5, ruhig**)
+- **Alle 520 Dateien** in `audio/kurs/nach`, `audio/kurs-en/nach`, `audio/kurs-el/nach` (Nachsprechen aller Lektionen + Wendungen, ganz und in Stücken, ruhig und langsam) neu aufgenommen: es/en **M1**, el **M5**; ruhig = Supertonic-Tempo 0,8, langsam = 0,62, **direkt so aufgenommen, nicht gedehnt**. Stille vorn/hinten gekürzt, 0,12 s Vorlauf, loudnorm −16, 64k/24 kHz.
+- 26 sehr kurze Stücke („Es“, „please.“, „por favor.“ …): Supertonic macht sie langsam kaum länger → einmal sanft mit `atempo` auf das 1,3-Fache gezogen (Zeitbereich, kein Hall). Langsam/ruhig sonst im Median 1,37.
+- **Werkzeug:** `node scripts/nach-auftrag.js` schreibt `scripts/tts-proben/nach-auftrag.json`; Push auf einen Branch `tts/nach-…` startet `.github/workflows/tts-nach-neu.yml` (Supertonic in der GitHub-Werkstatt, `supertonic-liste.mjs`) und legt die MP3s an ihren Platz. `scripts/nachsprechen-tempo.js` ist **veraltet**, nicht mehr auf diese Dateien anwenden. `tts-proben.yml` feuert nicht mehr auf `tts/nach…`/`tts/wendungen…`.
+- **Hinweis Besetzung:** M1 spricht im spanischen Kurs auch „Paco“. Im Nachsprechen ist das dieselbe Stimme, aber keine Figur — falls es stört: FRAGE AN DESIGN.
+- Gemessen, nicht gehört (keine Spracherkennung gegengeprüft). Proben für Leo: Wendung 1 Spanisch, ruhig und langsam.
+
 Stand: 02.01.2027 (68) · PROTOTYP: ANDERE STIMMEN FÜR DIE WENDUNGEN (**Leo, 02.01., 18:03: „Macht einen kleinen Prototyp mit anderen Stimmen. Diese Stimme gefällt mir nicht.“**)
 - **`/prototyp-stimme-wendungen.html`** (Pastell Minze): Sprache (Spanisch · Englisch · Griechisch) → Wendung 1–3 → ruhig / langsam → Stimme antippen = hören, nochmal tippen während sie spricht = ♥ merken (im Gerät gespeichert). „heute“ markiert die jetzige Stimme (es/en F2, el M5).
 - **Stimmen:** alle zehn Supertonic-3-Stimmen (Frau 1–5, Mann 1–5) + Piper zum Vergleich: es Claude (Frau, Mexiko), Ald (Mann, Mexiko), Sharvard (Spanien) · en Lessac, Amy, Ryan (USA), Alba (Schottland) · el Rapunzelina. Kein voseo/rioplatense.
 - **Ton:** 228 Proben in `audio/proben-wendungen/<sp>-<n>-<n|l>-<stimme>.mp3`, **direkt ruhig (Supertonic Tempo 0,8 · Piper length-scale 1,25) und langsam (0,62 · 1,6) aufgenommen — nichts gedehnt**; 64k, loudnorm −16. Erzeugt in der GitHub-Werkstatt (Branch `tts/wendungen-stimmen`, Workflow `tts-wendungen.yml`, Skripte `scripts/tts-proben/*-wend*`), weil Hugging Face hier nicht erreichbar ist.
 - Geprüft headless: alle 228 Dateien laden (0 fehlend), 0 JS-Fehler. Gehört hat sie niemand außer Leo.
-- **OFFEN: Leos Wahl** (je Sprache eine Stimme, ruhig/langsam ok?). Danach die Wendungen und das Nachsprechen mit der gewählten Stimme direkt langsam neu aufnehmen (ohne `nachsprechen-tempo.js`-Dehnung).
+- ~~OFFEN: Leos Wahl~~ → (69): es M1, en M1, el M5. Danach die Wendungen und das Nachsprechen mit der gewählten Stimme direkt langsam neu aufnehmen (ohne `nachsprechen-tempo.js`-Dehnung).
 
 Stand: 02.01.2027 (67) · WENDUNGEN + NACHSPRECHEN: HALL UND ROBOTERKLANG WEG (**Leo, 02.01., 17:59: „Die Stimme bei Wendungen ist nicht klar … wie mit Reverberations … ein bisschen robotisch. Was ist da passiert?“**)
 - **Ursache:** EN-10 (c3ae1d393) hat 324 Aufnahmen (`audio/kurs*/nach/*`, darunter alle Wendungen) nachträglich langsamer gemacht — mit **rubberband**, einem Phasen-Vocoder. Bei Sprache verschmiert der die Obertöne: es klingt hallig und metallisch, je stärker gedehnt (bis Faktor 0,61), desto mehr. Dazu zweimal verlustbehaftet kodiert (48k).

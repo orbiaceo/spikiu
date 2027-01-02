@@ -2,7 +2,7 @@
    Setzt in jede Lektion direkt vor das Gespräch am Ende eine Seite mit drei Sätzen: genau die, die man dort gleich selbst sagt.
    Satz antippen → er steht allein da. Zwei Schalter: Normal/Langsam · Ganzer Satz/In Stücken. „Nachsprechen“ = hören, dann „Jetzt du“. Die Art der Seite steht in kurs.js (ART.nachsprechen).
    | trennt die Stücke (Sinneinheiten, nie mitten in einer Wendung). Die Übersetzung kommt aus dem Gespräch; steht der Satz nicht dort, folgt sie hinter „=“.
-   Ton: /audio/kurs[-sp]/nach/<Lektion>-<Satz>[-<Stück>]-<r|l>.mp3 · r = Normal (Tempo 0,85), l = Langsam (0,7). Stimme: Spanisch und Englisch F2, Griechisch M5.
+   Ton: /audio/kurs[-sp]/nach/<Lektion>-<Satz>[-<Stück>]-<r|l>.mp3 · r = Normal (Supertonic-Tempo 0,8), l = Langsam (0,62), beides direkt aufgenommen, nie gedehnt. Stimme (Leo, 02.01.2027, 18:30): Spanisch und Englisch M1, Griechisch M5. Neu aufnehmen: node scripts/nach-auftrag.js, dann Branch tts/nach-… pushen.
    Laden nach kurs-zahlen.js, vor kurs.js. */
 (function(){
 'use strict';
