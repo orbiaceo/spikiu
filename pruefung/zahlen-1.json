@@ -1,68 +1,46 @@
 [
 {
-"id": "qpi_2",
+"id": "koi_2",
 "sp": "el",
 "v": "M5",
-"t": "Πι.",
-"f": "audio/proben-supertonic/nv-qpi_2.mp3",
-"soll": "pi",
-"asr": "π",
-"sicher": -1.0734280049800873,
-"laut": "p i"
+"t": "φίλοι",
+"f": "audio/proben-supertonic/nv-koi_2.mp3",
+"soll": "fili",
+"asr": "Φίλοι",
+"sicher": -0.30115342140197754,
+"laut": "f i l i"
 },
 {
-"id": "quzo_6",
+"id": "kgg_4",
 "sp": "el",
 "v": "M5",
-"t": "Ούζο;",
-"f": "audio/proben-supertonic/nv-quzo_6.mp3",
-"soll": "uzo",
-"asr": "Ούζο.",
-"sicher": -0.5084165930747986,
-"laut": "b u z o"
+"t": "Συγγνώμη!",
+"f": "audio/proben-supertonic/nv-kgg_4.mp3",
+"soll": "siŋɡnomi",
+"asr": "Σιγνομί.",
+"sicher": -0.632877516746521,
+"laut": "s i ɡ n ɔ m i"
 },
 {
-"id": "qiun_4",
+"id": "kthita_2",
 "sp": "el",
 "v": "M5",
-"t": "ο ιούνιος",
-"f": "audio/proben-supertonic/nv-qiun_4.mp3",
-"soll": "o iuɲos",
-"asr": "Οιούνιος.",
-"sicher": -0.4971665918827057,
-"laut": "o j u n j o s"
+"t": "Θίτα.",
+"f": "audio/proben-supertonic/nv-kthita_2.mp3",
+"soll": "θita",
+"asr": "Φίτα.",
+"sicher": -0.5219625160098076,
+"laut": "f i t a"
 },
 {
-"id": "qpu_2",
+"id": "kthita_12",
 "sp": "el",
 "v": "M5",
-"t": "πού είναι;",
-"f": "audio/proben-supertonic/nv-qpu_2.mp3",
-"soll": "pu ine",
-"asr": "Πουίνε.",
-"sicher": -0.4018373377621174,
-"laut": "p uː n e"
-},
-{
-"id": "qogd_6",
-"sp": "el",
-"v": "M5",
-"t": "Ο όγδοος.",
-"f": "audio/proben-supertonic/nv-qogd_6.mp3",
-"soll": "o oɣðoos",
-"asr": "Όγδος.",
-"sicher": -0.3717120811343193,
-"laut": "ɔ ɡ ð ɔ s"
-},
-{
-"id": "qasan_4",
-"sp": "el",
-"v": "M5",
-"t": "το ασανσέρ.",
-"f": "audio/proben-supertonic/nv-qasan_4.mp3",
-"soll": "to asanser",
-"asr": "Το ασανσχερ.",
-"sicher": -0.5840455790360769,
-"laut": "d ɔ s a n s ɛ r"
+"t": "θήτα, γιώτα.",
+"f": "audio/proben-supertonic/nv-kthita_12.mp3",
+"soll": "θita jota",
+"asr": "ΦΗΤΑΙΟΤΑ",
+"sicher": -0.4831061049511558,
+"laut": "f i t a j o t a"
 }
 ]
