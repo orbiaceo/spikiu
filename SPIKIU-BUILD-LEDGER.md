@@ -43,6 +43,10 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (EN-10) · WENDUNGEN: RUHIGE STIMME UND NACHSPRECHEN, ALLE SPRACHEN (**Leo, 02.01., 11:46: „werden … auch wahnsinnig schnell vorgelesen. Deswegen wende auch dieses Tool an“**)
+· **Frei üben → Wörter → Wendungen:** alle neun Wendungen (je drei Spanisch, Englisch, Griechisch) neu aufgenommen, Normal 0,85 und Langsam 0,7, ganz und in Stücken; Griechisch M5, sonst F2. Unter jeder Wendung der Knopf „Langsam oder in Stücken“: öffnet dasselbe Werkzeug wie im Kurs, vor oder nach dem Lösen; nach dem Lösen steht dort die wirkliche Bedeutung.
+· **Technik:** Das Werkzeug ist jetzt ein gemeinsames Stück, `KursNach.ueben` in `kurs-nachsprechen.js`, benutzt von `kurs.js` und `kurs-frei.js`. Neue Wendung: auch in `WEND` eintragen, gleiche Reihenfolge, Ton `audio/kurs[-sp]/nach/wend-<n>…`. Die alten `frei/w1–w3` sind gelöscht.
+
 Stand: 02.01.2027 (EN-9) · ⭐ NACHSPRECHEN IN ALLEN DREI KURSEN (**Leo, 02.01., 11:02: „Es ist fantastisch. Bauen wir das so ein, wie du in dem Prototyp gemacht hast.“**)
 · **Neue Seite in jeder Lektion, direkt vor dem Gespräch am Ende** (Bereich Sprechen): drei Sätze, fast immer genau die, die man dort gleich selbst sagt. Satz antippen → er steht allein da, Schalter Normal/Langsam und Ganzer Satz/In Stücken, „Nachsprechen“ = hören, dann grün „Jetzt du“. Die Wahl bleibt gemerkt, in allen Kursen. „Frag mich“ erklärt den offenen Satz Wort für Wort.
 · **Wo:** Spanisch und Griechisch je zehn Lektionen, Englisch Lektion 1; neue Lektionen: drei Sätze in `kurs-nachsprechen.js` eintragen (`|` trennt die Stücke). Die griechische Buchstaben-Lektion hat keine (nur Ein-Wort-Sätze). Motor: `ART.nachsprechen` in `kurs.js`.
