@@ -43,6 +43,12 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (67) · WENDUNGEN + NACHSPRECHEN: HALL UND ROBOTERKLANG WEG (**Leo, 02.01., 17:59: „Die Stimme bei Wendungen ist nicht klar … wie mit Reverberations … ein bisschen robotisch. Was ist da passiert?“**)
+- **Ursache:** EN-10 (c3ae1d393) hat 324 Aufnahmen (`audio/kurs*/nach/*`, darunter alle Wendungen) nachträglich langsamer gemacht — mit **rubberband**, einem Phasen-Vocoder. Bei Sprache verschmiert der die Obertöne: es klingt hallig und metallisch, je stärker gedehnt (bis Faktor 0,61), desto mehr. Dazu zweimal verlustbehaftet kodiert (48k).
+- **Behoben:** alle 324 Dateien **neu vom unberührten Original** (Stand vor c3ae1d393) gedehnt, gleiche Länge wie vorher (Tempo-Regel bleibt erfüllt), aber mit **`atempo`** (Zeitbereich, kein Hall) und **einmal** kodiert mit 64k / 24 kHz.
+- `scripts/nachsprechen-tempo.js`: dehnt jetzt mit `atempo`, 64k. **Regel: nur frische, ungedehnte Aufnahmen dehnen — nie zweimal.**
+- Lehre: Sprache nie mit rubberband/Phasen-Vocoder langsamer machen; besser gleich langsamer aufnehmen, sonst `atempo`. Gemessen, nicht gehört — Leo hört mit den Proben „vorher/jetzt“ (Wendung 1, langsam) gegen.
+
 Stand: 02.01.2027 (66) · KURS: DIE LEISTE WIRD ZU TÜREN — WIEDERHOLEN AUS LUST (**Leo, 02.01., 11:56: „Es müsste die Möglichkeit geben, Dinge zu wiederholen, wenn man Lust hat“; 12:24: Variante „2!“**)
 - `kurs.js` (alle drei Kurse: `kurs.html`, `kurs-en.html`, `kurs-el.html`): die Icons in der gelben Leiste (Wörter · Hören · Schreiben · Grammatik · Lesen · Sprechen) sind jetzt Knöpfe. Ein Tipp öffnet die erste Seite dieses Teils der aktuellen Lektion.
   - **Vor dem Abschluss:** erreichte Teile offen (erledigt oder gerade dran), spätere **zart gesperrt** (Deckkraft 18 %). Der Weg bleibt geführt.
