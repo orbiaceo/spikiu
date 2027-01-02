@@ -36,7 +36,7 @@
 .blattr p{touch-action:manipulation}.wortz.mitk{display:grid;grid-template-columns:minmax(0,1fr) 62px;grid-template-rows:1fr;gap:9px;align-items:center}.wortz.mitk>div{display:grid;gap:2px;min-width:0}.inheft{align-self:center;width:62px;min-height:60px;border-radius:15px;background:var(--gelb);font-size:15px;line-height:1.15;font-weight:900}.inheft.drin{background:#d9efc0;color:#2c5a24}
 .inheft.wackelt{animation:wackelt .5s ease-in-out .5s 2}@keyframes wackelt{25%{transform:rotate(-7deg) scale(1.08)}75%{transform:rotate(7deg) scale(1.08)}}@media(prefers-reduced-motion:reduce){.inheft.wackelt{animation:none}}
 /* Wendungen: Werkzeug zum Nachsprechen (02.01.2027) */
-.ueb{justify-self:center;min-height:44px;border-radius:99px;background:#fff;border:3px solid var(--gelb);padding:0 20px;font-size:17px;font-weight:900}
+.ueb{justify-self:center;display:inline-flex;align-items:center;gap:10px;min-height:48px;border-radius:99px;background:#1a6f8c;color:#fff;padding:0 22px 0 18px;font-size:18px;font-weight:900}.ueb:active{transform:translateY(2px)}
 .nbild{height:110px;margin-bottom:6px}.nbild svg{width:100%;height:100%}
 @media(max-height:780px){.nbild{height:56px;margin-bottom:2px}.ns .nbild~.wahl2{margin-top:10px;gap:6px}.ns .nbild~button{min-height:60px}.ns .nbild~small{font-size:16px;margin-top:2px}}
-@media(max-height:680px){.nbild{height:50px}.ueb{min-height:42px;font-size:16px}.bildfr{gap:8px}}
+@media(max-height:680px){.nbild{height:50px}.ueb{min-height:44px;font-size:17px}.bildfr{gap:8px}}

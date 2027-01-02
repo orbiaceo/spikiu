@@ -90,3 +90,4 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #plan button.zu{opacity:.18;cursor:default}
 #plan button.jetzt{width:auto;height:34px;opacity:1;display:flex;gap:7px;background:#fff;border-radius:19px;padding:0 14px 0 9px;font-weight:900;font-size:18px;cursor:default}
 #plan button.jetzt svg{width:27px;height:27px}
+.labor{width:28px;height:28px;flex:none}.gross .labor{vertical-align:-6px;margin-right:10px}

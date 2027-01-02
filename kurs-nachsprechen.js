@@ -39,8 +39,10 @@ const WEND={es:['Es|pan comido','Estoy|en las nubes','Lo consulto|con la almohad
 const SL='spikiu_kurs_nach',W={tempo:'r',art:'ganz'};try{const d=JSON.parse(localStorage.getItem(SL)||'{}');if(d.tempo==='l')W.tempo='l';if(d.art==='teile')W.art='teile'}catch(e){}
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e},warte=ms=>new Promise(r=>setTimeout(r,ms));
 const lin=d=>`<svg viewBox="0 0 30 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${d}"/></svg>`,SCHALTER=[['tempo',[['r','Normal'],['l','Langsam']]],['art',[['ganz',lin('M3 10h24')+'Ganzer Satz'],['teile',lin('M3 10h4M13 10h4M23 10h4')+'In Stücken']]]];
+/* Zeichen fürs Nachsprechen, überall dasselbe: Kopfhörer mit Mikrofon (Leo, 02.01.2027, 12:29: „A!“) */
+const LABOR='<svg class="labor" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 18v-3a10.500 10.500 0 0 1 21 0v3"/><rect x="3.500" y="16.500" width="6" height="9" rx="2.800" fill="currentColor"/><rect x="22.500" y="16.500" width="6" height="9" rx="2.800" fill="currentColor"/><path d="M25.500 25.500c0 2.800-2.500 3.700-6 3.700"/><circle cx="17" cy="29" r="1.600" fill="currentColor"/></svg>';
 function ueben(c){const s=c.s,alle=s.T.map((_,i)=>i);let Q=[];
- const los=(t,k='')=>{const b=c.knopf();b.textContent=t;b.className='gross '+k},marke=(I,k)=>Q.forEach((b,i)=>{b.classList.toggle('hier',k==='hier'&&I.includes(i));b.classList.toggle('du',k==='du'&&I.includes(i))}),ruhe=k=>{marke([]);los(k==='nach3'?'Noch einmal':'Nachsprechen');c.sagt(k||'nach2',hoer)};
+ const los=(t,k='')=>{const b=c.knopf();b.innerHTML=(t==='Nachsprechen'?LABOR:'')+t;b.className='gross '+k},marke=(I,k)=>Q.forEach((b,i)=>{b.classList.toggle('hier',k==='hier'&&I.includes(i));b.classList.toggle('du',k==='du'&&I.includes(i))}),ruhe=k=>{marke([]);los(k==='nach3'?'Noch einmal':'Nachsprechen');c.sagt(k||'nach2',hoer)};
  /* Nur anhören, so wie es gerade eingestellt ist */
  async function hoer(){c.still();const t=c.lauf();los('Nachsprechen');c.sagt('Hör zu.',hoer);if(W.art==='ganz'){marke(alle,'hier');await c.eins(s.ganz(W.tempo));if(t!==c.lauf())return}else for(const i of alle){marke([i],'hier');await c.eins(s.teil(i,W.tempo));if(t!==c.lauf())return;await warte(450);if(t!==c.lauf())return}ruhe()}
  /* Hören, dann Zeit zum Sprechen. In Stücken kommt am Ende der ganze Satz. */
@@ -49,7 +51,7 @@ function ueben(c){const s=c.s,alle=s.T.map((_,i)=>i);let Q=[];
   SCHALTER.forEach(([k,O])=>{const r=el('div','sch');O.forEach(([v,n])=>{const q=el('button',W[k]===v?'an':'',n);q.setAttribute('aria-pressed',W[k]===v);q.onclick=()=>{W[k]=v;try{localStorage.setItem(SL,JSON.stringify(W))}catch(e){}zeichne();hoer()};r.append(q)});w.append(r)});d.append(w);c.in.replaceChildren(d)};
  zeichne();return{hoer,nach,ruhe}}
 const satz=(t,n,x,de)=>{const T=x.split('|');return{z:T.join(' '),T,de,ganz:k=>ton(t,n,null,k),teil:(p,k)=>ton(t,n,p,k)}};
-w.KursNach={ueben,LISTE:{},wahl:W,wendung:(n,de)=>WEND[n]&&satz('wend',n,WEND[n],de)};
+w.KursNach={ueben,LABOR,LISTE:{},wahl:W,wendung:(n,de)=>WEND[n]&&satz('wend',n,WEND[n],de)};
 if(!S)return;
 Object.assign(D.spikiu,{nach1:'Tipp auf einen Satz. Dann kannst du ihn üben.',nach2:'Wähle, wie du üben möchtest. Dann sprich nach.',nach3:'Schön! Noch einmal, oder anders?'});
 const FRAGEN=[['Muss mich jemand hören?','Nein. Hier hört niemand zu, auch ich nicht. Sprich laut, so oft du willst.'],['Was heißt „In Stücken“?','Du hörst ein kleines Stück, sprichst es nach, dann kommt das nächste. Am Ende kommt der ganze Satz.'],['Warum gerade diese Sätze?','Du brauchst sie gleich im Gespräch.']];
