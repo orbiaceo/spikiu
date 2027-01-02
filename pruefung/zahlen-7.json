@@ -1,35 +1,24 @@
 [
 {
-"id": "kaitrema_4",
+"id": "hM3_2",
 "sp": "el",
-"v": "M5",
-"t": "Λαϊκή!",
-"f": "audio/proben-supertonic/nv-kaitrema_4.mp3",
-"soll": "laɪci",
-"asr": "Λαϊκή",
-"sicher": -0.4667490541934967,
-"laut": "l aɪ k i"
-},
-{
-"id": "kau_2",
-"sp": "el",
-"v": "M5",
-"t": "αύριο",
-"f": "audio/proben-supertonic/nv-kau_2.mp3",
-"soll": "avrio",
-"asr": "Άβριο.",
-"sicher": -0.3446884685092502,
-"laut": "a v r i o"
-},
-{
-"id": "kthita_8",
-"sp": "el",
-"v": "M5",
-"t": "Θύτα.",
-"f": "audio/proben-supertonic/nv-kthita_8.mp3",
+"v": "M3",
+"t": "θήτα",
+"f": "audio/proben-supertonic/nv-hM3_2.mp3",
 "soll": "θita",
 "asr": "Φίτα.",
-"sicher": -0.35802049189805984,
+"sicher": -0.5265612006187439,
 "laut": "f i t a"
+},
+{
+"id": "hF3_3",
+"sp": "el",
+"v": "F3",
+"t": "Θήτα…",
+"f": "audio/proben-supertonic/nv-hF3_3.mp3",
+"soll": "θita",
+"asr": "Θήτα.",
+"sicher": -0.5229101862226214,
+"laut": "θ iː t a"
 }
 ]
