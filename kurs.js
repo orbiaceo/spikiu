@@ -34,7 +34,7 @@ const bildZu=z=>{for(const t of [thema,...STUNDEN.map(x=>x.id)]){const w=(D.wort
 const deutscheBeispiele=K=>{const W=station().wortschatz,o=t=>t.replace(/^(der|die|das|ein|eine|einen) /,'').split(/,|\//)[0].trim(),n=s=>s.replace(/\u200b/g,'');return[...new Set([...K.map(z=>W.find(x=>n(x.z)===n(z))),...W].filter(x=>x&&x.na&&!/<|^wie /.test(x.na.de)).map(x=>o(x.na.de)).filter(t=>/^[A-ZÄÖÜ]\p{L}{2,12}$/u.test(t)))].slice(0,2)};
 /* „Ins Heft“ unter einer Antwort, in Kursen ohne Roman (kurs-frei.js) */
 const heft=e=>FREI&&FREI.insHeft&&e.art==='wort'&&!e.ahnlich&&e.neben?{imHeft:FREI.imHeft(e.titel),insHeft:()=>FREI.insHeft(e.titel,e.neben.replace(/<[^>]+>/g,'').split(' · ').pop(),e.ton?pfad(e.ton):'')}:{};
-window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
+window.spikiuCapyKurs=()=>{const da=seiteOffen,s=da&&(D.fragen[thema]||[])[jetzt.s],F=s||FREI&&FREI.hilfe()||D.fragen.uebersicht,mach=({t,a,ton})=>({t,a,ton:ton&&(()=>sag([ton]))});
  const name=STUNDEN.find(x=>x.id===thema).n,R=(D.seiten[thema].find(p=>p[1]==='reiter')||[,,{reiter:[]}])[2].reiter;
  return{name,satz:da&&hoeren&&hoeren.satz?hoeren.satz():null,zurueck:s?'Zurück zur Aufgabe':'Zurück',fragen:F.map(([t,a,ton])=>mach({t,a:spanisch(a),ton})),
   regeln:R.map(([k,b,a,ton])=>mach({t:k.replace('<br>',' · '),a:`${es(b)}<br>${a}`,ton})),
