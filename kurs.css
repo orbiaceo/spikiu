@@ -82,3 +82,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .ns .sch .an{background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(21,22,58,.16)}.ns .sch svg{width:26px;height:20px;flex:none}
 #fuss .gross.du{background:var(--ok);box-shadow:0 4px 0 #8fbf55}
 @media(max-height:680px){.ns{gap:8px}.ns .satz>button{font-size:19px}.ns .auf{padding:9px 10px}.ns .auf>button{font-size:23px;min-height:60px}.ns .inst .st{padding:5px 11px;margin:3px 2px}.ns small{font-size:16px;margin-top:3px}.ns .sch button{min-height:42px;font-size:16px}.ns .wahl2{margin-top:10px;gap:6px}}
+
+/* Leiste als Türen (02.01.2027): erreichte Teile antippbar, spätere zart gesperrt */
+#plan button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;opacity:.5;-webkit-tap-highlight-color:transparent}
+#plan button svg{width:23px;height:23px}
+#plan button:not(:disabled):active{transform:scale(.9)}
+#plan button.zu{opacity:.18;cursor:default}
+#plan button.jetzt{width:auto;height:34px;opacity:1;display:flex;gap:7px;background:#fff;border-radius:19px;padding:0 14px 0 9px;font-weight:900;font-size:18px;cursor:default}
+#plan button.jetzt svg{width:27px;height:27px}

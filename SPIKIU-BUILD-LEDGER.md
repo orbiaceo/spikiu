@@ -43,6 +43,15 @@ gelistete Version ist die Wahrheit. Claude pflegt diese Liste bei JEDEM Schritt.
 > · **Intensives Training** (`prototyp-kassette.html`): hören, beide Sprachen, wiederholen, nachsprechen; die Kassettenhülle ist nicht festgelegt.
 > · **Animation** (`prototyp-kanaele.html`, `prototyp-serie.html`): sprechende gezeichnete Figuren und Sprechblasen; der Fernseher als App ist verworfen.
 
+Stand: 02.01.2027 (66) · KURS: DIE LEISTE WIRD ZU TÜREN — WIEDERHOLEN AUS LUST (**Leo, 02.01., 11:56: „Es müsste die Möglichkeit geben, Dinge zu wiederholen, wenn man Lust hat“; 12:24: Variante „2!“**)
+- `kurs.js` (alle drei Kurse: `kurs.html`, `kurs-en.html`, `kurs-el.html`): die Icons in der gelben Leiste (Wörter · Hören · Schreiben · Grammatik · Lesen · Sprechen) sind jetzt Knöpfe. Ein Tipp öffnet die erste Seite dieses Teils der aktuellen Lektion.
+  - **Vor dem Abschluss:** erreichte Teile offen (erledigt oder gerade dran), spätere **zart gesperrt** (Deckkraft 18 %). Der Weg bleibt geführt.
+  - **Nach dem Abschluss:** alle Teile offen. Eine fertige Lektion (aus „Alle Lektionen“ oder per Tür) läuft als **Wiederholung** (`art:'wieder'`): Seiten werden direkt gezeigt, ohne „Das kannst du schon“; nichts wird zurückgesetzt, „fertig“ bleibt fertig. Trifft die Wiederholung auf eine noch nicht erledigte Seite, geht sie nahtlos in den normalen Weg über.
+  - Springt man in einen Teil, der gerade dran ist, landet man auf der ersten unerledigten Seite dieses Teils.
+- `kurs.css`: Türen-Stil; `#plan` ist jetzt `role="navigation"` mit Beschriftung je Knopf.
+- Nicht angefasst: Aufnahmen, Sätze, Wendungen, Nachsprechen (laufen parallel). **Offen (FRAGE AN DESIGN):** Spikiu sagt beim Wiederholen noch nichts Eigenes — ein Satz wie „Nochmal, einfach so? Gern.“ bräuchte eine Aufnahme in allen drei Kursen.
+- Geprüft headless 390×844, es/en/el: neue Lektion → nur der aktuelle Teil offen; nach 6 Seiten Wörter offen, Rest gesperrt; Lektion durchgeblättert → „Alle Lektionen“ → fertige Lektion: alle Türen offen → Tipp auf Sprechen öffnet Sprechen. 0 JS-Fehler, node --check grün.
+
 Stand: 02.01.2027 (EN-10) · WENDUNGEN: RUHIGE STIMME UND NACHSPRECHEN, ALLE SPRACHEN (**Leo, 02.01., 11:46: „werden … auch wahnsinnig schnell vorgelesen. Deswegen wende auch dieses Tool an“**)
 · **Frei üben → Wörter → Wendungen:** alle neun Wendungen (je drei Spanisch, Englisch, Griechisch) neu aufgenommen, Normal 0,85 und Langsam 0,7, ganz und in Stücken; Griechisch M5, sonst F2. Unter jeder Wendung der Knopf „Langsam oder in Stücken“: öffnet dasselbe Werkzeug wie im Kurs, vor oder nach dem Lösen; nach dem Lösen steht dort die wirkliche Bedeutung.
 · **Technik:** Das Werkzeug ist jetzt ein gemeinsames Stück, `KursNach.ueben` in `kurs-nachsprechen.js`, benutzt von `kurs.js` und `kurs-frei.js`. Neue Wendung: auch in `WEND` eintragen, gleiche Reihenfolge, Ton `audio/kurs[-sp]/nach/wend-<n>…`. Die alten `frei/w1–w3` sind gelöscht.
