@@ -205,9 +205,9 @@ w.KursDaten={
    ['p','gespraech',{ort:'cafe',er:'kellner',sagt:['cafe-p1','cafe-p2','cafe-p3','cafe-p4'],ton:['k1','du1','k2','du2','k3','du3','k4'],falsch:['Πόσο κάνει;','Πακέτο, παρακαλώ.','Σκέτο, ευχαριστώ.'],tisch:[null,null,null,'frappemilch']}]
   ]},
  /* Für scripts/kurs-aufnahmen.js. „buchstaben“ steht absichtlich nicht in stimmen (andere Form); seine Liste ist aufnahmeSchrift. */
- stimmen:{cafe:{er:'M3',gast:'F1',wort:'F2',lesen:'F4'}},
+ stimmen:{cafe:{er:'M3',gast:'F1',wort:'M5',lesen:'F4'}},
  aufnahme:{cafe:{satz:'Έναν καφέ με γάλα, παρακαλώ.',f1:'Έναν καφέ, παρακαλώ.',f2:'Έναν καφέ με γάλα.'}},
- aufnahmeSchrift:[...Object.entries(NAMEN).map(([k,t])=>[k,'F2',t]),...Object.entries(LESEN).map(([z,x])=>[x[0],'F2',z]),['k1','M3','Γεια σας!'],['du1','M5','Γεια σας!'],['k2','M3','Κακάο;'],['du2','M5','Ναι!'],['k3','M3','Ορίστε!'],['muster','F2','Άννα. Μαρία. Πέτερ. Τόμας.'],['r1','F2','Ο καφές. Ο πιλότος.'],['r2','F2','Η νότα. Η πυραμίδα.'],['r3','F2','Το ταξί. Το θέατρο.'],...Object.values(PAARE).map(x=>[x[0],'F2',x[2]]),...Object.values(ALLTAG).map(x=>[x[0],'F2',x[4]])],
+ aufnahmeSchrift:[...Object.entries(NAMEN).map(([k,t])=>[k,'M5',t]),...Object.entries(LESEN).map(([z,x])=>[x[0],'M5',z]),['k1','M3','Γεια σας!'],['du1','M5','Γεια σας!'],['k2','M3','Κακάο;'],['du2','M5','Ναι!'],['k3','M3','Ορίστε!'],['muster','M5','Άννα. Μαρία. Πέτερ. Τόμας.'],['r1','M5','Ο καφές. Ο πιλότος.'],['r2','M5','Η νότα. Η πυραμίδα.'],['r3','M5','Το ταξί. Το θέατρο.'],...Object.values(PAARE).map(x=>[x[0],'M5',x[2]]),...Object.values(ALLTAG).map(x=>[x[0],'M5',x[4]])],
  /* „Frag mich“ je Seite: [Frage, Antwort, Aufnahme?] · *Wort* = Griechisch */
  fragen:{
   buchstaben:[

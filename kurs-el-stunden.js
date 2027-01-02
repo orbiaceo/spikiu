@@ -48,11 +48,11 @@ function stunde(t,o){
  D.seiten[t]=P;
  D.fragen[t]=N.map((k,i)=>[...(o.fragen[k]||[]),...(k==='klang'?[KLANG]:k[0]==='a'?[P[i][2].bedeutung?E_WORT:E_BILD]:k==='h'?[SCHNELL]:k==='selbst'?[GENAU]:[])]);
  D.glossar[t]={...Object.fromEntries((o.klang||[]).map(([z,ton,,,a])=>[z,[z,a,ton]])),...Object.fromEntries(alle.map(([z,,,u,de,extra])=>[z,`*${z[0].toUpperCase()+z.slice(1)}* (${u}) heißt „${de}“.${extra?' '+extra:''}`])),...o.glossar};
- D.aufnahmeKlang=D.aufnahmeKlang||[];(o.klang||[]).forEach(([,ton,hoer])=>D.aufnahmeKlang.push([t+'-'+ton,'el','F2',hoer]))}
+ D.aufnahmeKlang=D.aufnahmeKlang||[];(o.klang||[]).forEach(([,ton,hoer])=>D.aufnahmeKlang.push([t+'-'+ton,'el','M5',hoer]))}
 D.glossar.immer=IMMER;
 
 /* ═══ 3 · IN DER TAVERNE ═══ */
-stunde('restaurant',{ort:'rest',er:'kellnerin',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'F2',lesen:'M3'},bild:'elmusakaswein',
+stunde('restaurant',{ort:'rest',er:'kellnerin',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'M5',lesen:'M3'},bild:'elmusakaswein',
  klang:[['οι','oi','φίλοι','i: φίλοι','*οι* klingt wie i. Du hörst *φίλοι*, das heißt „Freunde“.']],
  karten:[
   {kopf:'bild',w:[['ένα τραπέζι','trapesi','mesa','éna trapési','ein Tisch','„Der Tisch“ heißt *το τραπέζι* (to trapési).'],['ο κατάλογος','katalogos','carta','o katálogos','die Speisekarte'],['ορίστε','oriste','hinstellen','oríste','bitte schön','Das kennst du schon. Du sagst es, wenn du jemandem etwas gibst.'],['η ταβέρνα','taverna','eltaverne','i tawérna','die Taverne','Ein einfaches griechisches Restaurant.']]},
@@ -105,7 +105,7 @@ stunde('restaurant',{ort:'rest',er:'kellnerin',gast:'lukas',stimmen:{er:'F1',gas
 });
 
 /* ═══ 4 · EINKAUFEN ═══ */
-stunde('einkaufen',{ort:'markt',er:'markt',gast:'maria',stimmen:{er:'F5',gast:'F3',wort:'F2',lesen:'F4'},bild:'elkilokartoffeln',
+stunde('einkaufen',{ort:'markt',er:'markt',gast:'maria',stimmen:{er:'F5',gast:'F3',wort:'M5',lesen:'F4'},bild:'elkilokartoffeln',
  klang:[['αϊ','aitrema','λαϊκή','a und i: λαϊκή','Zwei Punkte auf dem *ϊ* heißen: Sprich beide Buchstaben einzeln, a und dann i. Du hörst *λαϊκή*, das heißt „Wochenmarkt“.']],
  karten:[
   {kopf:'bild',w:[['η λαϊκή','laiki','mercado','i la-ikí','der Wochenmarkt'],['το μήλο','milo','manzana','to mílo','der Apfel'],['η ντομάτα','ntomata','tomate','i domáta','die Tomate'],['το τυρί','tiri','queso','to tirí','der Käse']]},
@@ -157,7 +157,7 @@ stunde('einkaufen',{ort:'markt',er:'markt',gast:'maria',stimmen:{er:'F5',gast:'F
 });
 
 /* ═══ 5 · NACH DEM WEG FRAGEN ═══ */
-stunde('wegbeschreibung',{ort:'strasse',er:'passantin',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'F2',lesen:'F4'},bild:'elapotheke',
+stunde('wegbeschreibung',{ort:'strasse',er:'passantin',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'M5',lesen:'F4'},bild:'elapotheke',
  klang:[['γγ','gg','συγγνώμη','g: συγγνώμη','*γγ* klingt in *συγγνώμη* wie ein einziges, ganz weiches g. Das Wort heißt „Entschuldigung“.']],
  karten:[
   {kopf:'bild',w:[['η πλατεία','platia','plaza','i platía','der Platz'],['το φαρμακείο','farmakio','elapotheke','to farmakío','die Apotheke'],['η εκκλησία','eklisia','elkirche','i eklissía','die Kirche'],['το φανάρι','fanari','elampel','to fanári','die Ampel']]},
@@ -207,7 +207,7 @@ stunde('wegbeschreibung',{ort:'strasse',er:'passantin',gast:'lukas',stimmen:{er:
 });
 
 /* ═══ 6 · TAXI ═══ */
-stunde('taxi',{ort:'taxi',er:'paco',gast:'maria',stimmen:{er:'M1',gast:'F3',wort:'F2',lesen:'M3'},bild:'taxi',
+stunde('taxi',{ort:'taxi',er:'paco',gast:'maria',stimmen:{er:'M1',gast:'F3',wort:'M5',lesen:'M3'},bild:'taxi',
  klang:[['τσ','ts','μία βαλίτσα','z: βαλίτσα','*τσ* klingt wie das z in „Zoo“. Du hörst *μία βαλίτσα*, das heißt „ein Koffer“.']],
  karten:[
   {kopf:'bild',w:[['το αεροδρόμιο','aerodromio','avion','to aerodrómio','der Flughafen','Vorne steckt *αέρας* drin, die Luft.'],['το κέντρο','kentro','centro','to kéndro','das Zentrum','Gemeint ist die Innenstadt.'],['το λιμάνι','limani','elhafen','to limáni','der Hafen'],['η παραλία','paralia','elstrand','i paralía','der Strand']]},
@@ -255,7 +255,7 @@ stunde('taxi',{ort:'taxi',er:'paco',gast:'maria',stimmen:{er:'M1',gast:'F3',wort
   'Άννα':['Anna','*Άννα* ist die Frau im Text.','t2'],'έχει':['sie hat','*Έχει* (échi) heißt „sie hat“ oder „er hat“.','t2'],'πάει':['sie fährt','*Πάει* (pái) heißt „sie fährt“ oder „sie geht“.','t4'],'πληρώνει':['sie bezahlt','*Πληρώνει* (pliróni) heißt „sie bezahlt“.','t5'],'ταξί':['Taxi','*Το ταξί* (taxí) heißt „das Taxi“.','t3']}});
 
 /* ═══ 7 · DIE FAMILIE ═══ */
-stunde('familie',{ort:'heim',er:'passantin',gast:'lukas',stimmen:{er:'F4',gast:'M4',wort:'F2',lesen:'F1'},bild:'bruder',
+stunde('familie',{ort:'heim',er:'passantin',gast:'lukas',stimmen:{er:'F4',gast:'M4',wort:'M5',lesen:'F1'},bild:'bruder',
  karten:[
   {kopf:'bild',w:[['η μητέρα','mitera','madre','i mitéra','die Mutter'],['ο πατέρας','pateras','padre','o patéras','der Vater'],['ο γιος','gios','hijo','o jos','der Sohn'],['η κόρη','kori','hija','i kóri','die Tochter']]},
   {kopf:'bild',w:[['ο αδερφός','aderfos','hermano','o aderfós','der Bruder'],['η αδερφή','aderfi','hermana','i aderfí','die Schwester'],['ο παππούς','papous','abuelo','o papús','der Großvater','Es heißt auch „Opa“.'],['η γιαγιά','giagia','elgrossmutter','i jajá','die Großmutter','Es heißt auch „Oma“.']]},
@@ -301,7 +301,7 @@ stunde('familie',{ort:'heim',er:'passantin',gast:'lukas',stimmen:{er:'F4',gast:'
   'από':['aus','*Από* (apó) heißt „aus“ oder „von“.','t5'],'Αθήνα':['Athen','*Αθήνα* (athína) ist die Hauptstadt von Griechenland.','t5']}});
 
 /* ═══ 8 · IM HOTEL ═══ */
-stunde('hotel',{ort:'hotel',er:'rezeption',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'F2',lesen:'F4'},bild:'llave',
+stunde('hotel',{ort:'hotel',er:'rezeption',gast:'lukas',stimmen:{er:'F1',gast:'M4',wort:'M5',lesen:'F4'},bild:'llave',
  karten:[
   {kopf:'bild',w:[['το δωμάτιο','domatio','habitacion','to domátio','das Zimmer'],['το κλειδί','klidi','llave','to klidí','der Schlüssel'],['το πρωινό','proino','desayuno','to proinó','das Frühstück'],['το ασανσέρ','asanser','ascensor','to assansér','der Aufzug']]},
   {kopf:'bild',w:[['το ξενοδοχείο','xenodochio','elhotel','to xenodochío','das Hotel','Darin steckt *ξένος*, der Fremde oder Gast.'],['μία νύχτα','mianychta','noche1','mía níchta','eine Nacht'],['δύο νύχτες','dyonychtes','noche2','dío níchtes','zwei Nächte'],['τρεις νύχτες','trisnychtes','noche3','tris níchtes','drei Nächte']]},
@@ -342,7 +342,7 @@ stunde('hotel',{ort:'hotel',er:'rezeption',gast:'lukas',stimmen:{er:'F1',gast:'M
   'Σοφία':['Sofia','*Σοφία* ist die Frau im Text.','t1'],'έχει':['sie hat','*Έχει* (échi) heißt „sie hat“ oder „er hat“.','t2'],'αεροδρόμιο':['Flughafen','*Στο αεροδρόμιο* heißt „zum Flughafen“. Das kennst du aus dem Taxi.']}});
 
 /* ═══ 9 · AM BAHNHOF ═══ */
-stunde('bahnhof',{ort:'bahnhof',er:'schalter',gast:'passantin',stimmen:{er:'M4',gast:'F1',wort:'F2',lesen:'F3'},bild:'elbillete',trennen:{'για Θεσσαλονίκη':'για Θεσσαλο\u00adνίκη'},
+stunde('bahnhof',{ort:'bahnhof',er:'schalter',gast:'passantin',stimmen:{er:'M4',gast:'F1',wort:'M5',lesen:'F3'},bild:'elbillete',trennen:{'για Θεσσαλονίκη':'για Θεσσαλο\u00adνίκη'},
  karten:[
   {kopf:'bild',w:[['το τρένο','treno','tren','to tréno','der Zug'],['ο σταθμός','stathmos','estacion','o stathmós','der Bahnhof'],['το εισιτήριο','isitirio','elbillete','to issitírio','die Fahrkarte','Im Bus und im Theater heißt es genauso.'],['η αποβάθρα','apovathra','anden','i apowáthra','der Bahnsteig']]},
   {kopf:'bild',w:[['απλό','aplo','ida','apló','nur hin','Wörtlich heißt es „einfach“.'],['με επιστροφή','epistrofi','idavuelta','me epistrofí','hin und zurück','*Η επιστροφή* ist die Rückfahrt.'],['στις εφτά','stisefta','elsiebenuhr','stis eftá','um sieben'],['στις δέκα','stisdeka','elzehnuhr','stis déka','um zehn']]},
@@ -395,7 +395,7 @@ stunde('bahnhof',{ort:'bahnhof',er:'schalter',gast:'passantin',stimmen:{er:'M4',
 });
 
 /* ═══ 10 · BEIM ARZT ═══ */
-stunde('arzt',{ort:'praxis',er:'aerztin',gast:'maria',stimmen:{er:'F5',gast:'F3',wort:'F2',lesen:'M1'},bild:'garganta',
+stunde('arzt',{ort:'praxis',er:'aerztin',gast:'maria',stimmen:{er:'F5',gast:'F3',wort:'M5',lesen:'M1'},bild:'garganta',
  karten:[
   {kopf:'bild',w:[['το κεφάλι','kefali','cabeza','to kefáli','der Kopf'],['ο λαιμός','lemos','garganta','o lemós','der Hals'],['η κοιλιά','kilia','elbauch','i kiljá','der Bauch'],['η πλάτη','plati','espalda','i pláti','der Rücken']]},
   {kopf:'bild',w:[['ο γιατρός','jatros','arzt','o jatrós','der Arzt','Eine Ärztin ist *η γιατρός*.'],['ο πυρετός','piretos','fiebre','o piretós','das Fieber'],['το χάπι','chapi','pastilla','to chápi','die Tablette'],['η συνταγή','sintagi','elrezept','i sindají','das Rezept','Damit gehst du in die Apotheke.']]},
@@ -447,7 +447,7 @@ stunde('arzt',{ort:'praxis',er:'aerztin',gast:'maria',stimmen:{er:'F5',gast:'F3'
 });
 
 /* ═══ 11 · ÜBER DAS WETTER ═══ */
-stunde('wetter',{ort:'garten',er:'nachbar',gast:'maria',stimmen:{er:'M3',gast:'F3',wort:'F2',lesen:'F1'},bild:'paraguas',
+stunde('wetter',{ort:'garten',er:'nachbar',gast:'maria',stimmen:{er:'M3',gast:'F3',wort:'M5',lesen:'F1'},bild:'paraguas',
  klang:[['αυ','au','αύριο','aw: αύριο','*αυ* klingt wie „aw“, vor manchen Buchstaben auch wie „af“. Du hörst *αύριο*, das heißt „morgen“.']],
  karten:[
   {kopf:'bild',w:[['ο ήλιος','ilios','hsol','o íljos','die Sonne'],['η βροχή','vrochi','regen','i wrochí','der Regen'],['ο αέρας','aeras','viento','o aéras','der Wind','Es heißt auch „die Luft“.'],['η ομπρέλα','ombrela','paraguas','i ombréla','der Schirm']]},
