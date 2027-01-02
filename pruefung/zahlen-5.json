@@ -1,57 +1,35 @@
 [
 {
-"id": "qpi_6",
+"id": "kaitrema_2",
 "sp": "el",
 "v": "M5",
-"t": "Πί.",
-"f": "audio/proben-supertonic/nv-qpi_6.mp3",
-"soll": "pi",
-"asr": "Β",
-"sicher": -0.8478096961975098,
-"laut": "b i"
+"t": "λαϊκή",
+"f": "audio/proben-supertonic/nv-kaitrema_2.mp3",
+"soll": "laɪci",
+"asr": "Λαϊκοί",
+"sicher": -0.3001771189949729,
+"laut": "l aɪ k i"
 },
 {
-"id": "qwifi_4",
+"id": "kts_4",
 "sp": "el",
 "v": "M5",
-"t": "Το γουαϊφάι.",
-"f": "audio/proben-supertonic/nv-qwifi_4.mp3",
-"soll": "to ɣuaɪfaɪ",
-"asr": "Το κουαϊφάει.",
-"sicher": -0.7588589925032395,
-"laut": "t o r u aɪ f aɪ"
+"t": "Μία βαλίτσα!",
+"f": "audio/proben-supertonic/nv-kts_4.mp3",
+"soll": "mia valitsa",
+"asr": "Μια βαλίτσα.",
+"sicher": -0.17430734261870384,
+"laut": "m i v a ɾ l i ts a"
 },
 {
-"id": "qthita_2",
+"id": "kthita_6",
 "sp": "el",
 "v": "M5",
-"t": "Θήτα.",
-"f": "audio/proben-supertonic/nv-qthita_2.mp3",
+"t": "Θήττα.",
+"f": "audio/proben-supertonic/nv-kthita_6.mp3",
 "soll": "θita",
 "asr": "Φίτα.",
-"sicher": -0.4784487634897232,
+"sicher": -0.394895501434803,
 "laut": "f i t a"
-},
-{
-"id": "qpu_6",
-"sp": "el",
-"v": "M5",
-"t": "Πού είναι…",
-"f": "audio/proben-supertonic/nv-qpu_6.mp3",
-"soll": "pu ine",
-"asr": "Πουίνε.",
-"sicher": -0.48798101395368576,
-"laut": "v oː i n e"
-},
-{
-"id": "qenn_4",
-"sp": "el",
-"v": "M5",
-"t": "Εννιά,",
-"f": "audio/proben-supertonic/nv-qenn_4.mp3",
-"soll": "eɲa",
-"asr": "Ένια.",
-"sicher": -0.8204772642680577,
-"laut": "e n j a"
 }
 ]
