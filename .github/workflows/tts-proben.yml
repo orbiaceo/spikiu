@@ -2,7 +2,7 @@
 name: TTS-Hörproben
 on:
   push:
-    branches: ["tts/erzaehler"]
+    branches: ["tts/roman-betonung"]
 permissions:
   contents: write
 jobs:
