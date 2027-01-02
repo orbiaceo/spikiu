@@ -60,7 +60,7 @@ Nicht aus dem Spanischen übertragen, sondern für die Sprache neu denken: die G
 - Nunito und Caveat haben keine griechischen Buchstaben: Für die Handschrift ist Mynerve eingestellt; prüfen, ob die übrige Schrift am Handy gut aussieht.
 
 ## 7 · Stimmen
-**Vorgelesen wird nur die Sprache, die man lernt, auf Antippen (Leo, 02.01.2027).** Deutsche Texte sind stumm und werden nicht aufgenommen; nur Spikiu spricht seine kurzen Sätze.
+**Vorgelesen wird nur die Sprache, die man lernt, auf Antippen (Leo, 02.01.2027).** Deutsche Texte sind stumm und werden nicht aufgenommen; nur Spikiu spricht seine kurzen Sätze. Wo ein Wort beim Antippen ins Heft kommt (Roman), löst nur der kleine Lautsprecher daneben den Ton aus: nie zwei Dinge mit einem Tippen.
 
 `node scripts/kurs-aufnahmen.js --sprache=en > scripts/tts-proben/serie.json` schreibt die Liste. Auf einen Branch `tts/kurs-en` bzw. `tts/kurs-el` pushen, **abgezweigt von `origin/tts/pdf`** (dort liegt die passende Fassung von `supertonic.mjs`); die Aktion legt `audio/proben-supertonic/nv-<id>.mp3` ab. Von dort nach `audio/kurs-xx/<thema>/<ton>.mp3` und `audio/kurs-xx/spikiu/<id>.mp3` auf `dev` kopieren. Spikiu: `de`, `F5`, normale Höhe (Leo, 31.12.2026: „Die ist genau der Capy!“). `F5` darf ab und zu auch andere Rollen sprechen (Leo, 01.01.2027). `--fehlt` zeigt, was noch fehlt.
 Die gemeinsamen Spikiu-Sätze, die sich nicht ändern, aus `audio/kurs/spikiu/` kopieren statt neu aufnehmen.
