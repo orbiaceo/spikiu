@@ -1,68 +1,35 @@
 [
 {
-"id": "qpi_3",
+"id": "koi_3",
 "sp": "el",
 "v": "M5",
-"t": "πι!",
-"f": "audio/proben-supertonic/nv-qpi_3.mp3",
-"soll": "pi",
-"asr": "Β",
-"sicher": -1.0153624534606933,
-"laut": "p i"
+"t": "Φίλοι…",
+"f": "audio/proben-supertonic/nv-koi_3.mp3",
+"soll": "fili",
+"asr": "Φίλι",
+"sicher": -0.4210170251982553,
+"laut": "f i l i"
 },
 {
-"id": "qwifi_1",
+"id": "kts_1",
 "sp": "el",
 "v": "M5",
-"t": "το γουάι φάι.",
-"f": "audio/proben-supertonic/nv-qwifi_1.mp3",
-"soll": "to ɣuaɪ faɪ",
-"asr": "Το Wi-Fi.",
-"sicher": -0.6485434547066689,
-"laut": "t o r u aɪ f aɪ"
+"t": "Μία βαλίτσα.",
+"f": "audio/proben-supertonic/nv-kts_1.mp3",
+"soll": "mia valitsa",
+"asr": "Μία βαλίτσα.",
+"sicher": -0.18953355525930723,
+"laut": "m iː v a ɾ l iː ts ə"
 },
 {
-"id": "qiun_5",
+"id": "kthita_3",
 "sp": "el",
 "v": "M5",
-"t": "Ο Ιούνιος!",
-"f": "audio/proben-supertonic/nv-qiun_5.mp3",
-"soll": "o iuɲos",
-"asr": "Οι όνειος.",
-"sicher": -0.5528069257736206,
-"laut": "o j u n j o s"
-},
-{
-"id": "qpu_3",
-"sp": "el",
-"v": "M5",
-"t": "Πού, είναι;",
-"f": "audio/proben-supertonic/nv-qpu_3.mp3",
-"soll": "pu ine",
-"asr": "Πού είναι.",
-"sicher": -0.3476033295903887,
-"laut": "p u i n e"
-},
-{
-"id": "qenn_1",
-"sp": "el",
-"v": "M5",
-"t": "εννιά",
-"f": "audio/proben-supertonic/nv-qenn_1.mp3",
-"soll": "eɲa",
-"asr": "Ενιά.",
-"sicher": -0.7236354180744716,
-"laut": "e n a"
-},
-{
-"id": "qasan_5",
-"sp": "el",
-"v": "M5",
-"t": "Το ασανσέρ…",
-"f": "audio/proben-supertonic/nv-qasan_5.mp3",
-"soll": "to asanser",
-"asr": "Το ασανσέρα.",
-"sicher": -0.7032367858019742,
-"laut": "d w ɔ s a n s ɛ r"
+"t": "θήτα, θήτα.",
+"f": "audio/proben-supertonic/nv-kthita_3.mp3",
+"soll": "θita θita",
+"asr": "Φ, Φ.",
+"sicher": -0.690064960055881,
+"laut": "f iː t a f t a"
 }
 ]
